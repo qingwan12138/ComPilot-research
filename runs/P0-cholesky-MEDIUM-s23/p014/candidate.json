@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Fuse(comp01,L0)-Unroll(L2,2)+Tile2D(L1,L2,4,4)+Tile2D(L0,L1,16,16)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.fuse(comp01,l0)-unroll(l2,2)+tile2d(l1,l2,4,4)+tile2d(l0,l1,16,16)",
+ "bindings": [],
+ "parse_s": 0.0002232193946838379,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Wrong number of arguments in \"comp00.Fuse(comp01,L0)-Unroll(L2,2)\": expected 2, got 3. Expected: comp_ID.Fuse(other_comp_ID, L<level>).",
+ "wall_s": 0.0002317577600479126
+}

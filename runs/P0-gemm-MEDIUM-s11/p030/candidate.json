@@ -1,0 +1,25 @@
+{
+ "proposal": "comp00.Fuse(comp01,L1)+comp00.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp00.fuse(comp01,l1)+comp00.parallelize(l0)",
+ "bindings": [],
+ "parse_s": 0.062497906386852264,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L1,comps=['C_init', 'C_out'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.06096382439136505
+  }
+ ],
+ "solver_total_s": 0.06096382439136505,
+ "outcome": "invalid",
+ "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+ "wall_s": 0.0625229999423027
+}

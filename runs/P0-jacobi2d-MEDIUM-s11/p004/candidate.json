@@ -1,0 +1,16 @@
+{
+ "proposal": "buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile+buff1_tile",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:buff0_tile=comp00.tile2d(l1,l2,32,32);buff1_tile=comp01.tile2d(l1,l2,32,32);buff0_tile+buff1_tile",
+ "bindings": [],
+ "parse_s": 0.0004982203245162964,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Malformed command \"buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+ "wall_s": 0.0005148574709892273
+}

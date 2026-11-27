@@ -1,0 +1,43 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp00.parallelize(l0)+comp01.parallelize(l0)",
+ "canonical": "P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+ "bindings": [
+  {
+   "action": "P(L0,comps=['B_comp', 'A_comp'])",
+   "before": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "after": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "bound_params": "[('B_comp', 0)]"
+  },
+  {
+   "action": "P(L0,comps=['B_comp', 'A_comp'])",
+   "before": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "after": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "bound_params": "[('A_comp', 0)]"
+  }
+ ],
+ "parse_s": 0.0012625083327293396,
+ "legality_ast": "P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+ "solver_s": 0.11912833154201508,
+ "isl_ast": "",
+ "solver_info": "",
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.11912062019109726
+  }
+ ],
+ "solver_total_s": 0.11912062019109726,
+ "outcome": "illegal",
+ "feedback": "Tiramisu rejected the dependencies or parallelization.",
+ "wall_s": 0.12041815370321274
+}

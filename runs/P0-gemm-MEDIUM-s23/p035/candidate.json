@@ -1,0 +1,32 @@
+{
+ "proposal": "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,32,32)+comp00.Interchange(L1,L2)+comp00.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,32,32)+comp00.interchange(l1,l2)+comp00.parallelize(l0)",
+ "bindings": [
+  {
+   "action": "F(L0,comps=['C_init', 'C_out'])",
+   "before": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "after": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "bound_params": "[('C_init', 0), ('C_out', 0)]"
+  }
+ ],
+ "parse_s": 0.0861768126487732,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L0,comps=['C_init', 'C_out'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 239|1\n2|iterator|c5|0|c5 <= 219|1\n3|computation|C_out\n",
+   "additional_info": "",
+   "wall_s": 0.08510668575763702
+  }
+ ],
+ "solver_total_s": 0.08510668575763702,
+ "outcome": "invalid",
+ "feedback": "Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,32,32)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+ "wall_s": 0.0862007737159729
+}

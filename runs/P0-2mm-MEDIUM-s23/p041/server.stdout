@@ -1,0 +1,61 @@
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_D.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_D"))
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+let b_D = (void *)_halide_buffer_get_host((halide_buffer_t *)b_D.buffer)
+produce  {
+ allocate b_tmp[float64 * 190 * 180] in Heap
+ allocate _tmp_prod_b6[float64 * 210 * 190 * 180] in Heap
+ allocate _tmp_init_b5[float64 * 190 * 180] in Heap
+ allocate _tmp_b4[float64 * 190 * 180] in Heap
+ allocate _D_prod_b8[float64 * 190 * 220 * 180] in Heap
+ allocate _D_beta_b7[float64 * 220 * 180] in Heap
+ allocate _D_b3[float64 * 220 * 180] in Heap
+ allocate _C_b2[float64 * 220 * 190] in Heap
+ allocate _B_b1[float64 * 190 * 210] in Heap
+ allocate _A_b0[float64 * 210 * 180] in Heap
+ parallel (c1, 0, 2) {
+  for (c3, -1, 2) {
+   for (c5, 0, 90) {
+    for (c7, 0, min(c3*100, -90) + 190) {
+     b_tmp[(((c1*90) + c5)*190) + ((c3*-100) + c7)] = 0.000000
+     for (c9, 0, 210) {
+      b_tmp[(((c1*90) + c5)*190) + ((c3*-100) + c7)] = b_tmp[(((c1*90) + c5)*190) + ((c3*-100) + c7)] + ((b_A[(((c1*90) + c5)*210) + c9]*b_B[(c9*190) + ((c3*-100) + c7)])*1.500000)
+     }
+    }
+   }
+  }
+ }
+ parallel (c1, 0, 2) {
+  for (c3, -2, 3) {
+   for (c5, 0, min(c1*-100, -80) + 180) {
+    for (c7, 0, min(c3*95, -125) + 220) {
+     b_D[(((c1*100) + c5)*220) + ((c3*-95) + c7)] = b_D[(((c1*100) + c5)*220) + ((c3*-95) + c7)]*1.200000
+     for (c9, 0, 190) {
+      b_D[(((c1*100) + c5)*220) + ((c3*-95) + c7)] = b_D[(((c1*100) + c5)*220) + ((c3*-95) + c7)] + (b_tmp[(((c1*100) + c5)*190) + c9]*b_C[(c9*220) + ((c3*-95) + c7)])
+     }
+    }
+   }
+  }
+ }
+}
+{"name": "function_2mm_MEDIUM_PxZ2W","legality": 1,"isl_ast": "0|iterator|c1|0|c1 <= 1|1
+1|iterator|c3|-1|c3 <= 0|1
+2|iterator|c5|0|c5 <= 89|1
+3|iterator|c7|0|c7 <= min(99, 100 * c3 + 189)|1
+4|computation|tmp_init
+4|iterator|c9|0|c9 <= 209|1
+5|computation|tmp_prod
+0|iterator|c1|0|c1 <= 1|1
+1|iterator|c3|-2|c3 <= 0|1
+2|iterator|c5|0|c5 <= min(99, -100 * c1 + 179)|1
+3|iterator|c7|0|c7 <= min(94, 95 * c3 + 219)|1
+4|computation|D_beta
+4|iterator|c9|0|c9 <= 189|1
+5|computation|D_prod
+","exec_times": "5.42593 7.123947 5.962849","success": 1,"additional_info": ""}

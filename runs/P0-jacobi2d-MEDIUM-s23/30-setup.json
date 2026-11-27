@@ -1,0 +1,23 @@
+{
+ "wall_s": 10.324374631047249,
+ "measurement_link": [
+  "g++",
+  "-O3",
+  "-std=c++17",
+  "-fno-rtti",
+  "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities",
+  "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_MEDIUM_wrapper.cpp",
+  "-L.",
+  "-Wl,-rpath,$ORIGIN",
+  "-l:function_jacobi2d_MEDIUM_yJ1Xh.o.so",
+  "-ltiramisu",
+  "-lHalide",
+  "-lpthread",
+  "-ldl",
+  "-lm",
+  "-o",
+  "measure"
+ ],
+ "scratch": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/P0-jacobi2d-MEDIUM-s23",
+ "ident": "function_jacobi2d_MEDIUM_yJ1Xh"
+}

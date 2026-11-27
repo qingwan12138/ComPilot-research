@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Skew(L0,L1)+comp01.Parallelize(L0)+comp03.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.skew(l0,l1)+comp01.parallelize(l0)+comp03.parallelize(l0)",
+ "bindings": [],
+ "parse_s": 3.364500567317009,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "No valid skewing factors found for \"comp00.Skew(L0,L1)\"; try a different loop pair or drop the skewing.",
+ "wall_s": 3.364522896707058
+}

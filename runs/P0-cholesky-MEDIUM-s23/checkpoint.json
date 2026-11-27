@@ -1,0 +1,261 @@
+{
+ "stage": "P0",
+ "kernel": "cholesky",
+ "seed": 23,
+ "T": 30,
+ "Q": 45,
+ "P": 44,
+ "history": [
+  [
+   "comp02.Parallelize(L2)+comp02.Unroll(L2,2)",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ],
+  [
+   "comp01.Interchange(L0,L1)+comp01.Tile2D(L1,L2,4,4)",
+   "invalid",
+   false,
+   null,
+   "Interchange requires perfectly nested loops (command \"comp01.Interchange(L0,L1)\")."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Tile2D(L1,L2,4,4)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp06.Fuse(comp02,comp03)+comp01.Tile2D(L1,L2,4,4)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"comp06\" in \"comp06.Fuse(comp02,comp03)\". Valid IDs: comp00, comp01, comp02, comp03."
+  ],
+  [
+   "comp01.Parallelize(L1)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp02.Parallelize(L2)",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ],
+  [
+   "comp00.Interchange(L0,L1)",
+   "invalid",
+   false,
+   null,
+   "Loop level L1 does not exist for comp00 in \"comp00.Interchange(L0,L1)\": valid levels are L0 to L0 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,comp03)+comp00.Parallelize(L1)+comp00.Tile2D(L1,L3,16,16)",
+   "invalid",
+   false,
+   null,
+   "Invalid loop level \"comp03\" in \"comp00.Fuse(comp01,comp03)\": use L<depth>, e.g. L0 (outermost) or L-1 (innermost)."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,4,4)+comp01.Unroll(L2,2)",
+   "invalid",
+   false,
+   null,
+   "Loop level L1 does not exist for comp00 in \"comp00.Tile2D(L1,L2,4,4)\": valid levels are L0 to L0 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)",
+   "invalid",
+   false,
+   null,
+   "Loop level L1 does not exist for comp00 in \"comp00.Tile2D(L1,L2,64,64)\": valid levels are L0 to L0 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)-Unroll(L2,2)+Tile2D(L1,L2,4,4)+Tile2D(L0,L1,16,16)",
+   "invalid",
+   false,
+   null,
+   "Wrong number of arguments in \"comp00.Fuse(comp01,L0)-Unroll(L2,2)\": expected 2, got 3. Expected: comp_ID.Fuse(other_comp_ID, L<level>)."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Tile2D(L0,L2,32,32)+comp02.Unroll(L2,4)",
+   "invalid",
+   false,
+   null,
+   "Tiling needs adjacent loop levels (e.g. L1, L2), not \"comp02.Tile2D(L0,L2,32,32)\"."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Tile2D(L1,L2,4,4)+comp02.Unroll(L2,2)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp01.Interchange(L0,L1)+comp02.Tile2D(L1,L2,4,4)",
+   "invalid",
+   false,
+   null,
+   "Interchange requires perfectly nested loops (command \"comp01.Interchange(L0,L1)\")."
+  ],
+  [
+   "comp01.Parallelize(L1)+comp01.Tile2D(L1,L2,4,4)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp01 in \"comp01.Tile2D(L1,L2,4,4)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00Fusecomp03,LFUS+comp00.Parallelize(LFUS)+comp01.Unroll(L2,4)",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"comp00Fusecomp03,LFUS\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp01.Parallelize(L1)+comp02.Tile2D(L1,L2,16,16)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp02.Parallelize(L2)+comp00.Unroll(L0,16)",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ],
+  [
+   "comp01.Parallelize(L1)+comp02.Tile2D(L1,L2,8,8)+comp01.Unroll(L1,4)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Tile2D(L1,L2,128,128)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp01.Fuse(comp03,L2)+comp01.Interchange(L0,L1)+comp01.Unroll(L1,8)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp01 in \"comp01.Fuse(comp03,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp01.Fuse(comp03,L2)+comp01.Interchange(L0,L1)+comp01.Tile2D(L0,L1,16,16)+comp01.Unroll(L2,2)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp01 in \"comp01.Fuse(comp03,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp01Fusecomp03+comp01ParallelizeL1+comp02UnrollL2,4",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"comp01Fusecomp03\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp01.Parallelize(L0)+comp01.Parallelize(L1)+comp02.Tile2D(L1,L2,4,4)+comp03.Interchange(L0,L1)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp02.Fuse(comp03,L1)+comp00.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,64,64)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp01 in \"comp01.Tile2D(L1,L2,64,64)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp01.Skew(L0,L1)",
+   "invalid",
+   false,
+   null,
+   "Loop level L1 does not exist for comp00 in \"comp00.Interchange(L0,L1)\": valid levels are L0 to L0 (or L-1 for the innermost)."
+  ],
+  [
+   "comp01.Parallelize(L0)+comp01.Tile2D(L1,L2,16,16)+comp01.Unroll(L2,2)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp01 in \"comp01.Tile2D(L1,L2,16,16)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp02.Parallelize(L2)+comp01.Interchange(L0,L1)+comp01.Tile2D(L1,L2,4,4)",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ]
+ ],
+ "seen": [
+  "ast:P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+  "ast:P(L1,comps=['A_sub', 'A_div'])",
+  "text:comp00.fuse(comp01,comp03)+comp00.parallelize(l1)+comp00.tile2d(l1,l3,16,16)",
+  "text:comp00.fuse(comp01,l0)-unroll(l2,2)+tile2d(l1,l2,4,4)+tile2d(l0,l1,16,16)",
+  "text:comp00.interchange(l0,l1)",
+  "text:comp00.interchange(l0,l1)+comp01.skew(l0,l1)",
+  "text:comp00.parallelize(l0)",
+  "text:comp00.parallelize(l0)+comp00.tile2d(l1,l2,4,4)+comp01.unroll(l2,2)",
+  "text:comp00.parallelize(l0)+comp00.tile2d(l1,l2,64,64)",
+  "text:comp00.parallelize(l0)+comp01.tile2d(l1,l2,64,64)",
+  "text:comp00.parallelize(l0)+comp02.tile2d(l0,l2,32,32)+comp02.unroll(l2,4)",
+  "text:comp00.parallelize(l0)+comp02.tile2d(l1,l2,128,128)",
+  "text:comp00.parallelize(l0)+comp02.tile2d(l1,l2,4,4)",
+  "text:comp00.parallelize(l0)+comp02.tile2d(l1,l2,4,4)+comp02.unroll(l2,2)",
+  "text:comp00.parallelize(l0)+comp06.fuse(comp02,comp03)+comp01.tile2d(l1,l2,4,4)",
+  "text:comp00fusecomp03,lfus+comp00.parallelize(lfus)+comp01.unroll(l2,4)",
+  "text:comp01.fuse(comp03,l2)+comp01.interchange(l0,l1)+comp01.tile2d(l0,l1,16,16)+comp01.unroll(l2,2)",
+  "text:comp01.fuse(comp03,l2)+comp01.interchange(l0,l1)+comp01.unroll(l1,8)",
+  "text:comp01.interchange(l0,l1)+comp01.tile2d(l1,l2,4,4)",
+  "text:comp01.interchange(l0,l1)+comp02.tile2d(l1,l2,4,4)",
+  "text:comp01.parallelize(l0)+comp01.parallelize(l1)+comp02.tile2d(l1,l2,4,4)+comp03.interchange(l0,l1)",
+  "text:comp01.parallelize(l0)+comp01.tile2d(l1,l2,16,16)+comp01.unroll(l2,2)",
+  "text:comp01.parallelize(l1)",
+  "text:comp01.parallelize(l1)+comp01.tile2d(l1,l2,4,4)",
+  "text:comp01.parallelize(l1)+comp02.tile2d(l1,l2,16,16)",
+  "text:comp01.parallelize(l1)+comp02.tile2d(l1,l2,8,8)+comp01.unroll(l1,4)",
+  "text:comp01fusecomp03+comp01parallelizel1+comp02unrolll2,4",
+  "text:comp02.fuse(comp03,l1)+comp00.parallelize(l0)",
+  "text:comp02.parallelize(l2)",
+  "text:comp02.parallelize(l2)+comp00.unroll(l0,16)",
+  "text:comp02.parallelize(l2)+comp01.interchange(l0,l1)+comp01.tile2d(l1,l2,4,4)",
+  "text:comp02.parallelize(l2)+comp02.unroll(l2,2)"
+ ],
+ "analysis": "### Analysis:\n\nThe provided loop nest has three main layers:\n\n```\nLevel L0: for(int a = 2; a < 400; a++)\n    Level L1: for(int b = 1; b < a; b++) \n        Level L2: for(int c = 0; c < b; c++)\n            buf_0[a][b] = buf_0[a][b] - buf_0[a][c]*buf_0[b][c];\n        buf_0[a][b] = buf_0[a][b]/buf_0[b][b]\n\n    Level L1: for(int d = 0; d < a; d++)\n        buf_0[a][a] = buf_0[a][a] - buf_0[a][d]**2;\n\n    buf_0[a][a] = sqrt(buf_0[a][a])\n```\n\n### Observations:\n\n1. **Outer Loop (L0)**: Iterates over `j = 2` to `399`.\n2. **Inner Loops (L1, L2)**:\n   - The innermost loop (`L2`) performs Gaussian elimination, iterating over elements within the triangle formed by `i` and `j`.\n   - The middle loop (`L1`) processes pairs `(i, j)` such that `i > j`.\n\n3. **Operations**: \n   - The Gaussian elimination step inside `L2`.\n   - Normalization step inside `L1` using the diagonal element.\n   - Accumulation of square terms inside `L1`.\n   - Taking the square root of the accumulated value at each `j`.\n\n### Potential Opportunities for Optimization:\n\n1. **Parallelism**: The `L1` loop (pair processing) can be parallelized.\n2. **Unrolling**: The `L2` loop can be un",
+ "feedback": "Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "active_wall_s": 236.1827530786395,
+ "base_ms": 7.490158,
+ "peak_parent_kib": 118100,
+ "peak_child_kib": 502180,
+ "stop": "T30"
+}

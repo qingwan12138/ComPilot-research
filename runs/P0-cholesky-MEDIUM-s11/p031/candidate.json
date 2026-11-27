@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Fuse(comp01,L1)+comp00.Fuse(comp02,L1)+comp00.Parallelize(L0)+comp00.Tile2D(L2,L3,16,16)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.fuse(comp01,l1)+comp00.fuse(comp02,l1)+comp00.parallelize(l0)+comp00.tile2d(l2,l3,16,16)",
+ "bindings": [],
+ "parse_s": 0.0005342364311218262,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+ "wall_s": 0.0005515888333320618
+}

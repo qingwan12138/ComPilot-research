@@ -1,0 +1,45 @@
+{
+ "proposal": "",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:",
+ "canonical": "",
+ "bindings": [],
+ "parse_s": 0.00024700164794921875,
+ "legality_ast": "",
+ "solver_s": 0.22835738956928253,
+ "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/P0-2mm-MEDIUM-s23/function_2mm_MEDIUM_rFSak_server",
+  "execution_no_check",
+  ""
+ ],
+ "server_wall_s": 2.6397738456726074,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.6414337158203125,
+ "latency_ms": 9.245872,
+ "raw_ms": [
+  10.868073,
+  9.245872,
+  9.51004
+ ],
+ "object": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "wall_s": 0.22835198044776917
+  }
+ ],
+ "solver_total_s": 0.22835198044776917,
+ "outcome": "ran",
+ "feedback": "Verified, measured 9.24587 ms.",
+ "wall_s": 2.8689757734537125
+}

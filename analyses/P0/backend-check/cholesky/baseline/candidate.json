@@ -1,0 +1,34 @@
+{
+ "proposal": "",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:",
+ "canonical": "",
+ "bindings": [],
+ "parse_s": 0.0004944950342178345,
+ "legality_ast": "",
+ "solver_s": 0.14579296112060547,
+ "isl_ast": "0|iterator|c1|0|c1 <= 399|1\n1|iterator|c3|0|c3 < c1|1\n2|iterator|c5|0|c5 < c3|1\n3|computation|A_sub\n2|computation|A_div\n1|iterator|c3|0|c3 < c1|1\n2|computation|A_diag\n1|computation|A_out\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/cholesky/function_cholesky_MEDIUM_KXqgo_server",
+  "execution_no_check",
+  ""
+ ],
+ "server_wall_s": 1.867767572402954,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.368866205215454,
+ "latency_ms": 7.503033,
+ "raw_ms": [
+  9.3081,
+  7.508993,
+  7.503033
+ ],
+ "object": "835bc0cdc419c55a74925717cc4f7ffd7adcb8b96b224ffeae14a3b029dbd9ed",
+ "outcome": "ran",
+ "feedback": "Verified, measured 7.50303 ms.",
+ "wall_s": 2.0148249864578247
+}

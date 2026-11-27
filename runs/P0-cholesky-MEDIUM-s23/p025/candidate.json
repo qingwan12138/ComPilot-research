@@ -1,0 +1,32 @@
+{
+ "proposal": "comp01.Parallelize(L1)+comp02.Tile2D(L1,L2,8,8)+comp01.Unroll(L1,4)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp01.parallelize(l1)+comp02.tile2d(l1,l2,8,8)+comp01.unroll(l1,4)",
+ "bindings": [
+  {
+   "action": "P(L1,comps=['A_sub', 'A_div'])",
+   "before": "-> i(id=('A_sub', 0), lower_bound=2, upper_bound=400, child_iterators=[('A_sub', 1), ('A_diag', 1)], computations_list=['A_out'], level=0)\n   -> j(id=('A_sub', 1), lower_bound=1, upper_bound=(i - 1)+1, child_iterators=[('A_sub', 2)], computations_list=['A_div'], level=1)\n      -> k(id=('A_sub', 2), lower_bound=0, upper_bound=(j - 1)+1, child_iterators=[], computations_list=['A_sub'], level=2)\n         - A_sub\n      - A_div\n   -> k_0(id=('A_diag', 1), lower_bound=0, upper_bound=(i - 1)+1, child_iterators=[], computations_list=['A_diag'], level=1)\n      - A_diag\n   - A_out\n",
+   "after": "-> i(id=('A_sub', 0), lower_bound=2, upper_bound=400, child_iterators=[('A_sub', 1), ('A_diag', 1)], computations_list=['A_out'], level=0)\n   -> j(id=('A_sub', 1), lower_bound=1, upper_bound=(i - 1)+1, child_iterators=[('A_sub', 2)], computations_list=['A_div'], level=1)\n      -> k(id=('A_sub', 2), lower_bound=0, upper_bound=(j - 1)+1, child_iterators=[], computations_list=['A_sub'], level=2)\n         - A_sub\n      - A_div\n   -> k_0(id=('A_diag', 1), lower_bound=0, upper_bound=(i - 1)+1, child_iterators=[], computations_list=['A_diag'], level=1)\n      - A_diag\n   - A_out\n",
+   "bound_params": "[('A_div', 1)]"
+  }
+ ],
+ "parse_s": 0.21103759855031967,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "P(L1,comps=['A_sub', 'A_div'])|T2(L1,L2,8,8,comps=['A_sub', 'A_div'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.20899878442287445
+  }
+ ],
+ "solver_total_s": 0.20899878442287445,
+ "outcome": "invalid",
+ "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+ "wall_s": 0.2110626995563507
+}

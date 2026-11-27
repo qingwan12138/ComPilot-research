@@ -1,0 +1,34 @@
+{
+ "proposal": "",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:",
+ "canonical": "",
+ "bindings": [],
+ "parse_s": 0.0010339096188545227,
+ "legality_ast": "",
+ "solver_s": 0.10267587751150131,
+ "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/2mm/function_2mm_MEDIUM_gB4tg_server",
+  "execution_no_check",
+  ""
+ ],
+ "server_wall_s": 1.6681551933288574,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.3423292636871338,
+ "latency_ms": 8.803129,
+ "raw_ms": [
+  10.847092,
+  11.005878,
+  8.803129
+ ],
+ "object": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+ "outcome": "ran",
+ "feedback": "Verified, measured 8.80313 ms.",
+ "wall_s": 1.7727694362401962
+}

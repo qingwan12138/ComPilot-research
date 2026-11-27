@@ -1,0 +1,18 @@
+stage: P0
+allowed_kernels:
+- gemm
+- 2mm
+- jacobi-2d
+- cholesky
+shape: MEDIUM
+seeds:
+- 11
+- 23
+T_checkpoints:
+- 8
+- 30
+next_stage_requires_human_approval: Gate A
+p1_calibration_runs: 16
+m4_single_edit: SKELETON_SINGLE_EDIT
+m2_off_representative: best independently correct and measured instance within skeleton
+  at as_of_T

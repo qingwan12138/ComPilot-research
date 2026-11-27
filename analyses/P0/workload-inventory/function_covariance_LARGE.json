@@ -1,0 +1,24 @@
+{
+ "kernel": "covariance",
+ "size": "LARGE",
+ "reference": "dependencies/polybench-c-4.2.1-beta/datamining/covariance/covariance.c",
+ "reference_sha256": "a386edb7635c8d991413f38417b6c7cde8a2db75d95c3cf93f28440165cf710d",
+ "generator": "dependencies/polybench-tiramisu/datamining/covariance/function_covariance_LARGE_generator.cpp",
+ "buffers": "b_data[1400,1200]/a_input;b_mean[1200]/a_temporary;b_cov[1200,1200]/a_output",
+ "loop_declarations": [
+  "var i(\"i\", 0, 1200), j(\"j\", 0, 1200), k(\"k\", 0, 1400), l(\"l\", 0, 1400);",
+  "computation mean_init(\"mean_init\", {j}, 0.0);",
+  "computation mean_sum(\"mean_sum\", {j,l}, mean(j) + data(l,j));",
+  "computation mean_div(\"mean_div\", {j}, mean(j) /expr(cast(p_float64, 1400)));",
+  "computation data_sub(\"data_sub\", {l,j}, data(l,j)-mean(j));",
+  "computation cov_init(\"{cov_init[i,j]: 0<=i<1200 and i<=j<1200}\", expr(0.0), true, p_float64, global::get_implicit_function());",
+  "computation cov_prod(\"{cov_prod[i,j,k]: 0<=i<1200 and i<=j<1200 and 0<=k<1400}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation cov_div(\"{cov_div[i,j]: 0<=i<1200 and i<=j<1200}\", expr(0.0), true, p_float64, global::get_implicit_function());",
+  "computation cov_sym(\"{cov_sym[i,j]: 0<=i<1200 and i<=j<1200}\", expr(0.0), true, p_float64, global::get_implicit_function());"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/datamining/covariance/function_covariance_LARGE_init.h",
+ "process_timing_ms_unverified": 4869.394064,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 12.217021115124226
+}

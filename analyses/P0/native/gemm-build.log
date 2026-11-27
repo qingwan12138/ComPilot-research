@@ -1,0 +1,66 @@
++ n=function_gemm_MEDIUM
++ d=/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/gemm
++ mkdir -p /root/ComPilot-research/feasibility-v1.1/analyses/P0/native/gemm
+++ find /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu -name function_gemm_MEDIUM_generator.cpp
++ src=/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp
++ cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/native/gemm
+++ dirname /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp
++ cp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_init.h /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_wrapper.cpp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_wrapper.h ./
++ taskset -c 4-7 g++ -std=c++17 -O3 -fno-rtti function_gemm_MEDIUM_generator.cpp -ltiramisu -lHalide -lisl -o gen
++ taskset -c 4-7 ./gen
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+produce  {
+ allocate _C_out_b4[float64 * 220 * 240 * 200] in Heap
+ allocate _C_init_b3[float64 * 220 * 200] in Heap
+ allocate _C_b2[float64 * 220 * 200] in Heap
+ allocate _B_b1[float64 * 220 * 240] in Heap
+ allocate _A_b0[float64 * 240 * 200] in Heap
+ for (c1, 0, 200) {
+  for (c3, 0, 220) {
+   b_C[(c1*220) + c3] = b_C[(c1*220) + c3]*1.200000
+  }
+  for (c3, 0, 240) {
+   for (c5, 0, 220) {
+    b_C[(c1*220) + c5] = b_C[(c1*220) + c5] + ((b_A[(c1*240) + c3]*b_B[(c3*220) + c5])*1.500000)
+   }
+  }
+ }
+}
++ sha256sum function_gemm_MEDIUM.o
++ LD_PRELOAD=/root/ComPilot-research/feasibility-v1.1/observed/halide_trace.so
++ taskset -c 4-7 ./gen
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+produce  {
+ allocate _C_out_b4[float64 * 220 * 240 * 200] in Heap
+ allocate _C_init_b3[float64 * 220 * 200] in Heap
+ allocate _C_b2[float64 * 220 * 200] in Heap
+ allocate _B_b1[float64 * 220 * 240] in Heap
+ allocate _A_b0[float64 * 240 * 200] in Heap
+ for (c1, 0, 200) {
+  for (c3, 0, 220) {
+   b_C[(c1*220) + c3] = b_C[(c1*220) + c3]*1.200000
+  }
+  for (c3, 0, 240) {
+   for (c5, 0, 220) {
+    b_C[(c1*220) + c5] = b_C[(c1*220) + c5] + ((b_A[(c1*240) + c3]*b_B[(c3*220) + c5])*1.500000)
+   }
+  }
+ }
+}
++ sha256sum -c unobserved.sha256
+function_gemm_MEDIUM.o: OK
++ taskset -c 4-7 g++ -std=c++17 -O3 -fno-rtti -I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities function_gemm_MEDIUM_wrapper.cpp function_gemm_MEDIUM.o -ltiramisu -lHalide -lpthread -ldl -lm -o native_run

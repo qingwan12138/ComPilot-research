@@ -1,0 +1,41 @@
+{
+ "proposal": "comp00.Parallelize(L0)",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:comp00.parallelize(l0)",
+ "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+ "bindings": [
+  {
+   "action": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+   "before": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "after": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "bound_params": "[('tmp_init', 0)]"
+  }
+ ],
+ "parse_s": 0.0017722174525260925,
+ "legality_ast": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+ "solver_s": 0.10593476891517639,
+ "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/2mm/function_2mm_MEDIUM_gB4tg_server",
+  "execution_no_check",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])"
+ ],
+ "server_wall_s": 1.6669199466705322,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.3690099716186523,
+ "latency_ms": 6.211042,
+ "raw_ms": [
+  6.211042,
+  8.750916,
+  8.866072
+ ],
+ "object": "e9a529d1af04540efb10c4ce0913d59bb56444961715ccae5781f52c8ec2a692",
+ "outcome": "ran",
+ "feedback": "Verified, measured 6.21104 ms.",
+ "wall_s": 1.7752596363425255
+}

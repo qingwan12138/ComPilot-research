@@ -1,0 +1,229 @@
++ p=/root/ComPilot-research/feasibility-v1.1
++ d=/root/ComPilot-research/feasibility-v1.1/dependencies
+++ find /root/ComPilot-research/feasibility-v1.1/dependencies -maxdepth 1 -type d -name 'tiramisu-ef*'
++ src=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478
++ h=/root/ComPilot-research/feasibility-v1.1/dependencies/halide14
++ mkdir -p /root/ComPilot-research/feasibility-v1.1/dependencies/halide14
++ isl=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr
++ L=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu
++ export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include:/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include
++ CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include:/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include
++ export LIBRARY_PATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib
++ LIBRARY_PATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib
++ export LD_LIBRARY_PATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib
++ LD_LIBRARY_PATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib
++ cmake -S /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478 -B /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current -DUSE_AUTO_SCHEDULER=ON -DWITH_TESTS=OFF -DWITH_BENCHMAKRS=OFF -DWITH_TUTORIALS=OFF -DWITH_PYTHON_BINDINGS=OFF -DISL_INCLUDE_DIRECTORY=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -DISL_LIB_DIRECTORY=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu -DCMAKE_PREFIX_PATH=/root/ComPilot-research/feasibility-v1.1/dependencies/halide14 -DCMAKE_INSTALL_PREFIX=/root/ComPilot-research/feasibility-v1.1/dependencies/install-current -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-- Halide 'host' platform triple:   x86-64-linux
+-- Halide 'cmake' platform triple:  x86-64-linux
+-- Halide default AOT target:       host
+-- skipping gpu tagged cvtcolorgpu because USE_GPU is not set to true
+-- skipping mpi tagged cvtcolordist because USE_MPI is not set to true
+-- skipping gpu tagged edgegpu because USE_GPU is not set to true
+-- skipping gpu tagged heat2dgpu because USE_GPU is not set to true
+-- skipping gpu tagged gaussiangpu because USE_GPU is not set to true
+-- skipping gpu tagged rgbyuv420gpu because USE_GPU is not set to true
+-- skipping gpu tagged convolutiongpu because USE_GPU is not set to true
+-- skipping gpu tagged warp_affinegpu because USE_GPU is not set to true
+-- skipping gpu tagged fusiongpu because USE_GPU is not set to true
+-- skipping mpi tagged heat3ddist because USE_MPI is not set to true
+-- skipping mpi tagged 98 because USE_MPI is not set to true
+-- skipping mpi tagged 99 because USE_MPI is not set to true
+-- skipping mpi tagged 101 because USE_MPI is not set to true
+-- skipping mpi tagged 102 because USE_MPI is not set to true
+-- skipping mpi tagged 160 because USE_MPI is not set to true
+-- skipping gpu tagged 162 because USE_GPU is not set to true
+-- skipping gpu tagged 164 because USE_GPU is not set to true
+-- skipping gpu tagged 165 because USE_GPU is not set to true
+-- skipping gpu tagged 166 because USE_GPU is not set to true
+-- skipping gpu tagged 167 because USE_GPU is not set to true
+-- skipping gpu tagged 168 because USE_GPU is not set to true
+-- skipping gpu tagged 169 because USE_GPU is not set to true
+-- skipping gpu tagged 197 because USE_GPU is not set to true
+-- skipping gpu tagged 04gpu because USE_GPU is not set to true
+-- skipping gpu tagged 04gpu2 because USE_GPU is not set to true
+-- skipping mpi tagged 11 because USE_MPI is not set to true
+-- skipping mpi tagged 12 because USE_MPI is not set to true
+-- skipping mpi tagged convolutionautodist because USE_MPI is not set to true
+-- skipping mpi tagged cvtcolorautodist because USE_MPI is not set to true
+-- skipping mpi tagged edgeautodist because USE_MPI is not set to true
+-- skipping mpi tagged blurautodist because USE_MPI is not set to true
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current
++ taskset -c 4-15 cmake --build /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current --target tiramisu_auto_scheduler -j8
+/usr/bin/cmake -S/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478 -B/root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/gmake  -f CMakeFiles/Makefile2 tiramisu_auto_scheduler
+gmake[1]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+/usr/bin/cmake -S/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478 -B/root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/CMakeFiles 22
+/usr/bin/gmake  -f CMakeFiles/Makefile2 src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/all
+gmake[2]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+/usr/bin/gmake  -f src/CMakeFiles/tiramisu.dir/build.make src/CMakeFiles/tiramisu.dir/depend
+gmake[3]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478 /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/CMakeFiles/tiramisu.dir/DependInfo.cmake --color=
+gmake[3]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+/usr/bin/gmake  -f src/CMakeFiles/tiramisu.dir/build.make src/CMakeFiles/tiramisu.dir/build
+gmake[3]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+[  4%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_core.cpp.o
+[  9%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_codegen_halide.cpp.o
+[ 13%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_expr.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_core.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_core.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_core.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp
+[ 18%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_codegen_c.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_codegen_halide.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_codegen_halide.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_codegen_halide.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_codegen_halide.cpp
+[ 22%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_debug.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_expr.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_expr.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_expr.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_expr.cpp
+[ 27%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_block.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_codegen_c.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_codegen_c.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_codegen_c.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_codegen_c.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_debug.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_debug.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_debug.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_debug.cpp
+[ 31%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_utils.cpp.o
+[ 36%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_function.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_block.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_block.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_block.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_block.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_function.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_function.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_function.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_function.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_utils.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_utils.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_utils.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_utils.cpp
+[ 40%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_codegen_halide_lowering.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_codegen_halide_lowering.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_codegen_halide_lowering.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_codegen_halide_lowering.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_codegen_halide_lowering.cpp
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp: In member function 'void tiramisu::computation::assert_names_not_assigned(std::vector<std::__cxx11::basic_string<char> >)':
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp:2603:21: warning: loop variable 'dim' creates a copy from type 'const std::__cxx11::basic_string<char>' [-Wrange-loop-construct]
+ 2603 |     for (auto const dim: dimensions)
+      |                     ^~~
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp:2603:21: note: use reference type to prevent copying
+ 2603 |     for (auto const dim: dimensions)
+      |                     ^~~
+      |                     &
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp: In member function 'std::vector<int> tiramisu::computation::get_loop_level_numbers_from_dimension_names(std::vector<std::__cxx11::basic_string<char> >)':
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp:2753:21: warning: loop variable 'dim' creates a copy from type 'const std::__cxx11::basic_string<char>' [-Wrange-loop-construct]
+ 2753 |     for (auto const dim: dim_names)
+      |                     ^~~
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp:2753:21: note: use reference type to prevent copying
+ 2753 |     for (auto const dim: dim_names)
+      |                     ^~~
+      |                     &
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp: In member function 'void tiramisu::computation::compute_at(tiramisu::computation&, int)':
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp:6196:37: warning: loop variable 'p' creates a copy from type 'const std::__cxx11::basic_string<char>' [-Wrange-loop-construct]
+ 6196 |                     for (auto const p : param_names)
+      |                                     ^
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_core.cpp:6196:37: note: use reference type to prevent copying
+ 6196 |                     for (auto const p : param_names)
+      |                                     ^
+      |                                     &
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_codegen_halide_lowering.cpp:20:8: warning: 'std::string tiramisu::{anonymous}::stmt_to_string(const string&, const Halide::Internal::Stmt&)' defined but not used [-Wunused-function]
+   20 | string stmt_to_string(const string &str, const Stmt &s)
+      |        ^~~~~~~~~~~~~~
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_function.cpp: In member function 'std::string tiramisu::function::get_halide_ir(const std::vector<tiramisu::buffer*>&)':
+/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_function.cpp:1677:12: warning: unused variable 'initial_lowered_function_count' [-Wunused-variable]
+ 1677 |     size_t initial_lowered_function_count = result_module.functions().size();
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 45%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_codegen_from_halide.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_codegen_from_halide.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_codegen_from_halide.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_codegen_from_halide.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_codegen_from_halide.cpp
+[ 50%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_mpi.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_mpi.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_mpi.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_mpi.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_mpi.cpp
+[ 54%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_codegen_cuda.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_codegen_cuda.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_codegen_cuda.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_codegen_cuda.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_codegen_cuda.cpp
+[ 59%] Building CXX object src/CMakeFiles/tiramisu.dir/tiramisu_externs.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/CMakeFiles/tiramisu.dir/tiramisu_externs.cpp.o -MF CMakeFiles/tiramisu.dir/tiramisu_externs.cpp.o.d -o CMakeFiles/tiramisu.dir/tiramisu_externs.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/tiramisu_externs.cpp
+[ 63%] Linking CXX shared library ../libtiramisu.so
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src && /usr/bin/cmake -E cmake_link_script CMakeFiles/tiramisu.dir/link.txt --verbose=1
+/usr/bin/c++ -fPIC -std=c++17 -Wall -Wno-sign-compare -g -O0 -shared -Wl,-soname,libtiramisu.so -o ../libtiramisu.so CMakeFiles/tiramisu.dir/tiramisu_expr.cpp.o CMakeFiles/tiramisu.dir/tiramisu_block.cpp.o CMakeFiles/tiramisu.dir/tiramisu_core.cpp.o CMakeFiles/tiramisu.dir/tiramisu_codegen_halide.cpp.o CMakeFiles/tiramisu.dir/tiramisu_codegen_c.cpp.o CMakeFiles/tiramisu.dir/tiramisu_debug.cpp.o CMakeFiles/tiramisu.dir/tiramisu_function.cpp.o CMakeFiles/tiramisu.dir/tiramisu_utils.cpp.o CMakeFiles/tiramisu.dir/tiramisu_codegen_halide_lowering.cpp.o CMakeFiles/tiramisu.dir/tiramisu_codegen_from_halide.cpp.o CMakeFiles/tiramisu.dir/tiramisu_mpi.cpp.o CMakeFiles/tiramisu.dir/tiramisu_codegen_cuda.cpp.o CMakeFiles/tiramisu.dir/tiramisu_externs.cpp.o  /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14.0.0 /root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libisl.so 
+gmake[3]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+[ 63%] Built target tiramisu
+/usr/bin/gmake  -f src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/build.make src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/depend
+gmake[3]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478 /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/auto_scheduler /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/DependInfo.cmake --color=
+gmake[3]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+/usr/bin/gmake  -f src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/build.make src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/build
+gmake[3]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+[ 81%] Building CXX object src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_evaluator.cpp.o
+[ 81%] Building CXX object src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_schedules_generator.cpp.o
+[ 81%] Building CXX object src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_dnn_accesses.cpp.o
+[ 86%] Building CXX object src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_search_method.cpp.o
+[ 90%] Building CXX object src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_ast.cpp.o
+[ 95%] Building CXX object src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_optimization_info.cpp.o
+[ 95%] Building CXX object src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_auto_scheduler.cpp.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_auto_scheduler_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_schedules_generator.cpp.o -MF CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_schedules_generator.cpp.o.d -o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_schedules_generator.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/auto_scheduler/tiramisu_schedules_generator.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_auto_scheduler_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_dnn_accesses.cpp.o -MF CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_dnn_accesses.cpp.o.d -o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_dnn_accesses.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/auto_scheduler/tiramisu_dnn_accesses.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_auto_scheduler_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_ast.cpp.o -MF CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_ast.cpp.o.d -o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_ast.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/auto_scheduler/tiramisu_ast.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_auto_scheduler_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_auto_scheduler.cpp.o -MF CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_auto_scheduler.cpp.o.d -o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_auto_scheduler.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/auto_scheduler/tiramisu_auto_scheduler.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_auto_scheduler_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_evaluator.cpp.o -MF CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_evaluator.cpp.o.d -o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_evaluator.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/auto_scheduler/tiramisu_evaluator.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_auto_scheduler_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_optimization_info.cpp.o -MF CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_optimization_info.cpp.o.d -o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_optimization_info.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/auto_scheduler/tiramisu_optimization_info.cpp
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler && /usr/bin/c++ -DHALIDE_ENABLE_RTTI -DHALIDE_WITH_EXCEPTIONS -Dtiramisu_auto_scheduler_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include -isystem /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/share/Halide/tools -std=c++17 -Wall -Wno-sign-compare -g -O0 -fPIC -std=c++17 -MD -MT src/auto_scheduler/CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_search_method.cpp.o -MF CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_search_method.cpp.o.d -o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_search_method.cpp.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/src/auto_scheduler/tiramisu_search_method.cpp
+[100%] Linking CXX shared library ../../libtiramisu_auto_scheduler.so
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/src/auto_scheduler && /usr/bin/cmake -E cmake_link_script CMakeFiles/tiramisu_auto_scheduler.dir/link.txt --verbose=1
+/usr/bin/c++ -fPIC -std=c++17 -Wall -Wno-sign-compare -g -O0 -shared -Wl,-soname,libtiramisu_auto_scheduler.so -o ../../libtiramisu_auto_scheduler.so CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_ast.cpp.o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_auto_scheduler.cpp.o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_dnn_accesses.cpp.o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_evaluator.cpp.o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_optimization_info.cpp.o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_schedules_generator.cpp.o CMakeFiles/tiramisu_auto_scheduler.dir/tiramisu_search_method.cpp.o  -Wl,-rpath,/root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current: ../../libtiramisu.so /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14.0.0 /root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libisl.so 
+gmake[3]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+[100%] Built target tiramisu_auto_scheduler
+gmake[2]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
+/usr/bin/cmake -E cmake_progress_start /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/CMakeFiles 0
+gmake[1]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current'
++ cmake --install /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current
+-- Install configuration: "DEBUG"
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libtiramisu.so
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/block.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/core.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/cuda_ast.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/debug.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/expr.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/externs.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/macros.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/mpi_comm.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/type.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/utils.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/tiramisu.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libtiramisu_auto_scheduler.so
+-- Set runtime path of "/root/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libtiramisu_auto_scheduler.so" to ""
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/auto_scheduler/auto_scheduler.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/auto_scheduler/utils.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/auto_scheduler/optimization_info.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/auto_scheduler/dnn_accesses.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/auto_scheduler/ast.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/auto_scheduler/evaluator.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/auto_scheduler/schedules_generator.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/tiramisu/auto_scheduler/search_method.h
++ export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include:/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include:/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include:/root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include
++ CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include:/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include:/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include:/root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include
++ export LIBRARY_PATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib:/root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current:/root/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib64
++ LIBRARY_PATH=/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib:/root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current:/root/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib64
++ cmake -S /root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp -B /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current -DTIRAMISU_INSTALL=/root/ComPilot-research/feasibility-v1.1/dependencies/install-current -DCMAKE_INSTALL_PREFIX=/root/ComPilot-research/feasibility-v1.1/dependencies/install-current -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.2.11") 
+-- Tiramisu install is /root/ComPilot-research/feasibility-v1.1/dependencies/install-current
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current
++ taskset -c 4-15 cmake --build /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current -j4
+/usr/bin/cmake -S/root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp -B/root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current --check-build-system CMakeFiles/Makefile.cmake 0
+/usr/bin/cmake -E cmake_progress_start /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/CMakeFiles /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current//CMakeFiles/progress.marks
+/usr/bin/gmake  -f CMakeFiles/Makefile2 all
+gmake[1]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current'
+/usr/bin/gmake  -f src/CMakeFiles/TiraLibCPP.dir/build.make src/CMakeFiles/TiraLibCPP.dir/depend
+gmake[2]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current'
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp /root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp/src /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src/CMakeFiles/TiraLibCPP.dir/DependInfo.cmake --color=
+gmake[2]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current'
+/usr/bin/gmake  -f src/CMakeFiles/TiraLibCPP.dir/build.make src/CMakeFiles/TiraLibCPP.dir/build
+gmake[2]: Entering directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current'
+[ 33%] Building CXX object src/CMakeFiles/TiraLibCPP.dir/utils.cc.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src && /usr/bin/c++ -DTiraLibCPP_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include -ldl -g -fno-rtti -lpthread -fPIC -std=c++17 -MD -MT src/CMakeFiles/TiraLibCPP.dir/utils.cc.o -MF CMakeFiles/TiraLibCPP.dir/utils.cc.o.d -o CMakeFiles/TiraLibCPP.dir/utils.cc.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp/src/utils.cc
+[ 66%] Building CXX object src/CMakeFiles/TiraLibCPP.dir/actions.cc.o
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src && /usr/bin/c++ -DTiraLibCPP_EXPORTS -I/root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp/include -I/root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include -ldl -g -fno-rtti -lpthread -fPIC -std=c++17 -MD -MT src/CMakeFiles/TiraLibCPP.dir/actions.cc.o -MF CMakeFiles/TiraLibCPP.dir/actions.cc.o.d -o CMakeFiles/TiraLibCPP.dir/actions.cc.o -c /root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp/src/actions.cc
+[100%] Linking CXX shared library libTiraLibCPP.so
+cd /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src && /usr/bin/cmake -E cmake_link_script CMakeFiles/TiraLibCPP.dir/link.txt --verbose=1
+/usr/bin/c++ -fPIC  -ldl -g -fno-rtti -lpthread -shared -Wl,-soname,libTiraLibCPP.so -o libTiraLibCPP.so CMakeFiles/TiraLibCPP.dir/utils.cc.o CMakeFiles/TiraLibCPP.dir/actions.cc.o  -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl 
+gmake[2]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current'
+[100%] Built target TiraLibCPP
+gmake[1]: Leaving directory '/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current'
+/usr/bin/cmake -E cmake_progress_start /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/CMakeFiles 0
++ cmake --install /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current
+-- Install configuration: ""
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libTiraLibCPP.so
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/TiraLibCPP/utils.h
+-- Installing: /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include/TiraLibCPP/actions.h

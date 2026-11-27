@@ -1,0 +1,16 @@
+{
+ "proposal": "comp02.Fuse(comp00+comp01,L1)+comp02.TilE2D(L1,L2,16,16)+comp02.Parallelize(L1)+comp00.Unroll(L1,16)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp02.fuse(comp00+comp01,l1)+comp02.tile2d(l1,l2,16,16)+comp02.parallelize(l1)+comp00.unroll(l1,16)",
+ "bindings": [],
+ "parse_s": 0.000498645007610321,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Malformed command \"comp02.Fuse(comp00\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).",
+ "wall_s": 0.0005167126655578613
+}

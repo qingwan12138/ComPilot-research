@@ -1,0 +1,265 @@
+{
+ "stage": "P0",
+ "kernel": "jacobi2d",
+ "seed": 11,
+ "T": 30,
+ "Q": 53,
+ "P": 52,
+ "history": [
+  [
+   "comp00.Parallelize(L4)+comp01.Parallelize(L5)",
+   "invalid",
+   false,
+   null,
+   "Loop level L4 does not exist for comp00 in \"comp00.Parallelize(L4)\": valid levels are L0 to L2 (or L-1 for the innermost)."
+  ],
+  [
+   "buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile+buff1_tile",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L3)+comp01.Parallelize(L5)",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp00.Parallelize(L3)\" targets L3, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)+comp00.Parallelize(L3)+comp01.Parallelize(L5)",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp00.Parallelize(L3)\" targets L3, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L3,L4,32,32)+comp01.Tile2D(L3,L4,32,32)",
+   "invalid",
+   false,
+   null,
+   "Loop level L3 does not exist for comp00 in \"comp00.Tile2D(L3,L4,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L4)+comp00.Unroll(L0,2)",
+   "invalid",
+   false,
+   null,
+   "Loop level L4 does not exist for comp00 in \"comp00.Fuse(comp01,L4)\": valid levels are L0 to L2 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,64,64)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,80,80)+comp00.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Fuse(comp01,L3)+comp00.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Loop level L3 does not exist for comp00 in \"comp00.Fuse(comp01,L3)\": valid levels are L0 to L2 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Tile2D(L5,L5,32,32)+comp01.Tile2D(L5,L5,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Loop level L5 does not exist for comp00 in \"comp00.Tile2D(L5,L5,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,32,32)",
+   "ran",
+   false,
+   7.843018,
+   "Verified, measured 7.84302 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,128,128)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,64,64)+comp00.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,128,128)+comp00.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "fuse(comp00,comp01,L0)+Tile2D(fuse(comp00,comp01),L1,L2,64,64)+Parallelize(fuse(comp00,comp01),L0)",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"fuse(comp00,comp01,L0)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00_fused.Tile2D(L1,L2,64,64)+comp01_fused.Tile2D(L1,L2,64,64)+comp00_fused.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"comp00_fused\" in \"comp00_fused.Tile2D(L1,L2,64,64)\". Valid IDs: comp00, comp01."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp0_comp.Tile2D(L0,L1,64,64)+comp0_comp.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"comp0_comp\" in \"comp0_comp.Tile2D(L0,L1,64,64)\". Valid IDs: comp00, comp01."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp_fused.Tile2D(L1,L2,64,64)+comp_fused.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"comp_fused\" in \"comp_fused.Tile2D(L1,L2,64,64)\". Valid IDs: comp00, comp01."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00_unfused.Tile2D(L1,L2,64,64)+comp00_unfused.Unroll(L0,2)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"comp00_unfused\" in \"comp00_unfused.Tile2D(L1,L2,64,64)\". Valid IDs: comp00, comp01."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+buf01.Tile2D(L1,L2,64,64)+buf01.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"buf01\" in \"buf01.Tile2D(L1,L2,64,64)\". Valid IDs: comp00, comp01."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)+comp00.Unroll(L-1)",
+   "invalid",
+   false,
+   null,
+   "Wrong number of arguments in \"comp00.Unroll(L-1)\": expected 2, got 1. Expected: comp_ID.Unroll(L<level>, <factor>)."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,64,64)+comp00.Unroll(L0,2)",
+   "crash",
+   false,
+   null,
+   "Native build/execute failed before independent verification."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,128,128)+comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,64,64)+comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "fusion(comp00,comp01,L0)+fusion(comp00,comp01).Tile2D(L1,L2,64,64)+fusion(comp00,comp01).Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"fusion(comp00,comp01,L0)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp_fused.Tile2D(L1,L2,32,32)+comp_fused.Parallelize(L0)+comp_fused.Unroll(L-1)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"comp_fused\" in \"comp_fused.Tile2D(L1,L2,32,32)\". Valid IDs: comp00, comp01."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp1.Tile2D(L1,L2,32,32)+comp00.Parallelize(L1)+comp01.Parallelize(L1)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"comp1\" in \"comp1.Tile2D(L1,L2,32,32)\". Valid IDs: comp00, comp01."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00_tiled.Tile2D(L1,L2,64,64)+comp00_tiled.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"comp00_tiled\" in \"comp00_tiled.Tile2D(L1,L2,64,64)\". Valid IDs: comp00, comp01."
+  ]
+ ],
+ "seen": [
+  "ast:F(L0,comps=['B_comp', 'A_comp'])|T2(L1,L2,128,128,comps=['B_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:F(L0,comps=['B_comp', 'A_comp'])|T2(L1,L2,32,32,comps=['B_comp'])",
+  "ast:F(L0,comps=['B_comp', 'A_comp'])|T2(L1,L2,64,64,comps=['B_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:F(L0,comps=['B_comp', 'A_comp'])|T2(L1,L2,64,64,comps=['B_comp'])|U(L0,2,comps=['B_comp', 'A_comp'])",
+  "ast:T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "text:buff0_tile=comp00.tile2d(l1,l2,32,32);buff1_tile=comp01.tile2d(l1,l2,32,32);buff0_tile+buff1_tile",
+  "text:comp00.fuse(comp01,l0)+buf01.tile2d(l1,l2,64,64)+buf01.parallelize(l0)",
+  "text:comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,128,128)+comp00.parallelize(l0)",
+  "text:comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,32,32)",
+  "text:comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,32,32)+comp00.parallelize(l0)+comp00.unroll(l-1)",
+  "text:comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,64,64)+comp00.parallelize(l0)",
+  "text:comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,64,64)+comp00.unroll(l0,2)",
+  "text:comp00.fuse(comp01,l0)+comp00_fused.tile2d(l1,l2,64,64)+comp01_fused.tile2d(l1,l2,64,64)+comp00_fused.parallelize(l0)",
+  "text:comp00.fuse(comp01,l0)+comp00_tiled.tile2d(l1,l2,64,64)+comp00_tiled.parallelize(l0)",
+  "text:comp00.fuse(comp01,l0)+comp00_unfused.tile2d(l1,l2,64,64)+comp00_unfused.unroll(l0,2)",
+  "text:comp00.fuse(comp01,l0)+comp_fused.tile2d(l1,l2,32,32)+comp_fused.parallelize(l0)+comp_fused.unroll(l-1)",
+  "text:comp00.fuse(comp01,l0)+comp_fused.tile2d(l1,l2,64,64)+comp_fused.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp00.tile2d(l1,l2,128,128)",
+  "text:comp00.fuse(comp01,l2)+comp00.tile2d(l1,l2,128,128)+comp00.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp00.tile2d(l1,l2,64,64)",
+  "text:comp00.fuse(comp01,l2)+comp00.tile2d(l1,l2,64,64)+comp00.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp00.tile2d(l1,l2,80,80)+comp00.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp0_comp.tile2d(l0,l1,64,64)+comp0_comp.parallelize(l0)",
+  "text:comp00.fuse(comp01,l3)+comp00.parallelize(l0)",
+  "text:comp00.fuse(comp01,l4)+comp00.unroll(l0,2)",
+  "text:comp00.parallelize(l4)+comp01.parallelize(l5)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l3)+comp01.parallelize(l5)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp1.tile2d(l1,l2,32,32)+comp00.parallelize(l1)+comp01.parallelize(l1)",
+  "text:comp00.tile2d(l1,l2,64,64)+comp01.tile2d(l1,l2,64,64)+comp00.parallelize(l3)+comp01.parallelize(l5)",
+  "text:comp00.tile2d(l3,l4,32,32)+comp01.tile2d(l3,l4,32,32)",
+  "text:comp00.tile2d(l5,l5,32,32)+comp01.tile2d(l5,l5,32,32)+comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "text:fuse(comp00,comp01,l0)+tile2d(fuse(comp00,comp01),l1,l2,64,64)+parallelize(fuse(comp00,comp01),l0)",
+  "text:fusion(comp00,comp01,l0)+fusion(comp00,comp01).tile2d(l1,l2,64,64)+fusion(comp00,comp01).parallelize(l0)"
+ ],
+ "analysis": "### **Analysis Phase**\n\n**Overview:** \nThe provided code consists of nested loops performing a convolution-like operation on a buffer. It contains two loops: the outer loops handle updates on two separate buffers (`buf_0` and `buf_1`). Each loop computes values for subscripts `[b,c]` and `[d,e]`.\n\n**Loop Structure:**\n- We have an outer loop over `a` from `0` to `99`.\n- Inside `a`, we have two sections containing two nested loops each.\n  - In the first section, `b` ranges from `1` to `248` and `c` also from `1` to `248`.\n  - In the second section, `d` ranges from `1` to `248` and `e` also from `1` to `248`.\n\nThus, the overall structure includes six main nested loop levels:\n1. Outer loop: over `a` — `L0`.\n2. First Inner loop: `b` ranging from `1` to `248` — `L1`.\n3. Second Inner loop: `c` ranging from `1` to `248` — `L2`.\n4. First Section outer update loop for `buf_0` — `L3`.\n5. First Section inner loop: `b` from `1` to `248` (shared with `L1`) — `L4`.\n6. Second Section inner loop: `e` from `1` to `248` (shared with `L2`) — `L5`.\n\n**Computation Insight:** \nIn both computational blocks (`comp00` and `comp01`), the operations involved are simple and involve accessing adjacent elements in the buffers. This pattern makes several optimizations feasible due to possible data reuse",
+ "feedback": "Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "active_wall_s": 298.38035294413567,
+ "base_ms": 6.646156,
+ "peak_parent_kib": 118840,
+ "peak_child_kib": 504424,
+ "stop": "T30"
+}

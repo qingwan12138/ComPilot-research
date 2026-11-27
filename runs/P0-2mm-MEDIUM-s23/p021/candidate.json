@@ -1,0 +1,25 @@
+{
+ "proposal": "comp01.Fuse(comp02,L1)+comp01.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp01.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp01.Parallelize(L0)+comp02.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp01.fuse(comp02,l1)+comp01.interchange(l0,l1)+comp02.interchange(l0,l1)+comp01.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,100,95)+comp01.parallelize(l0)+comp02.parallelize(l0)",
+ "bindings": [],
+ "parse_s": 0.08488183468580246,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L1,comps=['tmp_prod', 'D_beta'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.08395735919475555
+  }
+ ],
+ "solver_total_s": 0.08395735919475555,
+ "outcome": "invalid",
+ "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+ "wall_s": 0.0849146768450737
+}

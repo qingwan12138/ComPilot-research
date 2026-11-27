@@ -1,0 +1,25 @@
+{
+ "proposal": "comp01.Fuse(comp02,L1)+comp03.Fuse(comp01+comp02,L0)+comp03.Tile2D(L1,L2,16,16)+comp03.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp01.fuse(comp02,l1)+comp03.fuse(comp01+comp02,l0)+comp03.tile2d(l1,l2,16,16)+comp03.parallelize(l0)",
+ "bindings": [],
+ "parse_s": 0.15408122539520264,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L1,comps=['A_div', 'A_sub'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.1527608409523964
+  }
+ ],
+ "solver_total_s": 0.1527608409523964,
+ "outcome": "invalid",
+ "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+ "wall_s": 0.15410759299993515
+}

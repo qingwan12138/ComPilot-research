@@ -1,0 +1,269 @@
+{
+ "stage": "P0",
+ "kernel": "2mm",
+ "seed": 23,
+ "T": 30,
+ "Q": 46,
+ "P": 45,
+ "history": [
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Interchange(L0,L1)+comp02.Fuse(comp03,L2)+comp02.Interchange(L0,L1)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Tile2D(L0,L1,90,95)+comp00.TerminatingConditionCheck(L1,180)+comp00.Parallelize(L0)+comp02.Fuse(comp03,L2)+comp02.Tile2D(L0,L1,90,180)+comp02.TerminatingConditionCheck(L1,90)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00Fusecomp01L2+comp00Tile2DL1L02000200+comp00ParallelizeL1+comp02Fusecomp03L2+comp02Tile2DL1L02000200+comp02ParallelizeL1",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"comp00Fusecomp01L2\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Tiled2D(L0,L1,180,95)+comp00.Parallelize(L0)+comp02.Fuse(comp03,L2)+comp02.Tiled2D(L0,L1,180,160)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp02.Fuse(comp03,L2)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.fuse(comp01,L2)+comp02.fuse(comp03,L2)+comp00.interchange(L0,L1)+comp02.interchange(L0,L1)+comp00.parallelize(L0)+comp02.parallelize(L0)+comp00.tile2d(L0,L1,90,95)+comp03.tile2d(L0,L1,95,190)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp02.Fuse(comp03,L2)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp01.Interchange(L1,L2)+comp02.Fuse(comp03,L0)+comp03.Interchange(L1,L2)",
+   "invalid",
+   false,
+   null,
+   "Interchange requires perfectly nested loops (command \"comp01.Interchange(L1,L2)\")."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp00.Tile2D(L0,L1,90,95)+comp00.Parallelize(L0)+comp02.Fuse(comp03,L2)+comp02.Tile2D(L0,L1,90,180)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp02.Fuse(comp03,L2)+comp00.TerrificConditionCheck(L2,210)+comp02.TerrificConditionCheck(L2,190)+comp00.Tiled2D(L0,L1,90,95)+comp02.Tiled2D(L0,L1,90,160)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,180,85)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "ran",
+   false,
+   8.766174,
+   "Verified, measured 8.76617 ms."
+  ],
+  [
+   "comp00Fusecomp01L1+comp02Fusecomp03L0InterchangeL0L1Tile2DL0L19095ParallelizeL0",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"comp00Fusecomp01L1\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp00Fusecomp01L1+comp02Fusecomp03L1+comp00InterchangeL0L1+comp02InterchangeL0L1+comp00Tile2DL0L19095+comp02Tile2DL0L118085+comp00ParallelizeL0+comp02ParallelizeL0",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"comp00Fusecomp01L1\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp01.Fuse(comp02,L0)+comp01.Interchange(L0,L1)+comp03.Interchange(L0,L1)+comp01.Parallelize(L0)+comp03.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Interchange requires perfectly nested loops (command \"comp01.Interchange(L0,L1)\")."
+  ],
+  [
+   "comp01.Fuse(comp02,L1)+comp01.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp01.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp01.Parallelize(L0)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "Comp00.Fuse(Comp01,L2)+Comp02.Fuse(Comp03,L2)+Comp00.TerminateConditionsCheck(L0,180)+Comp02.TerminateConditionsCheck(L0,180)+Comp00.Interchange(L0,L1)+Comp02.Interchange(L0,L1)+Comp01.Parallelize(L0)+Comp03.Parallelize(L0)+Comp01.Tile2D(L0,L1,90,100)+Comp02.Tile2D(L0,L1,95,90)+Comp01.Tile2D(L1,L2,20,21)+Comp03.Tile2D(L1,L2,21,19);",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"Comp00\" in \"Comp00.Fuse(Comp01,L2)\". Valid IDs: comp00, comp01, comp02, comp03."
+  ],
+  [
+   "comp00.Fuse(comp01,L2)+comp02.Fuse(comp03,L2)+comp00.Interchange(L0)+comp02.Interchange(L0)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp00.TerminatingConditionCheck(L0,180)+comp02.Fuse(comp03,L1)+comp02.TerminatingConditionCheck(L0,180)+comp04.Fuse(comp00,L1)+comp04Fuse(comp02,L1)Interchange(L0,L1)+comp00.Parallelize(L0)+comp04.Parallelize(L1)+comp02.Tile2D(L0,L1,180,95)",
+   "invalid",
+   false,
+   null,
+   "Unknown transformation \"TerminatingConditionCheck\" in \"comp00.TerminatingConditionCheck(L0,180)\". Supported: Fuse, Interchange, Parallelize, Tile2D, Tile3D, Unroll, Skew, Reverse."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "ran",
+   false,
+   5.751133,
+   "Verified, measured 5.75113 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+\\comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,180,180)+\\comp02.Unroll(L1,4)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"\\comp02\" in \"\\comp02.Interchange(L0,L1)\". Valid IDs: comp00, comp01, comp02, comp03."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp00.Reverse(L1)+comp02.Reverse(L1)",
+   "ran",
+   false,
+   6.688118,
+   "Verified, measured 6.68812 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Fuse(comp02,L0)+comp00TILE2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,180,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "ran",
+   false,
+   8.443117,
+   "Verified, measured 8.44312 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,180,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "ran",
+   false,
+   8.332968,
+   "Verified, measured 8.33297 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "ran",
+   false,
+   7.059097,
+   "Verified, measured 7.0591 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,90,190)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "ran",
+   false,
+   6.448984,
+   "Verified, measured 6.44898 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp00.Reverse(L1)+comp02.Reverse(L1)",
+   "ran",
+   false,
+   5.42593,
+   "Verified, measured 5.42593 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp00.Tile2D(L0,L1,10,10)+//Additionallayeroftilingtoenhancecachelocalitycomp02.Tile2D(L0,L1,10,10)+//Additionallayeroftilingtoenhancecachelocalitycomp00.Parallelize(L0)+//Parallelizeouterloopscomp02.Parallelize(L0)//Parallelizeouterloops",
+   "invalid",
+   false,
+   null,
+   "Unknown computation ID \"//Additionallayeroftilingtoenhancecachelocalitycomp02\" in \"//Additionallayeroftilingtoenhancecachelocalitycomp02.Tile2D(L0,L1,10,10)\". Valid IDs: comp00, comp01, comp02, comp03."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,100,95)+comp02.Tile2D(L0,L1,5,5)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "ran",
+   false,
+   6.466866,
+   "Verified, measured 6.46687 ms."
+  ],
+  [
+   "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,180,90)+comp02.Tile2D(L0,L1,90,190)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "ran",
+   false,
+   8.12602,
+   "Verified, measured 8.12602 ms."
+  ]
+ ],
+ "seen": [
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,180,90,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,90,190,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,100,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,100,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|R(L1,comps=['tmp_init', 'tmp_prod'])|R(L1,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,100,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,180,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|T2(L0,L1,5,5,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,180,85,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,180,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,90,190,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "ast:F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,100,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|R(L1,comps=['tmp_init', 'tmp_prod'])|R(L1,comps=['D_beta', 'D_prod'])",
+  "text:comp00.fuse(comp01,l0)+comp01.interchange(l1,l2)+comp02.fuse(comp03,l0)+comp03.interchange(l1,l2)",
+  "text:comp00.fuse(comp01,l1)+comp00.terminatingconditioncheck(l0,180)+comp02.fuse(comp03,l1)+comp02.terminatingconditioncheck(l0,180)+comp04.fuse(comp00,l1)+comp04fuse(comp02,l1)interchange(l0,l1)+comp00.parallelize(l0)+comp04.parallelize(l1)+comp02.tile2d(l0,l1,180,95)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+\\comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,180,180)+\\comp02.unroll(l1,4)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.fuse(comp02,l0)+comp00tile2d(l0,l1,90,95)+comp02.tile2d(l0,l1,100,95)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,180,90)+comp02.tile2d(l0,l1,90,190)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,100,95)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,100,95)+comp00.parallelize(l0)+comp02.parallelize(l0)+comp00.reverse(l1)+comp02.reverse(l1)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,100,95)+comp00.tile2d(l0,l1,10,10)+//additionallayeroftilingtoenhancecachelocalitycomp02.tile2d(l0,l1,10,10)+//additionallayeroftilingtoenhancecachelocalitycomp00.parallelize(l0)+//parallelizeouterloopscomp02.parallelize(l0)//parallelizeouterloops",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,180,95)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,95)+comp02.tile2d(l0,l1,100,95)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,95)+comp02.tile2d(l0,l1,100,95)+comp02.tile2d(l0,l1,5,5)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,95)+comp02.tile2d(l0,l1,180,85)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,95)+comp02.tile2d(l0,l1,180,95)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.tile2d(l0,l1,90,95)+comp02.tile2d(l0,l1,90,190)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l1)+comp02.fuse(comp03,l1)+comp00.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,100,95)+comp00.parallelize(l0)+comp02.parallelize(l0)+comp00.reverse(l1)+comp02.reverse(l1)",
+  "text:comp00.fuse(comp01,l2)+comp00.interchange(l0,l1)+comp02.fuse(comp03,l2)+comp02.interchange(l0,l1)",
+  "text:comp00.fuse(comp01,l2)+comp00.tile2d(l0,l1,90,95)+comp00.parallelize(l0)+comp02.fuse(comp03,l2)+comp02.tile2d(l0,l1,90,180)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp00.tile2d(l0,l1,90,95)+comp00.terminatingconditioncheck(l1,180)+comp00.parallelize(l0)+comp02.fuse(comp03,l2)+comp02.tile2d(l0,l1,90,180)+comp02.terminatingconditioncheck(l1,90)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp00.tiled2d(l0,l1,180,95)+comp00.parallelize(l0)+comp02.fuse(comp03,l2)+comp02.tiled2d(l0,l1,180,160)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp02.fuse(comp03,l2)",
+  "text:comp00.fuse(comp01,l2)+comp02.fuse(comp03,l2)+comp00.interchange(l0)+comp02.interchange(l0)+comp00.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,100,95)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp02.fuse(comp03,l2)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00.fuse(comp01,l2)+comp02.fuse(comp03,l2)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp00.parallelize(l0)+comp02.parallelize(l0)+comp00.tile2d(l0,l1,90,95)+comp03.tile2d(l0,l1,95,190)",
+  "text:comp00.fuse(comp01,l2)+comp02.fuse(comp03,l2)+comp00.terminateconditionscheck(l0,180)+comp02.terminateconditionscheck(l0,180)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp01.parallelize(l0)+comp03.parallelize(l0)+comp01.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,95,90)+comp01.tile2d(l1,l2,20,21)+comp03.tile2d(l1,l2,21,19);",
+  "text:comp00.fuse(comp01,l2)+comp02.fuse(comp03,l2)+comp00.terrificconditioncheck(l2,210)+comp02.terrificconditioncheck(l2,190)+comp00.tiled2d(l0,l1,90,95)+comp02.tiled2d(l0,l1,90,160)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+  "text:comp00fusecomp01l1+comp02fusecomp03l0interchangel0l1tile2dl0l19095parallelizel0",
+  "text:comp00fusecomp01l1+comp02fusecomp03l1+comp00interchangel0l1+comp02interchangel0l1+comp00tile2dl0l19095+comp02tile2dl0l118085+comp00parallelizel0+comp02parallelizel0",
+  "text:comp00fusecomp01l2+comp00tile2dl1l02000200+comp00parallelizel1+comp02fusecomp03l2+comp02tile2dl1l02000200+comp02parallelizel1",
+  "text:comp01.fuse(comp02,l0)+comp01.interchange(l0,l1)+comp03.interchange(l0,l1)+comp01.parallelize(l0)+comp03.parallelize(l0)",
+  "text:comp01.fuse(comp02,l1)+comp01.interchange(l0,l1)+comp02.interchange(l0,l1)+comp01.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,100,95)+comp01.parallelize(l0)+comp02.parallelize(l0)"
+ ],
+ "analysis": "### Analysis:\n\nThe provided C++ code snippet contains two main regions each iterating over nested loops.\n\n**Region 1:**\n```cpp\nfor(int a=0; a<180; a++){ // Layer L0\n    for(int b=0; b<190; b++){ // Layer L1\n        // comp_ID: comp00\n        buf_4[a][b] = 0.0;\n        for(int c=0; c<210; c++){ // Layer L2\n            // comp_ID: comp01\n            buf_4[a][b] = 1.5*buf_0[a][c]*buf_1[c][b] + buf_4[a][b];\n        }\n    }\n}\n```\nThis region has three nested loops, labeled from \\(L0\\) to \\(L2\\).\n\n**Region 2:**\n```cpp\nfor(int d=0; d<180; d++){ // Layer L0\n    for(int e=0; e<220; e++){ // Layer L1\n        // comp_ID: comp02\n        buf_3[d][e] = 1.2*buf_3[d][e];\n        for(int f=0; f<190; f++){ // Layer L2\n            // comp_ID: comp03\n            buf_3[d][e] = buf_2[f][e]*buf_4[d][f] + buf_3[d][e];\n        }\n    }\n}\n```\nSimilarly, this region also has three nested loops, labeled from \\(L0\\) to \\(L2\\).\n\n### Observations:\n1. **Loop Structure**: Both regions have identical structures except for differences in buffer names and constants.\n   \n   - Region 1 operates on buffers \\(buf_",
+ "feedback": "Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "active_wall_s": 336.4977319985628,
+ "base_ms": 9.245872,
+ "peak_parent_kib": 118420,
+ "peak_child_kib": 501268,
+ "stop": "T30"
+}

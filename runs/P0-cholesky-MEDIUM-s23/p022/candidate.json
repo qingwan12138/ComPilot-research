@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00Fusecomp03,LFUS+comp00.Parallelize(LFUS)+comp01.Unroll(L2,4)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00fusecomp03,lfus+comp00.parallelize(lfus)+comp01.unroll(l2,4)",
+ "bindings": [],
+ "parse_s": 0.0004998371005058289,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Malformed command \"comp00Fusecomp03,LFUS\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+ "wall_s": 0.0005196630954742432
+}

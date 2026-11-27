@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00Fusecomp01L2+comp00Tile2DL1L02000200+comp00ParallelizeL1+comp02Fusecomp03L2+comp02Tile2DL1L02000200+comp02ParallelizeL1",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00fusecomp01l2+comp00tile2dl1l02000200+comp00parallelizel1+comp02fusecomp03l2+comp02tile2dl1l02000200+comp02parallelizel1",
+ "bindings": [],
+ "parse_s": 0.0006756186485290527,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Malformed command \"comp00Fusecomp01L2\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+ "wall_s": 0.0006960183382034302
+}

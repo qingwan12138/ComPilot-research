@@ -1,0 +1,32 @@
+{
+ "proposal": "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,30,40)+comp02.Parallelize(L0)+comp02.Tile2D(L1,L2,20,20)+comp03.Tile2D(L1,L2,20,20",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,30,40)+comp02.parallelize(l0)+comp02.tile2d(l1,l2,20,20)+comp03.tile2d(l1,l2,20,20",
+ "bindings": [
+  {
+   "action": "F(L0,comps=['tmp_init', 'tmp_prod'])",
+   "before": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "after": "-> c1(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> c3(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> c5(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> c1_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> c3_1(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> c5_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "bound_params": "[('tmp_init', 0), ('tmp_prod', 0)]"
+  }
+ ],
+ "parse_s": 0.11634048074483871,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L0,comps=['tmp_init', 'tmp_prod'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "wall_s": 0.11444467306137085
+  }
+ ],
+ "solver_total_s": 0.11444467306137085,
+ "outcome": "invalid",
+ "feedback": "Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,30,40)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+ "wall_s": 0.11635683476924896
+}

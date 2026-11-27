@@ -1,0 +1,24 @@
+module name=function_cholesky_MEDIUM, target=x86-64-linux-avx-large_buffers-sse41
+external_plus_metadata func function_cholesky_MEDIUM (b_A) {
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+produce  {
+ for (c1, 0, 400) {
+  for (c3, 0, c1) {
+   for (c5, 0, c3) {
+    let t3 = (c1*400) + c3
+    b_A[t3] = b_A[t3] - (b_A[(c1*400) + c5]*b_A[(c3*400) + c5])
+   }
+   let t4 = (c1*400) + c3
+   b_A[t4] = b_A[t4]/b_A[c3*401]
+  }
+  for (c3, 0, c1) {
+   let t2 = b_A[(c1*400) + c3]
+   b_A[c1*401] = b_A[c1*401] - (t2*t2)
+  }
+  b_A[c1*401] = (float64)sqrt_f64(b_A[c1*401])
+ }
+}
+}
+
+

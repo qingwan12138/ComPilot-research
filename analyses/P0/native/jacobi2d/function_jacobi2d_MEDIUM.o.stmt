@@ -1,0 +1,25 @@
+module name=function_jacobi2d_MEDIUM, target=x86-64-linux-avx-large_buffers-sse41
+external_plus_metadata func function_jacobi2d_MEDIUM (b_A, b_B) {
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+produce  {
+ for (c1, 0, 100) {
+  for (c3.rebased, 0, 248) {
+   for (c5.rebased, 0, 248) {
+    let t3 = (c3.rebased*250) + c5.rebased
+    b_B[t3 + 251] = (b_A[t3 + 1] + (b_A[t3 + 501] + (b_A[t3 + 252] + (b_A[t3 + 251] + b_A[t3 + 250]))))*0.200000
+   }
+  }
+  for (c3.rebased, 0, 248) {
+   for (c5.rebased, 0, 248) {
+    let t4 = (c3.rebased*250) + c5.rebased
+    b_A[t4 + 251] = (b_B[t4 + 1] + (b_B[t4 + 501] + (b_B[t4 + 252] + (b_B[t4 + 251] + b_B[t4 + 250]))))*0.200000
+   }
+  }
+ }
+}
+}
+
+

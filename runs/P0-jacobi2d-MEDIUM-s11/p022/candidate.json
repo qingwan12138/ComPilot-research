@@ -1,0 +1,40 @@
+{
+ "proposal": "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,128,128)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 2,
+ "key": "text:comp00.fuse(comp01,l2)+comp00.tile2d(l1,l2,128,128)",
+ "bindings": [
+  {
+   "action": "F(L2,comps=['B_comp', 'A_comp'])",
+   "before": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "after": "-> c1(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1)], computations_list=[], level=0)\n   -> c3(id=('B_comp', 1), lower_bound=1, upper_bound=250, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> c5(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp', 'A_comp'], level=2)\n         - B_comp\n         - A_comp\n",
+   "bound_params": "[('B_comp', 2), ('A_comp', 2)]"
+  }
+ ],
+ "parse_s": 0.32020103931427,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L2,comps=['B_comp', 'A_comp'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 249|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|B_comp\n3|computation|A_comp\n",
+   "additional_info": "",
+   "wall_s": 0.15749087184667587
+  },
+  {
+   "operation": "legality",
+   "schedule": "F(L2,comps=['B_comp', 'A_comp'])|T2(L1,L2,128,128,comps=['B_comp', 'A_comp'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.16024316102266312
+  }
+ ],
+ "solver_total_s": 0.317734032869339,
+ "outcome": "invalid",
+ "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+ "wall_s": 0.32023046910762787
+}

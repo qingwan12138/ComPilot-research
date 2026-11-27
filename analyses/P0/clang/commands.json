@@ -1,0 +1,770 @@
+[
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm",
+   "-S",
+   "-emit-llvm",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c",
+   "-o",
+   "analyses/P0/clang/gemm.ll"
+  ],
+  "status": 0,
+  "seconds": 0.08442017436027527,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm",
+   "-S",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c",
+   "-o",
+   "analyses/P0/clang/gemm.s"
+  ],
+  "status": 0,
+  "seconds": 0.11132245510816574,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm",
+   "-Rpass=loop-vectorize",
+   "-Rpass-missed=loop-vectorize",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c",
+   "dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+   "-L/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+   "-lm",
+   "-o",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.2641568258404732,
+  "stderr": "dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c:38:5: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]\n    for (j = 0; j < nj; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c:41:5: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]\n    for (j = 0; j < nk; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c:44:5: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]\n    for (j = 0; j < nj; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c:93:8: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]\n       for (j = 0; j < _PB_NJ; j++)\n       ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c:90:5: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]\n    for (j = 0; j < _PB_NJ; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c:60:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n    for (j = 0; j < nj; j++) {\n    ^\ndependencies/polybench-c-4.2.1-beta/utilities/polybench.c:119:1: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n#pragma omp parallel for reduction(+:tmp) private(i)\n^\ndependencies/polybench-c-4.2.1-beta/utilities/polybench.c:119:1: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n"
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm",
+   "-S",
+   "-emit-llvm",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c",
+   "-o",
+   "analyses/P0/clang/2mm.ll"
+  ],
+  "status": 0,
+  "seconds": 0.07658922672271729,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm",
+   "-S",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c",
+   "-o",
+   "analyses/P0/clang/2mm.s"
+  ],
+  "status": 0,
+  "seconds": 0.10627426952123642,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm",
+   "-Rpass=loop-vectorize",
+   "-Rpass-missed=loop-vectorize",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c",
+   "dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+   "-L/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+   "-lm",
+   "-o",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.24394971877336502,
+  "stderr": "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c:39:5: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]\n    for (j = 0; j < nk; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c:42:5: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]\n    for (j = 0; j < nj; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c:45:5: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]\n    for (j = 0; j < nl; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c:48:5: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]\n    for (j = 0; j < nl; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c:93:2: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n        for (k = 0; k < _PB_NK; ++k)\n        ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c:100:2: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n        for (k = 0; k < _PB_NJ; ++k)\n        ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c:64:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n    for (j = 0; j < nl; j++) {\n    ^\ndependencies/polybench-c-4.2.1-beta/utilities/polybench.c:119:1: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n#pragma omp parallel for reduction(+:tmp) private(i)\n^\ndependencies/polybench-c-4.2.1-beta/utilities/polybench.c:119:1: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n"
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d",
+   "-S",
+   "-emit-llvm",
+   "dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c",
+   "-o",
+   "analyses/P0/clang/jacobi-2d.ll"
+  ],
+  "status": 0,
+  "seconds": 0.08193901926279068,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d",
+   "-S",
+   "dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c",
+   "-o",
+   "analyses/P0/clang/jacobi-2d.s"
+  ],
+  "status": 0,
+  "seconds": 0.10976242274045944,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d",
+   "-Rpass=loop-vectorize",
+   "-Rpass-missed=loop-vectorize",
+   "dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c",
+   "dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+   "-L/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+   "-lm",
+   "-o",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.2580012381076813,
+  "stderr": "dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c:33:5: remark: vectorized loop (vectorization width: 4, interleaved count: 1) [-Rpass=loop-vectorize]\n    for (j = 0; j < n; j++)\n    ^\ndependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c:79:2: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]\n        for (j = 1; j < _PB_N - 1; j++)\n        ^\ndependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c:76:2: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]\n        for (j = 1; j < _PB_N - 1; j++)\n        ^\ndependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c:53:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n    for (j = 0; j < n; j++) {\n    ^\ndependencies/polybench-c-4.2.1-beta/utilities/polybench.c:119:1: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n#pragma omp parallel for reduction(+:tmp) private(i)\n^\ndependencies/polybench-c-4.2.1-beta/utilities/polybench.c:119:1: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n"
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky",
+   "-S",
+   "-emit-llvm",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c",
+   "-o",
+   "analyses/P0/clang/cholesky.ll"
+  ],
+  "status": 0,
+  "seconds": 0.10296232253313065,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky",
+   "-S",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c",
+   "-o",
+   "analyses/P0/clang/cholesky.s"
+  ],
+  "status": 0,
+  "seconds": 0.130143903195858,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "4-7",
+   "/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+   "-O3",
+   "-march=native",
+   "-fopenmp",
+   "-DMEDIUM_DATASET",
+   "-DPOLYBENCH_TIME",
+   "-Idependencies/polybench-c-4.2.1-beta/utilities",
+   "-Idependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky",
+   "-Rpass=loop-vectorize",
+   "-Rpass-missed=loop-vectorize",
+   "dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c",
+   "dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+   "-L/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+   "-lm",
+   "-o",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.2762208506464958,
+  "stderr": "dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c:33:7: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]\n      for (j = 0; j <= i; j++)\n      ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c:49:7: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]\n      for (s = 0; s < n; ++s)\n      ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c:52:7: remark: vectorized loop (vectorization width: 4, interleaved count: 4) [-Rpass=loop-vectorize]\n      for (s = 0; s < n; ++s)\n      ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c:99:6: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n     for (k = 0; k < i; k++) {\n     ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c:93:9: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n        for (k = 0; k < j; k++) {\n        ^\ndependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c:71:5: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n    for (j = 0; j <= i; j++) {\n    ^\ndependencies/polybench-c-4.2.1-beta/utilities/polybench.c:119:1: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n#pragma omp parallel for reduction(+:tmp) private(i)\n^\ndependencies/polybench-c-4.2.1-beta/utilities/polybench.c:119:1: remark: loop not vectorized [-Rpass-missed=loop-vectorize]\n"
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.014086142182350159,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.02643425017595291,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.012347355484962463,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.06854643672704697,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.031215742230415344,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.00874239206314087,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.013415351510047913,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.06690714508295059,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.010149240493774414,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.06344365328550339,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.01403653621673584,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.026677466928958893,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.01368006318807602,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.0754614919424057,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.01370178908109665,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.03049425035715103,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.03172551840543747,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.06348191946744919,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.011561363935470581,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.014169879257678986,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.06821710616350174,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.0274762362241745,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.014432400465011597,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.01372208446264267,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.03051874041557312,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.010181702673435211,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.02124687284231186,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.06445559114217758,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.02704916149377823,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.07238830626010895,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.01543843001127243,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.014616824686527252,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.02845533937215805,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.017602719366550446,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.06605885922908783,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.011598065495491028,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.06606867164373398,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.013100661337375641,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.015278719365596771,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.029458917677402496,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/gemm"
+  ],
+  "status": 0,
+  "seconds": 0.011870428919792175,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/jacobi-2d"
+  ],
+  "status": 0,
+  "seconds": 0.01576700061559677,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/2mm"
+  ],
+  "status": 0,
+  "seconds": 0.03434745967388153,
+  "stderr": ""
+ },
+ {
+  "cmd": [
+   "taskset",
+   "-c",
+   "0-3",
+   "analyses/P0/clang/cholesky"
+  ],
+  "status": 0,
+  "seconds": 0.07354079186916351,
+  "stderr": ""
+ }
+]

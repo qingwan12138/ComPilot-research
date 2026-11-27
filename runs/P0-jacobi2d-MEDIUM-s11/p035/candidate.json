@@ -1,0 +1,32 @@
+{
+ "proposal": "comp00.Fuse(comp01,L2)+comp0_comp.Tile2D(L0,L1,64,64)+comp0_comp.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp00.fuse(comp01,l2)+comp0_comp.tile2d(l0,l1,64,64)+comp0_comp.parallelize(l0)",
+ "bindings": [
+  {
+   "action": "F(L2,comps=['B_comp', 'A_comp'])",
+   "before": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "after": "-> c1(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1)], computations_list=[], level=0)\n   -> c3(id=('B_comp', 1), lower_bound=1, upper_bound=250, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> c5(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp', 'A_comp'], level=2)\n         - B_comp\n         - A_comp\n",
+   "bound_params": "[('B_comp', 2), ('A_comp', 2)]"
+  }
+ ],
+ "parse_s": 0.18253156542778015,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L2,comps=['B_comp', 'A_comp'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 249|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|B_comp\n3|computation|A_comp\n",
+   "additional_info": "",
+   "wall_s": 0.1814696118235588
+  }
+ ],
+ "solver_total_s": 0.1814696118235588,
+ "outcome": "invalid",
+ "feedback": "Unknown computation ID \"comp0_comp\" in \"comp0_comp.Tile2D(L0,L1,64,64)\". Valid IDs: comp00, comp01.",
+ "wall_s": 0.18255400657653809
+}

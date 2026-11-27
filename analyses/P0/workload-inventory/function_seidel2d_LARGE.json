@@ -1,0 +1,18 @@
+{
+ "kernel": "seidel-2d",
+ "size": "LARGE",
+ "reference": "dependencies/polybench-c-4.2.1-beta/stencils/seidel-2d/seidel-2d.c",
+ "reference_sha256": "6cd69ddf170e873b817bc07c6ae60afe462bb233f6d98547501482fdeafcf754",
+ "generator": "dependencies/polybench-tiramisu/stencils/seidel_2d/function_seidel2d_LARGE_generator.cpp",
+ "buffers": "b_A[2000,2000]/a_output",
+ "loop_declarations": [
+  "var i_f(\"i_f\", 0, 2000), j_f(\"j_f\", 0, 2000);",
+  "var t(\"t\", 0, 500), i(\"i\", 1, 2000-1), j(\"j\", 1, 2000-1);",
+  "computation comp_A_out(\"comp_A_out\", {t,i,j}, (A(i-1, j-1) + A(i-1, j) + A(i-1, j+1)"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/stencils/seidel_2d/function_seidel2d_LARGE_init.h",
+ "process_timing_ms_unverified": 7148.082972,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 14.411693058907986
+}

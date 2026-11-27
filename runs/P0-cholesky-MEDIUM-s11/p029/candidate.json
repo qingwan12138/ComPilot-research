@@ -1,0 +1,25 @@
+{
+ "proposal": "comp01.Fuse(comp02,L0)+comp01.Interchange(L0,L1)+comp00.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp01.fuse(comp02,l0)+comp01.interchange(l0,l1)+comp00.parallelize(l0)",
+ "bindings": [],
+ "parse_s": 0.16099387407302856,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L0,comps=['A_div', 'A_sub'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.16009457409381866
+  }
+ ],
+ "solver_total_s": 0.16009457409381866,
+ "outcome": "invalid",
+ "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+ "wall_s": 0.16102630645036697
+}

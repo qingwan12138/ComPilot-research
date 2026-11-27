@@ -1,0 +1,23 @@
+{
+ "wall_s": 10.926184348762035,
+ "measurement_link": [
+  "g++",
+  "-O3",
+  "-std=c++17",
+  "-fno-rtti",
+  "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities",
+  "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_wrapper.cpp",
+  "-L.",
+  "-Wl,-rpath,$ORIGIN",
+  "-l:function_2mm_MEDIUM_Pfca7.o.so",
+  "-ltiramisu",
+  "-lHalide",
+  "-lpthread",
+  "-ldl",
+  "-lm",
+  "-o",
+  "measure"
+ ],
+ "scratch": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/P0-2mm-MEDIUM-s11",
+ "ident": "function_2mm_MEDIUM_Pfca7"
+}

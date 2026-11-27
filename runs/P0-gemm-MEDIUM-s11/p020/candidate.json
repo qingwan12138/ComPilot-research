@@ -1,0 +1,23 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp01Fuse(comp00,L0)+comp01.Interchange(L1,L3)+comp01.Tile3D(L1,L2,L3,4,4,4)+comp01.Unroll(L2,2)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.parallelize(l0)+comp01fuse(comp00,l0)+comp01.interchange(l1,l3)+comp01.tile3d(l1,l2,l3,4,4,4)+comp01.unroll(l2,2)",
+ "bindings": [
+  {
+   "action": "P(L0,comps=['C_init', 'C_out'])",
+   "before": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "after": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "bound_params": "[('C_init', 0)]"
+  }
+ ],
+ "parse_s": 0.0011585503816604614,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Malformed command \"comp01Fuse(comp00,L0)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+ "wall_s": 0.001172967255115509
+}

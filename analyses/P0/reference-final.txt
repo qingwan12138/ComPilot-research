@@ -1,0 +1,1 @@
+终验时发现 root 身份导入原版 Python 源码生成了两个未跟踪 .pyc。已将缓存移至数据盘，并设置 PYTHONDONTWRITEBYTECODE=1。逐一复核 13 个跟踪文件的 Git blob，全部匹配；reference 中无未跟踪文件，所有文件和目录均无写权限位。

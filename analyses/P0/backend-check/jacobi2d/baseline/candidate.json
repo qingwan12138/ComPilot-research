@@ -1,0 +1,34 @@
+{
+ "proposal": "",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:",
+ "canonical": "",
+ "bindings": [],
+ "parse_s": 0.0007259324193000793,
+ "legality_ast": "",
+ "solver_s": 0.15944994986057281,
+ "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|B_comp\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|A_comp\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/jacobi2d/function_jacobi2d_MEDIUM_XiEt4_server",
+  "execution_no_check",
+  ""
+ ],
+ "server_wall_s": 1.667220115661621,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.3403170108795166,
+ "latency_ms": 6.767988,
+ "raw_ms": [
+  6.777048,
+  7.729053,
+  6.767988
+ ],
+ "object": "d875a5123ebe9386b8f2dc101e17ae9c8b1998fe73a970469cc6cfce905b1c42",
+ "outcome": "ran",
+ "feedback": "Verified, measured 6.76799 ms.",
+ "wall_s": 1.8282529041171074
+}

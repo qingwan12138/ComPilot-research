@@ -1,0 +1,20 @@
+{
+ "kernel": "atax",
+ "size": "MEDIUM",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/atax/atax.c",
+ "reference_sha256": "b3925adb41b5efb545ee1c9278ee2776e4970fdec64e72398494a336d59facbb",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/atax/function_atax_MEDIUM_generator.cpp",
+ "buffers": "b_A[390, 410]/a_input;b_Ax[390]/a_temporary;b_x[410]/a_input;b_y[410]/a_output",
+ "loop_declarations": [
+  "var i(\"i\", 0, 390), j(\"j\", 0, 410);",
+  "computation Ax_init(\"Ax_init\", {i}, 0.0);",
+  "computation Ax(\"Ax\", {i, j}, p_float64);",
+  "computation y_init(\"y_init\", {j}, 0.0);",
+  "computation y(\"y\", {i, j}, p_float64);"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/kernels/atax/function_atax_MEDIUM_init.h",
+ "process_timing_ms_unverified": 0.184059,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 7.335783809423447
+}

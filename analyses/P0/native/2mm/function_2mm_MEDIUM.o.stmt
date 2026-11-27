@@ -1,0 +1,36 @@
+module name=function_2mm_MEDIUM, target=x86-64-linux-avx-large_buffers-sse41
+external_plus_metadata func function_2mm_MEDIUM (b_A, b_B, b_C, b_D) {
+assert((uint64)reinterpret((halide_buffer_t *)b_D.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_D"))
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+let b_D = (void *)_halide_buffer_get_host((halide_buffer_t *)b_D.buffer)
+produce  {
+ allocate b_tmp[float64 * 190 * 180] in Heap
+ for (c1, 0, 180) {
+  for (c3, 0, 190) {
+   b_tmp[(c1*190) + c3] = 0.000000
+   for (c5, 0, 210) {
+    let t4 = (c1*190) + c3
+    b_tmp[t4] = b_tmp[t4] + ((b_A[(c1*210) + c5]*b_B[(c5*190) + c3])*1.500000)
+   }
+  }
+ }
+ for (c1, 0, 180) {
+  for (c3, 0, 220) {
+   let t5 = (c1*220) + c3
+   b_D[t5] = b_D[t5]*1.200000
+   for (c5, 0, 190) {
+    let t6 = (c1*220) + c3
+    b_D[t6] = b_D[t6] + (b_tmp[(c1*190) + c5]*b_C[(c5*220) + c3])
+   }
+  }
+ }
+ free b_tmp
+}
+}
+
+

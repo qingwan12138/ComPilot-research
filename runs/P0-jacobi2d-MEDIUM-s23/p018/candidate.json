@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Tile3D(L1,L2,L3,64,64,64)+comp01.Tile3D(L1,L2,L3,64,64,64)+comp00.Unroll(L2,16)+comp01.Unroll(L2,16)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.tile3d(l1,l2,l3,64,64,64)+comp01.tile3d(l1,l2,l3,64,64,64)+comp00.unroll(l2,16)+comp01.unroll(l2,16)",
+ "bindings": [],
+ "parse_s": 0.0003401413559913635,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Loop level L3 does not exist for comp00 in \"comp00.Tile3D(L1,L2,L3,64,64,64)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+ "wall_s": 0.00034724175930023193
+}

@@ -1,0 +1,11 @@
+{
+ "kernel": "gemm",
+ "status": "VALID",
+ "count_ref": 44000,
+ "count_native": 44000,
+ "expected": 44000,
+ "max_abs": 8.526512829121202e-14,
+ "atol": 2e-11,
+ "rtol": 1e-09,
+ "elapsed_s": 3.038591578602791
+}

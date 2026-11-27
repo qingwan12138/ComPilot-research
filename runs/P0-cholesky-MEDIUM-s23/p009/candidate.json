@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Interchange(L0,L1)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.interchange(l0,l1)",
+ "bindings": [],
+ "parse_s": 0.0005241930484771729,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Interchange(L0,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+ "wall_s": 0.0005427375435829163
+}

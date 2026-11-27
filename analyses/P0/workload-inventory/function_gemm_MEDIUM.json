@@ -1,0 +1,18 @@
+{
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c",
+ "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp",
+ "buffers": "b_A[200,240]/a_input;b_B[240,220]/a_input;b_C[200,220]/a_output",
+ "loop_declarations": [
+  "var i(\"i\", 0, 200), j(\"j\", 0, 220), k(\"k\", 0, 240);",
+  "computation C_init(\"C_init\", {i,j}, C(i,j)*1.2);",
+  "computation C_out(\"C_out\", {i,k,j}, p_float64);"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_init.h",
+ "process_timing_ms_unverified": 2.859831,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 7.595438219606876
+}

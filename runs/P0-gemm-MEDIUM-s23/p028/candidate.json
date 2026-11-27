@@ -1,0 +1,44 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)+comp00.Tile2D(L1,L2,32,8)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp00.parallelize(l0)+comp01.tile2d(l1,l2,32,16)+comp01.interchange(l1,l2)+comp00.tile2d(l1,l2,32,8)",
+ "bindings": [
+  {
+   "action": "P(L0,comps=['C_init', 'C_out'])",
+   "before": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "after": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "bound_params": "[('C_init', 0)]"
+  },
+  {
+   "action": "T2(L1,L2,32,16,comps=['C_out'])",
+   "before": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "after": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=8, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=14, child_iterators=[('C_out', 3)], computations_list=[], level=2)\n         -> c7(id=('C_out', 3), lower_bound=0, upper_bound=min(31, -32 * c3 + 239), child_iterators=[('C_out', 4)], computations_list=[], level=3)\n            -> c9(id=('C_out', 4), lower_bound=0, upper_bound=min(15, -16 * c5 + 219), child_iterators=[], computations_list=['C_out'], level=4)\n               - C_out\n",
+   "bound_params": "[('C_out', 1), ('C_out', 2), 32, 16]"
+  },
+  {
+   "action": "I(L1,L2,comps=['C_out'])",
+   "before": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=8, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=14, child_iterators=[('C_out', 3)], computations_list=[], level=2)\n         -> c7(id=('C_out', 3), lower_bound=0, upper_bound=min(31, -32 * c3 + 239), child_iterators=[('C_out', 4)], computations_list=[], level=3)\n            -> c9(id=('C_out', 4), lower_bound=0, upper_bound=min(15, -16 * c5 + 219), child_iterators=[], computations_list=['C_out'], level=4)\n               - C_out\n",
+   "after": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=8, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=14, child_iterators=[('C_out', 3)], computations_list=[], level=2)\n         -> c7(id=('C_out', 3), lower_bound=0, upper_bound=min(31, -32 * c3 + 239), child_iterators=[('C_out', 4)], computations_list=[], level=3)\n            -> c9(id=('C_out', 4), lower_bound=0, upper_bound=min(15, -16 * c5 + 219), child_iterators=[], computations_list=['C_out'], level=4)\n               - C_out\n",
+   "bound_params": "[('C_out', 1), ('C_out', 2)]"
+  }
+ ],
+ "parse_s": 0.15666035562753677,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 13|1\n3|iterator|c7|0|c7 <= min(31, -32 * c3 + 239)|1\n4|iterator|c9|0|c9 <= min(15, -16 * c5 + 219)|1\n5|computation|C_out\n",
+   "additional_info": "",
+   "wall_s": 0.15400052815675735
+  }
+ ],
+ "solver_total_s": 0.15400052815675735,
+ "outcome": "invalid",
+ "feedback": "Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,32,8)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+ "wall_s": 0.15667039901018143
+}

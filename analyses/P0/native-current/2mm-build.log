@@ -1,0 +1,95 @@
++ n=function_2mm_MEDIUM
++ d=/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm
++ mkdir -p /root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm
+++ find /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu -name function_2mm_MEDIUM_generator.cpp
++ src=/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp
++ cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm
+++ dirname /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp
++ cp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_init.h /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_wrapper.cpp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_wrapper.h ./
++ taskset -c 4-7 g++ -std=c++17 -O3 -fno-rtti function_2mm_MEDIUM_generator.cpp -ltiramisu -lHalide -lisl -o gen
++ taskset -c 4-7 ./gen
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_D.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_D"))
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+let b_D = (void *)_halide_buffer_get_host((halide_buffer_t *)b_D.buffer)
+produce  {
+ allocate b_tmp[float64 * 190 * 180] in Heap
+ allocate _tmp_prod_b6[float64 * 210 * 190 * 180] in Heap
+ allocate _tmp_init_b5[float64 * 190 * 180] in Heap
+ allocate _tmp_b4[float64 * 190 * 180] in Heap
+ allocate _D_prod_b8[float64 * 190 * 220 * 180] in Heap
+ allocate _D_beta_b7[float64 * 220 * 180] in Heap
+ allocate _D_b3[float64 * 220 * 180] in Heap
+ allocate _C_b2[float64 * 220 * 190] in Heap
+ allocate _B_b1[float64 * 190 * 210] in Heap
+ allocate _A_b0[float64 * 210 * 180] in Heap
+ for (c1, 0, 180) {
+  for (c3, 0, 190) {
+   b_tmp[(c1*190) + c3] = 0.000000
+   for (c5, 0, 210) {
+    b_tmp[(c1*190) + c3] = b_tmp[(c1*190) + c3] + ((b_A[(c1*210) + c5]*b_B[(c5*190) + c3])*1.500000)
+   }
+  }
+ }
+ for (c1, 0, 180) {
+  for (c3, 0, 220) {
+   b_D[(c1*220) + c3] = b_D[(c1*220) + c3]*1.200000
+   for (c5, 0, 190) {
+    b_D[(c1*220) + c3] = b_D[(c1*220) + c3] + (b_tmp[(c1*190) + c5]*b_C[(c5*220) + c3])
+   }
+  }
+ }
+}
++ sha256sum function_2mm_MEDIUM.o
++ LD_PRELOAD=/root/ComPilot-research/feasibility-v1.1/observed/halide_trace.so
++ taskset -c 4-7 ./gen
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_D.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_D"))
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+let b_D = (void *)_halide_buffer_get_host((halide_buffer_t *)b_D.buffer)
+produce  {
+ allocate b_tmp[float64 * 190 * 180] in Heap
+ allocate _tmp_prod_b6[float64 * 210 * 190 * 180] in Heap
+ allocate _tmp_init_b5[float64 * 190 * 180] in Heap
+ allocate _tmp_b4[float64 * 190 * 180] in Heap
+ allocate _D_prod_b8[float64 * 190 * 220 * 180] in Heap
+ allocate _D_beta_b7[float64 * 220 * 180] in Heap
+ allocate _D_b3[float64 * 220 * 180] in Heap
+ allocate _C_b2[float64 * 220 * 190] in Heap
+ allocate _B_b1[float64 * 190 * 210] in Heap
+ allocate _A_b0[float64 * 210 * 180] in Heap
+ for (c1, 0, 180) {
+  for (c3, 0, 190) {
+   b_tmp[(c1*190) + c3] = 0.000000
+   for (c5, 0, 210) {
+    b_tmp[(c1*190) + c3] = b_tmp[(c1*190) + c3] + ((b_A[(c1*210) + c5]*b_B[(c5*190) + c3])*1.500000)
+   }
+  }
+ }
+ for (c1, 0, 180) {
+  for (c3, 0, 220) {
+   b_D[(c1*220) + c3] = b_D[(c1*220) + c3]*1.200000
+   for (c5, 0, 190) {
+    b_D[(c1*220) + c3] = b_D[(c1*220) + c3] + (b_tmp[(c1*190) + c5]*b_C[(c5*220) + c3])
+   }
+  }
+ }
+}
++ sha256sum -c unobserved.sha256
+function_2mm_MEDIUM.o: OK
++ taskset -c 4-7 g++ -std=c++17 -O3 -fno-rtti -I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities function_2mm_MEDIUM_wrapper.cpp function_2mm_MEDIUM.o -ltiramisu -lHalide -lpthread -ldl -lm -o native_run
++ g++ -shared function_2mm_MEDIUM.o -o kern.so
++ OPENBLAS_NUM_THREADS=1
++ taskset -c 0-3 python /root/ComPilot-research/feasibility-v1.1/observed/verify_object.py 2mm kern.so 191

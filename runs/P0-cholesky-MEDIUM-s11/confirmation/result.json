@@ -1,0 +1,39 @@
+{
+ "kernel": "cholesky",
+ "seed": 11,
+ "search_T": 30,
+ "n_valid": 1,
+ "selected_schedule": "comp02.Unroll(L2,4)",
+ "base_sha": "835bc0cdc419c55a74925717cc4f7ffd7adcb8b96b224ffeae14a3b029dbd9ed",
+ "selected_sha": "7a7b35aabcc885034c127c2bf5ac9cafbb6725aeba99d0ab39003df2553f3542",
+ "base_verify": {
+  "status": "VALID",
+  "seed": 47011,
+  "input_hash": "21e4b28d7728b41c879200a96ff88d3fe84cd491ea26aba7f134224c87b8068d",
+  "output_hashes": [
+   "e53e22951f5f8cc2e3f6a141ae511cb82d3a66ddfc10da72c67007ee3e5976a1",
+   "e53e22951f5f8cc2e3f6a141ae511cb82d3a66ddfc10da72c67007ee3e5976a1"
+  ],
+  "max_abs_error": 2.1316282072803006e-14,
+  "atol": 4e-12,
+  "rtol": 2e-12,
+  "wall_s": 0.08160783350467682
+ },
+ "selected_verify": {
+  "status": "VALID",
+  "seed": 47011,
+  "input_hash": "21e4b28d7728b41c879200a96ff88d3fe84cd491ea26aba7f134224c87b8068d",
+  "output_hashes": [
+   "e53e22951f5f8cc2e3f6a141ae511cb82d3a66ddfc10da72c67007ee3e5976a1",
+   "e53e22951f5f8cc2e3f6a141ae511cb82d3a66ddfc10da72c67007ee3e5976a1"
+  ],
+  "max_abs_error": 2.1316282072803006e-14,
+  "atol": 4e-12,
+  "rtol": 2e-12,
+  "wall_s": 0.06021174043416977
+ },
+ "blocks": 11,
+ "median_paired_speedup": 1.0336047139779128,
+ "scaled_MAD": 0.005642886757562285,
+ "median_selected_ms": 8.989096
+}

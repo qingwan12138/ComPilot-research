@@ -1,0 +1,49 @@
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_D.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_D"))
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+let b_D = (void *)_halide_buffer_get_host((halide_buffer_t *)b_D.buffer)
+produce  {
+ allocate b_tmp[float64 * 190 * 180] in Heap
+ allocate _tmp_prod_b6[float64 * 210 * 190 * 180] in Heap
+ allocate _tmp_init_b5[float64 * 190 * 180] in Heap
+ allocate _tmp_b4[float64 * 190 * 180] in Heap
+ allocate _D_prod_b8[float64 * 190 * 220 * 180] in Heap
+ allocate _D_beta_b7[float64 * 220 * 180] in Heap
+ allocate _D_b3[float64 * 220 * 180] in Heap
+ allocate _C_b2[float64 * 220 * 190] in Heap
+ allocate _B_b1[float64 * 190 * 210] in Heap
+ allocate _A_b0[float64 * 210 * 180] in Heap
+ for (c1, 0, 180) {
+  for (c3, 0, 190) {
+   b_tmp[(c1*190) + c3] = 0.000000
+   for (c5, 0, 210) {
+    b_tmp[(c1*190) + c3] = b_tmp[(c1*190) + c3] + ((b_A[(c1*210) + c5]*b_B[(c5*190) + c3])*1.500000)
+   }
+  }
+ }
+ for (c1, 0, 180) {
+  for (c3, 0, 220) {
+   b_D[(c1*220) + c3] = b_D[(c1*220) + c3]*1.200000
+   for (c5, 0, 190) {
+    b_D[(c1*220) + c3] = b_D[(c1*220) + c3] + (b_tmp[(c1*190) + c5]*b_C[(c5*220) + c3])
+   }
+  }
+ }
+}
+{"name": "function_2mm_MEDIUM_gB4tg","legality": 1,"isl_ast": "0|iterator|c1|0|c1 <= 179|1
+1|iterator|c3|0|c3 <= 189|1
+2|computation|tmp_init
+2|iterator|c5|0|c5 <= 209|1
+3|computation|tmp_prod
+0|iterator|c1|0|c1 <= 179|1
+1|iterator|c3|0|c3 <= 219|1
+2|computation|D_beta
+2|iterator|c5|0|c5 <= 189|1
+3|computation|D_prod
+","exec_times": "10.847092 11.005878 8.803129","success": 1,"additional_info": ""}

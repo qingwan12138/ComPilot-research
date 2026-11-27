@@ -1,0 +1,23 @@
+{
+ "wall_s": 10.757098317146301,
+ "measurement_link": [
+  "g++",
+  "-O3",
+  "-std=c++17",
+  "-fno-rtti",
+  "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities",
+  "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_wrapper.cpp",
+  "-L.",
+  "-Wl,-rpath,$ORIGIN",
+  "-l:function_cholesky_MEDIUM_phYzj.o.so",
+  "-ltiramisu",
+  "-lHalide",
+  "-lpthread",
+  "-ldl",
+  "-lm",
+  "-o",
+  "measure"
+ ],
+ "scratch": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/P0-cholesky-MEDIUM-s11",
+ "ident": "function_cholesky_MEDIUM_phYzj"
+}

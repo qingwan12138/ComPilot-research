@@ -1,0 +1,64 @@
+function_gemm_MEDIUM_n6svQ_server.cpp:2:10: fatal error: tiramisu/tiramisu.h: No such file or directory
+    2 | #include <tiramisu/tiramisu.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+|2026-11-27 09:33:27,666|ERROR| Error while compiling server code: Command 'cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/preflight/gemm-11 && export CXX=/usr/bin/g++ && export CC=/usr/bin/gcc && export LD_LIBRARY_PATH=:$LD_LIBRARY_PATH && export LIBRARY_PATH=:$LIBRARY_PATH && export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu/include && export FUNC_NAME=function_gemm_MEDIUM_n6svQ && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread -std=c++17 -MD -MT ${FUNC_NAME}.cpp.o -MF ${FUNC_NAME}.cpp.o.d -o ${FUNC_NAME}.cpp.o -c ${FUNC_NAME}_server.cpp && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread ${FUNC_NAME}.cpp.o -o ${FUNC_NAME}_server -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl -lTiraLibCPP  -lz' returned non-zero exit status 1.
+|2026-11-27 09:33:27,666|ERROR| b''
+|2026-11-27 09:33:27,666|ERROR| None
+gemm 11 SETUP_FAILED 0.020626768469810486
+function_gemm_MEDIUM_B7aA0_server.cpp:2:10: fatal error: tiramisu/tiramisu.h: No such file or directory
+    2 | #include <tiramisu/tiramisu.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+|2026-11-27 09:33:27,688|ERROR| Error while compiling server code: Command 'cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/preflight/gemm-23 && export CXX=/usr/bin/g++ && export CC=/usr/bin/gcc && export LD_LIBRARY_PATH=:$LD_LIBRARY_PATH && export LIBRARY_PATH=:$LIBRARY_PATH && export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu/include && export FUNC_NAME=function_gemm_MEDIUM_B7aA0 && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread -std=c++17 -MD -MT ${FUNC_NAME}.cpp.o -MF ${FUNC_NAME}.cpp.o.d -o ${FUNC_NAME}.cpp.o -c ${FUNC_NAME}_server.cpp && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread ${FUNC_NAME}.cpp.o -o ${FUNC_NAME}_server -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl -lTiraLibCPP  -lz' returned non-zero exit status 1.
+|2026-11-27 09:33:27,689|ERROR| b''
+|2026-11-27 09:33:27,689|ERROR| None
+gemm 23 SETUP_FAILED 0.019992195069789886
+function_2mm_MEDIUM_M58nR_server.cpp:2:10: fatal error: tiramisu/tiramisu.h: No such file or directory
+    2 | #include <tiramisu/tiramisu.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+|2026-11-27 09:33:27,709|ERROR| Error while compiling server code: Command 'cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/preflight/2mm-11 && export CXX=/usr/bin/g++ && export CC=/usr/bin/gcc && export LD_LIBRARY_PATH=:$LD_LIBRARY_PATH && export LIBRARY_PATH=:$LIBRARY_PATH && export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu/include && export FUNC_NAME=function_2mm_MEDIUM_M58nR && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread -std=c++17 -MD -MT ${FUNC_NAME}.cpp.o -MF ${FUNC_NAME}.cpp.o.d -o ${FUNC_NAME}.cpp.o -c ${FUNC_NAME}_server.cpp && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread ${FUNC_NAME}.cpp.o -o ${FUNC_NAME}_server -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl -lTiraLibCPP  -lz' returned non-zero exit status 1.
+|2026-11-27 09:33:27,709|ERROR| b''
+|2026-11-27 09:33:27,709|ERROR| None
+2mm 11 SETUP_FAILED 0.017030835151672363
+function_2mm_MEDIUM_q1ek4_server.cpp:2:10: fatal error: tiramisu/tiramisu.h: No such file or directory
+    2 | #include <tiramisu/tiramisu.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+|2026-11-27 09:33:27,725|ERROR| Error while compiling server code: Command 'cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/preflight/2mm-23 && export CXX=/usr/bin/g++ && export CC=/usr/bin/gcc && export LD_LIBRARY_PATH=:$LD_LIBRARY_PATH && export LIBRARY_PATH=:$LIBRARY_PATH && export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu/include && export FUNC_NAME=function_2mm_MEDIUM_q1ek4 && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread -std=c++17 -MD -MT ${FUNC_NAME}.cpp.o -MF ${FUNC_NAME}.cpp.o.d -o ${FUNC_NAME}.cpp.o -c ${FUNC_NAME}_server.cpp && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread ${FUNC_NAME}.cpp.o -o ${FUNC_NAME}_server -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl -lTiraLibCPP  -lz' returned non-zero exit status 1.
+|2026-11-27 09:33:27,726|ERROR| b''
+|2026-11-27 09:33:27,726|ERROR| None
+2mm 23 SETUP_FAILED 0.015737049281597137
+function_jacobi2d_MEDIUM_Lczg5_server.cpp:2:10: fatal error: tiramisu/tiramisu.h: No such file or directory
+    2 | #include <tiramisu/tiramisu.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+|2026-11-27 09:33:27,744|ERROR| Error while compiling server code: Command 'cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/preflight/jacobi2d-11 && export CXX=/usr/bin/g++ && export CC=/usr/bin/gcc && export LD_LIBRARY_PATH=:$LD_LIBRARY_PATH && export LIBRARY_PATH=:$LIBRARY_PATH && export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu/include && export FUNC_NAME=function_jacobi2d_MEDIUM_Lczg5 && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread -std=c++17 -MD -MT ${FUNC_NAME}.cpp.o -MF ${FUNC_NAME}.cpp.o.d -o ${FUNC_NAME}.cpp.o -c ${FUNC_NAME}_server.cpp && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread ${FUNC_NAME}.cpp.o -o ${FUNC_NAME}_server -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl -lTiraLibCPP  -lz' returned non-zero exit status 1.
+|2026-11-27 09:33:27,744|ERROR| b''
+|2026-11-27 09:33:27,744|ERROR| None
+jacobi2d 11 SETUP_FAILED 0.014975026249885559
+function_jacobi2d_MEDIUM_uXTs6_server.cpp:2:10: fatal error: tiramisu/tiramisu.h: No such file or directory
+    2 | #include <tiramisu/tiramisu.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+|2026-11-27 09:33:27,761|ERROR| Error while compiling server code: Command 'cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/preflight/jacobi2d-23 && export CXX=/usr/bin/g++ && export CC=/usr/bin/gcc && export LD_LIBRARY_PATH=:$LD_LIBRARY_PATH && export LIBRARY_PATH=:$LIBRARY_PATH && export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu/include && export FUNC_NAME=function_jacobi2d_MEDIUM_uXTs6 && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread -std=c++17 -MD -MT ${FUNC_NAME}.cpp.o -MF ${FUNC_NAME}.cpp.o.d -o ${FUNC_NAME}.cpp.o -c ${FUNC_NAME}_server.cpp && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread ${FUNC_NAME}.cpp.o -o ${FUNC_NAME}_server -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl -lTiraLibCPP  -lz' returned non-zero exit status 1.
+|2026-11-27 09:33:27,761|ERROR| b''
+|2026-11-27 09:33:27,762|ERROR| None
+jacobi2d 23 SETUP_FAILED 0.016039937734603882
+function_cholesky_MEDIUM_mplLm_server.cpp:2:10: fatal error: tiramisu/tiramisu.h: No such file or directory
+    2 | #include <tiramisu/tiramisu.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+|2026-11-27 09:33:27,782|ERROR| Error while compiling server code: Command 'cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/preflight/cholesky-11 && export CXX=/usr/bin/g++ && export CC=/usr/bin/gcc && export LD_LIBRARY_PATH=:$LD_LIBRARY_PATH && export LIBRARY_PATH=:$LIBRARY_PATH && export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu/include && export FUNC_NAME=function_cholesky_MEDIUM_mplLm && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread -std=c++17 -MD -MT ${FUNC_NAME}.cpp.o -MF ${FUNC_NAME}.cpp.o.d -o ${FUNC_NAME}.cpp.o -c ${FUNC_NAME}_server.cpp && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread ${FUNC_NAME}.cpp.o -o ${FUNC_NAME}_server -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl -lTiraLibCPP  -lz' returned non-zero exit status 1.
+|2026-11-27 09:33:27,782|ERROR| b''
+|2026-11-27 09:33:27,782|ERROR| None
+cholesky 11 SETUP_FAILED 0.015726104378700256
+function_cholesky_MEDIUM_DcvTh_server.cpp:2:10: fatal error: tiramisu/tiramisu.h: No such file or directory
+    2 | #include <tiramisu/tiramisu.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+|2026-11-27 09:33:27,795|ERROR| Error while compiling server code: Command 'cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/preflight/cholesky-23 && export CXX=/usr/bin/g++ && export CC=/usr/bin/gcc && export LD_LIBRARY_PATH=:$LD_LIBRARY_PATH && export LIBRARY_PATH=:$LIBRARY_PATH && export CPATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu/include && export FUNC_NAME=function_cholesky_MEDIUM_DcvTh && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread -std=c++17 -MD -MT ${FUNC_NAME}.cpp.o -MF ${FUNC_NAME}.cpp.o.d -o ${FUNC_NAME}.cpp.o -c ${FUNC_NAME}_server.cpp && $CXX -fvisibility-inlines-hidden -ftree-vectorize  -fstack-protector-strong -fno-plt -O3 -ffunction-sections -pipe -ldl -g -fno-rtti -lpthread ${FUNC_NAME}.cpp.o -o ${FUNC_NAME}_server -ltiramisu -ltiramisu_auto_scheduler -lHalide -lisl -lTiraLibCPP  -lz' returned non-zero exit status 1.
+|2026-11-27 09:33:27,796|ERROR| b''
+|2026-11-27 09:33:27,796|ERROR| None
+cholesky 23 SETUP_FAILED 0.012930475175380707

@@ -1,0 +1,27 @@
+{
+ "kernel": "durbin",
+ "size": "LARGE",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/durbin/durbin.c",
+ "reference_sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/solvers/durbin/function_durbin_LARGE_generator.cpp",
+ "buffers": "b_r[2000]/a_input;b_y[2000]/a_output;b_z[2000]/a_temporary;b_alpha[1]/a_temporary;b_beta[1]/a_temporary;b_sum[1]/a_temporary",
+ "loop_declarations": [
+  "var i(\"i\", 0, 2000), j(\"j\", 0, 2000), k(\"k\", 1, 2000);",
+  "var d(\"d\",0, 1);",
+  "computation y_0(\"y_0\", {d}, -r(0));",
+  "computation beta_0(\"beta_0\", {d}, 1.0);",
+  "computation alpha_0(\"alpha_0\", {d}, -r(0));",
+  "computation beta_1(\"beta_1\", {k}, (1-alpha(0)*alpha(0))*beta(0));",
+  "computation sum_1(\"sum_1\", {k}, 0.0);",
+  "computation sum_2(\"{sum_2[k,i]: 1<=k<2000 and 0<=i<k}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation alpha_1(\"alpha_1\", {k}, - (r(k) + sum(0))/beta(0));",
+  "computation z(\"{z[k,i]: 1<=k<2000 and 0<=i<k}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation y_1(\"{y_1[k,i]: 1<=k<2000 and 0<=i<k}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation y_2(\"y_2\", {k}, alpha(0));"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/solvers/durbin/function_durbin_LARGE_init.h",
+ "process_timing_ms_unverified": 1.177073,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 13.64576981216669
+}

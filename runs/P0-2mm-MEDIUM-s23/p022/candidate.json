@@ -1,0 +1,16 @@
+{
+ "proposal": "Comp00.Fuse(Comp01,L2)+Comp02.Fuse(Comp03,L2)+Comp00.TerminateConditionsCheck(L0,180)+Comp02.TerminateConditionsCheck(L0,180)+Comp00.Interchange(L0,L1)+Comp02.Interchange(L0,L1)+Comp01.Parallelize(L0)+Comp03.Parallelize(L0)+Comp01.Tile2D(L0,L1,90,100)+Comp02.Tile2D(L0,L1,95,90)+Comp01.Tile2D(L1,L2,20,21)+Comp03.Tile2D(L1,L2,21,19);",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.fuse(comp01,l2)+comp02.fuse(comp03,l2)+comp00.terminateconditionscheck(l0,180)+comp02.terminateconditionscheck(l0,180)+comp00.interchange(l0,l1)+comp02.interchange(l0,l1)+comp01.parallelize(l0)+comp03.parallelize(l0)+comp01.tile2d(l0,l1,90,100)+comp02.tile2d(l0,l1,95,90)+comp01.tile2d(l1,l2,20,21)+comp03.tile2d(l1,l2,21,19);",
+ "bindings": [],
+ "parse_s": 0.0002814158797264099,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Unknown computation ID \"Comp00\" in \"Comp00.Fuse(Comp01,L2)\". Valid IDs: comp00, comp01, comp02, comp03.",
+ "wall_s": 0.000289328396320343
+}

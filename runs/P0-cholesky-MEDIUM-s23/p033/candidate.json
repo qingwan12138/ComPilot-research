@@ -1,0 +1,25 @@
+{
+ "proposal": "comp02.Fuse(comp03,L1)+comp00.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 1,
+ "key": "text:comp02.fuse(comp03,l1)+comp00.parallelize(l0)",
+ "bindings": [],
+ "parse_s": 0.15366679430007935,
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L1,comps=['A_sub', 'A_diag'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.15294045954942703
+  }
+ ],
+ "solver_total_s": 0.15294045954942703,
+ "outcome": "invalid",
+ "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+ "wall_s": 0.15369222313165665
+}

@@ -1,0 +1,20 @@
+{
+ "kernel": "2mm",
+ "size": "LARGE",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c",
+ "reference_sha256": "9e4d952429dfebe2130ce86de6c894f35f43fac899e8e65e94b413e79462e481",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_LARGE_generator.cpp",
+ "buffers": "b_A[800,1100]/a_input;b_B[1100,900]/a_input;b_C[900,1200]/a_input;b_D[800,1200]/a_output;b_tmp[800,900]/a_temporary",
+ "loop_declarations": [
+  "var i(\"i\", 0, 800), j(\"j\", 0, 1200), k(\"k\", 0, 1100), l(\"l\", 0, 900);",
+  "computation tmp_init(\"tmp_init\",{i,l}, 0.0);",
+  "computation tmp_prod(\"tmp_prod\",{i,l,k}, tmp(i,l) + A(i,k)*B(k,l)*1.5);",
+  "computation D_beta(\"D_beta\", {i,j}, D(i,j)*1.2);",
+  "computation D_prod(\"D_prod\", {i,j,l}, D(i,j)+tmp(i,l)*C(l,j));"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_LARGE_init.h",
+ "process_timing_ms_unverified": 2202.952147,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 9.423292651772499
+}

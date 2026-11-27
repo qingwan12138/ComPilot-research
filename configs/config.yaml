@@ -1,0 +1,19 @@
+dependencies:
+  includes:
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/include
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/include
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/include
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/include
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/TiraLibCpp/include
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478/benchmarks
+  libs:
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib
+  - /root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src
+env_vars:
+  CC: /usr/bin/gcc
+  CXX: /usr/bin/g++
+  TIRAMISU_ROOT: /root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478
+workspace: /root/ComPilot-research/feasibility-v1.1/analyses/P0/current-server

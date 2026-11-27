@@ -1,0 +1,16 @@
+{
+ "proposal": "fuse(comp00,comp01,L0)+Tile2D(fuse(comp00,comp01),L1,L2,64,64)+Parallelize(fuse(comp00,comp01),L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:fuse(comp00,comp01,l0)+tile2d(fuse(comp00,comp01),l1,l2,64,64)+parallelize(fuse(comp00,comp01),l0)",
+ "bindings": [],
+ "parse_s": 0.0005638375878334045,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Malformed command \"fuse(comp00,comp01,L0)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+ "wall_s": 0.0005820244550704956
+}

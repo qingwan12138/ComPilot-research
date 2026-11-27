@@ -1,0 +1,39 @@
+{
+ "kernel": "2mm",
+ "seed": 11,
+ "search_T": 30,
+ "n_valid": 9,
+ "selected_schedule": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,35,40)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,35,40)",
+ "base_sha": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+ "selected_sha": "72a296b794735ced8b03c79bed5c280d79680b0bd50af46bf029ae7f4081469b",
+ "base_verify": {
+  "status": "VALID",
+  "seed": 47011,
+  "input_hash": "7016e69e271185ba07e1eb8ffeaf432901c81bd2a155a5f3f45ff586fb32dc62",
+  "output_hashes": [
+   "8d7e11231732447f85af72ee2548303bc00023355cb450b7e07486577266ece6",
+   "8d7e11231732447f85af72ee2548303bc00023355cb450b7e07486577266ece6"
+  ],
+  "max_abs_error": 3.019806626980426e-14,
+  "atol": 1e-11,
+  "rtol": 5e-12,
+  "wall_s": 0.04072631895542145
+ },
+ "selected_verify": {
+  "status": "VALID",
+  "seed": 47011,
+  "input_hash": "7016e69e271185ba07e1eb8ffeaf432901c81bd2a155a5f3f45ff586fb32dc62",
+  "output_hashes": [
+   "e9fe59d66c97b2a0aafb87ed0ed38a711ff594d49b373f978234ef72b32ffb73",
+   "e9fe59d66c97b2a0aafb87ed0ed38a711ff594d49b373f978234ef72b32ffb73"
+  ],
+  "max_abs_error": 3.197442310920451e-14,
+  "atol": 1e-11,
+  "rtol": 5e-12,
+  "wall_s": 0.025566406548023224
+ },
+ "blocks": 11,
+ "median_paired_speedup": 2.853625805826908,
+ "scaled_MAD": 0.7865827150152269,
+ "median_selected_ms": 4.215002
+}

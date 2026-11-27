@@ -1,0 +1,28 @@
+{
+ "kernel": "ludcmp",
+ "size": "LARGE",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/ludcmp/ludcmp.c",
+ "reference_sha256": "cc5c1fe0e3def03cf1bb4bc8ad86a26630073277fdd61d434c8032257fa56a9f",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/solvers/ludcmp/function_ludcmp_LARGE_generator.cpp",
+ "buffers": "b_A[2000,2000]/a_output;b_b[2000]/a_input;b_y[2000]/a_output;b_x[2000]/a_output;b_w[1]/a_temporary",
+ "loop_declarations": [
+  "var i(\"i\", 0, 2000), j(\"j\"), k(\"k\"), l(\"l\"), m(\"m\"), n(\"n\");",
+  "computation w_init(\"{w_init[i,j]: 0<=i<2000 and 0<=j<i}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation w_sub(\"{w_sub[i,j,k]: 0<=i<2000 and 0<=j<i and 0<=k<j}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation A_div(\"{A_div[i,j]: 0<=i<2000 and 0<=j<i}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation w_init2(\"{w_init2[i,j]: 0<=i<2000 and i<=j<2000}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation w_sub2(\"{w_sub2[i,j,k]: 0<=i<2000 and i<=j<2000 and 0<=k<i}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation A_cpy(\"{A_cpy[i,j]: 0<=i<2000 and i<=j<2000}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation w_init3(\"{w_init3[i]: 0<=i<2000}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation w_sub3(\"{w_sub3[i,j]: 0<=i<2000 and 0<=j<i}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation y_init(\"{y_init[i]: 0<=i<2000}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation w_init4(\"{w_init4[i]: -2000+1<=i<1}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation w_sub4(\"{w_sub4[i,j]: -2000+1<=i<1 and 1-i<=j<2000 }\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation x_comp(\"{x_comp[i]: -2000+1<=i<1}\", expr(), true, p_float64, global::get_implicit_function());"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/solvers/ludcmp/function_ludcmp_LARGE_init.h",
+ "process_timing_ms_unverified": 4268.918991,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 24.70623241364956
+}

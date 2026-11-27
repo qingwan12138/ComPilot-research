@@ -1,0 +1,273 @@
+{
+ "stage": "P0",
+ "kernel": "jacobi2d",
+ "seed": 23,
+ "T": 30,
+ "Q": 54,
+ "P": 53,
+ "history": [
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)",
+   "ran",
+   false,
+   7.168055,
+   "Verified, measured 7.16805 ms."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)",
+   "ran",
+   false,
+   7.042885,
+   "Verified, measured 7.04289 ms."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,56,56)+comp01.Tile2D(L1,L2,56,56)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Unroll(L2,16)+comp01.Unroll(L2,16)",
+   "invalid",
+   false,
+   null,
+   "Cannot update the loop tree for an illegal schedule prefix."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,128,128)+comp01.Tile2D(L1,L2,128,128)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Reverse(L1)+comp01.Reverse(L1)+comp00.Unroll(L2,16)+comp01.Unroll(L2,16)",
+   "crash",
+   false,
+   null,
+   "Command 'export CC=/usr/bin/gcc && export CXX=/usr/bin/g++ && export TIRAMISU_ROOT=/root/ComPilot-research/feasibility-v1.1/dependencies/tiramisu-ef8659c6dbd7b31e7d93e06df2a83d2b4bf31478 && export LD_LIBRARY_PATH=/root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib:/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu:/root/ComP"
+  ],
+  [
+   "comp00.Tile3D(L1,L2,L3,64,64,64)+comp01.Tile3D(L1,L2,L3,64,64,64)+comp00.Unroll(L2,16)+comp01.Unroll(L2,16)",
+   "invalid",
+   false,
+   null,
+   "Loop level L3 does not exist for comp00 in \"comp00.Tile3D(L1,L2,L3,64,64,64)\": valid levels are L0 to L2 (or L-1 for the innermost)."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,128,128)+comp01.Tile2D(L1,L2,128,128)+comp00.Parallelize(L1)",
+   "ran",
+   false,
+   19.556999,
+   "Verified, measured 19.557 ms."
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp00.Tile2D(L0,L1,128,128)+comp01.Tile2D(L0,L1,128,128)",
+   "invalid",
+   false,
+   null,
+   "Interchange requires perfectly nested loops (command \"comp00.Interchange(L0,L1)\")."
+  ],
+  [
+   "comp00.Parallelize(L2)+comp01.Parallelize(L2)",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp00.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp00.Tile2D(L0,L1,64,64)+comp01.Parallelize(L0)+comp01.Tile2D(L0,L1,64,64)",
+   "invalid",
+   false,
+   null,
+   "Interchange requires perfectly nested loops (command \"comp00.Interchange(L0,L1)\")."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,128,128)+comp01.Tile2D(L1,L2,128,128)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp00.Tile2D(L0,L1,128,128)+comp01.Tile2D(L0,L1,128,128)+comp00.Parallelize(L0)/comp01.Parallelize(L0)/*Intercalateupdatesofthetwobufferswithmildoffsetsandparallelizeoutsidetheinnerloopstoreducecacheconflictsandtakeadvantageofparallelhardware.*/",
+   "invalid",
+   false,
+   null,
+   "Interchange requires perfectly nested loops (command \"comp00.Interchange(L0,L1)\")."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L1)+comp01.Parallelize(L1)",
+   "ran",
+   false,
+   6.56414,
+   "Verified, measured 6.56414 ms."
+  ],
+  [
+   "comp00.Til</pre>---**<schedule>comp00Tile2D(L1,L2,64,64)+comp01Tile2D(L1,L2,64,64)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Unknown transformation \"Til</pre>---**<schedule>comp00Tile2D\" in \"comp00.Til</pre>---**<schedule>comp00Tile2D(L1,L2,64,64)\". Supported: Fuse, Interchange, Parallelize, Tile2D, Tile3D, Unroll, Skew, Reverse."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,16,16)+comp01.Tile2D(L1,L2,16,16)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L1)+comp01.Parallelize(L1)+comp00.Parallelize(L2)+comp01.Parallelize(L2}",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp00.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,64,64)+comp00.Parallelize(L1)+comp00.Parallelize(L2)",
+   "invalid",
+   false,
+   null,
+   "Parallelization in \"comp00.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead)."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,128,128)+comp01.Tile2D(L1,L2,128,128)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Skew(L1,L2)+comp01.Skew(L1,L2)+comp00.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "No valid skewing factors found for \"comp00.Skew(L1,L2)\"; try a different loop pair or drop the skewing."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Fuse(comp01,L0)+comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Interchange(L0)+comp01.Interchange(L0)+comp00.Parallelize(L1)->Verifyandmeasure.",
+   "invalid",
+   false,
+   null,
+   "Wrong number of arguments in \"comp00.Interchange(L0)\": expected 2, got 1. Expected: comp_ID.Interchange(L<level1>, L<level2>)."
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00Tile2D(L1,L2,64,64)+comp01Tile2D(L1,L2,64,64)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.IntercalateUpdatesOfTheTwoBuffersWithMildOffsetAndParallelizeOutsideTheInnerLoopToReduceCacheConflictsAndTakeAdvantageOfParallelHardware",
+   "invalid",
+   false,
+   null,
+   "Malformed command \"comp00Tile2D(L1,L2,64,64)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\"."
+  ],
+  [
+   "comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)",
+   "illegal",
+   false,
+   null,
+   "Tiramisu rejected the dependencies or parallelization."
+  ],
+  [
+   "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Interchange(L0,L1)+comp01.Interchange(L0,L1)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "invalid",
+   false,
+   null,
+   "Interchange requires perfectly nested loops (command \"comp00.Interchange(L0,L1)\")."
+  ]
+ ],
+ "seen": [
+  "ast:I(L1,L2,comps=['B_comp'])|I(L1,L2,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])|I(L1,L2,comps=['B_comp'])|I(L1,L2,comps=['A_comp'])",
+  "ast:T2(L1,L2,128,128,comps=['B_comp'])|T2(L1,L2,128,128,comps=['A_comp'])|I(L1,L2,comps=['B_comp'])|I(L1,L2,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:T2(L1,L2,128,128,comps=['B_comp'])|T2(L1,L2,128,128,comps=['A_comp'])|I(L1,L2,comps=['B_comp'])|I(L1,L2,comps=['A_comp'])|R(L1,comps=['B_comp'])|R(L1,comps=['A_comp'])|U(L2,16,comps=['B_comp'])|U(L2,16,comps=['A_comp'])",
+  "ast:T2(L1,L2,128,128,comps=['B_comp'])|T2(L1,L2,128,128,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:T2(L1,L2,128,128,comps=['B_comp'])|T2(L1,L2,128,128,comps=['A_comp'])|P(L1,comps=['B_comp'])",
+  "ast:T2(L1,L2,16,16,comps=['B_comp'])|T2(L1,L2,16,16,comps=['A_comp'])|I(L1,L2,comps=['B_comp'])|I(L1,L2,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+  "ast:T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|F(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "ast:T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L1,comps=['B_comp'])|P(L1,comps=['A_comp'])",
+  "ast:T2(L1,L2,64,64,comps=['B_comp'])|T2(L1,L2,64,64,comps=['A_comp'])",
+  "ast:T2(L1,L2,64,64,comps=['B_comp'])|T2(L1,L2,64,64,comps=['A_comp'])|I(L1,L2,comps=['B_comp'])|I(L1,L2,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+  "text:comp00.fuse(comp01,l0)+comp00.parallelize(l0)+comp00.tile2d(l1,l2,64,64)",
+  "text:comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,64,64)+comp00.parallelize(l1)+comp00.parallelize(l2)",
+  "text:comp00.interchange(l0,l1)+comp00.tile2d(l0,l1,128,128)+comp01.tile2d(l0,l1,128,128)",
+  "text:comp00.interchange(l0,l1)+comp00.tile2d(l0,l1,128,128)+comp01.tile2d(l0,l1,128,128)+comp00.parallelize(l0)/comp01.parallelize(l0)/*intercalateupdatesofthetwobufferswithmildoffsetsandparallelizeoutsidetheinnerloopstoreducecacheconflictsandtakeadvantageofparallelhardware.*/",
+  "text:comp00.interchange(l0,l1)+comp00.tile2d(l0,l1,64,64)+comp01.parallelize(l0)+comp01.tile2d(l0,l1,64,64)",
+  "text:comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.parallelize(l0)",
+  "text:comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "text:comp00.parallelize(l0)+comp01.parallelize(l0)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)",
+  "text:comp00.parallelize(l0)+comp01.parallelize(l0)+comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.unroll(l2,16)+comp01.unroll(l2,16)",
+  "text:comp00.parallelize(l0)+comp01.parallelize(l0)+comp00.tile2d(l1,l2,56,56)+comp01.tile2d(l1,l2,56,56)",
+  "text:comp00.parallelize(l0)+comp01.parallelize(l0)+comp00.tile2d(l1,l2,64,64)+comp01.tile2d(l1,l2,64,64)",
+  "text:comp00.parallelize(l2)+comp01.parallelize(l2)",
+  "text:comp00.til</pre>---**<schedule>comp00tile2d(l1,l2,64,64)+comp01tile2d(l1,l2,64,64)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,128,128)+comp01.tile2d(l1,l2,128,128)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,128,128)+comp01.tile2d(l1,l2,128,128)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.reverse(l1)+comp01.reverse(l1)+comp00.unroll(l2,16)+comp01.unroll(l2,16)",
+  "text:comp00.tile2d(l1,l2,128,128)+comp01.tile2d(l1,l2,128,128)+comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,128,128)+comp01.tile2d(l1,l2,128,128)+comp00.parallelize(l1)",
+  "text:comp00.tile2d(l1,l2,16,16)+comp01.tile2d(l1,l2,16,16)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.fuse(comp01,l0)+comp00.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.interchange(l0)+comp01.interchange(l0)+comp00.parallelize(l1)->verifyandmeasure.",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.interchange(l0,l1)+comp01.interchange(l0,l1)+comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l1)+comp01.parallelize(l1)",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l1)+comp01.parallelize(l1)+comp00.parallelize(l2)+comp01.parallelize(l2}",
+  "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.skew(l1,l2)+comp01.skew(l1,l2)+comp00.parallelize(l0)",
+  "text:comp00.tile2d(l1,l2,64,64)+comp01.tile2d(l1,l2,64,64)",
+  "text:comp00.tile2d(l1,l2,64,64)+comp01.tile2d(l1,l2,64,64)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.parallelize(l0)",
+  "text:comp00.tile3d(l1,l2,l3,64,64,64)+comp01.tile3d(l1,l2,l3,64,64,64)+comp00.unroll(l2,16)+comp01.unroll(l2,16)",
+  "text:comp00tile2d(l1,l2,64,64)+comp01tile2d(l1,l2,64,64)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.parallelize(l0)+comp01.parallelize(l0)+comp00.intercalateupdatesofthetwobufferswithmildoffsetandparallelizeoutsidetheinnerlooptoreducecacheconflictsandtakeadvantageofparallelhardware"
+ ],
+ "analysis": "### Analysis:\n\nThe provided loop nest consists of two separate sets of nested loops computing values for two buffers, `buf_1` and `buf_0`. Each set of nested loops (L0) contains three levels of loops:\n\n1. **Outermost loop (L0):**\n   - Iterates over the variable `a` from `0` to `99`.\n\n2. **Middle loop (L1):**\n   - Iterates over the variable `b` from `1` to `248` for `buf_1`.\n   - Iterates over the variable `d` from `1` to `248` for `buf_0`.\n\n3. **Innermost loop (L2):**\n   - Iterates over the variable `c` from `1` to `248` for `buf_1`.\n   - Iterates over the variable `e` from `1` to `248` for `buf_0`.\n\nEach of the two nested sets calculates weighted averages of neighboring elements in the respective buffers. The buffers `buf_1` and `buf_0` are symmetrically updated in their own nested loops.\n\n#### Key Observations:\n1. **Symmetry in Calculation**: Both buffers (`buf_1` and `buf_0`) are computed based on the values of their neighbors. This indicates a high degree of redundancy and similarity in the computations performed on different iterations.\n\n2. **No Dependency Between Buffer Updates**: The updates to `buf_1` do not depend on the final value of `buf_0` from the previous iteration, and vice versa. Therefore, the computations for `buf_1` and `buf_0` can likely be executed independently without affecting each other's results.\n\n3. **Nested Dependence**: Although both computations share similar operations, they are executed in perfect synchrony within",
+ "feedback": "Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "active_wall_s": 302.8206705674529,
+ "base_ms": 6.756067,
+ "peak_parent_kib": 118772,
+ "peak_child_kib": 504276,
+ "stop": "T30"
+}

@@ -1,0 +1,4 @@
+{'kernel': 'gemm', 'status': 'VALID', 'count_ref': 44000, 'count_native': 44000, 'expected': 44000, 'max_abs': 8.526512829121202e-14, 'atol': 2e-11, 'rtol': 1e-09, 'elapsed_s': 3.038591578602791}
+{'kernel': '2mm', 'status': 'VALID', 'count_ref': 39600, 'count_native': 39600, 'expected': 39600, 'max_abs': 4.547473508864641e-12, 'atol': 1e-09, 'rtol': 1e-09, 'elapsed_s': 2.581405885517597}
+{'kernel': 'jacobi2d', 'status': 'VALID', 'count_ref': 62500, 'count_native': 62500, 'expected': 62500, 'max_abs': 4.973799150320701e-13, 'atol': 1e-11, 'rtol': 1e-09, 'elapsed_s': 2.7327235862612724}
+{'kernel': 'cholesky', 'status': 'VALID', 'count_ref': 80200, 'count_native': 80200, 'expected': 80200, 'max_abs': 1.9206858326015208e-14, 'atol': 1e-07, 'rtol': 1e-09, 'elapsed_s': 2.871301084756851}

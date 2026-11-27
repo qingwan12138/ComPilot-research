@@ -1,0 +1,4 @@
+gemm function_gemm_MEDIUM {'comp00': ['C_init'], 'comp01': ['C_out']} 309 True 6.004316307604313
+2mm function_2mm_MEDIUM {'comp00': ['tmp_init'], 'comp01': ['tmp_prod'], 'comp02': ['D_beta'], 'comp03': ['D_prod']} 531 True 6.628667525947094
+jacobi2d function_jacobi2d_MEDIUM {'comp00': ['B_comp'], 'comp01': ['A_comp']} 511 True 6.420321434736252
+cholesky function_cholesky_MEDIUM {'comp00': ['A_out'], 'comp01': ['A_div'], 'comp02': ['A_sub'], 'comp03': ['A_diag']} 446 True 5.811799511313438

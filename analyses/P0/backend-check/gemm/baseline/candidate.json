@@ -1,0 +1,34 @@
+{
+ "proposal": "",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:",
+ "canonical": "",
+ "bindings": [],
+ "parse_s": 0.0005625635385513306,
+ "legality_ast": "",
+ "solver_s": 0.07356375455856323,
+ "isl_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 239|1\n2|iterator|c5|0|c5 <= 219|1\n3|computation|C_out\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/gemm/function_gemm_MEDIUM_7h0CT_server",
+  "execution_no_check",
+  ""
+ ],
+ "server_wall_s": 1.567131519317627,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.285304069519043,
+ "latency_ms": 3.290892,
+ "raw_ms": [
+  3.295183,
+  3.290892,
+  3.307104
+ ],
+ "object": "a3424e1b329e67cdb07bd5bcd6c5a9777ed6250394579601bcb432bcde527452",
+ "outcome": "ran",
+ "feedback": "Verified, measured 3.29089 ms.",
+ "wall_s": 1.642150618135929
+}

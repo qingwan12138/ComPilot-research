@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Til</pre>---**<schedule>comp00Tile2D(L1,L2,64,64)+comp01Tile2D(L1,L2,64,64)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.til</pre>---**<schedule>comp00tile2d(l1,l2,64,64)+comp01tile2d(l1,l2,64,64)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.parallelize(l0)",
+ "bindings": [],
+ "parse_s": 0.00024156272411346436,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Unknown transformation \"Til</pre>---**<schedule>comp00Tile2D\" in \"comp00.Til</pre>---**<schedule>comp00Tile2D(L1,L2,64,64)\". Supported: Fuse, Interchange, Parallelize, Tile2D, Tile3D, Unroll, Skew, Reverse.",
+ "wall_s": 0.00024960190057754517
+}

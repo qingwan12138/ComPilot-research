@@ -1,0 +1,21 @@
+execution_profile:
+  num_threads: 4
+  cpu_affinity:
+  - 0
+  - 1
+  - 2
+  - 3
+  numa_policy: inherited default; first touch on node 0 for fresh benchmark processes;
+    no explicit membind
+  omp_num_threads: 4
+  halide_num_threads: 4
+  omp_proc_bind: close
+  omp_places: cores
+  openblas_verify_threads: 1
+  build_affinity_smoke: 4-9
+  build_affinity_toolchain: 4-15
+  model_service_affinity: 10-15
+  kernel_workers_simultaneous: 1
+  cgroup_cpu_quota: 1600000 100000
+  cgroup_memory_max: 128849018880
+  gpu: NVIDIA GeForce RTX 4090, 24564 MiB, 570.124.04

@@ -1,0 +1,21 @@
+{
+ "kernel": "fdtd-2d",
+ "size": "MEDIUM",
+ "reference": "dependencies/polybench-c-4.2.1-beta/stencils/fdtd-2d/fdtd-2d.c",
+ "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+ "generator": "dependencies/polybench-tiramisu/stencils/fdtd_2d/function_fdtd_2d_MEDIUM_generator.cpp",
+ "buffers": "b_fict[100]/a_input;b_ey[200,240]/a_output;b_ex[200,240]/a_output;b_hz[200,240]/a_output",
+ "loop_declarations": [
+  "var i_f(\"i_f\", 0, 200), j_f(\"j_f\", 0, 240), i_m(\"i_m\", 0, 200-1), j_m(\"j_m\", 0, 240-1);",
+  "var t(\"t\", 0, 100), i(\"i\", 1, 200), j(\"j\", 1, 240);",
+  "computation ey_slice(\"ey_slice\", {t,j_f}, fict(t));",
+  "computation ey_out(\"ey_out\", {t, i, j_f}, ey(i, j_f) - (hz(i, j_f) - hz(i-1, j_f))*0.5);",
+  "computation ex_out(\"ex_out\", {t, i_f, j}, ex(i_f, j) - (hz(i_f, j) - hz(i_f, j - 1))*0.5);",
+  "computation hz_out(\"hz_out\", {t, i_m, j_m}, hz(i_m, j_m) - (ex(i_m, j_m + 1) - ex(i_m, j_m) + ey(i_m + 1, j_m) - ey(i_m, j_m))*0.7);"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/stencils/fdtd_2d/function_fdtd_2d_MEDIUM_init.h",
+ "process_timing_ms_unverified": 7.454872,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 9.502532236278057
+}

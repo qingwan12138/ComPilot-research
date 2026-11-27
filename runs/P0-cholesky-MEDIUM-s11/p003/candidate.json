@@ -1,0 +1,25 @@
+{
+ "proposal": "comp03.Parallelize(L0)",
+ "T": 0,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp03.parallelize(l0)",
+ "canonical": "P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+ "bindings": [
+  {
+   "action": "P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+   "before": "-> i(id=('A_sub', 0), lower_bound=2, upper_bound=400, child_iterators=[('A_sub', 1), ('A_diag', 1)], computations_list=['A_out'], level=0)\n   -> j(id=('A_sub', 1), lower_bound=1, upper_bound=(i - 1)+1, child_iterators=[('A_sub', 2)], computations_list=['A_div'], level=1)\n      -> k(id=('A_sub', 2), lower_bound=0, upper_bound=(j - 1)+1, child_iterators=[], computations_list=['A_sub'], level=2)\n         - A_sub\n      - A_div\n   -> k_0(id=('A_diag', 1), lower_bound=0, upper_bound=(i - 1)+1, child_iterators=[], computations_list=['A_diag'], level=1)\n      - A_diag\n   - A_out\n",
+   "after": "-> i(id=('A_sub', 0), lower_bound=2, upper_bound=400, child_iterators=[('A_sub', 1), ('A_diag', 1)], computations_list=['A_out'], level=0)\n   -> j(id=('A_sub', 1), lower_bound=1, upper_bound=(i - 1)+1, child_iterators=[('A_sub', 2)], computations_list=['A_div'], level=1)\n      -> k(id=('A_sub', 2), lower_bound=0, upper_bound=(j - 1)+1, child_iterators=[], computations_list=['A_sub'], level=2)\n         - A_sub\n      - A_div\n   -> k_0(id=('A_diag', 1), lower_bound=0, upper_bound=(i - 1)+1, child_iterators=[], computations_list=['A_diag'], level=1)\n      - A_diag\n   - A_out\n",
+   "bound_params": "[('A_diag', 0)]"
+  }
+ ],
+ "parse_s": 0.0015559569001197815,
+ "legality_ast": "P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "duplicate",
+ "feedback": "Already evaluated this concrete schedule.",
+ "wall_s": 0.00158768892288208
+}

@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Fuse(comp01,L1)+comp02.Unroll(L2,16)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.fuse(comp01,l1)+comp02.unroll(l2,16)",
+ "bindings": [],
+ "parse_s": 0.00042369216680526733,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+ "wall_s": 0.0004369691014289856
+}

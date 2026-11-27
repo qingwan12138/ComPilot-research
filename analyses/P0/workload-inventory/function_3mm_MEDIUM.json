@@ -1,0 +1,22 @@
+{
+ "kernel": "3mm",
+ "size": "MEDIUM",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/3mm/3mm.c",
+ "reference_sha256": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/3mm/function_3mm_MEDIUM_generator.cpp",
+ "buffers": "b_A[180,200]/a_input;b_B[200,190]/a_input;b_AB[180,190]/a_temporary;b_C[190,220]/a_input;b_D[220,210]/a_input;b_CD[190,210]/a_temporary;b_E[180,210]/a_output",
+ "loop_declarations": [
+  "var i(\"i\", 0, 180), j(\"j\", 0, 220), k(\"k\", 0, 200), l(\"l\", 0, 190), m(\"m\", 0, 210);",
+  "computation AB_init(\"AB_init\", {i,l}, 0.0);",
+  "computation AB(\"AB\", {i,l,k}, AB_inp(i,l) + A(i,k)*B(k,l));",
+  "computation CD_init(\"CD_init\", {l,m}, 0.0);",
+  "computation CD(\"CD\", {l,m,j}, CD_inp(l,m) + C(l,j)*D(j,m));",
+  "computation E_init(\"E_init\", {i,m}, 0.0);",
+  "computation E(\"E\", {i,m,l}, E_inp(i,m) + AB_inp(i,l)*CD_inp(l,m));"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/kernels/3mm/function_3mm_MEDIUM_init.h",
+ "process_timing_ms_unverified": 13.342142,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 9.430573843419552
+}

@@ -1,0 +1,19 @@
+{
+ "kernel": "jacobi-2d",
+ "size": "LARGE",
+ "reference": "dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c",
+ "reference_sha256": "5bd884a7ef7ccc3e009bb5988c919ca4aa09a0c4fb14d229d52109423a215255",
+ "generator": "dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_LARGE_generator.cpp",
+ "buffers": "b_A[1300,1300]/a_output;b_B[1300,1300]/a_output",
+ "loop_declarations": [
+  "var i_f(\"i_f\", 0, 1300), j_f(\"j_f\", 0, 1300);",
+  "var t(\"t\", 0, 500), i(\"i\", 1, 1300-1), j(\"j\", 1, 1300-1);",
+  "computation B_comp(\"B_comp\", {t,i,j}, (A(i, j) + A(i, j-1) + A(i, 1+j) + A(1+i, j) + A(i-1, j))*0.2);",
+  "computation A_comp(\"A_comp\", {t,i,j}, (B(i, j) + B(i, j-1) + B(i, 1+j) + B(1+i, j) + B(i-1, j))*0.2);"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_LARGE_init.h",
+ "process_timing_ms_unverified": 1783.169985,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 9.386731699109077
+}

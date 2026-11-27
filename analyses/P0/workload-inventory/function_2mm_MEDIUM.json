@@ -1,0 +1,20 @@
+{
+ "kernel": "2mm",
+ "size": "MEDIUM",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c",
+ "reference_sha256": "9e4d952429dfebe2130ce86de6c894f35f43fac899e8e65e94b413e79462e481",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp",
+ "buffers": "b_A[180,210]/a_input;b_B[210,190]/a_input;b_C[190,220]/a_input;b_D[180,220]/a_output;b_tmp[180,190]/a_temporary",
+ "loop_declarations": [
+  "var i(\"i\", 0, 180), j(\"j\", 0, 220), k(\"k\", 0, 210), l(\"l\", 0, 190);",
+  "computation tmp_init(\"tmp_init\",{i,l}, 0.0);",
+  "computation tmp_prod(\"tmp_prod\",{i,l,k}, tmp(i,l) + A(i,k)*B(k,l)*1.5);",
+  "computation D_beta(\"D_beta\", {i,j}, D(i,j)*1.2);",
+  "computation D_prod(\"D_prod\", {i,j,l}, D(i,j)+tmp(i,l)*C(l,j));"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_init.h",
+ "process_timing_ms_unverified": 8.747101,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 7.559202127158642
+}

@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Interchange(L0,L1)+comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)+comp01.Unroll(L1,4)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.interchange(l0,l1)+comp01.tile2d(l1,l2,32,16)+comp01.interchange(l1,l2)+comp01.unroll(l1,4)",
+ "bindings": [],
+ "parse_s": 0.0004406347870826721,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Interchange requires perfectly nested loops (command \"comp00.Interchange(L0,L1)\").",
+ "wall_s": 0.00044836103916168213
+}

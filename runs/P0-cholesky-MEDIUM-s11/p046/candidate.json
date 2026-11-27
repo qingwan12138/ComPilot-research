@@ -1,0 +1,16 @@
+{
+ "proposal": "comp02.Tile2D(L2,L3,4,4)+comp02.Unroll(L3,2)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp02.tile2d(l2,l3,4,4)+comp02.unroll(l3,2)",
+ "bindings": [],
+ "parse_s": 0.0003099590539932251,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Loop level L3 does not exist for comp02 in \"comp02.Tile2D(L2,L3,4,4)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+ "wall_s": 0.00032019615173339844
+}

@@ -1,0 +1,16 @@
+{
+ "proposal": "comp02.Parallelize(L2)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp02.parallelize(l2)",
+ "bindings": [],
+ "parse_s": 0.0005691945552825928,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).",
+ "wall_s": 0.0005891695618629456
+}

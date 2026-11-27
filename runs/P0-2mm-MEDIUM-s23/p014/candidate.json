@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00.Fuse(comp01,L2)+comp02.Fuse(comp03,L2)+comp00.TerrificConditionCheck(L2,210)+comp02.TerrificConditionCheck(L2,190)+comp00.Tiled2D(L0,L1,90,95)+comp02.Tiled2D(L0,L1,90,160)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00.fuse(comp01,l2)+comp02.fuse(comp03,l2)+comp00.terrificconditioncheck(l2,210)+comp02.terrificconditioncheck(l2,190)+comp00.tiled2d(l0,l1,90,95)+comp02.tiled2d(l0,l1,90,160)+comp00.parallelize(l0)+comp02.parallelize(l0)",
+ "bindings": [],
+ "parse_s": 0.000571615993976593,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Loop level L2 does not exist for comp00 in \"comp00.Fuse(comp01,L2)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+ "wall_s": 0.0005798786878585815
+}

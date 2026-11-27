@@ -1,0 +1,20 @@
+{
+ "kernel": "cholesky",
+ "size": "MEDIUM",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c",
+ "reference_sha256": "94b3838ec1e63da2dde8e2eff4c08e15f075796c8546bf1a4864667de840d429",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_generator.cpp",
+ "buffers": "b_A[400,400]/a_output",
+ "loop_declarations": [
+  "var i(\"i\"), j(\"j\"), k(\"k\"), l(\"l\"), m(\"m\");",
+  "computation A_sub(\"{A_sub[i,j,k]: 0<=i<400 and 0<=j<i and 0<=k<j}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation A_div(\"{A_div[i,j]: 0<=i<400 and 0<=j<i}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation A_diag(\"{A_diag[i,k]: 0<=i<400 and 0<=k<i}\", expr(), true, p_float64, global::get_implicit_function());",
+  "computation A_out(\"{A_out[i]: 0<=i<400}\", expr(), true, p_float64, global::get_implicit_function());"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_init.h",
+ "process_timing_ms_unverified": 7.605076,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 14.462839782238007
+}

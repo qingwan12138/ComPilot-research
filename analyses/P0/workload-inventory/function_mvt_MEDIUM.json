@@ -1,0 +1,18 @@
+{
+ "kernel": "mvt",
+ "size": "MEDIUM",
+ "reference": "dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/mvt/mvt.c",
+ "reference_sha256": "201dfe26e1119f3901b11f4c802e970dc48c7f6a0e64dca71854292d0c689465",
+ "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/mvt/function_mvt_MEDIUM_generator.cpp",
+ "buffers": "b_A[400, 400]/a_input;b_y1[400]/a_input;b_y2[400]/a_input;b_x1[400]/a_output;b_x2[400]/a_output",
+ "loop_declarations": [
+  "var i(\"i\", 0, 400), j(\"j\", 0, 400);",
+  "computation x1(\"x1\", {i, j}, p_float64);",
+  "computation x2(\"x2\", {i, j}, p_float64);"
+ ],
+ "initialization": "dependencies/polybench-tiramisu/linear-algebra/kernels/mvt/function_mvt_MEDIUM_init.h",
+ "process_timing_ms_unverified": 0.213861,
+ "status": "EXECUTED",
+ "correctness": "UNKNOWN (this inventory only)",
+ "wall_s": 7.385028846561909
+}

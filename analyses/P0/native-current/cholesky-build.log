@@ -1,0 +1,55 @@
++ n=function_cholesky_MEDIUM
++ d=/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/cholesky
++ mkdir -p /root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/cholesky
+++ find /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu -name function_cholesky_MEDIUM_generator.cpp
++ src=/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_generator.cpp
++ cd /root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/cholesky
+++ dirname /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_generator.cpp
++ cp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_generator.cpp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_init.h /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_wrapper.cpp /root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_wrapper.h ./
++ taskset -c 4-7 g++ -std=c++17 -O3 -fno-rtti function_cholesky_MEDIUM_generator.cpp -ltiramisu -lHalide -lisl -o gen
++ taskset -c 4-7 ./gen
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+produce  {
+ for (c1, 0, 400) {
+  for (c3, 0, c1) {
+   for (c5, 0, c3) {
+    b_A[(c1*400) + c3] = b_A[(c1*400) + c3] - (b_A[(c1*400) + c5]*b_A[(c3*400) + c5])
+   }
+   b_A[(c1*400) + c3] = b_A[(c1*400) + c3]/b_A[c3*401]
+  }
+  for (c3, 0, c1) {
+   b_A[c1*401] = b_A[c1*401] - (b_A[(c1*400) + c3]*b_A[(c1*400) + c3])
+  }
+  b_A[c1*401] = (float64)sqrt_f64(b_A[c1*401])
+ }
+}
++ sha256sum function_cholesky_MEDIUM.o
++ LD_PRELOAD=/root/ComPilot-research/feasibility-v1.1/observed/halide_trace.so
++ taskset -c 4-7 ./gen
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+produce  {
+ for (c1, 0, 400) {
+  for (c3, 0, c1) {
+   for (c5, 0, c3) {
+    b_A[(c1*400) + c3] = b_A[(c1*400) + c3] - (b_A[(c1*400) + c5]*b_A[(c3*400) + c5])
+   }
+   b_A[(c1*400) + c3] = b_A[(c1*400) + c3]/b_A[c3*401]
+  }
+  for (c3, 0, c1) {
+   b_A[c1*401] = b_A[c1*401] - (b_A[(c1*400) + c3]*b_A[(c1*400) + c3])
+  }
+  b_A[c1*401] = (float64)sqrt_f64(b_A[c1*401])
+ }
+}
++ sha256sum -c unobserved.sha256
+function_cholesky_MEDIUM.o: OK
++ taskset -c 4-7 g++ -std=c++17 -O3 -fno-rtti -I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities function_cholesky_MEDIUM_wrapper.cpp function_cholesky_MEDIUM.o -ltiramisu -lHalide -lpthread -ldl -lm -o native_run
++ g++ -shared function_cholesky_MEDIUM.o -o kern.so
++ OPENBLAS_NUM_THREADS=1
++ taskset -c 0-3 python /root/ComPilot-research/feasibility-v1.1/observed/verify_object.py cholesky kern.so 191

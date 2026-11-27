@@ -1,0 +1,23 @@
+{
+ "wall_s": 8.335094399750233,
+ "measurement_link": [
+  "g++",
+  "-O3",
+  "-std=c++17",
+  "-fno-rtti",
+  "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities",
+  "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_wrapper.cpp",
+  "-L.",
+  "-Wl,-rpath,$ORIGIN",
+  "-l:function_gemm_MEDIUM_7h0CT.o.so",
+  "-ltiramisu",
+  "-lHalide",
+  "-lpthread",
+  "-ldl",
+  "-lm",
+  "-o",
+  "measure"
+ ],
+ "scratch": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/gemm",
+ "ident": "function_gemm_MEDIUM_7h0CT"
+}

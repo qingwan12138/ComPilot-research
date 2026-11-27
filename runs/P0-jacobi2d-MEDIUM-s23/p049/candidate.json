@@ -1,0 +1,16 @@
+{
+ "proposal": "comp00Tile2D(L1,L2,64,64)+comp01Tile2D(L1,L2,64,64)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.IntercalateUpdatesOfTheTwoBuffersWithMildOffsetAndParallelizeOutsideTheInnerLoopToReduceCacheConflictsAndTakeAdvantageOfParallelHardware",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 0,
+ "key": "text:comp00tile2d(l1,l2,64,64)+comp01tile2d(l1,l2,64,64)+comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.parallelize(l0)+comp01.parallelize(l0)+comp00.intercalateupdatesofthetwobufferswithmildoffsetandparallelizeoutsidetheinnerlooptoreducecacheconflictsandtakeadvantageofparallelhardware",
+ "bindings": [],
+ "parse_s": 0.0005858168005943298,
+ "native_calls": [],
+ "solver_total_s": 0,
+ "outcome": "invalid",
+ "feedback": "Malformed command \"comp00Tile2D(L1,L2,64,64)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+ "wall_s": 0.0006041005253791809
+}

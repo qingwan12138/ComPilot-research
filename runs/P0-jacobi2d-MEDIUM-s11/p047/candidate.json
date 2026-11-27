@@ -1,0 +1,65 @@
+{
+ "proposal": "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)",
+ "T": 1,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "S": 3,
+ "key": "text:comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l0)",
+ "canonical": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+ "bindings": [
+  {
+   "action": "T2(L1,L2,32,32,comps=['B_comp'])",
+   "before": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "after": "-> c1(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> c3(id=('B_comp', 1), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> c5(id=('B_comp', 2), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 3)], computations_list=[], level=2)\n         -> c7(id=('B_comp', 3), lower_bound=max(0, -32 * c3 + 1), upper_bound=min(31, -32 * c3 + 248), child_iterators=[('B_comp', 4)], computations_list=[], level=3)\n            -> c9(id=('B_comp', 4), lower_bound=max(0, -32 * c5 + 1), upper_bound=min(31, -32 * c5 + 248), child_iterators=[], computations_list=['B_comp'], level=4)\n               - B_comp\n   -> c3_1(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> c5_1(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "bound_params": "[('B_comp', 1), ('B_comp', 2), 32, 32]"
+  },
+  {
+   "action": "T2(L1,L2,32,32,comps=['A_comp'])",
+   "before": "-> c1(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> c3(id=('B_comp', 1), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> c5(id=('B_comp', 2), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 3)], computations_list=[], level=2)\n         -> c7(id=('B_comp', 3), lower_bound=max(0, -32 * c3 + 1), upper_bound=min(31, -32 * c3 + 248), child_iterators=[('B_comp', 4)], computations_list=[], level=3)\n            -> c9(id=('B_comp', 4), lower_bound=max(0, -32 * c5 + 1), upper_bound=min(31, -32 * c5 + 248), child_iterators=[], computations_list=['B_comp'], level=4)\n               - B_comp\n   -> c3_1(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> c5_1(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+   "after": "-> c1(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> c3(id=('B_comp', 1), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> c5(id=('B_comp', 2), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 3)], computations_list=[], level=2)\n         -> c7(id=('B_comp', 3), lower_bound=max(0, -32 * c3 + 1), upper_bound=min(31, -32 * c3 + 248), child_iterators=[('B_comp', 4)], computations_list=[], level=3)\n            -> c9(id=('B_comp', 4), lower_bound=max(0, -32 * c5 + 1), upper_bound=min(31, -32 * c5 + 248), child_iterators=[], computations_list=['B_comp'], level=4)\n               - B_comp\n   -> c3_1(id=('A_comp', 1), lower_bound=0, upper_bound=8, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> c5_1(id=('A_comp', 2), lower_bound=0, upper_bound=8, child_iterators=[('A_comp', 3)], computations_list=[], level=2)\n         -> c7_1(id=('A_comp', 3), lower_bound=max(0, -32 * c3 + 1), upper_bound=min(31, -32 * c3 + 248), child_iterators=[('A_comp', 4)], computations_list=[], level=3)\n            -> c9_1(id=('A_comp', 4), lower_bound=max(0, -32 * c5 + 1), upper_bound=min(31, -32 * c5 + 248), child_iterators=[], computations_list=['A_comp'], level=4)\n               - A_comp\n",
+   "bound_params": "[('A_comp', 1), ('A_comp', 2), 32, 32]"
+  },
+  {
+   "action": "P(L0,comps=['B_comp', 'A_comp'])",
+   "before": "-> c1(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> c3(id=('B_comp', 1), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> c5(id=('B_comp', 2), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 3)], computations_list=[], level=2)\n         -> c7(id=('B_comp', 3), lower_bound=max(0, -32 * c3 + 1), upper_bound=min(31, -32 * c3 + 248), child_iterators=[('B_comp', 4)], computations_list=[], level=3)\n            -> c9(id=('B_comp', 4), lower_bound=max(0, -32 * c5 + 1), upper_bound=min(31, -32 * c5 + 248), child_iterators=[], computations_list=['B_comp'], level=4)\n               - B_comp\n   -> c3_1(id=('A_comp', 1), lower_bound=0, upper_bound=8, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> c5_1(id=('A_comp', 2), lower_bound=0, upper_bound=8, child_iterators=[('A_comp', 3)], computations_list=[], level=2)\n         -> c7_1(id=('A_comp', 3), lower_bound=max(0, -32 * c3 + 1), upper_bound=min(31, -32 * c3 + 248), child_iterators=[('A_comp', 4)], computations_list=[], level=3)\n            -> c9_1(id=('A_comp', 4), lower_bound=max(0, -32 * c5 + 1), upper_bound=min(31, -32 * c5 + 248), child_iterators=[], computations_list=['A_comp'], level=4)\n               - A_comp\n",
+   "after": "-> c1(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> c3(id=('B_comp', 1), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> c5(id=('B_comp', 2), lower_bound=0, upper_bound=8, child_iterators=[('B_comp', 3)], computations_list=[], level=2)\n         -> c7(id=('B_comp', 3), lower_bound=max(0, -32 * c3 + 1), upper_bound=min(31, -32 * c3 + 248), child_iterators=[('B_comp', 4)], computations_list=[], level=3)\n            -> c9(id=('B_comp', 4), lower_bound=max(0, -32 * c5 + 1), upper_bound=min(31, -32 * c5 + 248), child_iterators=[], computations_list=['B_comp'], level=4)\n               - B_comp\n   -> c3_1(id=('A_comp', 1), lower_bound=0, upper_bound=8, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> c5_1(id=('A_comp', 2), lower_bound=0, upper_bound=8, child_iterators=[('A_comp', 3)], computations_list=[], level=2)\n         -> c7_1(id=('A_comp', 3), lower_bound=max(0, -32 * c3 + 1), upper_bound=min(31, -32 * c3 + 248), child_iterators=[('A_comp', 4)], computations_list=[], level=3)\n            -> c9_1(id=('A_comp', 4), lower_bound=max(0, -32 * c5 + 1), upper_bound=min(31, -32 * c5 + 248), child_iterators=[], computations_list=['A_comp'], level=4)\n               - A_comp\n",
+   "bound_params": "[('B_comp', 0)]"
+  }
+ ],
+ "parse_s": 0.5289881899952888,
+ "legality_ast": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+ "solver_s": 0.2289872169494629,
+ "isl_ast": "",
+ "solver_info": "",
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,32,32,comps=['B_comp'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|B_comp\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|A_comp\n",
+   "additional_info": "",
+   "wall_s": 0.2277999296784401
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|B_comp\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|A_comp\n",
+   "additional_info": "",
+   "wall_s": 0.29689858108758926
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+   "legality": false,
+   "actual_tree": "",
+   "additional_info": "",
+   "wall_s": 0.2289842888712883
+  }
+ ],
+ "solver_total_s": 0.7536827996373177,
+ "outcome": "illegal",
+ "feedback": "Tiramisu rejected the dependencies or parallelization.",
+ "wall_s": 0.7579937726259232
+}

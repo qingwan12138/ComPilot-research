@@ -1,0 +1,167 @@
+{
+ "stage": "P0.5",
+ "kernel": "gemm",
+ "size": "LARGE",
+ "seed": 11,
+ "budget": 10,
+ "proposal_cap": 100,
+ "prompt_sha256": "1e471c9cd11b9852c31d51024039c17bc890a9f2eb702d40564d93e1a801d09f",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "model": "p0-qwen",
+ "P": 21,
+ "T": 8,
+ "A": 15,
+ "S": 0,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "Q": 22,
+ "Q_init": 1,
+ "Q_opt": 21,
+ "started_unix": 1795749214.5370975,
+ "seen": [
+  "malformed:-structural_mutate",
+  "malformed://originalloopnestfor(inta=0;a<1000;a++){for(intb=0;b<1100;b++){//comp_id:comp00buf_2[a][b]=1.2*buf_2[a][b];}for(intc=0;c<1200;c++){for(intd=0;d<1100;d++){//comp_id:comp01buf_2[a][d]=1.5*buf_0[a][c]*buf_1[c][d]+buf_2[a][d];}}}//proposingstructuralmutationstructural_mutate.comp00.comp01",
+  "malformed:for(inti=0;i<1000;i++){buffer[100][100].data[i]={0.0};for(intj=0;j<1100;j++){buffer[100][100].data[i][0][j/10]+=1.2*buffer[100][100].data[i][0][j];}for(intk=0;k<1200;k++){for(intj=0;j<1100;j++){for(intj0=j;j0<j+100;j0++)buffer[100][100].data[i][1][j0%1100]=1.5*buffer[100][100].data[i][j0%1100][0]*buffer[100][100].data[i+1200*k][0][j0%1100%300]+buffer[100][100].data[i][j0%1100][0];}}}",
+  "malformed:full",
+  "malformed:new_skeleton",
+  "malformed:newskeleton",
+  "malformed:p=parallelize(comp01)",
+  "malformed:structural_mutate"
+ ],
+ "history": [
+  [
+   "\n  FULL\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "NEW_SKELETON",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   null,
+   "no_proposal",
+   null,
+   null
+  ],
+  [
+   "FULL",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   null,
+   "no_proposal",
+   null,
+   null
+  ],
+  [
+   "\n- STRUCTURAL_MUTATE\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "STRUCTURAL_MUTATE",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "STRUCTURAL_MUTATE",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "\n- STRUCTURAL_MUTATE\n",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "P = Parallelize(comp01)",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "\n- STRUCTURAL_MUTATE\n",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "\n  for(int i=0; i<1000; i++) {\n    buffer[100][100].data[i] = {0.0}; \n    for(int j=0; j<1100; j++) {\n      buffer[100][100].data[i][0][j/10] += 1.2*buffer[100][100].data[i][0][j]; \n    }  \n    for(int k=0; k<1200; k++) {    \n      for(int j=0; j<1100; j++) {      \n        for(int j0=j; j0<j+100; j0++)\n          buffer[100][100].data[i][1][j0%1100] = 1.5*buffer[100][100].data[i][j0%1100][0]*buffer[100][100].data[i+1200*k][0][j0%1100%300] + buffer[100][100].data[i][j0%1100][0];            \n      }        \n    }  \n  } \n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   null,
+   "no_proposal",
+   null,
+   null
+  ],
+  [
+   "\n- STRUCTURAL_MUTATE\n",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "FULL",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "\n// Original loop nest\nfor(int a=0; a<1000; a++){\n    for(int b=0; b<1100; b++){\n        // comp_ID: comp00\n        buf_2[a][b] = 1.2*buf_2[a][b];\n    }\n    for(int c=0; c<1200; c++){\n        for(int d=0; d<1100; d++){\n            // comp_ID: comp01\n            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];\n        }\n    }\n}\n// Proposing structural mutation\nstructural_mutate.comp00.comp01\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "New Skeleton",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "FULL",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   null,
+   "no_proposal",
+   null,
+   null
+  ],
+  [
+   null,
+   "no_proposal",
+   null,
+   null
+  ],
+  [
+   null,
+   "stop",
+   null,
+   null
+  ]
+ ],
+ "analysis": "Analyzing the given loop nest:\n\n1. Outermost loop `a` (Level L0).\n2. First nested loop `b` or `c` (Level L1 depending on whether it's iterating over `b` or `c`).\n3. Innermost loop `d` (Level L2).\n\nThe two computations are:\n1. `comp00`: Directly modifies `buf_2[a][b]`.\n2. `comp01`: Writes to `buf_2[a][d]` based on values of `buf_0[a][c]`, `buf_1[c][d]`.\n\nDependencies observed:\n- `comp00` writes to `buf_2[a][b]` which might be read by `comp01` in subsequent iterations.\n- `comp01` writes to `buf_2[a][d]` which may impact further modifications by future iterations.\n\nGiven these dependencies, a direct parallelization strategy won't work as expected since changes made by `comp00` are needed by `comp01`. \n\nA possible approach could involve tiling and unrolling where appropriate, but a more complex dependency-aware scheduling would be necessary to ensure correct results while optimizing performance. A starting point could be to try structuring the computation into smaller tasks that can be more easily scheduled, such as tiling the outer loop and possibly the inner loops to reduce load imbalance and improve caching behavior.\n\nFor now, I'll suggest structurally mutating the loop nest to see how it affects performance before making further proposals:\n\n<schedule>FULL</schedule>\n\nThis will allow exploring different structures without imposing specific tiling or unroll factors right away. Feel free to adjust and repropose if you have any other ideas!",
+ "current": null,
+ "current_skeleton": null,
+ "H_s": 55.61240267753601,
+ "feedback": "Planner explicitly requested STOP.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "stop": "MODEL_STOP",
+ "completed": true
+}

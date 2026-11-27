@@ -1,0 +1,182 @@
+[
+  {
+    "cmd": [
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+      "-O3",
+      "-march=x86-64",
+      "-msse4.1",
+      "-mavx",
+      "-mno-avx2",
+      "-mno-avx512f",
+      "-mno-fma",
+      "-fopenmp",
+      "-DMEDIUM_DATASET",
+      "-DPOLYBENCH_TIME",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+      "-L/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+      "-lm",
+      "-o",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/platform/clang/gemmavx32"
+    ],
+    "rc": 0,
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+      "-O3",
+      "-march=native",
+      "-fopenmp",
+      "-DMEDIUM_DATASET",
+      "-DPOLYBENCH_TIME",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/blas/gemm/gemm.c",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+      "-L/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+      "-lm",
+      "-o",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/platform/clang/gemmnative"
+    ],
+    "rc": 0,
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+      "-O3",
+      "-march=x86-64",
+      "-msse4.1",
+      "-mavx",
+      "-mno-avx2",
+      "-mno-avx512f",
+      "-mno-fma",
+      "-fopenmp",
+      "-DMEDIUM_DATASET",
+      "-DPOLYBENCH_TIME",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+      "-L/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+      "-lm",
+      "-o",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/platform/clang/2mmavx32"
+    ],
+    "rc": 0,
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+      "-O3",
+      "-march=native",
+      "-fopenmp",
+      "-DMEDIUM_DATASET",
+      "-DPOLYBENCH_TIME",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/kernels/2mm/2mm.c",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+      "-L/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+      "-lm",
+      "-o",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/platform/clang/2mmnative"
+    ],
+    "rc": 0,
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+      "-O3",
+      "-march=x86-64",
+      "-msse4.1",
+      "-mavx",
+      "-mno-avx2",
+      "-mno-avx512f",
+      "-mno-fma",
+      "-fopenmp",
+      "-DMEDIUM_DATASET",
+      "-DPOLYBENCH_TIME",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+      "-L/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+      "-lm",
+      "-o",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/platform/clang/jacobi-2davx32"
+    ],
+    "rc": 0,
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+      "-O3",
+      "-march=native",
+      "-fopenmp",
+      "-DMEDIUM_DATASET",
+      "-DPOLYBENCH_TIME",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/stencils/jacobi-2d/jacobi-2d.c",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+      "-L/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+      "-lm",
+      "-o",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/platform/clang/jacobi-2dnative"
+    ],
+    "rc": 0,
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+      "-O3",
+      "-march=x86-64",
+      "-msse4.1",
+      "-mavx",
+      "-mno-avx2",
+      "-mno-avx512f",
+      "-mno-fma",
+      "-fopenmp",
+      "-DMEDIUM_DATASET",
+      "-DPOLYBENCH_TIME",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+      "-L/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+      "-lm",
+      "-o",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/platform/clang/choleskyavx32"
+    ],
+    "rc": 0,
+    "stderr": ""
+  },
+  {
+    "cmd": [
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/bin/clang-14",
+      "-O3",
+      "-march=native",
+      "-fopenmp",
+      "-DMEDIUM_DATASET",
+      "-DPOLYBENCH_TIME",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities",
+      "-I/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/linear-algebra/solvers/cholesky/cholesky.c",
+      "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-c-4.2.1-beta/utilities/polybench.c",
+      "-L/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib",
+      "-lm",
+      "-o",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/platform/clang/choleskynative"
+    ],
+    "rc": 0,
+    "stderr": ""
+  }
+]

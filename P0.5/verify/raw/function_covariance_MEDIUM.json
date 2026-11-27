@@ -1,0 +1,90 @@
+{
+  "status": "VALID",
+  "kernel": "covariance",
+  "size": "MEDIUM",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "a386edb7635c8d991413f38417b6c7cde8a2db75d95c3cf93f28440165cf710d",
+  "reference_s": 0.009475529193878174,
+  "library_sha256": "ee3ff7ffa8ba73ba662ffbf0f5db67213b6c63e02869d86554007eb235bc6664",
+  "buffer_order": [
+    "data",
+    "cov"
+  ],
+  "input_sha256": [
+    "881cbc8d0137efb756dd9af120ad476c36acb77742b96bf021abe5e5a22decd7",
+    "8fe192cb9ca5a0345d67ad35a366a8180f77cfb734409e1f24ae69c38c669a6f"
+  ],
+  "expected_sha256": [
+    "e9fab5e1233e0299ac04cb4cb3aaea30d421a112d7e962ea7f64dbbe1a091055",
+    "27189c068705d9e30258be8ddc2a2dbb7df9b8402c34a7344b511c6b4f0ccad6"
+  ],
+  "output_sha256": [
+    [
+      "239ee8b49c0a537965c356ab7f6cec0637c09f66cab69eed14b6e187dc7bf3d2",
+      "cf3b03c1d4fc3d19f15680c77a14b2e69cc4708790a81b8dd37e4b1071ab2b81"
+    ],
+    [
+      "239ee8b49c0a537965c356ab7f6cec0637c09f66cab69eed14b6e187dc7bf3d2",
+      "cf3b03c1d4fc3d19f15680c77a14b2e69cc4708790a81b8dd37e4b1071ab2b81"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 2e-12,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "data_finite": true,
+        "data_all_values": true,
+        "cov_finite": true,
+        "cov_all_values": true,
+        "symmetry": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "data": {
+          "role": "mutable",
+          "max_abs_error": 1.1102230246251565e-16
+        },
+        "cov": {
+          "role": "mutable",
+          "max_abs_error": 2.7755575615628914e-17
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "data_finite": true,
+        "data_all_values": true,
+        "cov_finite": true,
+        "cov_all_values": true,
+        "symmetry": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "data": {
+          "role": "mutable",
+          "max_abs_error": 1.1102230246251565e-16
+        },
+        "cov": {
+          "role": "mutable",
+          "max_abs_error": 2.7755575615628914e-17
+        }
+      }
+    }
+  ],
+  "wall_s": 0.1710883304476738,
+  "inventory_object_sha256": "7ac46fd779b025f0214afd6f70fa19a27552f0458dd25f18abd4040ef5e0e89e",
+  "fresh_process_wall_s": 0.23145967721939087,
+  "process_rc": 0
+}

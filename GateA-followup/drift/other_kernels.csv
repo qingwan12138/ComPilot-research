@@ -1,0 +1,9 @@
+kernel,seed,standalone_ms,confirmation_base_ms,delta_percent,source
+gemm,11,3.120899,3.283978,5.225385377738911,runs/P0-gemm-MEDIUM-s11/confirmation/times.csv
+gemm,23,3.120899,3.309965,6.058062116076157,runs/P0-gemm-MEDIUM-s23/confirmation/times.csv
+2mm,11,8.831978,10.964155,24.141556964929034,runs/P0-2mm-MEDIUM-s11/confirmation/times.csv
+2mm,23,8.831978,11.018991,24.762437134693947,runs/P0-2mm-MEDIUM-s23/confirmation/times.csv
+jacobi2d,11,7.238865,6.989002,-3.4516875228367883,runs/P0-jacobi2d-MEDIUM-s11/confirmation/times.csv
+jacobi2d,23,7.238865,7.4875355,3.4352139458326825,runs/P0-jacobi2d-MEDIUM-s23/confirmation/times.csv
+cholesky,11,9.269953,9.290218,0.2186095226156981,runs/P0-cholesky-MEDIUM-s11/confirmation/times.csv
+cholesky,23,9.269953,9.28092,0.11830696444741218,runs/P0-cholesky-MEDIUM-s23/confirmation/times.csv

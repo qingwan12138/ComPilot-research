@@ -1,0 +1,62 @@
+{
+  "start_utc": "2026-11-27T02:33:56.799617+00:00",
+  "random_seed": 20261127,
+  "host": "autodl-container-800b4fb0ba-a936eb9e",
+  "controller_affinity": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "paths": {
+    "standalone": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/native_run",
+    "clang": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/clang/2mm",
+    "base11": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/base",
+    "selected11": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/selected",
+    "base23": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/base",
+    "selected23": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/selected"
+  },
+  "sha256": {
+    "standalone": "1fbb92018b513eb2e21f6c5034278dd20bbab0e6c8b680b1038c317ebd2463e2",
+    "clang": "ec708b6e0c1505db7b357041b5d672f69b88642ffef10cbc092e5f5ea11a16f2",
+    "base11": "9afbfcf87a9373e0eecd0006f7e315b466a22263e0c4f3083425783b96fec9ed",
+    "selected11": "9777c67b665b1e0a445ba584496db5846882ce8ec36521a9a440a1b3dbc3b6bc",
+    "base23": "9afbfcf87a9373e0eecd0006f7e315b466a22263e0c4f3083425783b96fec9ed",
+    "selected23": "9777c67b665b1e0a445ba584496db5846882ce8ec36521a9a440a1b3dbc3b6bc"
+  },
+  "thread_env": {
+    "OMP_NUM_THREADS": "4",
+    "HL_NUM_THREADS": "4",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "close",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "LD_LIBRARY_PATH": "/root/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current:/root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib:/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu:/root/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib:/root/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src:/root/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib"
+  },
+  "cpu_list": "CPU NODE SOCKET CORE\n  0    0      0    0\n  1    0      0    1\n  2    0      0    2\n  3    0      0    3\n  4    0      0    4\n  5    0      0    5\n  6    0      0    6\n  7    0      0    7\n  8    0      0    8\n  9    0      0    9\n 10    0      0   10\n 11    0      0   11\n 12    0      0   12\n 13    0      0   13\n 14    0      0   14\n 15    0      0   15\n 16    0      0   16\n 17    0      0   17\n 18    0      0   18\n 19    0      0   19\n 20    0      0   20\n 21    0      0   21\n 22    0      0   22\n 23    0      0   23\n 24    0      0   24\n 25    0      0   25\n 26    0      0   26\n 27    0      0   27\n 28    0      0   28\n 29    0      0   29\n 30    0      0   30\n 31    0      0   31\n 32    1      1   32\n 33    1      1   33\n 34    1      1   34\n 35    1      1   35\n 36    1      1   36\n 37    1      1   37\n 38    1      1   38\n 39    1      1   39\n 40    1      1   40\n 41    1      1   41\n 42    1      1   42\n 43    1      1   43\n 44    1      1   44\n 45    1      1   45\n 46    1      1   46\n 47    1      1   47\n 48    1      1   48\n 49    1      1   49\n 50    1      1   50\n 51    1      1   51\n 52    1      1   52\n 53    1      1   53\n 54    1      1   54\n 55    1      1   55\n 56    1      1   56\n 57    1      1   57\n 58    1      1   58\n 59    1      1   59\n 60    1      1   60\n 61    1      1   61\n 62    1      1   62\n 63    1      1   63\n 64    0      0    0\n 65    0      0    1\n 66    0      0    2\n 67    0      0    3\n 68    0      0    4\n 69    0      0    5\n 70    0      0    6\n 71    0      0    7\n 72    0      0    8\n 73    0      0    9\n 74    0      0   10\n 75    0      0   11\n 76    0      0   12\n 77    0      0   13\n 78    0      0   14\n 79    0      0   15\n 80    0      0   16\n 81    0      0   17\n 82    0      0   18\n 83    0      0   19\n 84    0      0   20\n 85    0      0   21\n 86    0      0   22\n 87    0      0   23\n 88    0      0   24\n 89    0      0   25\n 90    0      0   26\n 91    0      0   27\n 92    0      0   28\n 93    0      0   29\n 94    0      0   30\n 95    0      0   31\n 96    1      1   32\n 97    1      1   33\n 98    1      1   34\n 99    1      1   35\n100    1      1   36\n101    1      1   37\n102    1      1   38\n103    1      1   39\n104    1      1   40\n105    1      1   41\n106    1      1   42\n107    1      1   43\n108    1      1   44\n109    1      1   45\n110    1      1   46\n111    1      1   47\n112    1      1   48\n113    1      1   49\n114    1      1   50\n115    1      1   51\n116    1      1   52\n117    1      1   53\n118    1      1   54\n119    1      1   55\n120    1      1   56\n121    1      1   57\n122    1      1   58\n123    1      1   59\n124    1      1   60\n125    1      1   61\n126    1      1   62\n127    1      1   63\n",
+  "parent_status": "Name:\tcat\nUmask:\t0022\nState:\tR (running)\nTgid:\t13571\nNgid:\t0\nPid:\t13571\nPPid:\t13182\nTracerPid:\t0\nUid:\t0\t0\t0\t0\nGid:\t0\t0\t0\t0\nFDSize:\t64\nGroups:\t0 \nNStgid:\t13571\nNSpid:\t13571\nNSpgid:\t13182\nNSsid:\t13182\nVmPeak:\t    3308 kB\nVmSize:\t    3308 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t    1060 kB\nVmRSS:\t    1060 kB\nRssAnon:\t      96 kB\nRssFile:\t     964 kB\nRssShmem:\t       0 kB\nVmData:\t     360 kB\nVmStk:\t     132 kB\nVmExe:\t      16 kB\nVmLib:\t    1796 kB\nVmPTE:\t      44 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nThreads:\t1\nSigQ:\t10/4126363\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000000000000\nSigCgt:\t0000000000000000\nCapInh:\t0000000000000000\nCapPrm:\t00000000a80425fb\nCapEff:\t00000000a80425fb\nCapBnd:\t00000000a80425fb\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tthread force mitigated\nSpeculationIndirectBranch:\tconditional force disabled\nCpus_allowed:\t00000000,00000000,00000000,000003f0\nCpus_allowed_list:\t4-9\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000003\nMems_allowed_list:\t0-1\nvoluntary_ctxt_switches:\t0\nnonvoluntary_ctxt_switches:\t0\n",
+  "cgroup_cpu_begin": "usage_usec 2421737531\nuser_usec 2175913639\nsystem_usec 245823892\nnr_periods 52606\nnr_throttled 4\nthrottled_usec 15171015\n",
+  "loadavg_begin": "12.73 14.08 15.45 11/7592 13573\n",
+  "runtime_input_audit": {
+    "standalone": {
+      "bytes": 1272800,
+      "input_sha256": "f7e3a71cc6a752aa7e10b2259ceb4c7149fc976c91c3e63d35e39e138e5d3a97",
+      "D_output_sha256": "64d3ffb156583bd115ee7dfda992027e33b3dda4867a2d4014d161c2ffe58852"
+    },
+    "base11": {
+      "bytes": 1272800,
+      "input_sha256": "f7e3a71cc6a752aa7e10b2259ceb4c7149fc976c91c3e63d35e39e138e5d3a97",
+      "D_output_sha256": "64d3ffb156583bd115ee7dfda992027e33b3dda4867a2d4014d161c2ffe58852"
+    },
+    "base23": {
+      "bytes": 1272800,
+      "input_sha256": "f7e3a71cc6a752aa7e10b2259ceb4c7149fc976c91c3e63d35e39e138e5d3a97",
+      "D_output_sha256": "64d3ffb156583bd115ee7dfda992027e33b3dda4867a2d4014d161c2ffe58852"
+    }
+  },
+  "end_utc": "2026-11-27T02:34:10.214655+00:00",
+  "cgroup_cpu_end": "usage_usec 2438245228\nuser_usec 2185524637\nsystem_usec 252720590\nnr_periods 52739\nnr_throttled 4\nthrottled_usec 15171015\n",
+  "loadavg_end": "13.16 14.10 15.44 6/7570 14183\n"
+}

@@ -1,0 +1,10 @@
+{
+  "timing_set_bytes": 64048000,
+  "logical_cache_planned": 768576000,
+  "shared_input_bytes": 1136971776,
+  "current_cache_bytes": 256192000,
+  "requests_per_s_plan": 0.75,
+  "requests_per_s_stress": 0.35,
+  "source": "P0 1.06 requests/s; margins for new prompts and longer output. planning assumptions, not a P0.5 throughput measurement",
+  "notes": "12 shared sets in the full reservation: 1 fixed timing, 1 independent oracle fixture, 5 search seeds, 5 distinct final seeds; reuse accepted seeds across runs. Every extra new seed for both LARGE kernels adds one set."
+}

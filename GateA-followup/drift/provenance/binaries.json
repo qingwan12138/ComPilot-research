@@ -1,0 +1,369 @@
+{
+  "files": {
+    "native/native_run": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/native_run",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/native_run",
+      "sha256": "1fbb92018b513eb2e21f6c5034278dd20bbab0e6c8b680b1038c317ebd2463e2",
+      "text_sha256": "cea015e4a0d95d4448ea63b8be29b03da9440d2bbda70f35808070894b88326f",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libHalide.so.14]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "libHalide.so.14 => /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14",
+        "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1",
+        "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "kernel_address_hex": "0x129a0",
+      "kernel_size_bytes": 558,
+      "kernel_bytes_sha256": "6825401a10a0d3e80d16640c9674f1ceec49ef0c03e9bda706eaf2c2555a379b",
+      "first_loop_0x90_0x118_sha256": "be8e8a9d553f2af25b71ea92317a902b93f6ed1613db749b7254259373aa86de",
+      "second_loop_0x130_0x1c0_sha256": "03121c0ba78d9d4f84442945a4ce5f10d287e0a1ca306baf4924f69208e4c2e9",
+      "normalized_kernel_sha256": "4403c146617a7fcc167ea24a00c69daac05ba830ea6a189af76e6cd65c51a86a"
+    },
+    "native/kern.so": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/kern.so",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/kern.so",
+      "sha256": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+      "text_sha256": "0da0fd0205fdcccdc3362fa58ca8cd5acea1db2fb81c0dddade5fe227d5165bc",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "kernel_address_hex": "0x12d20",
+      "kernel_size_bytes": 558,
+      "kernel_bytes_sha256": "aa36e7789170da96d1d710258ffaa06d1101ce3407a57d17fea94b032c77a70d",
+      "first_loop_0x90_0x118_sha256": "be8e8a9d553f2af25b71ea92317a902b93f6ed1613db749b7254259373aa86de",
+      "second_loop_0x130_0x1c0_sha256": "03121c0ba78d9d4f84442945a4ce5f10d287e0a1ca306baf4924f69208e4c2e9",
+      "normalized_kernel_sha256": "4403c146617a7fcc167ea24a00c69daac05ba830ea6a189af76e6cd65c51a86a"
+    },
+    "native/function_2mm_MEDIUM.o": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM.o",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM.o",
+      "sha256": "3b56f8dcf0336bd7f018cb82fa6853ca553adfb4e005e6cd27534ce2c92eaa4c",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "linkage": [],
+      "kernel_address_hex": "0x0",
+      "kernel_size_bytes": 558,
+      "kernel_bytes_sha256": "0dad185d769e4e9713c9b62a22f77c439b51d5534c013af51037dbc77e693c85"
+    },
+    "native-current/native_run": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/native_run",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/native_run",
+      "sha256": "1fbb92018b513eb2e21f6c5034278dd20bbab0e6c8b680b1038c317ebd2463e2",
+      "text_sha256": "cea015e4a0d95d4448ea63b8be29b03da9440d2bbda70f35808070894b88326f",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libHalide.so.14]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "libHalide.so.14 => /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14",
+        "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1",
+        "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "kernel_address_hex": "0x129a0",
+      "kernel_size_bytes": 558,
+      "kernel_bytes_sha256": "6825401a10a0d3e80d16640c9674f1ceec49ef0c03e9bda706eaf2c2555a379b",
+      "first_loop_0x90_0x118_sha256": "be8e8a9d553f2af25b71ea92317a902b93f6ed1613db749b7254259373aa86de",
+      "second_loop_0x130_0x1c0_sha256": "03121c0ba78d9d4f84442945a4ce5f10d287e0a1ca306baf4924f69208e4c2e9",
+      "normalized_kernel_sha256": "4403c146617a7fcc167ea24a00c69daac05ba830ea6a189af76e6cd65c51a86a"
+    },
+    "native-current/kern.so": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/kern.so",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/kern.so",
+      "sha256": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+      "text_sha256": "0da0fd0205fdcccdc3362fa58ca8cd5acea1db2fb81c0dddade5fe227d5165bc",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "kernel_address_hex": "0x12d20",
+      "kernel_size_bytes": 558,
+      "kernel_bytes_sha256": "aa36e7789170da96d1d710258ffaa06d1101ce3407a57d17fea94b032c77a70d",
+      "first_loop_0x90_0x118_sha256": "be8e8a9d553f2af25b71ea92317a902b93f6ed1613db749b7254259373aa86de",
+      "second_loop_0x130_0x1c0_sha256": "03121c0ba78d9d4f84442945a4ce5f10d287e0a1ca306baf4924f69208e4c2e9",
+      "normalized_kernel_sha256": "4403c146617a7fcc167ea24a00c69daac05ba830ea6a189af76e6cd65c51a86a"
+    },
+    "native-current/function_2mm_MEDIUM.o": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM.o",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM.o",
+      "sha256": "3b56f8dcf0336bd7f018cb82fa6853ca553adfb4e005e6cd27534ce2c92eaa4c",
+      "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "linkage": [],
+      "kernel_address_hex": "0x0",
+      "kernel_size_bytes": 558,
+      "kernel_bytes_sha256": "0dad185d769e4e9713c9b62a22f77c439b51d5534c013af51037dbc77e693c85"
+    },
+    "s11/base": {
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/base",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/base",
+      "sha256": "9afbfcf87a9373e0eecd0006f7e315b466a22263e0c4f3083425783b96fec9ed",
+      "text_sha256": "ffe0ca36ff12b53ed4db8c4687b8db620c44c7e279e71c024962368bcaa3a06c",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [base.so]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libHalide.so.14]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "base.so => /root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/base.so",
+        "libHalide.so.14 => /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14",
+        "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1",
+        "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    "s11/base.so": {
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/base.so",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/objects/8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+      "sha256": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+      "text_sha256": "0da0fd0205fdcccdc3362fa58ca8cd5acea1db2fb81c0dddade5fe227d5165bc",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "kernel_address_hex": "0x12d20",
+      "kernel_size_bytes": 558,
+      "kernel_bytes_sha256": "aa36e7789170da96d1d710258ffaa06d1101ce3407a57d17fea94b032c77a70d",
+      "first_loop_0x90_0x118_sha256": "be8e8a9d553f2af25b71ea92317a902b93f6ed1613db749b7254259373aa86de",
+      "second_loop_0x130_0x1c0_sha256": "03121c0ba78d9d4f84442945a4ce5f10d287e0a1ca306baf4924f69208e4c2e9",
+      "normalized_kernel_sha256": "4403c146617a7fcc167ea24a00c69daac05ba830ea6a189af76e6cd65c51a86a"
+    },
+    "s11/selected": {
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/selected",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/selected",
+      "sha256": "9777c67b665b1e0a445ba584496db5846882ce8ec36521a9a440a1b3dbc3b6bc",
+      "text_sha256": "ffe0ca36ff12b53ed4db8c4687b8db620c44c7e279e71c024962368bcaa3a06c",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [selected.so]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libHalide.so.14]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "selected.so => /root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/selected.so",
+        "libHalide.so.14 => /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14",
+        "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1",
+        "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    "s11/selected.so": {
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s11/selected.so",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/objects/72a296b794735ced8b03c79bed5c280d79680b0bd50af46bf029ae7f4081469b",
+      "sha256": "72a296b794735ced8b03c79bed5c280d79680b0bd50af46bf029ae7f4081469b"
+    },
+    "s23/base": {
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/base",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/base",
+      "sha256": "9afbfcf87a9373e0eecd0006f7e315b466a22263e0c4f3083425783b96fec9ed",
+      "text_sha256": "ffe0ca36ff12b53ed4db8c4687b8db620c44c7e279e71c024962368bcaa3a06c",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [base.so]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libHalide.so.14]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "base.so => /root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/base.so",
+        "libHalide.so.14 => /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14",
+        "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1",
+        "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    "s23/base.so": {
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/base.so",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/objects/8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+      "sha256": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+      "text_sha256": "0da0fd0205fdcccdc3362fa58ca8cd5acea1db2fb81c0dddade5fe227d5165bc",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ],
+      "kernel_address_hex": "0x12d20",
+      "kernel_size_bytes": 558,
+      "kernel_bytes_sha256": "aa36e7789170da96d1d710258ffaa06d1101ce3407a57d17fea94b032c77a70d",
+      "first_loop_0x90_0x118_sha256": "be8e8a9d553f2af25b71ea92317a902b93f6ed1613db749b7254259373aa86de",
+      "second_loop_0x130_0x1c0_sha256": "03121c0ba78d9d4f84442945a4ce5f10d287e0a1ca306baf4924f69208e4c2e9",
+      "normalized_kernel_sha256": "4403c146617a7fcc167ea24a00c69daac05ba830ea6a189af76e6cd65c51a86a"
+    },
+    "s23/selected": {
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/selected",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/selected",
+      "sha256": "9777c67b665b1e0a445ba584496db5846882ce8ec36521a9a440a1b3dbc3b6bc",
+      "text_sha256": "ffe0ca36ff12b53ed4db8c4687b8db620c44c7e279e71c024962368bcaa3a06c",
+      "linkage": [
+        "0x0000000000000001 (NEEDED)             Shared library: [selected.so]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libHalide.so.14]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]",
+        "0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]",
+        "0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]"
+      ],
+      "resolved_libraries": [
+        "linux-vdso.so.1",
+        "selected.so => /root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/selected.so",
+        "libHalide.so.14 => /root/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14",
+        "libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+        "libgcc_s.so.1 => /usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+        "libc.so.6 => /usr/lib/x86_64-linux-gnu/libc.so.6",
+        "libdl.so.2 => /usr/lib/x86_64-linux-gnu/libdl.so.2",
+        "libpthread.so.0 => /usr/lib/x86_64-linux-gnu/libpthread.so.0",
+        "libz.so.1 => /usr/lib/x86_64-linux-gnu/libz.so.1",
+        "libm.so.6 => /usr/lib/x86_64-linux-gnu/libm.so.6",
+        "/lib64/ld-linux-x86-64.so.2"
+      ]
+    },
+    "s23/selected.so": {
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/selected.so",
+      "resolved": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/objects/e86f5dbbca54e39e26a99635327ea724830cd315bbe35caa98681cf683724460",
+      "sha256": "e86f5dbbca54e39e26a99635327ea724830cd315bbe35caa98681cf683724460"
+    }
+  },
+  "sources": {
+    "native/function_2mm_MEDIUM_wrapper.cpp": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM_wrapper.cpp",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM_wrapper.cpp",
+      "sha256": "b3fd89c1920a7ab1c7a030b61a33a7525d38ac671488643be0419d1f5f922716"
+    },
+    "native/function_2mm_MEDIUM_wrapper.h": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM_wrapper.h",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM_wrapper.h",
+      "sha256": "83728f7e4fd2b593b81264e8499a298e4223f81eeea58afb114d809ea936e539"
+    },
+    "native/function_2mm_MEDIUM_init.h": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM_init.h",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM_init.h",
+      "sha256": "2d1ac8dd0b09648952b142b0a292ae6826e2107fc4ea2f5b37e3dba4e1a56f71"
+    },
+    "native/function_2mm_MEDIUM_generator.cpp": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM_generator.cpp",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native/2mm/function_2mm_MEDIUM_generator.cpp",
+      "sha256": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+    },
+    "native-current/function_2mm_MEDIUM_wrapper.cpp": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM_wrapper.cpp",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM_wrapper.cpp",
+      "sha256": "b3fd89c1920a7ab1c7a030b61a33a7525d38ac671488643be0419d1f5f922716"
+    },
+    "native-current/function_2mm_MEDIUM_wrapper.h": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM_wrapper.h",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM_wrapper.h",
+      "sha256": "83728f7e4fd2b593b81264e8499a298e4223f81eeea58afb114d809ea936e539"
+    },
+    "native-current/function_2mm_MEDIUM_init.h": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM_init.h",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM_init.h",
+      "sha256": "2d1ac8dd0b09648952b142b0a292ae6826e2107fc4ea2f5b37e3dba4e1a56f71"
+    },
+    "native-current/function_2mm_MEDIUM_generator.cpp": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM_generator.cpp",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/function_2mm_MEDIUM_generator.cpp",
+      "sha256": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+    },
+    "utilities/README.md": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities/README.md",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities/README.md",
+      "sha256": "b9bd942796228587e2d6532416bed4a189d26892ee82c1651faed0cdad143beb"
+    },
+    "utilities/harness_main.inc": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities/harness_main.inc",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities/harness_main.inc",
+      "sha256": "399b37948113abc7d34ad01668347a31a8eb54bedbb96bf9bc5551e631e508b6"
+    },
+    "utilities/polybench.c": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities/polybench.c",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities/polybench.c",
+      "sha256": "5de1de319495831bdb589a1ae8c2bfaf336f55c5549ab428c83d9d5905177f58"
+    },
+    "utilities/polybench.h": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities/polybench.h",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/utilities/polybench.h",
+      "sha256": "a709a71b20ae86e46215c2645c604ea0296771bc3e8efbce63bcd9676f58b521"
+    },
+    "observed/paired.py": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/observed/paired.py",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/observed/paired.py",
+      "sha256": "14604110c1fe4770045d0e89c92e5b0ff2c9c0e66f2b5090cfef263cd0f4c813"
+    },
+    "observed/confirm_winners.py": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/observed/confirm_winners.py",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/observed/confirm_winners.py",
+      "sha256": "09cc8899ba37fbdcfd823a889a43085144234734f8e6ec071fe5bb9886209c49"
+    },
+    "observed/current_env.sh": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/observed/current_env.sh",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/observed/current_env.sh",
+      "sha256": "fdf6b28ce9ce6f377c5f7eedbad9b4db20a72b51e1c9890a252f57f45705eb8c"
+    },
+    "observed/native_env.sh": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/observed/native_env.sh",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/observed/native_env.sh",
+      "sha256": "b8cb2ef894d90a2a7fcd5a33fb00a662069175c8e22917eb2d8c1d4eec262c38"
+    },
+    "observed/verify_object.py": {
+      "path": "/root/ComPilot-research/feasibility-v1.1/observed/verify_object.py",
+      "resolved": "/root/ComPilot-research/feasibility-v1.1/observed/verify_object.py",
+      "sha256": "0d3a3f1936f09396ffcf4cb6f0f007ae3128dac37be373ef257961a509e97df1"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+ "decision": "STOP",
+ "parser_form": "decision",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": null,
+ "record": {
+  "proposal": "",
+  "outcome": "stop",
+  "feedback": "Planner explicitly requested STOP.",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Planner explicitly requested STOP.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 0,
+ "p": 21,
+ "q_prior": 21,
+ "q_after": 22
+}

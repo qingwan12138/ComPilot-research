@@ -1,0 +1,24 @@
+gemm	MEDIUM	function_gemm_MEDIUM	200x240	240x220	200x220
+gemm	LARGE	function_gemm_LARGE	1000x1200	1200x1100	1000x1100
+2mm	MEDIUM	function_2mm_MEDIUM	180x210	210x190	190x220	180x220
+2mm	LARGE	function_2mm_LARGE	800x1100	1100x900	900x1200	800x1200
+3mm	MEDIUM	function_3mm_MEDIUM	180x200	200x190	190x220	220x210	180x210
+3mm	LARGE	function_3mm_LARGE	800x1000	1000x900	900x1200	1200x1100	800x1100
+atax	MEDIUM	function_atax_MEDIUM	390x410	410	410
+atax	LARGE	function_atax_LARGE	1900x2100	2100	2100
+mvt	MEDIUM	function_mvt_MEDIUM	400x400	400	400	400	400
+mvt	LARGE	function_mvt_LARGE	2000x2000	2000	2000	2000	2000
+covariance	MEDIUM	function_covariance_MEDIUM	260x240	240x240
+covariance	LARGE	function_covariance_LARGE	1400x1200	1200x1200
+jacobi-2d	MEDIUM	function_jacobi2d_MEDIUM	250x250	250x250
+jacobi-2d	LARGE	function_jacobi2d_LARGE	1300x1300	1300x1300
+fdtd-2d	MEDIUM	function_fdtd_2d_MEDIUM	200x240	200x240	200x240	100
+fdtd-2d	LARGE	function_fdtd_2d_LARGE	1000x1200	1000x1200	1000x1200	500
+seidel-2d	MEDIUM	function_seidel2d_MEDIUM	400x400
+seidel-2d	LARGE	function_seidel2d_LARGE	2000x2000
+cholesky	MEDIUM	function_cholesky_MEDIUM	400x400
+cholesky	LARGE	function_cholesky_LARGE	2000x2000
+durbin	MEDIUM	function_durbin_MEDIUM	400	400
+durbin	LARGE	function_durbin_LARGE	2000	2000
+ludcmp	MEDIUM	function_ludcmp_MEDIUM	400x400	400	400	400
+ludcmp	LARGE	function_ludcmp_LARGE	2000x2000	2000	2000	2000

@@ -1,0 +1,139 @@
+{
+  "status": "VALID",
+  "kernel": "ludcmp",
+  "size": "LARGE",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "cc5c1fe0e3def03cf1bb4bc8ad86a26630073277fdd61d434c8032257fa56a9f",
+  "reference_s": 4.185645222663879,
+  "library_sha256": "5801e30c883c4787f364792e9ac20a31b39f3414c2f0b6c0aa0061d5d19de6ff",
+  "buffer_order": [
+    "A",
+    "b",
+    "y",
+    "x"
+  ],
+  "input_sha256": [
+    "86ce8e6a360e3cbae83c6227f0eb4e9a4653efbee58f78c335be09db4cc89b92",
+    "6cdc23ef3c910cdbeb7ce0649ed1228a131b08c2053cb89de68eff735167049a",
+    "584ccd30d12426f3bdc344b35af23aca6277e7c5ab24a6342d8a18463ee708e2",
+    "1b8af5735e1eb1f460988f6ef617ae101705a9d179205dc7a46e42067ac04a7a"
+  ],
+  "expected_sha256": [
+    "fdeaff59062d4f19da60bad214bf0a9e7fa8296952646ecae2be80dbe3ffdcd0",
+    "6cdc23ef3c910cdbeb7ce0649ed1228a131b08c2053cb89de68eff735167049a",
+    "74cd2d7f2e5a5640ec11f3fa4858dc2c871fe01fed1de805a2d78b7510b80f3c",
+    "a4e881b9a82580f4074312908c700fdc67b186620aae0b796a5a79539fc79f77"
+  ],
+  "output_sha256": [
+    [
+      "72cc198effd6fb4fbe41fa3685a8f3360c9aaea4a28f98274e02a1061b728e2c",
+      "6cdc23ef3c910cdbeb7ce0649ed1228a131b08c2053cb89de68eff735167049a",
+      "01afa199504abe41aae21b3ee0b122eb0ae8df2a8406c913dd1a75f3c974748a",
+      "a82803bf74617ea013078ecf9b16663cca56558bc421931d0e411d0e50bf1a37"
+    ],
+    [
+      "72cc198effd6fb4fbe41fa3685a8f3360c9aaea4a28f98274e02a1061b728e2c",
+      "6cdc23ef3c910cdbeb7ce0649ed1228a131b08c2053cb89de68eff735167049a",
+      "01afa199504abe41aae21b3ee0b122eb0ae8df2a8406c913dd1a75f3c974748a",
+      "a82803bf74617ea013078ecf9b16663cca56558bc421931d0e411d0e50bf1a37"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 3e-11,
+  "rtol": 2e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": true,
+        "b_finite": true,
+        "b_unchanged": true,
+        "y_finite": true,
+        "y_all_values": true,
+        "x_finite": true,
+        "x_all_values": true,
+        "nonzero_diagonal": true,
+        "LU_minus_A": true,
+        "Ly_minus_b": true,
+        "Ux_minus_y": true,
+        "Ax_minus_b": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "LU_minus_A": 1.354592711533405e-15,
+        "Ly_minus_b": 3.643090599091025e-16,
+        "Ux_minus_y": 7.686476644566048e-16,
+        "Ax_minus_b": 1.6373171456057015e-15
+      },
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 2.1827872842550278e-11
+        },
+        "b": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y": {
+          "role": "mutable",
+          "max_abs_error": 2.9976021664879227e-15
+        },
+        "x": {
+          "role": "mutable",
+          "max_abs_error": 2.303929616531697e-18
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": true,
+        "b_finite": true,
+        "b_unchanged": true,
+        "y_finite": true,
+        "y_all_values": true,
+        "x_finite": true,
+        "x_all_values": true,
+        "nonzero_diagonal": true,
+        "LU_minus_A": true,
+        "Ly_minus_b": true,
+        "Ux_minus_y": true,
+        "Ax_minus_b": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "LU_minus_A": 1.354592711533405e-15,
+        "Ly_minus_b": 3.643090599091025e-16,
+        "Ux_minus_y": 7.686476644566048e-16,
+        "Ax_minus_b": 1.6373171456057015e-15
+      },
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 2.1827872842550278e-11
+        },
+        "b": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y": {
+          "role": "mutable",
+          "max_abs_error": 2.9976021664879227e-15
+        },
+        "x": {
+          "role": "mutable",
+          "max_abs_error": 2.303929616531697e-18
+        }
+      }
+    }
+  ],
+  "wall_s": 14.271838270127773
+}

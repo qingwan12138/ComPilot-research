@@ -1,0 +1,139 @@
+{
+  "status": "VALID",
+  "kernel": "mvt",
+  "size": "LARGE",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "201dfe26e1119f3901b11f4c802e970dc48c7f6a0e64dca71854292d0c689465",
+  "reference_s": 0.0462939515709877,
+  "library_sha256": "8c35d25194544ebd3f40854bae58e36186155b3e08a1a86ed918461c2fc3a861",
+  "buffer_order": [
+    "A",
+    "y1",
+    "y2",
+    "x1",
+    "x2"
+  ],
+  "input_sha256": [
+    "b34c8dd4329a61a923ea62c97fc44a002dcf05d82bd93bdee4f81551efd803bb",
+    "6cdc23ef3c910cdbeb7ce0649ed1228a131b08c2053cb89de68eff735167049a",
+    "584ccd30d12426f3bdc344b35af23aca6277e7c5ab24a6342d8a18463ee708e2",
+    "1b8af5735e1eb1f460988f6ef617ae101705a9d179205dc7a46e42067ac04a7a",
+    "90ef53283a85990c49e135966936987f01ae4741ae9750ee9ceaabb90758844b"
+  ],
+  "expected_sha256": [
+    "b34c8dd4329a61a923ea62c97fc44a002dcf05d82bd93bdee4f81551efd803bb",
+    "6cdc23ef3c910cdbeb7ce0649ed1228a131b08c2053cb89de68eff735167049a",
+    "584ccd30d12426f3bdc344b35af23aca6277e7c5ab24a6342d8a18463ee708e2",
+    "d51209260c4998fa1da0a09afdc0b3fb3cd0336363b3ac3ab319b0b93c062d56",
+    "75601979834cd72bac015d9f1574a130552aaa6d4691b121de8b183e8bcb2629"
+  ],
+  "output_sha256": [
+    [
+      "b34c8dd4329a61a923ea62c97fc44a002dcf05d82bd93bdee4f81551efd803bb",
+      "6cdc23ef3c910cdbeb7ce0649ed1228a131b08c2053cb89de68eff735167049a",
+      "584ccd30d12426f3bdc344b35af23aca6277e7c5ab24a6342d8a18463ee708e2",
+      "47aacd4a690e79a2de079ee33d72d1ebb7490a715d3bbc700d648b52b2a4c9c6",
+      "75601979834cd72bac015d9f1574a130552aaa6d4691b121de8b183e8bcb2629"
+    ],
+    [
+      "b34c8dd4329a61a923ea62c97fc44a002dcf05d82bd93bdee4f81551efd803bb",
+      "6cdc23ef3c910cdbeb7ce0649ed1228a131b08c2053cb89de68eff735167049a",
+      "584ccd30d12426f3bdc344b35af23aca6277e7c5ab24a6342d8a18463ee708e2",
+      "47aacd4a690e79a2de079ee33d72d1ebb7490a715d3bbc700d648b52b2a4c9c6",
+      "75601979834cd72bac015d9f1574a130552aaa6d4691b121de8b183e8bcb2629"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_unchanged": true,
+        "y1_finite": true,
+        "y1_unchanged": true,
+        "y2_finite": true,
+        "y2_unchanged": true,
+        "x1_finite": true,
+        "x1_all_values": true,
+        "x2_finite": true,
+        "x2_all_values": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "A": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y1": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y2": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "x1": {
+          "role": "mutable",
+          "max_abs_error": 3.907985046680551e-14
+        },
+        "x2": {
+          "role": "mutable",
+          "max_abs_error": 0.0
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_unchanged": true,
+        "y1_finite": true,
+        "y1_unchanged": true,
+        "y2_finite": true,
+        "y2_unchanged": true,
+        "x1_finite": true,
+        "x1_all_values": true,
+        "x2_finite": true,
+        "x2_all_values": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "A": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y1": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y2": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "x1": {
+          "role": "mutable",
+          "max_abs_error": 3.907985046680551e-14
+        },
+        "x2": {
+          "role": "mutable",
+          "max_abs_error": 0.0
+        }
+      }
+    }
+  ],
+  "wall_s": 0.48844439536333084,
+  "inventory_object_sha256": "92e3b33d7d882cd026f9eac3f498fa829df1f5b9cad0b9461db6f5902f04997e",
+  "fresh_process_wall_s": 0.5439894795417786,
+  "process_rc": 0
+}

@@ -1,0 +1,16 @@
+kernel,fault,expected,observed,rc,failed_checks
+gemm,readonly_A,INVALID,INVALID,1,A_unchanged
+2mm,D_nonfinite,INVALID,INVALID,1,D_finite D_all_values
+3mm,E_tail,INVALID,INVALID,1,E_all_values
+atax,y_tail,INVALID,INVALID,1,y_all_values
+mvt,second_output,INVALID,INVALID,1,x2_all_values
+covariance,centered_input,INVALID,INVALID,1,data_all_values
+jacobi-2d,one_step_short,INVALID,INVALID,1,A_all_values B_all_values
+seidel-2d,one_step_short,INVALID,INVALID,1,A_all_values
+fdtd-2d,one_step_short,INVALID,INVALID,1,ex_all_values ey_all_values hz_all_values ey_first_row_final_forcing
+fdtd-2d,ex_boundary,INVALID,INVALID,1,ex_all_values ex_first_column
+cholesky,lower_factor,INVALID,INVALID,1,A_all_values LLt_minus_A
+cholesky,untouched_upper,INVALID,INVALID,1,A_all_values upper_unchanged
+ludcmp,packed_L,INVALID,INVALID,1,A_all_values LU_minus_A Ly_minus_b
+ludcmp,forward_y,INVALID,INVALID,1,y_all_values Ly_minus_b Ux_minus_y
+durbin,recursion_output,INVALID,INVALID,1,y_all_values Toeplitz_y_plus_r

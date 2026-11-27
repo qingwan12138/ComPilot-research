@@ -1,0 +1,20 @@
+{
+ "run": "/root/ComPilot-research/feasibility-v1.1/P0.5/evaluator/smoke-MEDIUM",
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "seed": 11,
+ "execution_profile_sha256": "563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc",
+ "scratch": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/evaluator/ed7b4005bb22806fd649/scratch",
+ "objects": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/evaluator/ed7b4005bb22806fd649/objects",
+ "server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/evaluator/ed7b4005bb22806fd649/scratch/function_gemm_MEDIUM_zndyW_server",
+ "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp",
+ "generator_sha256": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
+ "server_sha256": "6d8ffd5061d931f2927b5f4e750892c06940f8371dce432762856a393dc7906e",
+ "cpus": [
+  23,
+  85,
+  89,
+  94
+ ],
+ "primary_cpu": 23
+}

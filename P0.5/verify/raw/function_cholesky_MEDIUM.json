@@ -1,0 +1,81 @@
+{
+  "status": "VALID",
+  "kernel": "cholesky",
+  "size": "MEDIUM",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "94b3838ec1e63da2dde8e2eff4c08e15f075796c8546bf1a4864667de840d429",
+  "reference_s": 0.00878894329071045,
+  "library_sha256": "835bc0cdc419c55a74925717cc4f7ffd7adcb8b96b224ffeae14a3b029dbd9ed",
+  "buffer_order": [
+    "A"
+  ],
+  "input_sha256": [
+    "ac3541cb02aeff466f0100f1d217cf2f298d5149f4c277cdb63aad82b061506a"
+  ],
+  "expected_sha256": [
+    "eb90bd82e63445737b26448efd26f2be702f4f937b96623403f1f405465b640c"
+  ],
+  "output_sha256": [
+    [
+      "eb90bd82e63445737b26448efd26f2be702f4f937b96623403f1f405465b640c"
+    ],
+    [
+      "eb90bd82e63445737b26448efd26f2be702f4f937b96623403f1f405465b640c"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 1e-11,
+  "rtol": 2e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": true,
+        "positive_diagonal": true,
+        "upper_unchanged": true,
+        "LLt_minus_A": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "LLt_minus_A": 5.593645618931601e-16
+      },
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 0.0
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": true,
+        "positive_diagonal": true,
+        "upper_unchanged": true,
+        "LLt_minus_A": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "LLt_minus_A": 5.593645618931601e-16
+      },
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 0.0
+        }
+      }
+    }
+  ],
+  "wall_s": 0.18048697710037231,
+  "inventory_object_sha256": "743143e512cc55162d300342c5e0fefe4d9ead857ed51171431a0790a53236b9",
+  "fresh_process_wall_s": 0.23523854464292526,
+  "process_rc": 0
+}

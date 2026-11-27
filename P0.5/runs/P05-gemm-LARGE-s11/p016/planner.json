@@ -1,0 +1,49 @@
+{
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "\n// Original loop nest\nfor(int a=0; a<1000; a++){\n    for(int b=0; b<1100; b++){\n        // comp_ID: comp00\n        buf_2[a][b] = 1.2*buf_2[a][b];\n    }\n    for(int c=0; c<1200; c++){\n        for(int d=0; d<1100; d++){\n            // comp_ID: comp01\n            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];\n        }\n    }\n}\n// Proposing structural mutation\nstructural_mutate.comp00.comp01\n",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: // Original loop nest\nfor(int a=0; a<1000; a",
+ "record": {
+  "proposal": "\n// Original loop nest\nfor(int a=0; a<1000; a++){\n    for(int b=0; b<1100; b++){\n        // comp_ID: comp00\n        buf_2[a][b] = 1.2*buf_2[a][b];\n    }\n    for(int c=0; c<1200; c++){\n        for(int d=0; d<1100; d++){\n            // comp_ID: comp01\n            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];\n        }\n    }\n}\n// Proposing structural mutation\nstructural_mutate.comp00.comp01\n",
+  "outcome": "format_invalid",
+  "feedback": "action 1 is incomplete or has unexpected text: // Original loop nest\nfor(int a=0; a<1000; a",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "action 1 is incomplete or has unexpected text: // Original loop nest\nfor(int a=0; a<1000; a\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed://originalloopnestfor(inta=0;a<1000;a++){for(intb=0;b<1100;b++){//comp_id:comp00buf_2[a][b]=1.2*buf_2[a][b];}for(intc=0;c<1200;c++){for(intd=0;d<1100;d++){//comp_id:comp01buf_2[a][d]=1.5*buf_0[a][c]*buf_1[c][d]+buf_2[a][d];}}}//proposingstructuralmutationstructural_mutate.comp00.comp01"
+ ],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 16,
+ "q_prior": 16,
+ "q_after": 17
+}

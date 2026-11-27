@@ -1,0 +1,248 @@
+{
+ "kernel": "gemm",
+ "size": "LARGE",
+ "seed": 11,
+ "base_sha": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+ "selected_sha": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+ "selected_schedule": "",
+ "selected_folder": "unscheduled",
+ "base_verify": {
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "LARGE",
+  "seed": 47011,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.6523428484797478,
+  "library_sha256": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+   "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+   "a39816ea97aba6f8c6d883b3bfcb903cc663140ba65c9ede2eab3c226b7223ac"
+  ],
+  "expected_sha256": [
+   "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+   "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+   "fabb135a3f0520d7f43463071cc5083776c611bb30b9e00f6c5a476a67f3f413"
+  ],
+  "output_sha256": [
+   [
+    "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+    "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+    "0bca5dfeac6b34ee0b3c7f6dd0cedcd5aba26be0cdea5ccda5a68d1c482be598"
+   ],
+   [
+    "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+    "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+    "0bca5dfeac6b34ee0b3c7f6dd0cedcd5aba26be0cdea5ccda5a68d1c482be598"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 1.5987211554602254e-14
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 1.5987211554602254e-14
+     }
+    }
+   }
+  ],
+  "wall_s": 2.4025603383779526,
+  "verify_s": 2.46426934748888,
+  "verify_rc": 0
+ },
+ "selected_verify": {
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "LARGE",
+  "seed": 47011,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.641378365457058,
+  "library_sha256": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+   "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+   "a39816ea97aba6f8c6d883b3bfcb903cc663140ba65c9ede2eab3c226b7223ac"
+  ],
+  "expected_sha256": [
+   "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+   "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+   "fabb135a3f0520d7f43463071cc5083776c611bb30b9e00f6c5a476a67f3f413"
+  ],
+  "output_sha256": [
+   [
+    "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+    "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+    "0bca5dfeac6b34ee0b3c7f6dd0cedcd5aba26be0cdea5ccda5a68d1c482be598"
+   ],
+   [
+    "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+    "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+    "0bca5dfeac6b34ee0b3c7f6dd0cedcd5aba26be0cdea5ccda5a68d1c482be598"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 1.5987211554602254e-14
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 1.5987211554602254e-14
+     }
+    }
+   }
+  ],
+  "wall_s": 2.367580786347389,
+  "verify_s": 2.4298171177506447,
+  "verify_rc": 0
+ },
+ "blocks": 7,
+ "raw_ms": [
+  636.183977,
+  694.677114,
+  677.41704,
+  689.752102,
+  666.361094,
+  681.50115,
+  676.512957
+ ],
+ "baseline_raw_ms": [
+  680.866957,
+  678.273916,
+  676.80788,
+  670.039892,
+  731.557131,
+  683.199883,
+  677.346945
+ ],
+ "latency_ms": 677.41704,
+ "baseline_median_ms": 678.273916,
+ "normalized_latency": 0.9987687432472291,
+ "paired_speedup": 1.00123277461484,
+ "median_paired_speedup": 1.00123277461484,
+ "scaled_MAD": 0.03683589150865779,
+ "tier": "middle",
+ "tier_reference_ms": 629.414797,
+ "terminal_reason": "same_binary_after_minimum_blocks",
+ "raw_file": "/root/ComPilot-research/feasibility-v1.1/P0.5/runs/P05-gemm-LARGE-s11/confirmation/times.jsonl",
+ "warmups_per_arm": 1,
+ "median_selected_ms": 677.41704
+}

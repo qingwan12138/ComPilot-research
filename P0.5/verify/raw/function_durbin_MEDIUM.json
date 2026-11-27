@@ -1,0 +1,94 @@
+{
+  "status": "VALID",
+  "kernel": "durbin",
+  "size": "MEDIUM",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc",
+  "reference_s": 0.0003638938069343567,
+  "library_sha256": "4e625c78ebb30f8df1f1057d9293c7dcf94037ecdf6c20a445199fc507939919",
+  "buffer_order": [
+    "r",
+    "y"
+  ],
+  "input_sha256": [
+    "f92ae2494224352f9787671f1f1df0971e82e5663b91aa6f9b5edf03ea3fa9eb",
+    "2932e05c86b37219cc4919aab9279a47d102fa11fe337deb70a2bce6843ed280"
+  ],
+  "expected_sha256": [
+    "f92ae2494224352f9787671f1f1df0971e82e5663b91aa6f9b5edf03ea3fa9eb",
+    "6df6520cf50c8e3e48e5f50b69960ae8df78789d6eccbc4bca81dd54f4431615"
+  ],
+  "output_sha256": [
+    [
+      "f92ae2494224352f9787671f1f1df0971e82e5663b91aa6f9b5edf03ea3fa9eb",
+      "490e0ba47bcb51def23d41fb0c5589f48d9d1a8d02f964e245beb8175f1422b0"
+    ],
+    [
+      "f92ae2494224352f9787671f1f1df0971e82e5663b91aa6f9b5edf03ea3fa9eb",
+      "490e0ba47bcb51def23d41fb0c5589f48d9d1a8d02f964e245beb8175f1422b0"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 2e-14,
+  "rtol": 3e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "r_finite": true,
+        "r_unchanged": true,
+        "y_finite": true,
+        "y_all_values": true,
+        "Toeplitz_y_plus_r": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "Toeplitz_y_plus_r": 7.086084790012977e-16
+      },
+      "buffers": {
+        "r": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y": {
+          "role": "mutable",
+          "max_abs_error": 5.421010862427522e-20
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "r_finite": true,
+        "r_unchanged": true,
+        "y_finite": true,
+        "y_all_values": true,
+        "Toeplitz_y_plus_r": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "Toeplitz_y_plus_r": 7.086084790012977e-16
+      },
+      "buffers": {
+        "r": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y": {
+          "role": "mutable",
+          "max_abs_error": 5.421010862427522e-20
+        }
+      }
+    }
+  ],
+  "wall_s": 0.12745536863803864,
+  "inventory_object_sha256": "7a21f0f0b930bdf4ba63be89e410f01b75bba7795a1c99aa81ba0dca0489b284",
+  "fresh_process_wall_s": 0.18163970857858658,
+  "process_rc": 0
+}

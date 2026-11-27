@@ -1,0 +1,55 @@
+{
+  "queries": 381,
+  "init": 8,
+  "P": 373,
+  "T": 240,
+  "outcomes": {
+    "ran": 41,
+    "invalid": 176,
+    "no_proposal": 114,
+    "crash": 4,
+    "duplicate": 16,
+    "stop": 3,
+    "illegal": 19
+  },
+  "subclasses": {
+    "ran": 41,
+    "parallel_level_policy": 15,
+    "level_out_of_range": 76,
+    "no_tag_pair_dsl_mention": 51,
+    "skew_solver_empty": 2,
+    "command_form": 22,
+    "unknown_operation": 5,
+    "length_limit": 11,
+    "no_tag_pair_no_dsl_mention": 8,
+    "case_only_tags": 31,
+    "legality_ast_abort": 3,
+    "unroll_exceeds_extent": 1,
+    "unpaired_closer": 13,
+    "duplicate": 16,
+    "interchange_nesting": 11,
+    "native_prefix_illegal": 25,
+    "unknown_computation": 13,
+    "stop": 3,
+    "illegal": 19,
+    "tiling_nonadjacent": 2,
+    "level_token": 1,
+    "arity": 3,
+    "halide_codegen_symbol": 1
+  },
+  "request_fields": [
+    {
+      "fields": [
+        "chat_template_kwargs",
+        "max_tokens",
+        "messages",
+        "model",
+        "seed",
+        "temperature",
+        "top_p"
+      ],
+      "count": 381
+    }
+  ],
+  "archive_sha256": "0bf66e3ac1762a12bdf6116dabda6e1cbdc87073641b62a9312f3378e024f600"
+}

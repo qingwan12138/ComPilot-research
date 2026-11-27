@@ -1,0 +1,139 @@
+{
+  "status": "INVALID",
+  "kernel": "ludcmp",
+  "size": "MEDIUM",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "cc5c1fe0e3def03cf1bb4bc8ad86a26630073277fdd61d434c8032257fa56a9f",
+  "reference_s": 0.030922874808311462,
+  "library_sha256": "6b36d86ef03513e6fdab7259fb8be1d2f02c5b9cf88986c6f9bb443dbcc60062",
+  "buffer_order": [
+    "A",
+    "b",
+    "y",
+    "x"
+  ],
+  "input_sha256": [
+    "ac3541cb02aeff466f0100f1d217cf2f298d5149f4c277cdb63aad82b061506a",
+    "3d89571a92c384c5c5b21b07947e372b57a666dc5df2cc7f81bd7c35b3fdd9d5",
+    "c9d17b49d310722474efb7fed12d79e0dfc551a4a8389b261aea655fe54dfed3",
+    "9b9698461b93dbf0714cbad9da282c00ce3c3d2c166b75e418617c4d78ad82c2"
+  ],
+  "expected_sha256": [
+    "541882123139fe0219d846db31012a45cf1565da2aefde5b7cc66e0339db96b2",
+    "3d89571a92c384c5c5b21b07947e372b57a666dc5df2cc7f81bd7c35b3fdd9d5",
+    "f23c32e5d36a5da399a7225aef25f47ca51d736d6d229b77b6b2061f52176800",
+    "46635fff830e6de751a3f459f82c8f7bc91f61ce133ceea63811f32efdd49bab"
+  ],
+  "output_sha256": [
+    [
+      "44e992959168a5be1201d7686be706b5c783a2a4837fc86e580a4642e87f58ca",
+      "3d89571a92c384c5c5b21b07947e372b57a666dc5df2cc7f81bd7c35b3fdd9d5",
+      "809f3a1c34699e4bee9bfd46e55eae701a829d1414792e077a6a90f212e1c2dd",
+      "26ef6284a4128546d27c3d1f5367920af94cad5016362563236c851423dabd7f"
+    ],
+    [
+      "44e992959168a5be1201d7686be706b5c783a2a4837fc86e580a4642e87f58ca",
+      "3d89571a92c384c5c5b21b07947e372b57a666dc5df2cc7f81bd7c35b3fdd9d5",
+      "809f3a1c34699e4bee9bfd46e55eae701a829d1414792e077a6a90f212e1c2dd",
+      "26ef6284a4128546d27c3d1f5367920af94cad5016362563236c851423dabd7f"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 3e-11,
+  "rtol": 2e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": true,
+        "b_finite": true,
+        "b_unchanged": true,
+        "y_finite": true,
+        "y_all_values": false,
+        "x_finite": true,
+        "x_all_values": true,
+        "nonzero_diagonal": true,
+        "LU_minus_A": true,
+        "Ly_minus_b": false,
+        "Ux_minus_y": false,
+        "Ax_minus_b": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "LU_minus_A": 3.584108654174154e-16,
+        "Ly_minus_b": 0.1761212285608796,
+        "Ux_minus_y": 0.17474405245259478,
+        "Ax_minus_b": 5.5466630512643e-16
+      },
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 9.094947017729282e-13
+        },
+        "b": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y": {
+          "role": "mutable",
+          "max_abs_error": 1.0
+        },
+        "x": {
+          "role": "mutable",
+          "max_abs_error": 5.204170427930421e-18
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": true,
+        "b_finite": true,
+        "b_unchanged": true,
+        "y_finite": true,
+        "y_all_values": false,
+        "x_finite": true,
+        "x_all_values": true,
+        "nonzero_diagonal": true,
+        "LU_minus_A": true,
+        "Ly_minus_b": false,
+        "Ux_minus_y": false,
+        "Ax_minus_b": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "LU_minus_A": 3.584108654174154e-16,
+        "Ly_minus_b": 0.1761212285608796,
+        "Ux_minus_y": 0.17474405245259478,
+        "Ax_minus_b": 5.5466630512643e-16
+      },
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 9.094947017729282e-13
+        },
+        "b": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y": {
+          "role": "mutable",
+          "max_abs_error": 1.0
+        },
+        "x": {
+          "role": "mutable",
+          "max_abs_error": 5.204170427930421e-18
+        }
+      }
+    }
+  ],
+  "wall_s": 0.409163236618042
+}

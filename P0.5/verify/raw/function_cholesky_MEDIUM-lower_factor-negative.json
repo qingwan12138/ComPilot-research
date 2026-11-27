@@ -1,0 +1,78 @@
+{
+  "status": "INVALID",
+  "kernel": "cholesky",
+  "size": "MEDIUM",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "94b3838ec1e63da2dde8e2eff4c08e15f075796c8546bf1a4864667de840d429",
+  "reference_s": 0.00890987366437912,
+  "library_sha256": "43e834210508d0f03c63327166248a73d70e2f3ab3408d0f4ae1f31302d4cf14",
+  "buffer_order": [
+    "A"
+  ],
+  "input_sha256": [
+    "ac3541cb02aeff466f0100f1d217cf2f298d5149f4c277cdb63aad82b061506a"
+  ],
+  "expected_sha256": [
+    "eb90bd82e63445737b26448efd26f2be702f4f937b96623403f1f405465b640c"
+  ],
+  "output_sha256": [
+    [
+      "4b3090914ac1b231d8380171a07875c7b60a71d5c8d264761e1b07bcd9cfa16d"
+    ],
+    [
+      "4b3090914ac1b231d8380171a07875c7b60a71d5c8d264761e1b07bcd9cfa16d"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 1e-11,
+  "rtol": 2e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": false,
+        "positive_diagonal": true,
+        "upper_unchanged": true,
+        "LLt_minus_A": false,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "LLt_minus_A": 0.0034015983579841536
+      },
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 1.0
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": false,
+        "positive_diagonal": true,
+        "upper_unchanged": true,
+        "LLt_minus_A": false,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "LLt_minus_A": 0.0034015983579841536
+      },
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 1.0
+        }
+      }
+    }
+  ],
+  "wall_s": 0.17972806096076965
+}

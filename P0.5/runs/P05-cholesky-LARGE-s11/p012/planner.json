@@ -1,0 +1,64 @@
+{
+ "decision": null,
+ "parser_form": null,
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": null,
+ "first_failure": "format",
+ "parser_error": "STOP conflicts with proposed schedule",
+ "record": {
+  "proposal": "",
+  "outcome": "no_proposal",
+  "feedback": "STOP conflicts with proposed schedule",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "STOP conflicts with proposed schedule\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "A_out": {
+    "levels": {
+     "L0": "@i"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "A_div": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "A_sub": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "A_diag": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 0,
+ "p": 12,
+ "q_prior": 12,
+ "q_after": 13
+}

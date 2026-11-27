@@ -1,0 +1,38 @@
+stage: GateA-P0.5
+seeds: [11]
+instances: [gemm-LARGE, cholesky-LARGE]
+budget_T_per_instance: 10
+model: Qwen/Qwen2.5-Coder-7B-Instruct
+reference_commit: 0344d337125541272edd068a3a05949ed0f39cd1
+prior_evidence: immutable
+gates:
+  allow_P1_P2_P3: false
+  final_action: stop_for_human_review
+disk:
+  data_free_floor_gib: 3
+  scratch_gc: per_candidate
+  winner_retention_per_run: 3
+  logs: zstd
+policies:
+  M2: disabled
+  M3: disabled
+  M4: disabled_in_P0_5
+  M5: disabled
+  later_M2_off: LLM_TUNE_PARAMETERS_allowed
+  later_M2_off_skeleton_arm: best_verified_instance_of_this_skeleton_as_of_T
+  later_M4_scope: SKELETON_SINGLE_EDIT
+  later_M4_variant: StaticOnly
+  later_M4_Full_enabled: false
+  later_plaintext_control: matched_Tier1_information
+  tier1_reserved_fields:
+    llvm_vectorization_remarks: null
+    ymm_instruction_count: null
+    xmm_instruction_count: null
+    register_spill_count: null
+    stack_frame_bytes: null
+  tier1_unobserved: UNKNOWN
+  P3_selection:
+    prefer: [LARGE, W_program_above_per_core_L2, high_W_program_over_shared_L3, complex_memory_access]
+    actual_llc_misses_without_perf: UNKNOWN
+    sizing_basis: static_working_set_estimate
+  P1_full_includes_NC_calibration_runs: 16

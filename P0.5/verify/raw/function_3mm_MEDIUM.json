@@ -1,0 +1,139 @@
+{
+  "status": "VALID",
+  "kernel": "3mm",
+  "size": "MEDIUM",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+  "reference_s": 0.018440984189510345,
+  "library_sha256": "393d1032c39b2988f8775881f53fa63e7a59e9c36445e9da9965db6bc32a9dd6",
+  "buffer_order": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E"
+  ],
+  "input_sha256": [
+    "30937cfbf234ac4599d4140f5b30e7d2a933c4995ae0158119d98efabd5c4bc0",
+    "ea8ea99fbaf86691aaaa4550580860d9cbc9dda4c0ed90746af78521caba5903",
+    "4ee2eb9790938b76b74606a9e9782c38836aac6b74b4dbc482401d4813c10340",
+    "c8c45a76de1d41a1a910f2a10e594e8a19473be78880474bc3ebf1efcbc4e8c8",
+    "f391aa9e8993235a0f87b6e66f9904cdb953ae7fbcf19b37c8e44d99353fd9e6"
+  ],
+  "expected_sha256": [
+    "30937cfbf234ac4599d4140f5b30e7d2a933c4995ae0158119d98efabd5c4bc0",
+    "ea8ea99fbaf86691aaaa4550580860d9cbc9dda4c0ed90746af78521caba5903",
+    "4ee2eb9790938b76b74606a9e9782c38836aac6b74b4dbc482401d4813c10340",
+    "c8c45a76de1d41a1a910f2a10e594e8a19473be78880474bc3ebf1efcbc4e8c8",
+    "5c25fb00752ccd594b01eedc73c16a0337d47cabd060b658ff0538add16d903e"
+  ],
+  "output_sha256": [
+    [
+      "30937cfbf234ac4599d4140f5b30e7d2a933c4995ae0158119d98efabd5c4bc0",
+      "ea8ea99fbaf86691aaaa4550580860d9cbc9dda4c0ed90746af78521caba5903",
+      "4ee2eb9790938b76b74606a9e9782c38836aac6b74b4dbc482401d4813c10340",
+      "c8c45a76de1d41a1a910f2a10e594e8a19473be78880474bc3ebf1efcbc4e8c8",
+      "5c25fb00752ccd594b01eedc73c16a0337d47cabd060b658ff0538add16d903e"
+    ],
+    [
+      "30937cfbf234ac4599d4140f5b30e7d2a933c4995ae0158119d98efabd5c4bc0",
+      "ea8ea99fbaf86691aaaa4550580860d9cbc9dda4c0ed90746af78521caba5903",
+      "4ee2eb9790938b76b74606a9e9782c38836aac6b74b4dbc482401d4813c10340",
+      "c8c45a76de1d41a1a910f2a10e594e8a19473be78880474bc3ebf1efcbc4e8c8",
+      "5c25fb00752ccd594b01eedc73c16a0337d47cabd060b658ff0538add16d903e"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 4e-10,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_unchanged": true,
+        "B_finite": true,
+        "B_unchanged": true,
+        "C_finite": true,
+        "C_unchanged": true,
+        "D_finite": true,
+        "D_unchanged": true,
+        "E_finite": true,
+        "E_all_values": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "A": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "B": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "C": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "D": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "E": {
+          "role": "mutable",
+          "max_abs_error": 0.0
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_unchanged": true,
+        "B_finite": true,
+        "B_unchanged": true,
+        "C_finite": true,
+        "C_unchanged": true,
+        "D_finite": true,
+        "D_unchanged": true,
+        "E_finite": true,
+        "E_all_values": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "A": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "B": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "C": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "D": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "E": {
+          "role": "mutable",
+          "max_abs_error": 0.0
+        }
+      }
+    }
+  ],
+  "wall_s": 0.18576150387525558,
+  "inventory_object_sha256": "c2d6f0afc99b123def8a123034a21205457ddf7acd2fbb77316ec0449c1e47c0",
+  "fresh_process_wall_s": 0.23981699347496033,
+  "process_rc": 0
+}

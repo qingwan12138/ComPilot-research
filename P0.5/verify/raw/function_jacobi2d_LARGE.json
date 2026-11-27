@@ -1,0 +1,99 @@
+{
+  "status": "VALID",
+  "kernel": "jacobi-2d",
+  "size": "LARGE",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "5bd884a7ef7ccc3e009bb5988c919ca4aa09a0c4fb14d229d52109423a215255",
+  "reference_s": 1.5753152444958687,
+  "library_sha256": "267e44c9ce5f78c4423bc80ca193be4ec46913b48c6c27186296f2c37d424918",
+  "buffer_order": [
+    "A",
+    "B"
+  ],
+  "input_sha256": [
+    "58f832a97e43dfa588d66fee515b213c2b854eb7f0ccd385ca487213cf52887f",
+    "ee673f21addf8ccb22122881be925d3a5df13134428dced270592c005b60840f"
+  ],
+  "expected_sha256": [
+    "822c6fa9191801f61722066de5efffc82e0c3f2fd0c6e97c4250221eaa7da994",
+    "faac0c2bd9dd08ddce49e86126ca76f4ba98ea63dd48841880841af9cbdc0f26"
+  ],
+  "output_sha256": [
+    [
+      "775c7fdde71339e75b473935c6e47fbc52bed5c948167140564ecc671fbf594e",
+      "d715f20fcaf216548bbda4d56f83016b83390b306ea28c9570872e84605c792d"
+    ],
+    [
+      "775c7fdde71339e75b473935c6e47fbc52bed5c948167140564ecc671fbf594e",
+      "d715f20fcaf216548bbda4d56f83016b83390b306ea28c9570872e84605c792d"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 3e-14,
+  "rtol": 2e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 500,
+  "last_step_max_change": {
+    "A": 3.256370939337932e-05,
+    "B": 3.261704253112053e-05
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": true,
+        "B_finite": true,
+        "B_all_values": true,
+        "A_all_boundaries": true,
+        "B_all_boundaries": true,
+        "A_distinguish_one_short": true,
+        "B_distinguish_one_short": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 5.551115123125783e-17
+        },
+        "B": {
+          "role": "mutable",
+          "max_abs_error": 5.551115123125783e-17
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_all_values": true,
+        "B_finite": true,
+        "B_all_values": true,
+        "A_all_boundaries": true,
+        "B_all_boundaries": true,
+        "A_distinguish_one_short": true,
+        "B_distinguish_one_short": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "A": {
+          "role": "mutable",
+          "max_abs_error": 5.551115123125783e-17
+        },
+        "B": {
+          "role": "mutable",
+          "max_abs_error": 5.551115123125783e-17
+        }
+      }
+    }
+  ],
+  "wall_s": 4.846445448696613,
+  "inventory_object_sha256": "bb3a63cef891862c31821cbdf85d5f329a47c3c015d2f3c80e1c6ecf6656ac63",
+  "fresh_process_wall_s": 4.900332100689411,
+  "process_rc": 0
+}

@@ -1,0 +1,127 @@
+{
+  "native": {
+    "n": 11,
+    "median_ms": 10.831118,
+    "scaled_mad_ms": 0.13361635980000025,
+    "min_ms": 8.901119,
+    "max_ms": 11.003017,
+    "order_medians": {
+      "1": 10.830045,
+      "2": 10.885954
+    }
+  },
+  "native-current": {
+    "n": 11,
+    "median_ms": 8.831978,
+    "scaled_mad_ms": 0.22092519119999857,
+    "min_ms": 8.682966,
+    "max_ms": 10.904074,
+    "order_medians": {
+      "1": 9.046078,
+      "2": 8.80003
+    }
+  },
+  "s11": {
+    "n": 11,
+    "median_ms": 10.964155,
+    "scaled_mad_ms": 0.13326201839999943,
+    "min_ms": 10.838985,
+    "max_ms": 14.174938,
+    "order_medians": {
+      "1": 10.951042,
+      "2": 11.022567500000001
+    }
+  },
+  "s23": {
+    "n": 11,
+    "median_ms": 11.018991,
+    "scaled_mad_ms": 0.09473369220000112,
+    "min_ms": 10.868073,
+    "max_ms": 11.109114,
+    "order_medians": {
+      "1": 11.008500999999999,
+      "2": 11.018991
+    }
+  },
+  "runs/P0-2mm-MEDIUM-s11/unscheduled/measure.json": {
+    "object_sha256": "3b56f8dcf0336bd7f018cb82fa6853ca553adfb4e005e6cd27534ce2c92eaa4c",
+    "library_sha256": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+    "verification": {
+      "status": "VALID",
+      "seed": 11,
+      "input_hash": "9b49290ef30b00f412fd1f8a74815bc702437e30c1ad17d135cfc08ae63afe00",
+      "output_hashes": [
+        "8a531ad1509bb61c04bb59817ac189df66beb573034c2744aab827d0248e866d",
+        "8a531ad1509bb61c04bb59817ac189df66beb573034c2744aab827d0248e866d"
+      ],
+      "max_abs_error": 2.4868995751603507e-14,
+      "atol": 1e-11,
+      "rtol": 5e-12,
+      "wall_s": 0.03415738046169281
+    },
+    "raw_ms": [
+      9.315014,
+      11.030912,
+      10.886192
+    ]
+  },
+  "runs/P0-2mm-MEDIUM-s11/confirmation/result.json": {
+    "base_sha": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+    "selected_sha": "72a296b794735ced8b03c79bed5c280d79680b0bd50af46bf029ae7f4081469b",
+    "base_verify": {
+      "status": "VALID",
+      "seed": 47011,
+      "input_hash": "7016e69e271185ba07e1eb8ffeaf432901c81bd2a155a5f3f45ff586fb32dc62",
+      "output_hashes": [
+        "8d7e11231732447f85af72ee2548303bc00023355cb450b7e07486577266ece6",
+        "8d7e11231732447f85af72ee2548303bc00023355cb450b7e07486577266ece6"
+      ],
+      "max_abs_error": 3.019806626980426e-14,
+      "atol": 1e-11,
+      "rtol": 5e-12,
+      "wall_s": 0.04072631895542145
+    },
+    "median_paired_speedup": 2.853625805826908
+  },
+  "runs/P0-2mm-MEDIUM-s23/unscheduled/measure.json": {
+    "object_sha256": "3b56f8dcf0336bd7f018cb82fa6853ca553adfb4e005e6cd27534ce2c92eaa4c",
+    "library_sha256": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+    "verification": {
+      "status": "VALID",
+      "seed": 23,
+      "input_hash": "b022ec6796ed7b075643fd8279376b2e413762494b7dd402ed7c31292a84bae1",
+      "output_hashes": [
+        "262743868ce64d95b2c0041fe55d9749d4c3c4d90ea61f27cc21c4e5796585bd",
+        "262743868ce64d95b2c0041fe55d9749d4c3c4d90ea61f27cc21c4e5796585bd"
+      ],
+      "max_abs_error": 2.842170943040401e-14,
+      "atol": 1e-11,
+      "rtol": 5e-12,
+      "wall_s": 0.03369178622961044
+    },
+    "raw_ms": [
+      10.868073,
+      9.245872,
+      9.51004
+    ]
+  },
+  "runs/P0-2mm-MEDIUM-s23/confirmation/result.json": {
+    "base_sha": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+    "selected_sha": "e86f5dbbca54e39e26a99635327ea724830cd315bbe35caa98681cf683724460",
+    "base_verify": {
+      "status": "VALID",
+      "seed": 47023,
+      "input_hash": "3c37942bfccee3e1d98235ce3438982123c9a0c079a6065a40ac6201860f84ab",
+      "output_hashes": [
+        "44a40cd8a9afae7caada1b8e27136836248fb5844f5448ba85a8cff12d221465",
+        "44a40cd8a9afae7caada1b8e27136836248fb5844f5448ba85a8cff12d221465"
+      ],
+      "max_abs_error": 2.842170943040401e-14,
+      "atol": 1e-11,
+      "rtol": 5e-12,
+      "wall_s": 0.05300384759902954
+    },
+    "median_paired_speedup": 1.457444823311344
+  },
+  "archive_sha256": "0bf66e3ac1762a12bdf6116dabda6e1cbdc87073641b62a9312f3378e024f600"
+}

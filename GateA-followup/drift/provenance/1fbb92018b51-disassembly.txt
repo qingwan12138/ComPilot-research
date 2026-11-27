@@ -1,0 +1,147 @@
+
+/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/2mm/native_run:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+00000000000129a0 <function_2mm_MEDIUM>:
+   129a0:	push   %r15
+   129a2:	push   %r14
+   129a4:	push   %r12
+   129a6:	push   %rbx
+   129a7:	push   %rax
+   129a8:	xor    %r8d,%r8d
+   129ab:	test   %rcx,%rcx
+   129ae:	sete   %r8b
+   129b2:	xor    %r10d,%r10d
+   129b5:	test   %rdx,%rdx
+   129b8:	sete   %r10b
+   129bc:	xor    %eax,%eax
+   129be:	test   %rsi,%rsi
+   129c1:	sete   %al
+   129c4:	movabs $0x8000000000000000,%r9
+   129ce:	lea    0x8(%r9),%rbx
+   129d2:	test   %rdi,%rdi
+   129d5:	cmovne %r9,%rbx
+   129d9:	lea    (%rbx,%rax,4),%rax
+   129dd:	lea    (%rax,%r10,2),%rax
+   129e1:	or     %r8,%rax
+   129e4:	bsf    %rax,%rax
+   129e8:	cmp    $0x3,%eax
+   129eb:	jbe    12b78 <function_2mm_MEDIUM+0x1d8>
+   129f1:	mov    0x10(%rdi),%rbx
+   129f5:	mov    0x10(%rsi),%r12
+   129f9:	mov    0x10(%rdx),%r14
+   129fd:	mov    0x10(%rcx),%r15
+   12a01:	mov    $0x42cd8,%esi
+   12a06:	xor    %edi,%edi
+   12a08:	call   74c0 <halide_malloc>
+   12a0d:	test   %rax,%rax
+   12a10:	je     12b91 <function_2mm_MEDIUM+0x1f1>
+   12a16:	xor    %r8d,%r8d
+   12a19:	vmovsd 0xfe7(%rip),%xmm0        # 13a08 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits+0x308>
+   12a21:	data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+   12a30:	imul   $0xbe,%r8,%r9
+   12a37:	mov    %r12,%rcx
+   12a3a:	xor    %edi,%edi
+   12a3c:	nopl   0x0(%rax)
+   12a40:	lea    (%r9,%rdi,1),%r10
+   12a44:	vxorpd %xmm1,%xmm1,%xmm1
+   12a48:	mov    $0x1,%edx
+   12a4d:	mov    %rcx,%rsi
+   12a50:	vmovsd -0x8(%rbx,%rdx,8),%xmm2
+   12a56:	vmovsd (%rbx,%rdx,8),%xmm3
+   12a5b:	vmulsd (%rsi),%xmm2,%xmm2
+   12a5f:	vmulsd %xmm0,%xmm2,%xmm2
+   12a63:	vaddsd %xmm2,%xmm1,%xmm1
+   12a67:	vmulsd 0x5f0(%rsi),%xmm3,%xmm2
+   12a6f:	vmulsd %xmm0,%xmm2,%xmm2
+   12a73:	vaddsd %xmm2,%xmm1,%xmm1
+   12a77:	add    $0x2,%rdx
+   12a7b:	add    $0xbe0,%rsi
+   12a82:	cmp    $0xd3,%rdx
+   12a89:	jne    12a50 <function_2mm_MEDIUM+0xb0>
+   12a8b:	vmovsd %xmm1,(%rax,%r10,8)
+   12a91:	inc    %rdi
+   12a94:	add    $0x8,%rcx
+   12a98:	cmp    $0xbe,%rdi
+   12a9f:	jne    12a40 <function_2mm_MEDIUM+0xa0>
+   12aa1:	inc    %r8
+   12aa4:	add    $0x690,%rbx
+   12aab:	cmp    $0xb4,%r8
+   12ab2:	jne    12a30 <function_2mm_MEDIUM+0x90>
+   12ab8:	xor    %r8d,%r8d
+   12abb:	vmovsd 0xf4d(%rip),%xmm0        # 13a10 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits+0x310>
+   12ac3:	mov    %rax,%rdx
+   12ac6:	cs nopw 0x0(%rax,%rax,1)
+   12ad0:	imul   $0xdc,%r8,%r9
+   12ad7:	mov    %r14,%rcx
+   12ada:	xor    %ebx,%ebx
+   12adc:	nopl   0x0(%rax)
+   12ae0:	lea    (%rbx,%r9,1),%r10
+   12ae4:	vmulsd (%r15,%r10,8),%xmm0,%xmm1
+   12aea:	mov    $0x1,%esi
+   12aef:	mov    %rcx,%rdi
+   12af2:	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+   12b00:	vmovsd -0x8(%rdx,%rsi,8),%xmm2
+   12b06:	vmulsd (%rdi),%xmm2,%xmm2
+   12b0a:	vmovsd (%rdx,%rsi,8),%xmm3
+   12b0f:	vaddsd %xmm2,%xmm1,%xmm1
+   12b13:	vmulsd 0x6e0(%rdi),%xmm3,%xmm2
+   12b1b:	vaddsd %xmm2,%xmm1,%xmm1
+   12b1f:	add    $0x2,%rsi
+   12b23:	add    $0xdc0,%rdi
+   12b2a:	cmp    $0xbf,%rsi
+   12b31:	jne    12b00 <function_2mm_MEDIUM+0x160>
+   12b33:	vmovsd %xmm1,(%r15,%r10,8)
+   12b39:	inc    %rbx
+   12b3c:	add    $0x8,%rcx
+   12b40:	cmp    $0xdc,%rbx
+   12b47:	jne    12ae0 <function_2mm_MEDIUM+0x140>
+   12b49:	inc    %r8
+   12b4c:	add    $0x5f0,%rdx
+   12b53:	cmp    $0xb4,%r8
+   12b5a:	jne    12ad0 <function_2mm_MEDIUM+0x130>
+   12b60:	xor    %edi,%edi
+   12b62:	mov    %rax,%rsi
+   12b65:	call   74e0 <halide_free>
+   12b6a:	xor    %eax,%eax
+   12b6c:	add    $0x8,%rsp
+   12b70:	pop    %rbx
+   12b71:	pop    %r12
+   12b73:	pop    %r14
+   12b75:	pop    %r15
+   12b77:	ret    
+   12b78:	lea    0xe9d(%rip),%rcx        # 13a1c <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits+0x31c>
+   12b7f:	movslq (%rcx,%rax,4),%rax
+   12b83:	add    %rcx,%rax
+   12b86:	jmp    *%rax
+   12b88:	lea    0x2ff1(%rip),%rsi        # 15b80 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits+0x2480>
+   12b8f:	jmp    12bbc <function_2mm_MEDIUM+0x21c>
+   12b91:	xor    %edi,%edi
+   12b93:	add    $0x8,%rsp
+   12b97:	pop    %rbx
+   12b98:	pop    %r12
+   12b9a:	pop    %r14
+   12b9c:	pop    %r15
+   12b9e:	jmp    106d0 <halide_error_out_of_memory>
+   12ba3:	lea    0x2fb6(%rip),%rsi        # 15b60 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits+0x2460>
+   12baa:	jmp    12bbc <function_2mm_MEDIUM+0x21c>
+   12bac:	lea    0x2f8d(%rip),%rsi        # 15b40 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits+0x2440>
+   12bb3:	jmp    12bbc <function_2mm_MEDIUM+0x21c>
+   12bb5:	lea    0x2f64(%rip),%rsi        # 15b20 <_ZZNSt8__detail18__to_chars_10_implIjEEvPcjT_E8__digits+0x2420>
+   12bbc:	xor    %edi,%edi
+   12bbe:	add    $0x8,%rsp
+   12bc2:	pop    %rbx
+   12bc3:	pop    %r12
+   12bc5:	pop    %r14
+   12bc7:	pop    %r15
+   12bc9:	jmp    106f0 <halide_error_buffer_argument_is_null>
+
+Disassembly of section .fini:

@@ -1,0 +1,242 @@
+[
+  {
+    "run": "P0-2mm-MEDIUM-s11",
+    "cid": "p001",
+    "query": "runs/P0-2mm-MEDIUM-s11/q002.json",
+    "original": "ran",
+    "request_sha256": "c69150f0a259101c4d5d4a08b01eec54f4028c61343b7cca4538eb8a3b1ae813",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2,
+      "comp02": 1,
+      "comp03": 2
+    }
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s11",
+    "cid": "p002",
+    "query": "runs/P0-2mm-MEDIUM-s11/q003.json",
+    "original": "invalid",
+    "request_sha256": "7de064c475a60ed7cb44417cda1b3f43388e82d5cdbaa3abd381c569ff740e90",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2,
+      "comp02": 1,
+      "comp03": 2
+    }
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s11",
+    "cid": "p006",
+    "query": "runs/P0-2mm-MEDIUM-s11/q007.json",
+    "original": "no_proposal",
+    "request_sha256": "f5ec707212db1257bc33987eb1e2b51bb7d836acfc744898de8c7b9285bb7982",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2,
+      "comp02": 1,
+      "comp03": 2
+    }
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s23",
+    "cid": "p001",
+    "query": "runs/P0-2mm-MEDIUM-s23/q002.json",
+    "original": "invalid",
+    "request_sha256": "60d797c48024a26bff87ebba135e0efa559efc4b18b677f58def1478ae8e0eb1",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2,
+      "comp02": 1,
+      "comp03": 2
+    }
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s23",
+    "cid": "p008",
+    "query": "runs/P0-2mm-MEDIUM-s23/q009.json",
+    "original": "no_proposal",
+    "request_sha256": "69a043b24b2f482df084c74a3029117f710b31b0524dfb66637af82428f6246b",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2,
+      "comp02": 1,
+      "comp03": 2
+    }
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s11",
+    "cid": "p002",
+    "query": "runs/P0-cholesky-MEDIUM-s11/q003.json",
+    "original": "no_proposal",
+    "request_sha256": "f216fcc687103d6a01e2b7327c0a64507c517133e8aab049598c0427e4265d57",
+    "levels": {
+      "comp00": 0,
+      "comp01": 1,
+      "comp02": 2,
+      "comp03": 1
+    }
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s11",
+    "cid": "p005",
+    "query": "runs/P0-cholesky-MEDIUM-s11/q006.json",
+    "original": "invalid",
+    "request_sha256": "c4fc3e8430d6e3d236c3a06b1eed57769b88c8c4df78c3b0b6dfa1f8281bb5a6",
+    "levels": {
+      "comp00": 0,
+      "comp01": 1,
+      "comp02": 2,
+      "comp03": 1
+    }
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s11",
+    "cid": "p047",
+    "query": "runs/P0-cholesky-MEDIUM-s11/q048.json",
+    "original": "ran",
+    "request_sha256": "b2ba6879ff160253cd7f99ce7fc543fd8ca5547ee47f824c2abf8633b91403ed",
+    "levels": {
+      "comp00": 0,
+      "comp01": 1,
+      "comp02": 2,
+      "comp03": 1
+    }
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s23",
+    "cid": "p001",
+    "query": "runs/P0-cholesky-MEDIUM-s23/q002.json",
+    "original": "invalid",
+    "request_sha256": "c7241a9f3811931d138976f7b651321cd37008be1785965fbb8bc33ebb9109fe",
+    "levels": {
+      "comp00": 0,
+      "comp01": 1,
+      "comp02": 2,
+      "comp03": 1
+    }
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s23",
+    "cid": "p006",
+    "query": "runs/P0-cholesky-MEDIUM-s23/q007.json",
+    "original": "no_proposal",
+    "request_sha256": "f6177bd6d32b720f23bf1ea4683945e223ad1af86b1d17ee7bea66919798e51b",
+    "levels": {
+      "comp00": 0,
+      "comp01": 1,
+      "comp02": 2,
+      "comp03": 1
+    }
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s11",
+    "cid": "p001",
+    "query": "runs/P0-gemm-MEDIUM-s11/q002.json",
+    "original": "invalid",
+    "request_sha256": "b812d71f2587e3ade7704c9dd586ae488e65f21d1b073d3573bcc2f7f2cb3e17",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s11",
+    "cid": "p002",
+    "query": "runs/P0-gemm-MEDIUM-s11/q003.json",
+    "original": "no_proposal",
+    "request_sha256": "db4fa283ff2cd6b0ab4ba63b8c8efd1633a1ea313d86b5bb7de804462cc367af",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s11",
+    "cid": "p003",
+    "query": "runs/P0-gemm-MEDIUM-s11/q004.json",
+    "original": "ran",
+    "request_sha256": "5cbc98ec7063884d9dc3d5a320190523f66e894327a1c1a88305fa8c79de42f6",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s23",
+    "cid": "p002",
+    "query": "runs/P0-gemm-MEDIUM-s23/q003.json",
+    "original": "invalid",
+    "request_sha256": "da2373ddb6afd3ebe64304967ec99a45d461223a24428dacdd037e990fd8df2d",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s23",
+    "cid": "p003",
+    "query": "runs/P0-gemm-MEDIUM-s23/q004.json",
+    "original": "no_proposal",
+    "request_sha256": "1c92a0770b7297af76418515d196d8219210dea05feb5071ec2f8baf39222408",
+    "levels": {
+      "comp00": 1,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s11",
+    "cid": "p001",
+    "query": "runs/P0-jacobi2d-MEDIUM-s11/q002.json",
+    "original": "no_proposal",
+    "request_sha256": "b0f7748f8c797f6d1b8b7f0d32d3562edb568e37ce5b45c044c45d461b61efc3",
+    "levels": {
+      "comp00": 2,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s11",
+    "cid": "p003",
+    "query": "runs/P0-jacobi2d-MEDIUM-s11/q004.json",
+    "original": "invalid",
+    "request_sha256": "145e6778b15d306ebcefb8f19cc9118ba528e9c5ce55a7621aade03817dc3865",
+    "levels": {
+      "comp00": 2,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s11",
+    "cid": "p018",
+    "query": "runs/P0-jacobi2d-MEDIUM-s11/q019.json",
+    "original": "ran",
+    "request_sha256": "b67bcf6b9a7e6847d95c769812f74264514dcfdb6b9d9dce8ba56ce577419712",
+    "levels": {
+      "comp00": 2,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s23",
+    "cid": "p001",
+    "query": "runs/P0-jacobi2d-MEDIUM-s23/q002.json",
+    "original": "invalid",
+    "request_sha256": "3829e1aceacc3190b828da0d0322f0662b1b051eff800e76212557d6d6af9bbb",
+    "levels": {
+      "comp00": 2,
+      "comp01": 2
+    }
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s23",
+    "cid": "p004",
+    "query": "runs/P0-jacobi2d-MEDIUM-s23/q005.json",
+    "original": "no_proposal",
+    "request_sha256": "7ee2d19c2f7b87bd849a9693d3652e93a302911950c52b30a58edec790610836",
+    "levels": {
+      "comp00": 2,
+      "comp01": 2
+    }
+  }
+]

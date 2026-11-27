@@ -1,0 +1,39 @@
+{
+  "run": "/root/ComPilot-research/feasibility-v1.1/P0.5/evaluator/smoke-MEDIUM-frozen",
+  "raw_rows": 40,
+  "measured_rows": 34,
+  "log_files": 5,
+  "log_events": 12,
+  "physical_store": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/evaluator/7327d3426def5062e31c",
+  "objects": {
+    "a3424e1b329e67cdb07bd5bcd6c5a9777ed6250394579601bcb432bcde527452": 116728,
+    "0275592d0b82e1770caec9caa745f3097ef56710c60f1784cea89d3efd19e4e8": 116792
+  },
+  "retained_bytes": 233520,
+  "scratch_survivors": [],
+  "unfinished_retention": false,
+  "temporary_cpp_o_so": [],
+  "outcomes": {
+    "ran": 2,
+    "invalid": 1
+  },
+  "confirmation_blocks": 11,
+  "confirmation_tier": "short",
+  "confirmation_speedup": 1.1736079566312927,
+  "selected_sha": "0275592d0b82e1770caec9caa745f3097ef56710c60f1784cea89d3efd19e4e8",
+  "actual_cpus": {
+    "serial": [
+      23
+    ],
+    "multi": [
+      23,
+      85,
+      89,
+      94
+    ]
+  },
+  "baseline_manifest_count": 1352,
+  "baseline_manifest_mismatches": [],
+  "reference_commit": "0344d337125541272edd068a3a05949ed0f39cd1",
+  "reference_status": "clean"
+}

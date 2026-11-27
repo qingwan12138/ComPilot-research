@@ -1,0 +1,157 @@
+[
+  {
+    "run": "P0-2mm-MEDIUM-s11",
+    "cid": "p018",
+    "proposal": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp02.Tile3D(L0,L1,L2,5,5,5)+comp03.Tile2D(L1,L2,30,35)"
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s11",
+    "cid": "p028",
+    "proposal": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,20,20)+comp03.Tile2D(L1,L2,20,20)+comp01.Unroll(L2,3)+comp03.Unroll(L2,3)"
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s11",
+    "cid": "p037",
+    "proposal": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,35,45)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,30)"
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s11",
+    "cid": "p040",
+    "proposal": "comp02.Interchange(L0,L1)+comp04.Interchange(L0,L1)+comp00.Tile2D(L0,L1,20,40)+comp02.Tile2D(L0,L1,30,40)+comp04.Tile2D(L0,L1,25,30)+comp04.Unroll(L0,2)"
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s23",
+    "cid": "p029",
+    "proposal": "comp00.Fuse(comp01,L0)comp02.Fuse(comp03,L0)comp00.Interchange(L1,L2)comp02.Interchange(L1,L2)comp00.Tile2D(L1,L2,55,50)comp02.Tile2D(L1,L2,55,50)comp00.Parallelize(L1)comp02.Parallelize(L1)"
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s23",
+    "cid": "p036",
+    "proposal": "comp01.Fuse(comp03,L0)+comp01.Interchange(L0,L1)+comp01.Tile2D(L0,L1,90,45)+comp01.Parallelize(L0)+comp02.Fuse(comp03,L0)+comp02.Interchange(L0,L1)+comp02.Tile2D(L0,L1,90,45)+comp02.Parallelize(L0)"
+  },
+  {
+    "run": "P0-2mm-MEDIUM-s23",
+    "cid": "p040",
+    "proposal": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,110)+comp02.Tile2D(L0,L1,110,105)+comp00.Parallelize(L0)+comp02.Parallelize(L0)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s11",
+    "cid": "p002",
+    "proposal": "comp01.Fuse(comp03,L1)+comp01.Parallelize(L0)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s11",
+    "cid": "p004",
+    "proposal": "fusion(comp02,comp03)+Tile2D(comp04,L1,L2,128,128)+comp04.Parallelize(L3)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s11",
+    "cid": "p011",
+    "proposal": "comp01.Fuse(comp02,L1)+comp01.Interchange(L0,L1)+comp11.Tile2D(L1,L2,16,16)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s11",
+    "cid": "p024",
+    "proposal": "comp01.Fuse(comp02,L1)+comp01.Tile2D(L1,L2,16,16)+comp01.Tile2D(L2,L3,16,16)+comp01.Parallelize(L3)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s23",
+    "cid": "p006",
+    "proposal": "comp01.Parallelize(L1)+comp02.Tile2D(L2,L1,16,16)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s23",
+    "cid": "p015",
+    "proposal": "comp01.Parallelize(L1)+comp01.Tile2D(L1,L2,4,4)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s23",
+    "cid": "p026",
+    "proposal": "no_further_transformations"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s23",
+    "cid": "p027",
+    "proposal": "comp00.Parallelize(L0)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s23",
+    "cid": "p034",
+    "proposal": "comp02.Fuse(comp03,L1)+comp01.Parallelize(L1)+comp01.Tile2D(L1,L2,64,64)+comp01.Unroll(L2,2)"
+  },
+  {
+    "run": "P0-cholesky-MEDIUM-s23",
+    "cid": "p042",
+    "proposal": "comp01.Parallelize(L0)+comp01.Unroll(L0,4)"
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s11",
+    "cid": "p010",
+    "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Tile2D(L1,L2,20,20)+comp01.Unroll(L3,4)"
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s11",
+    "cid": "p011",
+    "proposal": "comp00.Interchange(L0,L1)+comp01.Parallelize(L0)+comp01.Tile2D(L2,L3,64,128)"
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s11",
+    "cid": "p013",
+    "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Tile2D(L2,L3,32,16)+comp01.Unroll(L3,4)"
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s11",
+    "cid": "p021",
+    "proposal": "comp01.Interchange(L0,L)+comp01.Tile2D(L1,L3,128,128)+comp01.Unroll(L3,4)"
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s11",
+    "cid": "p023",
+    "proposal": "comp01.Tile2D(L2,L3,128,128)+comp00.Tile2D(L1,L2,128,128)+comp00.Unroll(L3,16)"
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s23",
+    "cid": "p015",
+    "proposal": "comp00.Fuse(comp01,L0)+comp01.Tile2D(L1,L2,32,32)+comp01.Parallelize(L1)+comp01.Parallelize(L2)+comp01.Unroll(L1,4)"
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s23",
+    "cid": "p029",
+    "proposal": "comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)+comp01.Parallelize(L1)"
+  },
+  {
+    "run": "P0-gemm-MEDIUM-s23",
+    "cid": "p034",
+    "proposal": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,64,32)+comp01.Interchange(L1,L2)"
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s11",
+    "cid": "p025",
+    "proposal": "comp00.Tile2D(L1,L2,128,128)+comp01.Tile2D(L1,L2,128,128)+comp00.Unroll(L0,2)+comp01.Unroll(L0,2)"
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s11",
+    "cid": "p030",
+    "proposal": "comp00.Fuse(comp01,L3)+comp00.Tile2D(L1,L2,128,128)+comp00.Unroll(L0,2)"
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s11",
+    "cid": "p031",
+    "proposal": "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,64,64)+comp00.Parallelize(L0)"
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s23",
+    "cid": "p009",
+    "proposal": "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,64,64)"
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s23",
+    "cid": "p036",
+    "proposal": "comp00.Tile2D(L1,L2,64,128)+comp01.Tile2D(L1,L2,64,128)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.Parallelize(L0)"
+  },
+  {
+    "run": "P0-jacobi2d-MEDIUM-s23",
+    "cid": "p046",
+    "proposal": "comp00Tile2D(L1,L2,32,32)+comp01Tile2D(L1,L2,32,32)+comp00Interchange(L1,L2)+comp01Interchange(L1,L2)+comp00Parallelize(L1)+comp01Parallelize(L1)"
+  }
+]

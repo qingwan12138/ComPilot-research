@@ -1,0 +1,91 @@
+{
+  "status": "INVALID",
+  "kernel": "durbin",
+  "size": "MEDIUM",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc",
+  "reference_s": 0.0003730952739715576,
+  "library_sha256": "79667ad0ceb94847449d4d89df892e5094c92851554c44e93c98a05a16c4f78d",
+  "buffer_order": [
+    "r",
+    "y"
+  ],
+  "input_sha256": [
+    "f92ae2494224352f9787671f1f1df0971e82e5663b91aa6f9b5edf03ea3fa9eb",
+    "2932e05c86b37219cc4919aab9279a47d102fa11fe337deb70a2bce6843ed280"
+  ],
+  "expected_sha256": [
+    "f92ae2494224352f9787671f1f1df0971e82e5663b91aa6f9b5edf03ea3fa9eb",
+    "6df6520cf50c8e3e48e5f50b69960ae8df78789d6eccbc4bca81dd54f4431615"
+  ],
+  "output_sha256": [
+    [
+      "f92ae2494224352f9787671f1f1df0971e82e5663b91aa6f9b5edf03ea3fa9eb",
+      "8471eac0408c0fa92cc6db4cf01d66f50fd0f2dc28969ed8aa2a9fde7f6a5621"
+    ],
+    [
+      "f92ae2494224352f9787671f1f1df0971e82e5663b91aa6f9b5edf03ea3fa9eb",
+      "8471eac0408c0fa92cc6db4cf01d66f50fd0f2dc28969ed8aa2a9fde7f6a5621"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 2e-14,
+  "rtol": 3e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "r_finite": true,
+        "r_unchanged": true,
+        "y_finite": true,
+        "y_all_values": false,
+        "Toeplitz_y_plus_r": false,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "Toeplitz_y_plus_r": 172.40996959657465
+      },
+      "buffers": {
+        "r": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y": {
+          "role": "mutable",
+          "max_abs_error": 1.0
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "r_finite": true,
+        "r_unchanged": true,
+        "y_finite": true,
+        "y_all_values": false,
+        "Toeplitz_y_plus_r": false,
+        "candidate_rc_zero": true
+      },
+      "residuals": {
+        "Toeplitz_y_plus_r": 172.40996959657465
+      },
+      "buffers": {
+        "r": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "y": {
+          "role": "mutable",
+          "max_abs_error": 1.0
+        }
+      }
+    }
+  ],
+  "wall_s": 0.1341133713722229
+}

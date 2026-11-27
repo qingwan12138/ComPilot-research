@@ -1,0 +1,494 @@
+[
+  {
+    "run": "P05-cholesky-LARGE-s11",
+    "T": 5,
+    "P": 21,
+    "Q": 22,
+    "E": 0,
+    "B": 0,
+    "V": 0,
+    "A": 11,
+    "H_s": 84.72043871879578,
+    "outcomes": {
+      "no_proposal": 9,
+      "format_invalid": 5,
+      "duplicate": 6,
+      "stop": 1
+    },
+    "no_proposal": 9,
+    "invalid": 5,
+    "old_style_invalid": 5,
+    "illegal": 0,
+    "length_Q": [],
+    "wrong_hw_Q": [],
+    "stop": "MODEL_STOP",
+    "rows": [
+      {
+        "p": 1,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "STOP conflicts with proposed schedule",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 2,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "\n  Parallelize(comp00)\n",
+        "E": 0
+      },
+      {
+        "p": 3,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 4,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "  \n  Parallelize(comp00)  \n",
+        "E": 0
+      },
+      {
+        "p": 5,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 6,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp_00)",
+        "dsl": "\nParallelize(comp_00)\nTile3D(comp01, buf_0, buf_0, factor_outer=4, factor_mid=2, factor_inner=2)\n",
+        "E": 0
+      },
+      {
+        "p": 7,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "\nParallelize(comp00)\n",
+        "E": 0
+      },
+      {
+        "p": 8,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "\n  Parallelize(comp00)\n  Interchange(comp01, comp02)\n  Tile2D(comp01, buf_0, factor=4)\n",
+        "E": 0
+      },
+      {
+        "p": 9,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "ambiguous or incomplete code fences",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 10,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "\nParallelize(comp00)\n",
+        "E": 0
+      },
+      {
+        "p": 11,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 12,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "STOP conflicts with proposed schedule",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 13,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "\nParallelize(comp00)\nTile3D(comp01, buf_0, buf_0, factor_outer=4, factor_mid=2, factor_inner=2)\nTile2D(comp02, buf_0, factor=4)\nUnroll(comp03, factor=4)\n",
+        "E": 0
+      },
+      {
+        "p": 14,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "\nParallelize(comp00)\n",
+        "E": 0
+      },
+      {
+        "p": 15,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: None None",
+        "dsl": "None None\n",
+        "E": 0
+      },
+      {
+        "p": 16,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Next decision: Start by structurally mutating the existing loop nest to see if we can improve the sc",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 17,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "\n  Parallelize(comp00)\n",
+        "E": 0
+      },
+      {
+        "p": 18,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+        "dsl": "\n  Parallelize(comp00)\n",
+        "E": 0
+      },
+      {
+        "p": 19,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 20,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 21,
+        "outcome": "stop",
+        "T": 0,
+        "A": 0,
+        "first_failure": null,
+        "reason": "Planner explicitly requested STOP.",
+        "dsl": null,
+        "E": 0
+      }
+    ],
+    "confirmation": {
+      "blocks": 5,
+      "median_paired_speedup": 1.0051894199403717,
+      "median_selected_ms": 1149.479866,
+      "tier": "slow",
+      "selected_folder": "unscheduled",
+      "base_sha": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+      "selected_sha": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693"
+    },
+    "prompt_sha": "ae95bd8b55aea0a1d323172bd1f63915af010e50c19c8e92914be455072e6f49"
+  },
+  {
+    "run": "P05-gemm-LARGE-s11",
+    "T": 8,
+    "P": 21,
+    "Q": 22,
+    "E": 0,
+    "B": 0,
+    "V": 0,
+    "A": 15,
+    "H_s": 55.609564542770386,
+    "outcomes": {
+      "format_invalid": 8,
+      "no_proposal": 5,
+      "duplicate": 7,
+      "stop": 1
+    },
+    "no_proposal": 5,
+    "invalid": 8,
+    "old_style_invalid": 8,
+    "illegal": 0,
+    "length_Q": [],
+    "wrong_hw_Q": [],
+    "stop": "MODEL_STOP",
+    "rows": [
+      {
+        "p": 1,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: FULL",
+        "dsl": "\n  FULL\n",
+        "E": 0
+      },
+      {
+        "p": 2,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: NEW_SKELETON",
+        "dsl": "NEW_SKELETON",
+        "E": 0
+      },
+      {
+        "p": 3,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 4,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: FULL",
+        "dsl": "FULL",
+        "E": 0
+      },
+      {
+        "p": 5,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 6,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: - STRUCTURAL_MUTATE",
+        "dsl": "\n- STRUCTURAL_MUTATE\n",
+        "E": 0
+      },
+      {
+        "p": 7,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: STRUCTURAL_MUTATE",
+        "dsl": "STRUCTURAL_MUTATE",
+        "E": 0
+      },
+      {
+        "p": 8,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: STRUCTURAL_MUTATE",
+        "dsl": "STRUCTURAL_MUTATE",
+        "E": 0
+      },
+      {
+        "p": 9,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: - STRUCTURAL_MUTATE",
+        "dsl": "\n- STRUCTURAL_MUTATE\n",
+        "E": 0
+      },
+      {
+        "p": 10,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: P = Parallelize(comp01)",
+        "dsl": "P = Parallelize(comp01)",
+        "E": 0
+      },
+      {
+        "p": 11,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: - STRUCTURAL_MUTATE",
+        "dsl": "\n- STRUCTURAL_MUTATE\n",
+        "E": 0
+      },
+      {
+        "p": 12,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: for(int i=0; i<1000; i",
+        "dsl": "\n  for(int i=0; i<1000; i++) {\n    buffer[100][100].data[i] = {0.0}; \n    for(int j=0; j<1100; j++) {\n      buffer[100][100].data[i][0][j/10] += 1.2*buffer[100][100].data[i][0][j]; \n    }  \n    for(int k=0; k<1200; k++) {    \n      for(int j=0; j<1100; j++) {      \n        for(int j0=j; j0<j+100; j0++)\n          buffer[100][100].data[i][1][j0%1100] = 1.5*buffer[100][100].data[i][j0%1100][0]*buffer[100][100].data[i+1200*k][0][j0%1100%300] + buffer[100][100].data[i][j0%1100][0];            \n      }        \n    }  \n  } \n",
+        "E": 0
+      },
+      {
+        "p": 13,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: Next decision: STRUCTURAL_MUTATE",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 14,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: - STRUCTURAL_MUTATE",
+        "dsl": "\n- STRUCTURAL_MUTATE\n",
+        "E": 0
+      },
+      {
+        "p": 15,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: FULL",
+        "dsl": "FULL",
+        "E": 0
+      },
+      {
+        "p": 16,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: // Original loop nest",
+        "dsl": "\n// Original loop nest\nfor(int a=0; a<1000; a++){\n    for(int b=0; b<1100; b++){\n        // comp_ID: comp00\n        buf_2[a][b] = 1.2*buf_2[a][b];\n    }\n    for(int c=0; c<1200; c++){\n        for(int d=0; d<1100; d++){\n            // comp_ID: comp01\n            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];\n        }\n    }\n}\n// Proposing structural mutation\nstructural_mutate.comp00.comp01\n",
+        "E": 0
+      },
+      {
+        "p": 17,
+        "outcome": "format_invalid",
+        "T": 1,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: New Skeleton",
+        "dsl": "New Skeleton",
+        "E": 0
+      },
+      {
+        "p": 18,
+        "outcome": "duplicate",
+        "T": 0,
+        "A": 1,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: FULL",
+        "dsl": "FULL",
+        "E": 0
+      },
+      {
+        "p": 19,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 20,
+        "outcome": "no_proposal",
+        "T": 0,
+        "A": 0,
+        "first_failure": "format",
+        "reason": "action 1 is incomplete or has unexpected text: ",
+        "dsl": null,
+        "E": 0
+      },
+      {
+        "p": 21,
+        "outcome": "stop",
+        "T": 0,
+        "A": 0,
+        "first_failure": null,
+        "reason": "Planner explicitly requested STOP.",
+        "dsl": null,
+        "E": 0
+      }
+    ],
+    "confirmation": {
+      "blocks": 7,
+      "median_paired_speedup": 1.00123277461484,
+      "median_selected_ms": 677.41704,
+      "tier": "middle",
+      "selected_folder": "unscheduled",
+      "base_sha": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "selected_sha": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6"
+    },
+    "prompt_sha": "ae95bd8b55aea0a1d323172bd1f63915af010e50c19c8e92914be455072e6f49"
+  }
+]

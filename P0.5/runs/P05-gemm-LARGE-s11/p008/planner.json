@@ -1,0 +1,47 @@
+{
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "STRUCTURAL_MUTATE",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: STRUCTURAL_MUTATE",
+ "record": {
+  "proposal": "STRUCTURAL_MUTATE",
+  "outcome": "duplicate",
+  "feedback": "Repeated invalid text. action 1 is incomplete or has unexpected text: STRUCTURAL_MUTATE",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Repeated invalid text. action 1 is incomplete or has unexpected text: STRUCTURAL_MUTATE\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 8,
+ "q_prior": 8,
+ "q_after": 9
+}

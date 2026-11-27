@@ -1,0 +1,19 @@
+{
+ "start_unix": 1795746871.7502842,
+ "model_revision": "Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242",
+ "command": [
+  "bash",
+  "observed/serve_p0.sh"
+ ],
+ "client_affinity": [
+  8,
+  9
+ ],
+ "service_pid": 14244,
+ "models": "{\"object\":\"list\",\"data\":[{\"id\":\"p0-qwen\",\"object\":\"model\",\"created\":1795746915,\"owned_by\":\"vllm\",\"root\":\"/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242\",\"parent\":null,\"max_model_len\":8192,\"permission\":[{\"id\":\"modelperm-6e9d9926281a49039f10bc8de9d44aa1\",\"object\":\"model_permission\",\"created\":1795746915,\"allow_create_engine\":false,\"allow_sampling\":true,\"allow_logprobs\":true,\"allow_search_indices\":false,\"allow_view\":true,\"allow_fine_tuning\":false,\"organization\":\"*\",\"group\":null,\"is_blocking\":false}]}]}",
+ "ready_unix": 1795746915.7984977,
+ "all_responses_received": true,
+ "stopped_unix": 1795746944.1658993,
+ "exit_code": 0,
+ "port_open_after": false
+}

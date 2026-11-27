@@ -1,0 +1,105 @@
+{
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "LARGE",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.626625768840313,
+  "library_sha256": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+  "buffer_order": [
+    "A",
+    "B",
+    "C"
+  ],
+  "input_sha256": [
+    "7ad2d22ee82401eb863209dc5c55e94b60c13260a683d209042f85251e25b03f",
+    "6b5d551a5c93a9b6c14e16ddcb8773321c8f81de8e88074370256dbefcb8909a",
+    "b9550d82e32b6f30da63a7d890fac9dbc76dd3b8e057f21851b2c151c3d84466"
+  ],
+  "expected_sha256": [
+    "7ad2d22ee82401eb863209dc5c55e94b60c13260a683d209042f85251e25b03f",
+    "6b5d551a5c93a9b6c14e16ddcb8773321c8f81de8e88074370256dbefcb8909a",
+    "f1b1af1dae5d28242e6be5ccf557f0539076bc98dd783579b57e3b3913bbd740"
+  ],
+  "output_sha256": [
+    [
+      "7ad2d22ee82401eb863209dc5c55e94b60c13260a683d209042f85251e25b03f",
+      "6b5d551a5c93a9b6c14e16ddcb8773321c8f81de8e88074370256dbefcb8909a",
+      "7fb1f7b4f9ae0bf194f7a601707764cad36026da7b23c3b591cf185afc914c25"
+    ],
+    [
+      "7ad2d22ee82401eb863209dc5c55e94b60c13260a683d209042f85251e25b03f",
+      "6b5d551a5c93a9b6c14e16ddcb8773321c8f81de8e88074370256dbefcb8909a",
+      "7fb1f7b4f9ae0bf194f7a601707764cad36026da7b23c3b591cf185afc914c25"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_unchanged": true,
+        "B_finite": true,
+        "B_unchanged": true,
+        "C_finite": true,
+        "C_all_values": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "A": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "B": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "C": {
+          "role": "mutable",
+          "max_abs_error": 1.4210854715202004e-14
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "A_finite": true,
+        "A_unchanged": true,
+        "B_finite": true,
+        "B_unchanged": true,
+        "C_finite": true,
+        "C_all_values": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "A": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "B": {
+          "role": "immutable",
+          "byte_equal": true
+        },
+        "C": {
+          "role": "mutable",
+          "max_abs_error": 1.4210854715202004e-14
+        }
+      }
+    }
+  ],
+  "wall_s": 2.311933197081089,
+  "inventory_object_sha256": "482ffe22975e4e18e890fc74f08058a5a8483f118e70454d0f5fa0ebee43f2b0",
+  "fresh_process_wall_s": 2.378417991101742,
+  "process_rc": 0
+}

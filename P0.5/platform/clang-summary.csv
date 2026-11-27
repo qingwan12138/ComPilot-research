@@ -1,0 +1,9 @@
+kernel,size,target,median_ms,n
+gemm,MEDIUM,avx32,1.943,11
+gemm,MEDIUM,native,1.7,11
+2mm,MEDIUM,avx32,24.809,11
+2mm,MEDIUM,native,55.867,11
+jacobi-2d,MEDIUM,avx32,5.859999999999999,11
+jacobi-2d,MEDIUM,native,5.5,11
+cholesky,MEDIUM,avx32,16.958000000000002,11
+cholesky,MEDIUM,native,31.849000000000004,11

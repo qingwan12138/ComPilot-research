@@ -1,0 +1,131 @@
+{
+  "n_pairs": 20,
+  "endpoints": {
+    "A": {
+      "candidate": 12,
+      "parsed": 6,
+      "legal": 5,
+      "novel_legal": 5
+    },
+    "B": {
+      "candidate": 13,
+      "parsed": 6,
+      "legal": 5,
+      "novel_legal": 5
+    }
+  },
+  "cross_A_B": {
+    "candidate": {
+      "11": 7,
+      "01": 6,
+      "10": 5,
+      "00": 2
+    },
+    "parsed": {
+      "11": 2,
+      "01": 4,
+      "00": 10,
+      "10": 4
+    },
+    "legal": {
+      "11": 2,
+      "01": 3,
+      "00": 12,
+      "10": 3
+    },
+    "novel_legal": {
+      "11": 2,
+      "01": 3,
+      "00": 12,
+      "10": 3
+    }
+  },
+  "by_kernel": {
+    "2mm": {
+      "A_candidate": 3,
+      "A_parsed": 2,
+      "A_legal": 2,
+      "A_novel_legal": 2,
+      "B_candidate": 5,
+      "B_parsed": 4,
+      "B_legal": 4,
+      "B_novel_legal": 4
+    },
+    "cholesky": {
+      "A_candidate": 2,
+      "A_parsed": 1,
+      "A_legal": 1,
+      "A_novel_legal": 1,
+      "B_candidate": 3,
+      "B_parsed": 0,
+      "B_legal": 0,
+      "B_novel_legal": 0
+    },
+    "gemm": {
+      "A_candidate": 3,
+      "A_parsed": 1,
+      "A_legal": 1,
+      "A_novel_legal": 1,
+      "B_candidate": 3,
+      "B_parsed": 1,
+      "B_legal": 1,
+      "B_novel_legal": 1
+    },
+    "jacobi2d": {
+      "A_candidate": 4,
+      "A_parsed": 2,
+      "A_legal": 1,
+      "A_novel_legal": 1,
+      "B_candidate": 2,
+      "B_parsed": 1,
+      "B_legal": 0,
+      "B_novel_legal": 0
+    }
+  },
+  "by_original": {
+    "ran": {
+      "A_candidate": 4,
+      "A_parsed": 4,
+      "A_legal": 4,
+      "A_novel_legal": 4,
+      "B_candidate": 1,
+      "B_parsed": 1,
+      "B_legal": 1,
+      "B_novel_legal": 1
+    },
+    "invalid": {
+      "A_candidate": 7,
+      "A_parsed": 1,
+      "A_legal": 1,
+      "A_novel_legal": 1,
+      "B_candidate": 6,
+      "B_parsed": 2,
+      "B_legal": 1,
+      "B_novel_legal": 1
+    },
+    "no_proposal": {
+      "A_candidate": 1,
+      "A_parsed": 1,
+      "A_legal": 0,
+      "A_novel_legal": 0,
+      "B_candidate": 6,
+      "B_parsed": 3,
+      "B_legal": 3,
+      "B_novel_legal": 3
+    }
+  },
+  "statuses": {
+    "A": {
+      "legal": 5,
+      "no_proposal": 8,
+      "parse_or_bind_reject": 6,
+      "illegal": 1
+    },
+    "B": {
+      "legal": 5,
+      "parse_or_bind_reject": 7,
+      "stop": 7,
+      "illegal": 1
+    }
+  }
+}

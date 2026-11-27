@@ -1,0 +1,66 @@
+{
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "\n  Parallelize(comp00)\n",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+ "record": {
+  "proposal": "\n  Parallelize(comp00)\n",
+  "outcome": "format_invalid",
+  "feedback": "action 1 is incomplete or has unexpected text: Parallelize(comp00)",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "action 1 is incomplete or has unexpected text: Parallelize(comp00)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:parallelize(comp00)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "A_out": {
+    "levels": {
+     "L0": "@i"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "A_div": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "A_sub": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "A_diag": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 2,
+ "q_prior": 2,
+ "q_after": 3
+}

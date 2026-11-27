@@ -1,0 +1,147 @@
+
+/root/autodl-tmp/ComPilot-research/feasibility-v1.1/confirm/P0-2mm-MEDIUM-s23/base.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+0000000000012d20 <function_2mm_MEDIUM>:
+   12d20:	push   %r15
+   12d22:	push   %r14
+   12d24:	push   %r12
+   12d26:	push   %rbx
+   12d27:	push   %rax
+   12d28:	xor    %r8d,%r8d
+   12d2b:	test   %rcx,%rcx
+   12d2e:	sete   %r8b
+   12d32:	xor    %r10d,%r10d
+   12d35:	test   %rdx,%rdx
+   12d38:	sete   %r10b
+   12d3c:	xor    %eax,%eax
+   12d3e:	test   %rsi,%rsi
+   12d41:	sete   %al
+   12d44:	movabs $0x8000000000000000,%r9
+   12d4e:	lea    0x8(%r9),%rbx
+   12d52:	test   %rdi,%rdi
+   12d55:	cmovne %r9,%rbx
+   12d59:	lea    (%rbx,%rax,4),%rax
+   12d5d:	lea    (%rax,%r10,2),%rax
+   12d61:	or     %r8,%rax
+   12d64:	bsf    %rax,%rax
+   12d68:	cmp    $0x3,%eax
+   12d6b:	jbe    12ef8 <function_2mm_MEDIUM+0x1d8>
+   12d71:	mov    0x10(%rdi),%rbx
+   12d75:	mov    0x10(%rsi),%r12
+   12d79:	mov    0x10(%rdx),%r14
+   12d7d:	mov    0x10(%rcx),%r15
+   12d81:	mov    $0x42cd8,%esi
+   12d86:	xor    %edi,%edi
+   12d88:	call   7690 <halide_malloc@plt>
+   12d8d:	test   %rax,%rax
+   12d90:	je     12f11 <function_2mm_MEDIUM+0x1f1>
+   12d96:	xor    %r8d,%r8d
+   12d99:	vmovsd 0x34f(%rip),%xmm0        # 130f0 <_fini+0x178>
+   12da1:	data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+   12db0:	imul   $0xbe,%r8,%r9
+   12db7:	mov    %r12,%rcx
+   12dba:	xor    %edi,%edi
+   12dbc:	nopl   0x0(%rax)
+   12dc0:	lea    (%r9,%rdi,1),%r10
+   12dc4:	vxorpd %xmm1,%xmm1,%xmm1
+   12dc8:	mov    $0x1,%edx
+   12dcd:	mov    %rcx,%rsi
+   12dd0:	vmovsd -0x8(%rbx,%rdx,8),%xmm2
+   12dd6:	vmovsd (%rbx,%rdx,8),%xmm3
+   12ddb:	vmulsd (%rsi),%xmm2,%xmm2
+   12ddf:	vmulsd %xmm0,%xmm2,%xmm2
+   12de3:	vaddsd %xmm2,%xmm1,%xmm1
+   12de7:	vmulsd 0x5f0(%rsi),%xmm3,%xmm2
+   12def:	vmulsd %xmm0,%xmm2,%xmm2
+   12df3:	vaddsd %xmm2,%xmm1,%xmm1
+   12df7:	add    $0x2,%rdx
+   12dfb:	add    $0xbe0,%rsi
+   12e02:	cmp    $0xd3,%rdx
+   12e09:	jne    12dd0 <function_2mm_MEDIUM+0xb0>
+   12e0b:	vmovsd %xmm1,(%rax,%r10,8)
+   12e11:	inc    %rdi
+   12e14:	add    $0x8,%rcx
+   12e18:	cmp    $0xbe,%rdi
+   12e1f:	jne    12dc0 <function_2mm_MEDIUM+0xa0>
+   12e21:	inc    %r8
+   12e24:	add    $0x690,%rbx
+   12e2b:	cmp    $0xb4,%r8
+   12e32:	jne    12db0 <function_2mm_MEDIUM+0x90>
+   12e38:	xor    %r8d,%r8d
+   12e3b:	vmovsd 0x2b5(%rip),%xmm0        # 130f8 <_fini+0x180>
+   12e43:	mov    %rax,%rdx
+   12e46:	cs nopw 0x0(%rax,%rax,1)
+   12e50:	imul   $0xdc,%r8,%r9
+   12e57:	mov    %r14,%rcx
+   12e5a:	xor    %ebx,%ebx
+   12e5c:	nopl   0x0(%rax)
+   12e60:	lea    (%rbx,%r9,1),%r10
+   12e64:	vmulsd (%r15,%r10,8),%xmm0,%xmm1
+   12e6a:	mov    $0x1,%esi
+   12e6f:	mov    %rcx,%rdi
+   12e72:	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+   12e80:	vmovsd -0x8(%rdx,%rsi,8),%xmm2
+   12e86:	vmulsd (%rdi),%xmm2,%xmm2
+   12e8a:	vmovsd (%rdx,%rsi,8),%xmm3
+   12e8f:	vaddsd %xmm2,%xmm1,%xmm1
+   12e93:	vmulsd 0x6e0(%rdi),%xmm3,%xmm2
+   12e9b:	vaddsd %xmm2,%xmm1,%xmm1
+   12e9f:	add    $0x2,%rsi
+   12ea3:	add    $0xdc0,%rdi
+   12eaa:	cmp    $0xbf,%rsi
+   12eb1:	jne    12e80 <function_2mm_MEDIUM+0x160>
+   12eb3:	vmovsd %xmm1,(%r15,%r10,8)
+   12eb9:	inc    %rbx
+   12ebc:	add    $0x8,%rcx
+   12ec0:	cmp    $0xdc,%rbx
+   12ec7:	jne    12e60 <function_2mm_MEDIUM+0x140>
+   12ec9:	inc    %r8
+   12ecc:	add    $0x5f0,%rdx
+   12ed3:	cmp    $0xb4,%r8
+   12eda:	jne    12e50 <function_2mm_MEDIUM+0x130>
+   12ee0:	xor    %edi,%edi
+   12ee2:	mov    %rax,%rsi
+   12ee5:	call   7140 <halide_free@plt>
+   12eea:	xor    %eax,%eax
+   12eec:	add    $0x8,%rsp
+   12ef0:	pop    %rbx
+   12ef1:	pop    %r12
+   12ef3:	pop    %r14
+   12ef5:	pop    %r15
+   12ef7:	ret    
+   12ef8:	lea    0x205(%rip),%rcx        # 13104 <_fini+0x18c>
+   12eff:	movslq (%rcx,%rax,4),%rax
+   12f03:	add    %rcx,%rax
+   12f06:	jmp    *%rax
+   12f08:	lea    0x2371(%rip),%rsi        # 15280 <_fini+0x2308>
+   12f0f:	jmp    12f3c <function_2mm_MEDIUM+0x21c>
+   12f11:	xor    %edi,%edi
+   12f13:	add    $0x8,%rsp
+   12f17:	pop    %rbx
+   12f18:	pop    %r12
+   12f1a:	pop    %r14
+   12f1c:	pop    %r15
+   12f1e:	jmp    7330 <halide_error_out_of_memory@plt>
+   12f23:	lea    0x2336(%rip),%rsi        # 15260 <_fini+0x22e8>
+   12f2a:	jmp    12f3c <function_2mm_MEDIUM+0x21c>
+   12f2c:	lea    0x230d(%rip),%rsi        # 15240 <_fini+0x22c8>
+   12f33:	jmp    12f3c <function_2mm_MEDIUM+0x21c>
+   12f35:	lea    0x22e4(%rip),%rsi        # 15220 <_fini+0x22a8>
+   12f3c:	xor    %edi,%edi
+   12f3e:	add    $0x8,%rsp
+   12f42:	pop    %rbx
+   12f43:	pop    %r12
+   12f45:	pop    %r14
+   12f47:	pop    %r15
+   12f49:	jmp    7350 <halide_error_buffer_argument_is_null@plt>
+
+Disassembly of section .fini:

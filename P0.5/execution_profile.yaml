@@ -1,0 +1,38 @@
+execution_profile:
+  num_threads: 4
+  cpu_affinity:
+  - 23
+  - 85
+  - 89
+  - 94
+  numa_policy: socket 0, same NUMA node; pinned first touch
+  omp_num_threads: 4
+  halide_num_threads: 4
+  omp_proc_bind: close
+  omp_places: cores
+  openblas_verify_threads: 1
+  build_affinity_smoke: 4-9
+  build_affinity_toolchain: 4-15
+  model_service_affinity: 10-15
+  kernel_workers_simultaneous: 1
+  cgroup_cpu_quota: 1600000 100000
+  cgroup_memory_max: 128849018880
+  gpu: NVIDIA GeForce RTX 4090, 24564 MiB, 570.124.04
+  primary_cpu: 23
+  serial_affinity:
+  - 23
+  search_warmups: 1
+  search_repetitions: 3
+  search_score: median
+  speedup_denominator: within-run paired unscheduled baseline
+  confirmation_blocks:
+    over_1000_ms:
+    - 5
+    - 7
+    100_to_1000_ms:
+    - 7
+    - 11
+    under_100_ms:
+    - 11
+    - 24
+    near_noise_max_short: 40

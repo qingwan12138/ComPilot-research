@@ -1,0 +1,86 @@
+{
+  "files": [
+    {
+      "kernel": "cholesky",
+      "size": "LARGE",
+      "purpose": "official_timing",
+      "seed": "",
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/cache/function_cholesky_LARGE.timing.bin",
+      "bytes": 32000000,
+      "sha256": "adcbec72f1b646a0e2c9e0e3af629791c7daaf97db5b4342cd16386054090d14",
+      "allocated_bytes": 32002048
+    },
+    {
+      "kernel": "cholesky",
+      "size": "LARGE",
+      "purpose": "independent_validation",
+      "seed": 20261127,
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/cache/function_cholesky_LARGE.verify.20261127.bin",
+      "bytes": 32000000,
+      "sha256": "86ce8e6a360e3cbae83c6227f0eb4e9a4653efbee58f78c335be09db4cc89b92",
+      "allocated_bytes": 32002048
+    },
+    {
+      "kernel": "cholesky",
+      "size": "LARGE",
+      "purpose": "independent_validation",
+      "seed": 11,
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/cache/function_cholesky_LARGE.verify.11.bin",
+      "bytes": 32000000,
+      "sha256": "6f048a59f0937afee7a52491c3c577bb4b6312a320dba6a90ba48324d8bc21e9",
+      "allocated_bytes": 32002048
+    },
+    {
+      "kernel": "cholesky",
+      "size": "LARGE",
+      "purpose": "independent_validation",
+      "seed": 47011,
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/cache/function_cholesky_LARGE.verify.47011.bin",
+      "bytes": 32000000,
+      "sha256": "6d938fe6ce0004a9eb45c57ac5e27e7696e4226f0c19f9d7c47fe81c1cb624c0",
+      "allocated_bytes": 32002048
+    },
+    {
+      "kernel": "ludcmp",
+      "size": "LARGE",
+      "purpose": "official_timing",
+      "seed": "",
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/cache/function_ludcmp_LARGE.timing.bin",
+      "bytes": 32048000,
+      "sha256": "e3533e93be35c968b21108f3ab7df61be2c152224192af4245205912a522b509",
+      "allocated_bytes": 32051200
+    },
+    {
+      "kernel": "ludcmp",
+      "size": "LARGE",
+      "purpose": "independent_validation",
+      "seed": 20261127,
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/cache/function_ludcmp_LARGE.verify.20261127.bin",
+      "bytes": 32048000,
+      "sha256": "93d998cff554659ac0a4aca127a6fa742126db2a14ec5f27d0bb224ab622a43b",
+      "allocated_bytes": 65536000
+    },
+    {
+      "kernel": "ludcmp",
+      "size": "LARGE",
+      "purpose": "independent_validation",
+      "seed": 11,
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/cache/function_ludcmp_LARGE.verify.11.bin",
+      "bytes": 32048000,
+      "sha256": "29338d6a926b1250b6906ece22fd1b7d8bd7996b605a29fa97091533839e9169",
+      "allocated_bytes": 65536000
+    },
+    {
+      "kernel": "ludcmp",
+      "size": "LARGE",
+      "purpose": "independent_validation",
+      "seed": 47011,
+      "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/cache/function_ludcmp_LARGE.verify.47011.bin",
+      "bytes": 32048000,
+      "sha256": "e49185acdcfa3071465bb1a477c5bf560916532c876afa7d9a2d4ead6e35558c",
+      "allocated_bytes": 65536000
+    }
+  ],
+  "total_bytes": 256192000,
+  "allocated_bytes": 356667392
+}

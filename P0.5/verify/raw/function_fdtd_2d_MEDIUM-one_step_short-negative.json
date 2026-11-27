@@ -1,0 +1,137 @@
+{
+  "status": "INVALID",
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 20261127,
+  "input_mode": "generated",
+  "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+  "reference_s": 0.010918788611888885,
+  "library_sha256": "e50d8047d042f84a4daf3632a3f8b1b6611f209de999fc00a67af4805a7a46e5",
+  "buffer_order": [
+    "ex",
+    "ey",
+    "hz",
+    "fict"
+  ],
+  "input_sha256": [
+    "28e81d34c87831a348feec3c98187c2bac32311112b64abc3f56e46a6b48d0d4",
+    "a14b395f1c9c411878d707f354550a2194a61862a89b36835c0096c38a2161a4",
+    "3d5cbcd9e00b8cd3ebf079219c4e183c3e59d07cdc85ce13e075cbfd111d2b4d",
+    "767756edb1729a38e83c5e73383f16ae246f311a97c006844e6463d3144af499"
+  ],
+  "expected_sha256": [
+    "80ba9509ca92df66530739cf1cf1ff8c97de808d1ba58e83d5df6e77ea71af11",
+    "7681feaa9a7ab7c3c400fcf565eceb938d11bdecc5201d1ec82eb53f7d05346b",
+    "1964192e162e1a8e8faeb2be80e960e18c4e3721e182b1e7df03b87eeb62b650",
+    "767756edb1729a38e83c5e73383f16ae246f311a97c006844e6463d3144af499"
+  ],
+  "output_sha256": [
+    [
+      "8411473a792dbd2c0f5e71ccae30ffdf1f34f55e616fe2dac51c81284af256f4",
+      "d64a064d252144cc276d0f577a43f24042acbe99436367a01c521e59af5e9990",
+      "35663efa531d2581d86137822f998c222736e134cd521df70f8d5b096459702a",
+      "767756edb1729a38e83c5e73383f16ae246f311a97c006844e6463d3144af499"
+    ],
+    [
+      "8411473a792dbd2c0f5e71ccae30ffdf1f34f55e616fe2dac51c81284af256f4",
+      "d64a064d252144cc276d0f577a43f24042acbe99436367a01c521e59af5e9990",
+      "35663efa531d2581d86137822f998c222736e134cd521df70f8d5b096459702a",
+      "767756edb1729a38e83c5e73383f16ae246f311a97c006844e6463d3144af499"
+    ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 100,
+  "last_step_max_change": {
+    "ex": 1.4077016904712738,
+    "ey": 1.379707440490042,
+    "hz": 2.2119157562352596
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "returncode": 0,
+      "checks": {
+        "ex_finite": true,
+        "ex_all_values": false,
+        "ey_finite": true,
+        "ey_all_values": false,
+        "hz_finite": true,
+        "hz_all_values": false,
+        "fict_finite": true,
+        "fict_unchanged": true,
+        "ex_first_column": true,
+        "ey_first_row_final_forcing": false,
+        "hz_last_row": true,
+        "hz_last_column": true,
+        "ex_distinguish_one_short": true,
+        "ey_distinguish_one_short": true,
+        "hz_distinguish_one_short": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "ex": {
+          "role": "mutable",
+          "max_abs_error": 1.4077016904712738
+        },
+        "ey": {
+          "role": "mutable",
+          "max_abs_error": 1.379707440490042
+        },
+        "hz": {
+          "role": "mutable",
+          "max_abs_error": 2.2119157562352596
+        },
+        "fict": {
+          "role": "immutable",
+          "byte_equal": true
+        }
+      }
+    },
+    {
+      "trial": 2,
+      "returncode": 0,
+      "checks": {
+        "ex_finite": true,
+        "ex_all_values": false,
+        "ey_finite": true,
+        "ey_all_values": false,
+        "hz_finite": true,
+        "hz_all_values": false,
+        "fict_finite": true,
+        "fict_unchanged": true,
+        "ex_first_column": true,
+        "ey_first_row_final_forcing": false,
+        "hz_last_row": true,
+        "hz_last_column": true,
+        "ex_distinguish_one_short": true,
+        "ey_distinguish_one_short": true,
+        "hz_distinguish_one_short": true,
+        "candidate_rc_zero": true
+      },
+      "residuals": {},
+      "buffers": {
+        "ex": {
+          "role": "mutable",
+          "max_abs_error": 1.4077016904712738
+        },
+        "ey": {
+          "role": "mutable",
+          "max_abs_error": 1.379707440490042
+        },
+        "hz": {
+          "role": "mutable",
+          "max_abs_error": 2.2119157562352596
+        },
+        "fict": {
+          "role": "immutable",
+          "byte_equal": true
+        }
+      }
+    }
+  ],
+  "wall_s": 0.16421356052160263
+}

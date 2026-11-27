@@ -1,0 +1,79 @@
+03c8770ad95c649e388416d82098ea63c9b4e6f1e83c5ef275b4220eea3eb3f4  observed/p0run.py
+6172a61eff0ae8fdfe87114bbe223d0416a68c67e5d2aaadbff4633d0b4946ac  observed/closed_loop_backend.py
+18e3ee1e4af92d3743f8f4b5346269cc50b855461d0ef02cca094ca715947066  observed/serve_p0.sh
+7922958dba5983710f5336512ebff313eea5a040a53948f832eaacecd52a8440  configs/config.yaml
+af2b963617656e0380c4a9cd68df1430aa5adebf52363dd0896ae47dc0f781f5  reference/src/compilot_utils.py
+a1217c2d2923379d6f7192b5f18efffb98c5b08410a19c7289c1230d0acbcfc9  dependencies/TiraLib/tiralib/tiramisu/schedule.py
+3a08b3f82437e49f09c458161431dfba1e54fbc019c4a38b6127592423539052  dependencies/TiraLib/tiralib/tiramisu/function_server.py
+0344d337125541272edd068a3a05949ed0f39cd1
+679fd129f093f6861d69902b3ebbc7de7af45b6a
+204:def _parse_level(loop_token, real_comp_name, schedule, transf, comp_id):
+205-    """Parse a loop-level token (e.g. "L1", "L-1") into an integer level and
+206-    validate it against the loops actually enclosing the computation. Raises a
+207-    descriptive InvalidScheduleError on any problem."""
+208-    if not loop_token or loop_token[0] != 'L':
+209-        raise InvalidScheduleError(
+210-            f'Invalid loop level "{loop_token}" in "{transf}": use L<depth>, '
+211-            f'e.g. L0 (outermost) or L-1 (innermost).'
+--
+958:def build_compact_message(loop_nest_str, initial_exec_time, analysis, explored_scheds, instruction, top_k=5):
+959-    """Assemble the single user message sent each turn in compact mode: the loop
+960-    nest, initial time, frozen analysis, exploration log, and a trailing instruction."""
+961-    exploration_log = build_exploration_log(explored_scheds, initial_exec_time, top_k=top_k)
+962-    return (
+963-        f"Here is the loop structure\n\n{loop_nest_str}\n\n"
+964-        f"The initial execution time is {initial_exec_time}ms.\n\n"
+965-        f"Program analysis:\n{analysis}\n\n"
+--
+1118:def validate_optim_and_add_to_schedule(prev_schedule, new_optim, llm_transfs):
+1119-    new_optim.initialize_action_for_tree(prev_schedule.tree)
+1120-    assert is_new_optim_valid(prev_schedule, new_optim, llm_transfs)
+1121-    prev_schedule.add_optimizations([new_optim])
+1122-    return prev_schedule
+1123-
+1124:def extract_transformation_commands(message):
+1125-    if not message:
+1126-        return None
+1127-    match = re.search(r"<schedule>(.*?)</schedule>", message.replace('\n',''))
+1128-
+1129-    if match:
+1130-        llm_sched_str = match.group(1)
+1131-        return llm_sched_str.replace(' ', '').replace('`','')
+60:        for optim_cmd in list_optim_cmds:
+61-            # initialize action for the schedule tree
+62-            optim_cmd.initialize_action_for_tree(self.tree)
+63-
+64-            self.optims_list.append(optim_cmd)
+65-
+66-            # Fusion, distribution and tiling are special cases,
+67-            # we need to get the new tree with the new fusion levels
+68-            if (
+69-                optim_cmd.is_fusion()
+70-                or optim_cmd.is_distribution()
+71-                or optim_cmd.is_any_tiling()
+72-            ):
+73-                self.update_tree_from_isl_ast()
+74-
+75-    def pop_optimization(self) -> TiramisuAction:
+76-        """
+77-        Removes the last optimization from the schedule and returns it.
+78-        """
+79-        action = self.optims_list.pop()
+609:def _over_unroll_limit(real_comp_name, loop_level, schedule):
+610-    """Return an upper bound U such that unrolling by a factor > U is guaranteed
+611-    to exceed the target loop's trip count (and therefore crash the Tiramisu code
+612-    generator). Returns None when no safe bound can be established, in which case
+613-    the guard abstains (the schedule is passed through and any resulting backend
+614-    crash is reported with recovery guidance instead of being wrongly rejected).
+615-
+616-    When no interchange has been applied, the per-level extent is accurate and
+617-    used directly (this catches e.g. tiling-then-unrolling a small tile loop).
+618-    When an interchange is present the level->extent mapping in the tree may be
+619-    stale, so the interchange-invariant max enclosing extent is used instead."""
+620-    has_interchange = any(
+621-        getattr(op, 'is_interchange', lambda: False)() for op in schedule.optims_list
+622-    )
+623-    if not has_interchange:
+624-        level_extent = _static_loop_extent(real_comp_name, loop_level, schedule)
+625-        if level_extent is not None:
+626-            return level_extent

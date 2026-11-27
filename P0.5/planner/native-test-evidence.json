@@ -1,0 +1,1559 @@
+[
+ {
+  "text": "comp01.Tile2D(L1,L2,16,16)",
+  "canonical": "T2(L1,L2,16,16,comps=['C_out'])",
+  "shape": [
+   [
+    "comp01",
+    "Tile2D",
+    [
+     [
+      "C_out",
+      "k"
+     ],
+     [
+      "C_out",
+      "j_0"
+     ]
+    ]
+   ]
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "action": "comp01.Tile2D(L1,L2,16,16)",
+    "before": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "j",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "k",
+         "lower": 0,
+         "upper": 1200
+        },
+        {
+         "level": 2,
+         "role": "j_0",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "j_0",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "bindings": [
+     {
+      "comp": "C_out",
+      "input": "L1",
+      "level": 1,
+      "role": "k",
+      "node_id": [
+       "C_out",
+       1
+      ],
+      "name": "k",
+      "lower": 0,
+      "upper": 1200
+     },
+     {
+      "comp": "C_out",
+      "input": "L2",
+      "level": 2,
+      "role": "j_0",
+      "node_id": [
+       "C_out",
+       2
+      ],
+      "name": "j_0",
+      "lower": 0,
+      "upper": 1100
+     }
+    ],
+    "after": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k.outer",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 75
+        },
+        {
+         "level": 2,
+         "role": "j_0.outer",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 69
+        },
+        {
+         "level": 3,
+         "role": "k.inner",
+         "node_id": [
+          "C_out",
+          3
+         ],
+         "name": "c7",
+         "lower": 0,
+         "upper": 16
+        },
+        {
+         "level": 4,
+         "role": "j_0.inner",
+         "node_id": [
+          "C_out",
+          4
+         ],
+         "name": "c9",
+         "lower": 0,
+         "upper": "min(15, -16 * c5 + 1099)"
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "affected_computations": [
+     "C_out"
+    ],
+    "native_action": "T2(L1,L2,16,16,comps=['C_out'])",
+    "canonical_prefix": "T2(L1,L2,16,16,comps=['C_out'])",
+    "native_call_indices": [
+     0
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "operation": "legality",
+    "schedule": "T2(L1,L2,16,16,comps=['C_out'])",
+    "legality_dsl": "T2(L1,L2,16,16,comps=['C_out'])",
+    "legality": true,
+    "isl_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 74|1\n2|iterator|c5|0|c5 <= 68|1\n3|iterator|c7|0|c7 <= 15|1\n4|iterator|c9|0|c9 <= min(15, -16 * c5 + 1099)|1\n5|computation|C_out\n",
+    "additional_info": "",
+    "seconds": 0.13507627695798874
+   }
+  ]
+ },
+ {
+  "text": "comp01.Tile2D(L1,L2,16,16)+comp01.Unroll(@k.inner,4)",
+  "canonical": "T2(L1,L2,16,16,comps=['C_out'])|U(L3,4,comps=['C_out'])",
+  "shape": [
+   [
+    "comp01",
+    "Tile2D",
+    [
+     [
+      "C_out",
+      "k"
+     ],
+     [
+      "C_out",
+      "j_0"
+     ]
+    ]
+   ],
+   [
+    "comp01",
+    "Unroll",
+    [
+     [
+      "C_out",
+      "k.inner"
+     ]
+    ]
+   ]
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "action": "comp01.Tile2D(L1,L2,16,16)",
+    "before": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "j",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "k",
+         "lower": 0,
+         "upper": 1200
+        },
+        {
+         "level": 2,
+         "role": "j_0",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "j_0",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "bindings": [
+     {
+      "comp": "C_out",
+      "input": "L1",
+      "level": 1,
+      "role": "k",
+      "node_id": [
+       "C_out",
+       1
+      ],
+      "name": "k",
+      "lower": 0,
+      "upper": 1200
+     },
+     {
+      "comp": "C_out",
+      "input": "L2",
+      "level": 2,
+      "role": "j_0",
+      "node_id": [
+       "C_out",
+       2
+      ],
+      "name": "j_0",
+      "lower": 0,
+      "upper": 1100
+     }
+    ],
+    "after": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k.outer",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 75
+        },
+        {
+         "level": 2,
+         "role": "j_0.outer",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 69
+        },
+        {
+         "level": 3,
+         "role": "k.inner",
+         "node_id": [
+          "C_out",
+          3
+         ],
+         "name": "c7",
+         "lower": 0,
+         "upper": 16
+        },
+        {
+         "level": 4,
+         "role": "j_0.inner",
+         "node_id": [
+          "C_out",
+          4
+         ],
+         "name": "c9",
+         "lower": 0,
+         "upper": "min(15, -16 * c5 + 1099)"
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "affected_computations": [
+     "C_out"
+    ],
+    "native_action": "T2(L1,L2,16,16,comps=['C_out'])",
+    "canonical_prefix": "T2(L1,L2,16,16,comps=['C_out'])",
+    "native_call_indices": [
+     0
+    ]
+   },
+   {
+    "step": 2,
+    "action": "comp01.Unroll(@k.inner,4)",
+    "before": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k.outer",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 75
+        },
+        {
+         "level": 2,
+         "role": "j_0.outer",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 69
+        },
+        {
+         "level": 3,
+         "role": "k.inner",
+         "node_id": [
+          "C_out",
+          3
+         ],
+         "name": "c7",
+         "lower": 0,
+         "upper": 16
+        },
+        {
+         "level": 4,
+         "role": "j_0.inner",
+         "node_id": [
+          "C_out",
+          4
+         ],
+         "name": "c9",
+         "lower": 0,
+         "upper": "min(15, -16 * c5 + 1099)"
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "bindings": [
+     {
+      "comp": "C_out",
+      "input": "@k.inner",
+      "level": 3,
+      "role": "k.inner",
+      "node_id": [
+       "C_out",
+       3
+      ],
+      "name": "c7",
+      "lower": 0,
+      "upper": 16
+     }
+    ],
+    "after": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": null,
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": null,
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 75
+        },
+        {
+         "level": 2,
+         "role": null,
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 69
+        },
+        {
+         "level": 3,
+         "role": null,
+         "node_id": [
+          "C_out",
+          3
+         ],
+         "name": "c7",
+         "lower": 0,
+         "upper": 4
+        },
+        {
+         "level": 4,
+         "role": null,
+         "node_id": [
+          "C_out",
+          4
+         ],
+         "name": "c9",
+         "lower": 0,
+         "upper": 4
+        },
+        {
+         "level": 5,
+         "role": null,
+         "node_id": [
+          "C_out",
+          5
+         ],
+         "name": "c11",
+         "lower": 0,
+         "upper": "min(15, -16 * c5 + 1099)"
+        }
+       ],
+       "uncertainty": "native tree changed loop count beyond the established lineage"
+      }
+     }
+    },
+    "affected_computations": [
+     "C_out"
+    ],
+    "native_action": "U(L3,4,comps=['C_out'])",
+    "canonical_prefix": "T2(L1,L2,16,16,comps=['C_out'])|U(L3,4,comps=['C_out'])",
+    "native_call_indices": [
+     1
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "operation": "legality",
+    "schedule": "T2(L1,L2,16,16,comps=['C_out'])",
+    "legality_dsl": "T2(L1,L2,16,16,comps=['C_out'])",
+    "legality": true,
+    "isl_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 74|1\n2|iterator|c5|0|c5 <= 68|1\n3|iterator|c7|0|c7 <= 15|1\n4|iterator|c9|0|c9 <= min(15, -16 * c5 + 1099)|1\n5|computation|C_out\n",
+    "additional_info": "",
+    "seconds": 0.11187750101089478
+   },
+   {
+    "operation": "legality",
+    "schedule": "T2(L1,L2,16,16,comps=['C_out'])|U(L3,4,comps=['C_out'])",
+    "legality_dsl": "T2(L1,L2,16,16,comps=['C_out'])|U(L3,4,comps=['C_out'])",
+    "legality": true,
+    "isl_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 74|1\n2|iterator|c5|0|c5 <= 68|1\n3|iterator|c7|0|c7 <= 3|1\n4|iterator|c9|0|c9 <= 3|1\n5|iterator|c11|0|c11 <= min(15, -16 * c5 + 1099)|1\n6|computation|C_out\n",
+    "additional_info": "",
+    "seconds": 0.26158393174409866
+   }
+  ]
+ },
+ {
+  "text": "comp01.Interchange(L1,L2)+comp01.Unroll(@k,4)",
+  "canonical": "I(L1,L2,comps=['C_out'])|U(L2,4,comps=['C_out'])",
+  "shape": [
+   [
+    "comp01",
+    "Interchange",
+    [
+     [
+      "C_out",
+      "k"
+     ],
+     [
+      "C_out",
+      "j_0"
+     ]
+    ]
+   ],
+   [
+    "comp01",
+    "Unroll",
+    [
+     [
+      "C_out",
+      "k"
+     ]
+    ]
+   ]
+  ],
+  "steps": [
+   {
+    "step": 1,
+    "action": "comp01.Interchange(L1,L2)",
+    "before": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "j",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "k",
+         "lower": 0,
+         "upper": 1200
+        },
+        {
+         "level": 2,
+         "role": "j_0",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "j_0",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "bindings": [
+     {
+      "comp": "C_out",
+      "input": "L1",
+      "level": 1,
+      "role": "k",
+      "node_id": [
+       "C_out",
+       1
+      ],
+      "name": "k",
+      "lower": 0,
+      "upper": 1200
+     },
+     {
+      "comp": "C_out",
+      "input": "L2",
+      "level": 2,
+      "role": "j_0",
+      "node_id": [
+       "C_out",
+       2
+      ],
+      "name": "j_0",
+      "lower": 0,
+      "upper": 1100
+     }
+    ],
+    "after": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j_0",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 1100
+        },
+        {
+         "level": 2,
+         "role": "k",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 1200
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "affected_computations": [
+     "C_out"
+    ],
+    "native_action": "I(L1,L2,comps=['C_out'])",
+    "canonical_prefix": "I(L1,L2,comps=['C_out'])",
+    "native_call_indices": [
+     0
+    ]
+   },
+   {
+    "step": 2,
+    "action": "comp01.Unroll(@k,4)",
+    "before": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j_0",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 1100
+        },
+        {
+         "level": 2,
+         "role": "k",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 1200
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "bindings": [
+     {
+      "comp": "C_out",
+      "input": "@k",
+      "level": 2,
+      "role": "k",
+      "node_id": [
+       "C_out",
+       2
+      ],
+      "name": "c5",
+      "lower": 0,
+      "upper": 1200
+     }
+    ],
+    "after": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": null,
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": null,
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 1100
+        },
+        {
+         "level": 2,
+         "role": null,
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 300
+        },
+        {
+         "level": 3,
+         "role": null,
+         "node_id": [
+          "C_out",
+          3
+         ],
+         "name": "c7",
+         "lower": 0,
+         "upper": 4
+        }
+       ],
+       "uncertainty": "native tree changed loop count beyond the established lineage"
+      }
+     }
+    },
+    "affected_computations": [
+     "C_out"
+    ],
+    "native_action": "U(L2,4,comps=['C_out'])",
+    "canonical_prefix": "I(L1,L2,comps=['C_out'])|U(L2,4,comps=['C_out'])",
+    "native_call_indices": [
+     1
+    ]
+   }
+  ],
+  "calls": [
+   {
+    "operation": "legality",
+    "schedule": "I(L1,L2,comps=['C_out'])",
+    "legality_dsl": "I(L1,L2,comps=['C_out'])",
+    "legality": true,
+    "isl_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 1099|1\n2|iterator|c5|0|c5 <= 1199|1\n3|computation|C_out\n",
+    "additional_info": "",
+    "seconds": 0.06337559968233109
+   },
+   {
+    "operation": "legality",
+    "schedule": "I(L1,L2,comps=['C_out'])|U(L2,4,comps=['C_out'])",
+    "legality_dsl": "I(L1,L2,comps=['C_out'])|U(L2,4,comps=['C_out'])",
+    "legality": true,
+    "isl_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 1099|1\n2|iterator|c5|0|c5 <= 299|1\n3|iterator|c7|0|c7 <= 3|1\n4|computation|C_out\n",
+    "additional_info": "",
+    "seconds": 0.12103081494569778
+   }
+  ]
+ },
+ {
+  "error": "rebind_required at action 2 comp99.Unroll(L7,4): ValueError: unknown computation ID comp99\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k.outer\",\"L2\":\"@j_0.outer\",\"L3\":\"@k.inner\",\"L4\":\"@j_0.inner\"},\"uncertainty\":null}}}",
+  "steps": [
+   {
+    "step": 1,
+    "action": "comp01.Tile2D(L1,L2,16,16)",
+    "before": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "j",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "k",
+         "lower": 0,
+         "upper": 1200
+        },
+        {
+         "level": 2,
+         "role": "j_0",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "j_0",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "bindings": [
+     {
+      "comp": "C_out",
+      "input": "L1",
+      "level": 1,
+      "role": "k",
+      "node_id": [
+       "C_out",
+       1
+      ],
+      "name": "k",
+      "lower": 0,
+      "upper": 1200
+     },
+     {
+      "comp": "C_out",
+      "input": "L2",
+      "level": 2,
+      "role": "j_0",
+      "node_id": [
+       "C_out",
+       2
+      ],
+      "name": "j_0",
+      "lower": 0,
+      "upper": 1100
+     }
+    ],
+    "after": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k.outer",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 75
+        },
+        {
+         "level": 2,
+         "role": "j_0.outer",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 69
+        },
+        {
+         "level": 3,
+         "role": "k.inner",
+         "node_id": [
+          "C_out",
+          3
+         ],
+         "name": "c7",
+         "lower": 0,
+         "upper": 16
+        },
+        {
+         "level": 4,
+         "role": "j_0.inner",
+         "node_id": [
+          "C_out",
+          4
+         ],
+         "name": "c9",
+         "lower": 0,
+         "upper": "min(15, -16 * c5 + 1099)"
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "affected_computations": [
+     "C_out"
+    ],
+    "native_action": "T2(L1,L2,16,16,comps=['C_out'])",
+    "canonical_prefix": "T2(L1,L2,16,16,comps=['C_out'])",
+    "native_call_indices": [
+     0
+    ]
+   },
+   {
+    "step": 2,
+    "action": "comp99.Unroll(L7,4)",
+    "before": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "c3",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "c1",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k.outer",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "c3_1",
+         "lower": 0,
+         "upper": 75
+        },
+        {
+         "level": 2,
+         "role": "j_0.outer",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "c5",
+         "lower": 0,
+         "upper": 69
+        },
+        {
+         "level": 3,
+         "role": "k.inner",
+         "node_id": [
+          "C_out",
+          3
+         ],
+         "name": "c7",
+         "lower": 0,
+         "upper": 16
+        },
+        {
+         "level": 4,
+         "role": "j_0.inner",
+         "node_id": [
+          "C_out",
+          4
+         ],
+         "name": "c9",
+         "lower": 0,
+         "upper": "min(15, -16 * c5 + 1099)"
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "bindings": [],
+    "error": "ValueError: unknown computation ID comp99"
+   }
+  ],
+  "calls": [
+   {
+    "operation": "legality",
+    "schedule": "T2(L1,L2,16,16,comps=['C_out'])",
+    "legality_dsl": "T2(L1,L2,16,16,comps=['C_out'])",
+    "legality": true,
+    "isl_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 74|1\n2|iterator|c5|0|c5 <= 68|1\n3|iterator|c7|0|c7 <= 15|1\n4|iterator|c9|0|c9 <= min(15, -16 * c5 + 1099)|1\n5|computation|C_out\n",
+    "additional_info": "",
+    "seconds": 0.1123327985405922
+   }
+  ]
+ },
+ {
+  "error": "illegal at action 1 comp01.Parallelize(L1): ValueError: native legality rejected this prefix\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+  "steps": [
+   {
+    "step": 1,
+    "action": "comp01.Parallelize(L1)",
+    "before": {
+     "comp00": {
+      "C_init": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "j",
+         "node_id": [
+          "C_init",
+          1
+         ],
+         "name": "j",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     },
+     "comp01": {
+      "C_out": {
+       "levels": [
+        {
+         "level": 0,
+         "role": "i",
+         "node_id": [
+          "C_init",
+          0
+         ],
+         "name": "i",
+         "lower": 0,
+         "upper": 1000
+        },
+        {
+         "level": 1,
+         "role": "k",
+         "node_id": [
+          "C_out",
+          1
+         ],
+         "name": "k",
+         "lower": 0,
+         "upper": 1200
+        },
+        {
+         "level": 2,
+         "role": "j_0",
+         "node_id": [
+          "C_out",
+          2
+         ],
+         "name": "j_0",
+         "lower": 0,
+         "upper": 1100
+        }
+       ],
+       "uncertainty": null
+      }
+     }
+    },
+    "bindings": [
+     {
+      "comp": "C_out",
+      "input": "L1",
+      "level": 1,
+      "role": "k",
+      "node_id": [
+       "C_out",
+       1
+      ],
+      "name": "k",
+      "lower": 0,
+      "upper": 1200
+     }
+    ],
+    "error": "ValueError: native legality rejected this prefix"
+   }
+  ],
+  "calls": [
+   {
+    "operation": "legality",
+    "schedule": "P(L1,comps=['C_out'])",
+    "legality_dsl": "P(L1,comps=['C_out'])",
+    "legality": false,
+    "isl_ast": "",
+    "additional_info": "",
+    "seconds": 0.05771521478891373
+   }
+  ]
+ }
+]

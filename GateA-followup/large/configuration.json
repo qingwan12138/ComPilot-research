@@ -1,0 +1,40 @@
+{
+  "seed": 20261127,
+  "blocks": 11,
+  "warmup_blocks": 1,
+  "cpu": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "omp_places": "cores",
+  "omp_bind": "close",
+  "hashes": {
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_2mm_LARGE/run": "879272947b6a37bd707b6bdfa23158d42e19d4be409408e490528bdc6219e7b5",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_2mm_MEDIUM/run": "1fbb92018b513eb2e21f6c5034278dd20bbab0e6c8b680b1038c317ebd2463e2",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_3mm_LARGE/run": "9b5ca7af6b837ab3bf1c6750115b16784b55fc710299b214bc184248b458829d",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_3mm_MEDIUM/run": "90ba577c88433c6be3f877e21d602ac1faf1797fc486e7e6d3b6e5d2b1cd1e2f",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_atax_LARGE/run": "293c5fe7f96e0e029628c45e5b165619599dbccdc4febc9e24d9ef3ead7a930b",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_atax_MEDIUM/run": "933dfa9385150485de53b6a404193d961097a7da09ed6aede6b286a28b7c14ad",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_cholesky_LARGE/run": "9bbcfbc37cfd3b54584875f171170cd71d3451d9a6a2b9edcd399a8ef7871d82",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_cholesky_MEDIUM/run": "74001ab1aa4b4c5104d5793dde9f0a3676b34b457bd192ac9fb744a52b3a6215",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_covariance_LARGE/run": "6de5bad4049e1ee72897b1aec8bf3e60a17562634d2101e932373c40c16ec248",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_covariance_MEDIUM/run": "f7fcd9ab627dcb8bc566bd883d7c38969c5e87c08b55ca688dfb86fb35357d78",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_durbin_LARGE/run": "d7844550d11c467f7b1cbb9f70ed0684a7349ebbac844eb7ae248444b92b6384",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_durbin_MEDIUM/run": "3b7ee45179794b01520cf390db58c147f76b4e7fcb4faaf97710e513681854b9",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_fdtd_2d_LARGE/run": "ac60ee25b9d3043ef5dea781025c0ea00cda938e7cacae8d3398ecbcc77a7117",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_fdtd_2d_MEDIUM/run": "0973b806943246b09982187fe755a7e3e673dff02633be232703e19cdfaa7448",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_gemm_LARGE/run": "91912b9230bfdfd1b1562f61ca08ff439a653cc8b866ccda2491ad0a560db452",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_gemm_MEDIUM/run": "06052ad9ad115c4a5382813339b279c7570ef29ed9adb7e728bfffbae9134531",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_jacobi2d_LARGE/run": "23cb0d8c4fe0116af39dd55207287bd7285c13d40eb2b08bba8eebe3bf6d3cde",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_jacobi2d_MEDIUM/run": "5f52dccf6503685db063f6efbc45ad4e8a60e86cb61aef912ba4ae49afa9ddff",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_ludcmp_LARGE/run": "5ee7a2ab190801b112f39751772d3930f11627bda013ffc4f8b753eec7e530fb",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_ludcmp_MEDIUM/run": "b7b0f060ad155f864c2d3112406fa3901ed3d6f7c618c5e13ebf19653d2244c8",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_mvt_LARGE/run": "d4cf777e44a81e37b0a2c378d6713eda5eea38a292b43971b10b15266d917ae0",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_mvt_MEDIUM/run": "9c20573d6fcb5f52422a9ab3d0ff0642decc477aca2e2d9c1e71a10e2b18c7b7",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_seidel2d_LARGE/run": "77cb223b064a74e9f2e5ff1832d333b99ed3f97c480125be88d9519c5e9c2a72",
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/inventory/function_seidel2d_MEDIUM/run": "3b8bc7f5c26b60430202a3fc2a134cdacba4dfa6de7cf756d35bbac64d0a3a6f"
+  },
+  "method": "Each executable --single-run. Timing window and initialization unchanged from P0 inventory; OS affinity and env inherited. One random permutation of all 24 for warmup and each timed block."
+}

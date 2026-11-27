@@ -1,0 +1,49 @@
+{
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "\n  for(int i=0; i<1000; i++) {\n    buffer[100][100].data[i] = {0.0}; \n    for(int j=0; j<1100; j++) {\n      buffer[100][100].data[i][0][j/10] += 1.2*buffer[100][100].data[i][0][j]; \n    }  \n    for(int k=0; k<1200; k++) {    \n      for(int j=0; j<1100; j++) {      \n        for(int j0=j; j0<j+100; j0++)\n          buffer[100][100].data[i][1][j0%1100] = 1.5*buffer[100][100].data[i][j0%1100][0]*buffer[100][100].data[i+1200*k][0][j0%1100%300] + buffer[100][100].data[i][j0%1100][0];            \n      }        \n    }  \n  } \n",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: for(int i=0; i<1000; i",
+ "record": {
+  "proposal": "\n  for(int i=0; i<1000; i++) {\n    buffer[100][100].data[i] = {0.0}; \n    for(int j=0; j<1100; j++) {\n      buffer[100][100].data[i][0][j/10] += 1.2*buffer[100][100].data[i][0][j]; \n    }  \n    for(int k=0; k<1200; k++) {    \n      for(int j=0; j<1100; j++) {      \n        for(int j0=j; j0<j+100; j0++)\n          buffer[100][100].data[i][1][j0%1100] = 1.5*buffer[100][100].data[i][j0%1100][0]*buffer[100][100].data[i+1200*k][0][j0%1100%300] + buffer[100][100].data[i][j0%1100][0];            \n      }        \n    }  \n  } \n",
+  "outcome": "format_invalid",
+  "feedback": "action 1 is incomplete or has unexpected text: for(int i=0; i<1000; i",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "action 1 is incomplete or has unexpected text: for(int i=0; i<1000; i\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:for(inti=0;i<1000;i++){buffer[100][100].data[i]={0.0};for(intj=0;j<1100;j++){buffer[100][100].data[i][0][j/10]+=1.2*buffer[100][100].data[i][0][j];}for(intk=0;k<1200;k++){for(intj=0;j<1100;j++){for(intj0=j;j0<j+100;j0++)buffer[100][100].data[i][1][j0%1100]=1.5*buffer[100][100].data[i][j0%1100][0]*buffer[100][100].data[i+1200*k][0][j0%1100%300]+buffer[100][100].data[i][j0%1100][0];}}}"
+ ],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 12,
+ "q_prior": 12,
+ "q_after": 13
+}

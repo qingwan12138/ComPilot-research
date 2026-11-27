@@ -1,0 +1,14 @@
+{
+ "label": "inner-reduction",
+ "dsl": "comp02.Unroll(L2,4)",
+ "size": "LARGE",
+ "kernel": "cholesky",
+ "valid": true,
+ "canonical": "U(L2,4,comps=['A_sub'])",
+ "legal": true,
+ "object": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/scope/attempt-01/inner-reduction/function_cholesky_LARGE_lgjJs.o",
+ "library": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/scope/attempt-01/inner-reduction/function_cholesky_LARGE_lgjJs.o.so",
+ "object_sha256": "b8df991ffaa7ea9af0b95e69da4e5a4946b2655aaddea7ecf447a3f5b06713a9",
+ "library_sha256": "3b945c6f2d792ce949b75046b093248af2a2252d6c84eba1bdd0fa80aa0aabea",
+ "outcome": "VALID"
+}

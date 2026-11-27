@@ -1,0 +1,11 @@
+gemm P1 Q2 T1 ran
+gemm P2 Q3 T2 ran
+gemm P3 Q4 T3 rebind_required
+gemm P4 Q5 T3 duplicate
+gemm P5 Q6 T4 ran
+gemm P6 Q7 T5 rebind_required
+gemm P7 Q8 T6 rebind_required
+gemm P8 Q9 T7 rebind_required
+gemm P9 Q10 T8 ran
+gemm P10 Q11 T9 illegal
+gemm P11 Q12 T10 rebind_required

@@ -1,0 +1,12 @@
+Initial loop tree and action scope
+L0 i[AB_init,L0] parent=forest shared=comp00,comp01
+L0 l_1[CD_init,L0] parent=forest shared=comp02,comp03
+L0 i_1[E_init,L0] parent=forest shared=comp04,comp05
+L1 l[AB_init,L1] parent=i[AB_init,L0] shared=comp00,comp01
+L1 m[CD_init,L1] parent=l_1[CD_init,L0] shared=comp02,comp03
+L1 m_1[E_init,L1] parent=i_1[E_init,L0] shared=comp04,comp05
+L2 k[AB,L2] parent=l[AB_init,L1] shared=comp01
+L2 j[CD,L2] parent=m[CD_init,L1] shared=comp03
+L2 l_3[E,L2] parent=m_1[E_init,L1] shared=comp05
+Mutually exclusive sibling branches under forest: i[AB_init,L0]=comp00,comp01 | l_1[CD_init,L0]=comp02,comp03 | i_1[E_init,L0]=comp04,comp05
+For Tile2D and Interchange, selecting a comp ID also selects every computation sharing the outermost targeted iterator. All affected computations must share the requested inner iterator. Equal depths in sibling branches denote distinct iterators. Tile2D permits a missing trailing level only when the native binding certifies padding. Re-evaluate scope after each transformation.

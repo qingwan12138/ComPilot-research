@@ -1,0 +1,770 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": "NEW_SKELETON",
+ "decision_inferred": true,
+ "decision_reason": "derived from bound AST",
+ "decision": "NEW_SKELETON",
+ "parser_form": "tag",
+ "bindings": [
+  {
+   "step": 1,
+   "action": "comp00.Fuse(comp01,L0)",
+   "before": {
+    "comp00": {
+     "C_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "C_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 1000,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 999",
+        "parent": null,
+        "children": [
+         [
+          "C_init",
+          1
+         ],
+         [
+          "C_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_init",
+         "C_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "C_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 1100,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 1099",
+        "parent": [
+         "C_init",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "C_init"
+        ],
+        "members": [
+         "C_init"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "C_init",
+        "C_out"
+       ],
+       [
+        "C_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "C_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "C_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 1000,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 999",
+        "parent": null,
+        "children": [
+         [
+          "C_init",
+          1
+         ],
+         [
+          "C_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_init",
+         "C_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "k",
+        "node_id": [
+         "C_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 1200,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 1199",
+        "parent": [
+         "C_init",
+         0
+        ],
+        "children": [
+         [
+          "C_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0",
+        "node_id": [
+         "C_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 1100,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 1099",
+        "parent": [
+         "C_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "C_out"
+        ],
+        "members": [
+         "C_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "k",
+       "j_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "C_init",
+        "C_out"
+       ],
+       [
+        "C_out"
+       ],
+       [
+        "C_out"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "C_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i",
+     "node_id": [
+      "C_init",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 1000,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 999",
+     "parent": null,
+     "children": [
+      [
+       "C_init",
+       1
+      ],
+      [
+       "C_out",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "C_init",
+      "C_out"
+     ]
+    },
+    {
+     "comp": "C_out",
+     "input": "comp01",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i",
+     "node_id": [
+      "C_init",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 1000,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 999",
+     "parent": null,
+     "children": [
+      [
+       "C_init",
+       1
+      ],
+      [
+       "C_out",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "C_init",
+      "C_out"
+     ]
+    }
+   ],
+   "isl_c_ast": "for (int c1 = 0; c1 <= 999; c1 += 1) {\n  for (int c3 = 0; c3 <= 1099; c3 += 1)\n    C_init(0, c1, 0, c3, 0, 0, 0);\n  for (int c3 = 0; c3 <= 1199; c3 += 1)\n    for (int c5 = 0; c5 <= 1099; c5 += 1)\n      C_out(0, c1, 10, c3, 0, c5, 0);\n}\n",
+   "source_computations": {
+    "C_init": "C_init",
+    "C_out": "C_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 1199|1\n2|iterator|c5|0|c5 <= 1099|1\n3|computation|C_out\n",
+   "native_maps": {
+    "C_init": "{ C_init[t10, t11] -> [i = t10, j = t11] : 0 <= t10 <= 999 and 0 <= t11 <= 1099 }",
+    "C_out": "{ C_out[t13, t14, t15] -> [i = t13, k = t14, j = t15] : 0 <= t13 <= 999 and 0 <= t14 <= 1199 and 0 <= t15 <= 1099 }"
+   },
+   "coordinate_proofs": {
+    "C_init": {
+     "previous": "{ C_init[t10, t11] -> [i = t10, j = t11] : 0 <= t10 <= 999 and 0 <= t11 <= 1099 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "C_out": {
+     "previous": "{ C_out[t13, t14, t15] -> [i = t13, k = t14, j = t15] : 0 <= t13 <= 999 and 0 <= t14 <= 1199 and 0 <= t15 <= 1099 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "fusion_statement_order": [
+    "C_init",
+    "C_out"
+   ],
+   "shared_before": true,
+   "merged_node": [
+    "C_init",
+    0
+   ],
+   "after": {
+    "comp00": {
+     "C_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "C_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 1000,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 999",
+        "parent": null,
+        "children": [
+         [
+          "C_init",
+          1
+         ],
+         [
+          "C_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_init",
+         "C_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "C_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 1100,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 1099",
+        "parent": [
+         "C_init",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "C_init"
+        ],
+        "members": [
+         "C_init"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "C_init",
+        "C_out"
+       ],
+       [
+        "C_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "C_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "C_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 1000,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 999",
+        "parent": null,
+        "children": [
+         [
+          "C_init",
+          1
+         ],
+         [
+          "C_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_init",
+         "C_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "k",
+        "node_id": [
+         "C_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 1200,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 1199",
+        "parent": [
+         "C_init",
+         0
+        ],
+        "children": [
+         [
+          "C_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0",
+        "node_id": [
+         "C_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 1100,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 1099",
+        "parent": [
+         "C_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "C_out"
+        ],
+        "members": [
+         "C_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "k",
+       "j_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "C_init",
+        "C_out"
+       ],
+       [
+        "C_out"
+       ],
+       [
+        "C_out"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "C_init",
+    "C_init",
+    "C_out",
+    "C_out"
+   ],
+   "native_action": "F(L0,comps=['C_init', 'C_out'])",
+   "canonical_prefix": "F(L0,comps=['C_init', 'C_out'])",
+   "native_call_indices": [
+    1
+   ]
+  }
+ ],
+ "prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 1199|1\n2|iterator|c5|0|c5 <= 1099|1\n3|computation|C_out\n",
+   "additional_info": "",
+   "seconds": 0.06714847683906555,
+   "isl_c_ast": "for (int c1 = 0; c1 <= 999; c1 += 1) {\n  for (int c3 = 0; c3 <= 1099; c3 += 1)\n    C_init(0, c1, 0, c3, 0, 0, 0);\n  for (int c3 = 0; c3 <= 1199; c3 += 1)\n    for (int c5 = 0; c5 <= 1099; c5 += 1)\n      C_out(0, c1, 10, c3, 0, c5, 0);\n}\n",
+   "source_computations": {
+    "C_init": "C_init",
+    "C_out": "C_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 1199|1\n2|iterator|c5|0|c5 <= 1099|1\n3|computation|C_out\n",
+   "native_maps": {
+    "C_init": "{ C_init[t10, t11] -> [i = t10, j = t11] : 0 <= t10 <= 999 and 0 <= t11 <= 1099 }",
+    "C_out": "{ C_out[t13, t14, t15] -> [i = t13, k = t14, j = t15] : 0 <= t13 <= 999 and 0 <= t14 <= 1199 and 0 <= t15 <= 1099 }"
+   },
+   "coordinate_proofs": {
+    "C_init": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "C_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "F(L0,comps=['C_init', 'C_out'])",
+   "legality_dsl": "F(L0,comps=['C_init', 'C_out'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 999|1\n1|iterator|c3|0|c3 <= 1099|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 1199|1\n2|iterator|c5|0|c5 <= 1099|1\n3|computation|C_out\n",
+   "additional_info": "",
+   "seconds": 0.07143387198448181
+  }
+ ],
+ "candidate_text": "comp00.Fuse(comp01,L0)",
+ "decision_audit": "derived",
+ "decision_phase": "post_bind",
+ "derived_decision": "NEW_SKELETON",
+ "explicit_correct": null,
+ "active_before": null,
+ "parent_skeleton_id": null,
+ "canonical": "F(L0,comps=['C_init', 'C_out'])",
+ "skeleton_id": "8924b6ad3db4fc3dc2980a177c6492722d17819cc3c7d4b20d3a1dd92d8821c3",
+ "skeleton": [
+  [
+   "comp00",
+   "Fuse",
+   [
+    [
+     "C_init",
+     "i"
+    ],
+    [
+     "C_out",
+     "i"
+    ]
+   ]
+  ]
+ ],
+ "decision_evidence": "native_bound_skeleton",
+ "active_dsl": "comp00.Fuse(comp01,L0)",
+ "active_decision": "NEW_SKELETON",
+ "record": {
+  "canonical": "F(L0,comps=['C_init', 'C_out'])",
+  "key": "ast:F(L0,comps=['C_init', 'C_out'])",
+  "proposal": "comp00.Fuse(comp01,L0)",
+  "T": 1,
+  "S": 1,
+  "B": 1,
+  "V": 1,
+  "E": 1,
+  "parallel": false,
+  "legality_schedule": "F(L0,comps=['C_init', 'C_out'])",
+  "solver_s": 0.06805699318647385,
+  "legality": true,
+  "compile_s": 1.27258962392807,
+  "object_sha256": "482ffe22975e4e18e890fc74f08058a5a8483f118e70454d0f5fa0ebee43f2b0",
+  "object": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+  "baseline_sha256": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+  "verification": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "LARGE",
+   "seed": 11,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.6536577120423317,
+   "library_sha256": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+    "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+    "a71657b229bcf56ef6503d5688127a7c8c3885c7c3e6a3c2a6fed02d6f80d990"
+   ],
+   "expected_sha256": [
+    "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+    "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+    "ceebd386fd1c5045921ad18e668c9d2da26cb43283cb470b7a9cec0837241639"
+   ],
+   "output_sha256": [
+    [
+     "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+     "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+     "eee866a343400b0038f8a1c60472b9b34c553321e1508ba68a1356b3674ff29f"
+    ],
+    [
+     "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+     "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+     "eee866a343400b0038f8a1c60472b9b34c553321e1508ba68a1356b3674ff29f"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 1.4210854715202004e-14
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 1.4210854715202004e-14
+      }
+     }
+    }
+   ],
+   "wall_s": 2.3889738023281097,
+   "verify_s": 2.450878582894802,
+   "verify_rc": 0
+  },
+  "blocks": 3,
+  "raw_ms": [
+   669.848919,
+   661.724091,
+   726.128101
+  ],
+  "baseline_raw_ms": [
+   683.392048,
+   688.249111,
+   678.549051
+  ],
+  "latency_ms": 669.848919,
+  "baseline_median_ms": 683.392048,
+  "normalized_latency": 0.9801824896270961,
+  "paired_speedup": 1.020218184453023,
+  "median_paired_speedup": 1.020218184453023,
+  "scaled_MAD": 0.02945411461226577,
+  "tier": "search",
+  "tier_reference_ms": null,
+  "terminal_reason": "fixed_search_median_of_3",
+  "raw_file": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-gemm-LARGE-s11/p001/times.jsonl",
+  "warmups_per_arm": 1,
+  "outcome": "ran",
+  "feedback": "Verified, median 669.849 ms (paired 1.02x).",
+  "wall_s": 10.873018711805344,
+  "retained_at_commit": true,
+  "gc_deleted": [
+   {
+    "file": "function_gemm_LARGE_CxOqL.o.h",
+    "bytes": 95464
+   },
+   {
+    "file": "candidate.so",
+    "bytes": 116728
+   },
+   {
+    "file": "cpu.json",
+    "bytes": 150
+   }
+  ]
+ },
+ "feedback": "Verified, median 669.849 ms (paired 1.02x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "text:comp00.Fuse(comp01,L0)",
+  "ast:F(L0,comps=['C_init', 'C_out'])"
+ ],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 1,
+ "q_prior": 1,
+ "q_after": 2
+}

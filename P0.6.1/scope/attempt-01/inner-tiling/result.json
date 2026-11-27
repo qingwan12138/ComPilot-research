@@ -1,0 +1,9 @@
+{
+ "label": "inner-tiling",
+ "dsl": "comp02.Tile2D(L1,L2,8,8)",
+ "size": "LARGE",
+ "kernel": "cholesky",
+ "valid": false,
+ "outcome": "illegal",
+ "error": "illegal at action 1 comp02.Tile2D(L1,L2,8,8): CannotApplyException: Cannot update the loop tree for an illegal schedule prefix.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}"
+}

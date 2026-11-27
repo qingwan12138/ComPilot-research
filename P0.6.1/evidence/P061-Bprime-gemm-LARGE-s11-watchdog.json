@@ -1,0 +1,23 @@
+[
+  {
+    "kernel": "gemm",
+    "arm": "Bprime",
+    "out": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-gemm-LARGE-s11",
+    "start": 1795782554.6141536,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-9",
+      "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+      "-B",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/formal_driver.py",
+      "--arm",
+      "Bprime",
+      "--kernel",
+      "gemm",
+      "--out",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-gemm-LARGE-s11"
+    ],
+    "pid": 30521
+  }
+]

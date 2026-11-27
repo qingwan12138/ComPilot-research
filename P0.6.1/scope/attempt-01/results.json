@@ -1,0 +1,48 @@
+[
+ {
+  "label": "inner-reduction",
+  "dsl": "comp02.Unroll(L2,4)",
+  "size": "LARGE",
+  "kernel": "cholesky",
+  "valid": true,
+  "canonical": "U(L2,4,comps=['A_sub'])",
+  "legal": true,
+  "object": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/scope/attempt-01/inner-reduction/function_cholesky_LARGE_lgjJs.o",
+  "library": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/scope/attempt-01/inner-reduction/function_cholesky_LARGE_lgjJs.o.so",
+  "object_sha256": "b8df991ffaa7ea9af0b95e69da4e5a4946b2655aaddea7ecf447a3f5b06713a9",
+  "library_sha256": "3b945c6f2d792ce949b75046b093248af2a2252d6c84eba1bdd0fa80aa0aabea",
+  "outcome": "VALID"
+ },
+ {
+  "label": "diagonal-branch",
+  "dsl": "comp03.Unroll(L1,4)",
+  "size": "LARGE",
+  "kernel": "cholesky",
+  "valid": true,
+  "canonical": "U(L1,4,comps=['A_diag'])",
+  "legal": true,
+  "object": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/scope/attempt-01/diagonal-branch/function_cholesky_LARGE_lgjJs.o",
+  "library": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/scope/attempt-01/diagonal-branch/function_cholesky_LARGE_lgjJs.o.so",
+  "object_sha256": "42a9b895d4931dd9c566f93faa08079e976da110bcf070265fecc6505c16dd32",
+  "library_sha256": "7753c702a7b401e203ab7e879fee166c982ff1a430363eaa8a9f51dbbc183b25",
+  "outcome": "VALID"
+ },
+ {
+  "label": "inner-tiling",
+  "dsl": "comp02.Tile2D(L1,L2,8,8)",
+  "size": "LARGE",
+  "kernel": "cholesky",
+  "valid": false,
+  "outcome": "illegal",
+  "error": "illegal at action 1 comp02.Tile2D(L1,L2,8,8): CannotApplyException: Cannot update the loop tree for an illegal schedule prefix.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}"
+ },
+ {
+  "label": "sibling-negative",
+  "dsl": "comp02.Interchange(L0,L1)",
+  "size": "LARGE",
+  "kernel": "cholesky",
+  "valid": false,
+  "outcome": "rebind_required",
+  "error": "rebind_required at action 1 comp02.Interchange(L0,L1): ValueError: action computation scope differs from native iterator ownership\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}"
+ }
+]

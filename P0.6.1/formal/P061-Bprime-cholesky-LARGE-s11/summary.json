@@ -1,0 +1,270 @@
+{
+ "arm": "Bprime",
+ "kernel": "cholesky",
+ "size": "LARGE",
+ "seed": 11,
+ "T": 10,
+ "P": 13,
+ "Q": 14,
+ "Q_init": 1,
+ "Q_opt": 13,
+ "A": 12,
+ "S": 10,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "H_s": 74.34285378456116,
+ "stop": "T10",
+ "explicit_correct": 0,
+ "explicit_assessable": 0,
+ "decision_audit_counts": {
+  "unassessable": 12,
+  "derived": 1
+ },
+ "derived_decisions": {
+  "STOP": 1
+ },
+ "min_T": 10,
+ "proposal_cap": 48,
+ "stop_attempts": [
+  {
+   "p": 11,
+   "T": 8,
+   "min_T": 10,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 0,
+   "continuation": "The current speedup is not sufficient. Try more transformations to push for higher efficiency."
+  }
+ ],
+ "raw_decision_tags": {
+  "<missing>": 13
+ },
+ "inferred_decisions": {
+  "<unbound>": 12,
+  "STOP": 1
+ },
+ "decision_inference_count": 0,
+ "planner_outcomes": {
+  "illegal": 1,
+  "rebind_required": 8,
+  "duplicate": 2,
+  "format_invalid": 1,
+  "stop_attempt": 1
+ },
+ "Q_http": 14,
+ "Q_opt_http": 13,
+ "first_failures": {
+  "native_illegal": 1,
+  "binding": 8,
+  "duplicate": 2,
+  "format": 1
+ },
+ "outcomes": {
+  "illegal": 1,
+  "rebind_required": 8,
+  "duplicate": 2,
+  "format_invalid": 1,
+  "stop": 1
+ },
+ "truncated_http": 0,
+ "retries": 0,
+ "prompt_tokens": 45941,
+ "completion_tokens": 882,
+ "confirmation": {
+  "kernel": "cholesky",
+  "size": "LARGE",
+  "seed": 11,
+  "base_sha": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+  "selected_sha": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+  "selected_schedule": "",
+  "selected_folder": "unscheduled",
+  "base_verify": {
+   "status": "VALID",
+   "kernel": "cholesky",
+   "size": "LARGE",
+   "seed": 47011,
+   "input_mode": "cached",
+   "reference_sha256": "94b3838ec1e63da2dde8e2eff4c08e15f075796c8546bf1a4864667de840d429",
+   "reference_s": 1.1443182229995728,
+   "library_sha256": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+   "buffer_order": [
+    "A"
+   ],
+   "input_sha256": [
+    "6d938fe6ce0004a9eb45c57ac5e27e7696e4226f0c19f9d7c47fe81c1cb624c0"
+   ],
+   "expected_sha256": [
+    "97a9dd6483e5902c17592eb506640761fc8650625ad0cb9b2898c02d716374a9"
+   ],
+   "output_sha256": [
+    [
+     "97a9dd6483e5902c17592eb506640761fc8650625ad0cb9b2898c02d716374a9"
+    ],
+    [
+     "97a9dd6483e5902c17592eb506640761fc8650625ad0cb9b2898c02d716374a9"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 1e-11,
+   "rtol": 2e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_all_values": true,
+      "positive_diagonal": true,
+      "upper_unchanged": true,
+      "LLt_minus_A": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {
+      "LLt_minus_A": 1.9246422184509174e-15
+     },
+     "buffers": {
+      "A": {
+       "role": "mutable",
+       "max_abs_error": 0.0
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_all_values": true,
+      "positive_diagonal": true,
+      "upper_unchanged": true,
+      "LLt_minus_A": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {
+      "LLt_minus_A": 1.9246422184509174e-15
+     },
+     "buffers": {
+      "A": {
+       "role": "mutable",
+       "max_abs_error": 0.0
+      }
+     }
+    }
+   ],
+   "wall_s": 4.5772469118237495,
+   "verify_s": 4.633955784142017,
+   "verify_rc": 0
+  },
+  "selected_verify": {
+   "status": "VALID",
+   "kernel": "cholesky",
+   "size": "LARGE",
+   "seed": 47011,
+   "input_mode": "cached",
+   "reference_sha256": "94b3838ec1e63da2dde8e2eff4c08e15f075796c8546bf1a4864667de840d429",
+   "reference_s": 1.1538174822926521,
+   "library_sha256": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+   "buffer_order": [
+    "A"
+   ],
+   "input_sha256": [
+    "6d938fe6ce0004a9eb45c57ac5e27e7696e4226f0c19f9d7c47fe81c1cb624c0"
+   ],
+   "expected_sha256": [
+    "97a9dd6483e5902c17592eb506640761fc8650625ad0cb9b2898c02d716374a9"
+   ],
+   "output_sha256": [
+    [
+     "97a9dd6483e5902c17592eb506640761fc8650625ad0cb9b2898c02d716374a9"
+    ],
+    [
+     "97a9dd6483e5902c17592eb506640761fc8650625ad0cb9b2898c02d716374a9"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 1e-11,
+   "rtol": 2e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_all_values": true,
+      "positive_diagonal": true,
+      "upper_unchanged": true,
+      "LLt_minus_A": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {
+      "LLt_minus_A": 1.9246422184509174e-15
+     },
+     "buffers": {
+      "A": {
+       "role": "mutable",
+       "max_abs_error": 0.0
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_all_values": true,
+      "positive_diagonal": true,
+      "upper_unchanged": true,
+      "LLt_minus_A": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {
+      "LLt_minus_A": 1.9246422184509174e-15
+     },
+     "buffers": {
+      "A": {
+       "role": "mutable",
+       "max_abs_error": 0.0
+      }
+     }
+    }
+   ],
+   "wall_s": 4.572221048176289,
+   "verify_s": 4.62741906940937,
+   "verify_rc": 0
+  },
+  "blocks": 5,
+  "raw_ms": [
+   1129.387856,
+   1128.587961,
+   1130.442858,
+   1125.705004,
+   1126.629829
+  ],
+  "baseline_raw_ms": [
+   1127.365112,
+   1141.460896,
+   1128.034115,
+   1124.974966,
+   1130.110025
+  ],
+  "latency_ms": 1128.587961,
+  "baseline_median_ms": 1128.034115,
+  "normalized_latency": 1.0006489371071035,
+  "paired_speedup": 0.9993514837391627,
+  "median_paired_speedup": 0.9993514837391627,
+  "scaled_MAD": 0.0021976277838279667,
+  "tier": "slow",
+  "tier_reference_ms": 1149.261951,
+  "terminal_reason": "same_binary_after_minimum_blocks",
+  "raw_file": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-cholesky-LARGE-s11/confirmation/times.jsonl",
+  "warmups_per_arm": 1,
+  "median_selected_ms": 1128.587961
+ }
+}

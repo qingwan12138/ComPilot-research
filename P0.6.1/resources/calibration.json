@@ -1,0 +1,133 @@
+{
+  "planning_only": false,
+  "planning_execute_rates": {
+    "pressure": [
+      0.1,
+      0.2
+    ],
+    "realistic": [
+      0.05,
+      0.3
+    ],
+    "optimistic": [
+      0.2,
+      0.35
+    ],
+    "ideal": [
+      0.5,
+      0.7
+    ],
+    "realistic_center": [
+      0.15,
+      0.15
+    ]
+  },
+  "P06_mixed_concurrent": {
+    "logical": 288,
+    "http": 335,
+    "elapsed_s": 274.11268758773804,
+    "logical_ps": 1.0506627859311215,
+    "http_ps": 1.2221251155796031
+  },
+  "P061_offline_serial": {
+    "logical": 48,
+    "http": 48,
+    "elapsed_s": 71.77552080154419,
+    "logical_ps": 0.6687516783433402,
+    "http_ps": 0.6687516783433402,
+    "summed_http_s": 71.71960508078337
+  },
+  "historical_formal": {
+    "E": 3,
+    "T": 20
+  },
+  "formal_runs": [
+    {
+      "arm": "B",
+      "kernel": "cholesky",
+      "T": 10,
+      "E": 0,
+      "P": 19,
+      "Q": 20,
+      "Q_http": 20,
+      "H_s": 79.09149885177612,
+      "stop": "T10",
+      "run": "P061-B-cholesky-LARGE-s11",
+      "unique_nonbaseline_binaries": 0,
+      "noop_identical_binary": 0,
+      "init_http": 1,
+      "init_http_s": 1.8664550334215164,
+      "opt_http": 19,
+      "opt_http_s": 27.938595294952393,
+      "http_s": 29.80505032837391
+    },
+    {
+      "arm": "B",
+      "kernel": "gemm",
+      "T": 10,
+      "E": 2,
+      "P": 14,
+      "Q": 15,
+      "Q_http": 15,
+      "H_s": 72.50873279571533,
+      "stop": "T10",
+      "run": "P061-B-gemm-LARGE-s11",
+      "unique_nonbaseline_binaries": 2,
+      "noop_identical_binary": 0,
+      "init_http": 1,
+      "init_http_s": 0.9957505911588669,
+      "opt_http": 14,
+      "opt_http_s": 18.76152655482292,
+      "http_s": 19.75727714598179
+    },
+    {
+      "arm": "Bprime",
+      "kernel": "cholesky",
+      "T": 10,
+      "E": 0,
+      "P": 13,
+      "Q": 14,
+      "Q_http": 14,
+      "H_s": 74.34285378456116,
+      "stop": "T10",
+      "run": "P061-Bprime-cholesky-LARGE-s11",
+      "unique_nonbaseline_binaries": 0,
+      "noop_identical_binary": 0,
+      "init_http": 1,
+      "init_http_s": 1.0019915476441383,
+      "opt_http": 13,
+      "opt_http_s": 15.664910204708576,
+      "http_s": 16.666901752352715
+    },
+    {
+      "arm": "Bprime",
+      "kernel": "gemm",
+      "T": 10,
+      "E": 4,
+      "P": 11,
+      "Q": 12,
+      "Q_http": 12,
+      "H_s": 114.43773055076599,
+      "stop": "T10",
+      "run": "P061-Bprime-gemm-LARGE-s11",
+      "unique_nonbaseline_binaries": 3,
+      "noop_identical_binary": 1,
+      "init_http": 1,
+      "init_http_s": 1.896477609872818,
+      "opt_http": 11,
+      "opt_http_s": 19.528948344290257,
+      "http_s": 21.425425954163074
+    }
+  ],
+  "formal_total": {
+    "E": 6,
+    "T": 40,
+    "Q_http": 61,
+    "http_s": 87.65465518087149,
+    "init_http_s": 5.76067478209734,
+    "opt_http_s": 81.89398039877415,
+    "unique_nonbaseline_binaries": 5,
+    "noop_identical_binary": 1,
+    "globally_distinct_nonbaseline_digests": 5
+  }
+}

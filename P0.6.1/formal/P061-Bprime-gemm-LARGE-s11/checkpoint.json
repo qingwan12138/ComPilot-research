@@ -1,0 +1,217 @@
+{
+ "stage": "P0.6.1",
+ "arm": "Bprime",
+ "kernel": "gemm",
+ "size": "LARGE",
+ "seed": 11,
+ "budget": 10,
+ "proposal_cap": 48,
+ "min_T": 10,
+ "reference_min_nb_suggestions": 30,
+ "reference_max_llm_responses": 50,
+ "continuations_sha256": "1f656ca901aca6d953a95a7b4b18731cc2471c3a8de7cb1e16c25a97d6566f65",
+ "prompt_sha256": "00381cb1fc7f84c453cc9f9ed4a4de560f2d14bcb3da1d7f2d9431a3b644a92c",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "model": "p0-qwen",
+ "P": 11,
+ "T": 10,
+ "A": 11,
+ "S": 22,
+ "B": 4,
+ "E": 4,
+ "V": 4,
+ "Q": 12,
+ "Q_init": 1,
+ "Q_opt": 11,
+ "started_unix": 1795782554.7701187,
+ "seen": [
+  "ast:F(L0,comps=['C_init', 'C_out'])",
+  "ast:I(L1,L2,comps=['C_out'])|T2(L1,L2,16,128,comps=['C_out'])",
+  "ast:T2(L1,L2,16,128,comps=['C_out'])",
+  "ast:T2(L1,L2,8,64,comps=['C_out'])",
+  "text:comp00.Fuse(comp01,L0)",
+  "text:comp00.Fuse(comp01,L0)+comp00.Interchange(L1,L2)+comp00.Tile2D(L1,L1,8,64)",
+  "text:comp00.Interchange(L1,L2)",
+  "text:comp00.Interchange(L1,L2)+comp00.Tile2D(L1,L1,8,64)",
+  "text:comp00.Parallelize(L0)+comp00.Unroll(L0,2)",
+  "text:comp00.Tile2D(L1,L2,8,64)",
+  "text:comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,16,128)",
+  "text:comp01.Skew(L0,L1)",
+  "text:comp01.Tile2D(L1,L2,16,128)",
+  "text:comp01.Tile2D(L1,L2,8,64)"
+ ],
+ "history": [
+  [
+   "comp00.Fuse(comp01,L0)",
+   "ran",
+   669.848919,
+   1.020218184453023
+  ],
+  [
+   "comp01.Tile2D(L1,L2,8,64)",
+   "ran",
+   799.427032,
+   0.9174208994696275
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Interchange(L1,L2)+comp00.Tile2D(L1,L1,8,64)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,8,64)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,16,128)",
+   "ran",
+   693.878174,
+   0.9772435211371846
+  ],
+  [
+   "comp00.Interchange(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Interchange(L1,L2)+comp00.Tile2D(L1,L1,8,64)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L1,L2,8,64)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,16,128)",
+   "ran",
+   1154.214859,
+   0.5717403073911079
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Unroll(L0,2)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp01.Skew(L0,L1)",
+   "rebind_required",
+   null,
+   null
+  ]
+ ],
+ "bound_history": [
+  {
+   "skeleton_id": "8924b6ad3db4fc3dc2980a177c6492722d17819cc3c7d4b20d3a1dd92d8821c3",
+   "skeleton": [
+    [
+     "comp00",
+     "Fuse",
+     [
+      [
+       "C_init",
+       "i"
+      ],
+      [
+       "C_out",
+       "i"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp00.Fuse(comp01,L0)"
+  },
+  {
+   "skeleton_id": "eedfd1165e63565d5bc1ac91193fb35cc5e7b614a2814997d9c38818892bfa40",
+   "skeleton": [
+    [
+     "comp01",
+     "Tile2D",
+     [
+      [
+       "C_out",
+       "k"
+      ],
+      [
+       "C_out",
+       "j_0"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp01.Tile2D(L1,L2,8,64)"
+  },
+  {
+   "skeleton_id": "eedfd1165e63565d5bc1ac91193fb35cc5e7b614a2814997d9c38818892bfa40",
+   "skeleton": [
+    [
+     "comp01",
+     "Tile2D",
+     [
+      [
+       "C_out",
+       "k"
+      ],
+      [
+       "C_out",
+       "j_0"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp01.Tile2D(L1,L2,16,128)"
+  },
+  {
+   "skeleton_id": "008e1a54cc80faeba2944c2c36d27e8052dc38f8312236d1a5999ff10566090a",
+   "skeleton": [
+    [
+     "comp01",
+     "Interchange",
+     [
+      [
+       "C_out",
+       "k"
+      ],
+      [
+       "C_out",
+       "j_0"
+      ]
+     ]
+    ],
+    [
+     "comp01",
+     "Tile2D",
+     [
+      [
+       "C_out",
+       "j_0"
+      ],
+      [
+       "C_out",
+       "k"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,16,128)"
+  }
+ ],
+ "stop_attempts": [],
+ "continuation": null,
+ "analysis": "Reasoning: Analyze the loop dependencies and potential benefits of various parallelization strategies. This will help in identifying the best schedule to minimize the verified paired runtime on the actual target. \n\nThe initial loop nest consists of two nested loops, with `comp00` depending on the outer loop and `comp01` being nested within another loop that depends on both the outer and an intermediate loop iterations. Understanding these dependencies is crucial before deciding on parallelization strategies.",
+ "current": "comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,16,128)",
+ "current_skeleton": "008e1a54cc80faeba2944c2c36d27e8052dc38f8312236d1a5999ff10566090a",
+ "H_s": 114.44189786911011,
+ "feedback": "rebind_required at action 1 comp01.Skew(L0,L1): ValueError: Skew: C_init does not share the requested iterator on L1\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "current_canonical": "I(L1,L2,comps=['C_out'])|T2(L1,L2,16,128,comps=['C_out'])",
+ "stop": "T10",
+ "completed": true
+}

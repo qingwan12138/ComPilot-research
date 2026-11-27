@@ -1,0 +1,104 @@
+{
+ "gemm/MEDIUM": {
+  "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp",
+  "source_sha256": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
+  "native_server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/interface/native/function_gemm_MEDIUM_Cu3MJ_server",
+  "native_server_sha256": "e49a8ebe5f53ebd7e9112c210df761aff2381bb96dce2bbec94802377c48dc69",
+  "ids": {
+   "comp00": [
+    "C_init"
+   ],
+   "comp01": [
+    "C_out"
+   ]
+  }
+ },
+ "gemm/LARGE": {
+  "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_LARGE_generator.cpp",
+  "source_sha256": "8c079a56c0761e3df38e7d7eb143e518b3f418970cf141bb46137eb8d4990b70",
+  "native_server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/interface/native/function_gemm_LARGE_TNyLk_server",
+  "native_server_sha256": "c4e54d3598cb484ebd74572f0ebefc52f093e58a8cba718e9869d4b71975c584",
+  "ids": {
+   "comp00": [
+    "C_init"
+   ],
+   "comp01": [
+    "C_out"
+   ]
+  }
+ },
+ "2mm/MEDIUM": {
+  "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp",
+  "source_sha256": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243",
+  "native_server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/interface/native/function_2mm_MEDIUM_EUPRz_server",
+  "native_server_sha256": "fdbebd7d305d4ca4484a44e9f7ad29eefbab6d425fabe887b45f311e7268de6c",
+  "ids": {
+   "comp00": [
+    "tmp_init"
+   ],
+   "comp01": [
+    "tmp_prod"
+   ],
+   "comp02": [
+    "D_beta"
+   ],
+   "comp03": [
+    "D_prod"
+   ]
+  }
+ },
+ "jacobi2d/MEDIUM": {
+  "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_MEDIUM_generator.cpp",
+  "source_sha256": "62e2262f5a7f986ad3813de7bd9769c9fa3a7ab91d17a24715551462f7affbd6",
+  "native_server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/interface/native/function_jacobi2d_MEDIUM_vi5Rr_server",
+  "native_server_sha256": "ed9c20e878a2342c4b9dd03fcc72aca777f6d603675cefe0dd53bdaf96e5c8aa",
+  "ids": {
+   "comp00": [
+    "B_comp"
+   ],
+   "comp01": [
+    "A_comp"
+   ]
+  }
+ },
+ "cholesky/LARGE": {
+  "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_LARGE_generator.cpp",
+  "source_sha256": "bd36384efb14ad95b8bd253fdba8597f750294e390f301796d8a28c061a368a4",
+  "native_server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/interface/native/function_cholesky_LARGE_rE45d_server",
+  "native_server_sha256": "039de582363bedf1a08a97f4e40ae05b1beb1acdfe2d01cde682225177ec35d1",
+  "ids": {
+   "comp00": [
+    "A_out"
+   ],
+   "comp01": [
+    "A_div"
+   ],
+   "comp02": [
+    "A_sub"
+   ],
+   "comp03": [
+    "A_diag"
+   ]
+  }
+ },
+ "cholesky/MEDIUM": {
+  "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_generator.cpp",
+  "source_sha256": "1e5b48ec60da0d76dee8425d7bbb3db13393cd64197697b232bd1b40804df5cc",
+  "native_server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/interface/native/function_cholesky_MEDIUM_RSUeS_server",
+  "native_server_sha256": "a392946a25238b73ccc2f1ef94a572ef4862040eda125d8ecca44f290e11cebb",
+  "ids": {
+   "comp00": [
+    "A_out"
+   ],
+   "comp01": [
+    "A_div"
+   ],
+   "comp02": [
+    "A_sub"
+   ],
+   "comp03": [
+    "A_diag"
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "run": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-cholesky-LARGE-s11",
+ "kernel": "cholesky",
+ "size": "LARGE",
+ "seed": 11,
+ "execution_profile_sha256": "563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc",
+ "scratch": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/formal/062c5abf8837b1971a42/scratch-ge6pc7be",
+ "objects": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/formal/062c5abf8837b1971a42/objects",
+ "server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/formal/062c5abf8837b1971a42/scratch-ge6pc7be/function_cholesky_LARGE_hcdss_server",
+ "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_LARGE_generator.cpp",
+ "generator_sha256": "bd36384efb14ad95b8bd253fdba8597f750294e390f301796d8a28c061a368a4",
+ "server_sha256": "6fe31666f12aa1c16989654ade9e31142c9fdc1429d7aed67da77e27aa35ffae",
+ "cpus": [
+  23,
+  85,
+  89,
+  94
+ ],
+ "primary_cpu": 23
+}

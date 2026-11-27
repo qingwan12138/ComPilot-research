@@ -1,0 +1,310 @@
+[
+  {
+    "run": "P061-B-cholesky-LARGE-s11",
+    "arm": "B",
+    "kernel": "cholesky",
+    "T": 10,
+    "P": 19,
+    "HTTP": 20,
+    "E": 0,
+    "B": 0,
+    "V": 0,
+    "stop": "T10",
+    "stop_attempts": 0,
+    "elapsed_s": 79.09149885177612,
+    "explicit_correct": 0,
+    "explicit_assessable": 6,
+    "derived": {},
+    "bind_attempted": 2,
+    "full_bound": 1,
+    "native_legal": 0,
+    "native_false_any": 2,
+    "decision_invalid": 6,
+    "pre_bind_invalid_events": 6,
+    "post_bind_invalid_events": 0,
+    "rebind_required": 0,
+    "terminal_outcomes": {
+      "illegal": 2,
+      "decision_invalid": 6,
+      "duplicate": 9,
+      "format_invalid": 2
+    },
+    "unique_nonbaseline_binaries": 0,
+    "identical_to_baseline": 0,
+    "best": null,
+    "minimum_raw_median": null,
+    "best_nonbaseline": null,
+    "confirmation": {
+      "folder": "unscheduled",
+      "hash": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+      "same_as_baseline": true,
+      "candidate_ms": 1161.913872,
+      "paired_base_ms": 1163.138151,
+      "paired_speedup": 1.0021013387010131,
+      "blocks": 5
+    },
+    "temp_survivors": [],
+    "actual_cpu": {
+      "serial": [
+        23
+      ],
+      "multi": []
+    },
+    "http_length": 0,
+    "old_hardware_mentions": 0
+  },
+  {
+    "run": "P061-B-gemm-LARGE-s11",
+    "arm": "B",
+    "kernel": "gemm",
+    "T": 10,
+    "P": 14,
+    "HTTP": 15,
+    "E": 2,
+    "B": 2,
+    "V": 2,
+    "stop": "T10",
+    "stop_attempts": 3,
+    "elapsed_s": 72.50873279571533,
+    "explicit_correct": 5,
+    "explicit_assessable": 6,
+    "derived": {},
+    "bind_attempted": 9,
+    "full_bound": 3,
+    "native_legal": 2,
+    "native_false_any": 1,
+    "decision_invalid": 1,
+    "pre_bind_invalid_events": 1,
+    "post_bind_invalid_events": 0,
+    "rebind_required": 6,
+    "terminal_outcomes": {
+      "stop": 3,
+      "decision_invalid": 1,
+      "ran": 2,
+      "rebind_required": 6,
+      "duplicate": 1,
+      "illegal": 1
+    },
+    "unique_nonbaseline_binaries": 2,
+    "identical_to_baseline": 0,
+    "best": {
+      "run": "P061-B-gemm-LARGE-s11",
+      "proposal": "p003",
+      "canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+      "baseline_so": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "candidate_so": "df3da27db4c4b6a5c493c6ebc2ccc5801b24c1d351b8a82f605d8cdf2534a43f",
+      "candidate_o": "dcab90e3907e23d28776a01d9c6669bfd69431d64343e7fa63a993e6c976f54d",
+      "noop_identical_binary": false,
+      "first_nonbaseline_binary": true,
+      "candidate_ms": 183.377981,
+      "paired_base_ms": 658.792019,
+      "paired_speedup": 3.614984213522256,
+      "blocks": 3
+    },
+    "minimum_raw_median": {
+      "run": "P061-B-gemm-LARGE-s11",
+      "proposal": "p003",
+      "canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+      "baseline_so": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "candidate_so": "df3da27db4c4b6a5c493c6ebc2ccc5801b24c1d351b8a82f605d8cdf2534a43f",
+      "candidate_o": "dcab90e3907e23d28776a01d9c6669bfd69431d64343e7fa63a993e6c976f54d",
+      "noop_identical_binary": false,
+      "first_nonbaseline_binary": true,
+      "candidate_ms": 183.377981,
+      "paired_base_ms": 658.792019,
+      "paired_speedup": 3.614984213522256,
+      "blocks": 3
+    },
+    "best_nonbaseline": {
+      "run": "P061-B-gemm-LARGE-s11",
+      "proposal": "p003",
+      "canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+      "baseline_so": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "candidate_so": "df3da27db4c4b6a5c493c6ebc2ccc5801b24c1d351b8a82f605d8cdf2534a43f",
+      "candidate_o": "dcab90e3907e23d28776a01d9c6669bfd69431d64343e7fa63a993e6c976f54d",
+      "noop_identical_binary": false,
+      "first_nonbaseline_binary": true,
+      "candidate_ms": 183.377981,
+      "paired_base_ms": 658.792019,
+      "paired_speedup": 3.614984213522256,
+      "blocks": 3
+    },
+    "confirmation": {
+      "folder": "p003",
+      "hash": "df3da27db4c4b6a5c493c6ebc2ccc5801b24c1d351b8a82f605d8cdf2534a43f",
+      "same_as_baseline": false,
+      "candidate_ms": 182.45101,
+      "paired_base_ms": 670.266867,
+      "paired_speedup": 3.6762961301228203,
+      "blocks": 7
+    },
+    "temp_survivors": [],
+    "actual_cpu": {
+      "serial": [
+        23
+      ],
+      "multi": [
+        23,
+        85,
+        89,
+        94
+      ]
+    },
+    "http_length": 0,
+    "old_hardware_mentions": 0
+  },
+  {
+    "run": "P061-Bprime-cholesky-LARGE-s11",
+    "arm": "Bprime",
+    "kernel": "cholesky",
+    "T": 10,
+    "P": 13,
+    "HTTP": 14,
+    "E": 0,
+    "B": 0,
+    "V": 0,
+    "stop": "T10",
+    "stop_attempts": 1,
+    "elapsed_s": 74.34285378456116,
+    "explicit_correct": 0,
+    "explicit_assessable": 0,
+    "derived": {
+      "STOP": 1
+    },
+    "bind_attempted": 9,
+    "full_bound": 1,
+    "native_legal": 0,
+    "native_false_any": 1,
+    "decision_invalid": 0,
+    "pre_bind_invalid_events": 0,
+    "post_bind_invalid_events": 0,
+    "rebind_required": 8,
+    "terminal_outcomes": {
+      "illegal": 1,
+      "rebind_required": 8,
+      "duplicate": 2,
+      "format_invalid": 1,
+      "stop": 1
+    },
+    "unique_nonbaseline_binaries": 0,
+    "identical_to_baseline": 0,
+    "best": null,
+    "minimum_raw_median": null,
+    "best_nonbaseline": null,
+    "confirmation": {
+      "folder": "unscheduled",
+      "hash": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+      "same_as_baseline": true,
+      "candidate_ms": 1128.587961,
+      "paired_base_ms": 1128.034115,
+      "paired_speedup": 0.9993514837391627,
+      "blocks": 5
+    },
+    "temp_survivors": [],
+    "actual_cpu": {
+      "serial": [
+        23
+      ],
+      "multi": []
+    },
+    "http_length": 0,
+    "old_hardware_mentions": 0
+  },
+  {
+    "run": "P061-Bprime-gemm-LARGE-s11",
+    "arm": "Bprime",
+    "kernel": "gemm",
+    "T": 10,
+    "P": 11,
+    "HTTP": 12,
+    "E": 4,
+    "B": 4,
+    "V": 4,
+    "stop": "T10",
+    "stop_attempts": 0,
+    "elapsed_s": 114.43773055076599,
+    "explicit_correct": 0,
+    "explicit_assessable": 0,
+    "derived": {
+      "NEW_SKELETON": 1,
+      "STRUCTURAL_MUTATE": 2,
+      "TUNE_PARAMETERS": 1
+    },
+    "bind_attempted": 10,
+    "full_bound": 5,
+    "native_legal": 4,
+    "native_false_any": 1,
+    "decision_invalid": 0,
+    "pre_bind_invalid_events": 0,
+    "post_bind_invalid_events": 0,
+    "rebind_required": 5,
+    "terminal_outcomes": {
+      "ran": 4,
+      "rebind_required": 5,
+      "duplicate": 1,
+      "illegal": 1
+    },
+    "unique_nonbaseline_binaries": 3,
+    "identical_to_baseline": 1,
+    "best": {
+      "run": "P061-Bprime-gemm-LARGE-s11",
+      "proposal": "p001",
+      "canonical": "F(L0,comps=['C_init', 'C_out'])",
+      "baseline_so": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "candidate_so": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "candidate_o": "482ffe22975e4e18e890fc74f08058a5a8483f118e70454d0f5fa0ebee43f2b0",
+      "noop_identical_binary": true,
+      "first_nonbaseline_binary": false,
+      "candidate_ms": 669.848919,
+      "paired_base_ms": 683.392048,
+      "paired_speedup": 1.020218184453023,
+      "blocks": 3
+    },
+    "minimum_raw_median": {
+      "run": "P061-Bprime-gemm-LARGE-s11",
+      "proposal": "p001",
+      "canonical": "F(L0,comps=['C_init', 'C_out'])",
+      "baseline_so": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "candidate_so": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "candidate_o": "482ffe22975e4e18e890fc74f08058a5a8483f118e70454d0f5fa0ebee43f2b0",
+      "noop_identical_binary": true,
+      "first_nonbaseline_binary": false,
+      "candidate_ms": 669.848919,
+      "paired_base_ms": 683.392048,
+      "paired_speedup": 1.020218184453023,
+      "blocks": 3
+    },
+    "best_nonbaseline": {
+      "run": "P061-Bprime-gemm-LARGE-s11",
+      "proposal": "p005",
+      "canonical": "T2(L1,L2,16,128,comps=['C_out'])",
+      "baseline_so": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "candidate_so": "7f0f47c2c8fe4afdf4188484d917e6b25c1559876aae84d1a8b1444995078615",
+      "candidate_o": "3145c60ea2267669d0b00b3241d428eadd130d6a04f69639d4d1a244f987abae",
+      "noop_identical_binary": false,
+      "first_nonbaseline_binary": true,
+      "candidate_ms": 693.878174,
+      "paired_base_ms": 678.08795,
+      "paired_speedup": 0.9772435211371846,
+      "blocks": 3
+    },
+    "confirmation": {
+      "folder": "unscheduled",
+      "hash": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+      "same_as_baseline": true,
+      "candidate_ms": 658.701897,
+      "paired_base_ms": 657.280922,
+      "paired_speedup": 0.9990711742805551,
+      "blocks": 7
+    },
+    "temp_survivors": [],
+    "actual_cpu": {
+      "serial": [
+        23
+      ],
+      "multi": []
+    },
+    "http_length": 0,
+    "old_hardware_mentions": 0
+  }
+]

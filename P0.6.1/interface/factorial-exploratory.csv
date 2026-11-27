@@ -1,0 +1,10 @@
+metric,effect,formula,delta_pp,ci95_lo_pp,ci95_hi_pp
+legal,examples,((B-A)+(Bprime-Rprime))/2,11.458333333333332,2.083333333333333,20.833333333333336
+legal,remove_declaration,((Rprime-A)+(Bprime-B))/2,3.125,-9.375,14.583333333333334
+legal,interaction,(Bprime-Rprime)-(B-A),-6.25,-27.083333333333332,14.583333333333334
+novel_legal,examples,((B-A)+(Bprime-Rprime))/2,14.583333333333334,5.208333333333334,23.958333333333336
+novel_legal,remove_declaration,((Rprime-A)+(Bprime-B))/2,0.0,-11.458333333333332,11.458333333333332
+novel_legal,interaction,(Bprime-Rprime)-(B-A),-4.166666666666666,-22.916666666666664,16.666666666666664
+effective,examples,((B-A)+(Bprime-Rprime))/2,18.75,8.333333333333332,30.208333333333332
+effective,remove_declaration,((Rprime-A)+(Bprime-B))/2,12.5,3.125,21.875
+effective,interaction,(Bprime-Rprime)-(B-A),-12.5,-27.083333333333332,2.083333333333333

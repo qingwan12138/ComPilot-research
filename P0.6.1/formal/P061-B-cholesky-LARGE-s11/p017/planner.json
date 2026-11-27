@@ -1,0 +1,77 @@
+{
+ "raw_decision_tag": "Decision: NEW_SKELETON",
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp00.Fuse(comp02,comp03,L0)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": null,
+ "parent_skeleton_id": null,
+ "first_failure": "format",
+ "parser_error": "Fuse expects 2 arguments, received 3",
+ "record": {
+  "proposal": "comp00.Fuse(comp02,comp03,L0)",
+  "outcome": "format_invalid",
+  "feedback": "Fuse expects 2 arguments, received 3",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Fuse expects 2 arguments, received 3\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:comp00.fuse(comp02,comp03,l0)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "A_out": {
+    "levels": {
+     "L0": "@i"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "A_div": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "A_sub": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "A_diag": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 17,
+ "q_prior": 17,
+ "q_after": 18
+}

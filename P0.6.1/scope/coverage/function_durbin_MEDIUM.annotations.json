@@ -1,0 +1,1104 @@
+{
+  "function_name": "function_durbin_MEDIUM",
+  "memory_size": "",
+  "iterators": {
+    "d": {
+      "lower_bound": "0",
+      "upper_bound": "1",
+      "parent_iterator": null,
+      "child_iterators": [],
+      "computations_list": [
+        "y_0",
+        "beta_0",
+        "alpha_0"
+      ]
+    },
+    "k": {
+      "lower_bound": "1",
+      "upper_bound": "400",
+      "parent_iterator": null,
+      "child_iterators": [
+        "i",
+        "i_0",
+        "i_1"
+      ],
+      "computations_list": [
+        "beta_1",
+        "sum_1",
+        "alpha_1",
+        "y_2"
+      ]
+    },
+    "i": {
+      "lower_bound": "0",
+      "upper_bound": "(k - 1)+1",
+      "parent_iterator": "k",
+      "child_iterators": [],
+      "computations_list": [
+        "sum_2"
+      ]
+    },
+    "i_0": {
+      "lower_bound": "0",
+      "upper_bound": "(k - 1)+1",
+      "parent_iterator": "k",
+      "child_iterators": [],
+      "computations_list": [
+        "z"
+      ]
+    },
+    "i_1": {
+      "lower_bound": "0",
+      "upper_bound": "(k - 1)+1",
+      "parent_iterator": "k",
+      "child_iterators": [],
+      "computations_list": [
+        "y_1"
+      ]
+    }
+  },
+  "buffers": {
+    "buffers_info": {
+      "b_r": {
+        "buffer_id": 0,
+        "buffer_dimensions": [
+          400
+        ],
+        "dtype": "float64",
+        "argtype": "input"
+      },
+      "b_y": {
+        "buffer_id": 1,
+        "buffer_dimensions": [
+          400
+        ],
+        "dtype": "float64",
+        "argtype": "output"
+      },
+      "b_alpha": {
+        "buffer_id": 2,
+        "buffer_dimensions": [
+          1
+        ],
+        "dtype": "float64",
+        "argtype": "temporary"
+      },
+      "b_beta": {
+        "buffer_id": 3,
+        "buffer_dimensions": [
+          1
+        ],
+        "dtype": "float64",
+        "argtype": "temporary"
+      },
+      "b_sum": {
+        "buffer_id": 4,
+        "buffer_dimensions": [
+          1
+        ],
+        "dtype": "float64",
+        "argtype": "temporary"
+      },
+      "b_z": {
+        "buffer_id": 5,
+        "buffer_dimensions": [
+          400
+        ],
+        "dtype": "float64",
+        "argtype": "temporary"
+      }
+    },
+    "comp_buf_mapping": {
+      "y_2": "b_y",
+      "r": "b_r",
+      "y": "b_y",
+      "y_1": "b_y",
+      "sum_2": "b_sum",
+      "beta": "b_beta",
+      "alpha": "b_alpha",
+      "sum": "b_sum",
+      "y_0": "b_y",
+      "beta_0": "b_beta",
+      "sum_1": "b_sum",
+      "alpha_0": "b_alpha",
+      "z": "b_z",
+      "beta_1": "b_beta",
+      "alpha_1": "b_alpha"
+    }
+  },
+  "computations": {
+    "y_0": {
+      "absolute_order": 1,
+      "iterators": [
+        "d"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ y_0[d] -> b_y[0] }",
+      "write_buffer_id": 1,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": false,
+          "buffer_id": 0,
+          "access_str": "r(0)",
+          "access_matrix": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "minus",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "0",
+            "str": "r(0)",
+            "children": []
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "sub",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "val",
+            "str": "0.000000",
+            "dtype": "float64",
+            "children": []
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "0",
+            "str": "r(0)",
+            "halide_str": "(float64)b_r[0]",
+            "children": []
+          }
+        ]
+      }
+    },
+    "beta_0": {
+      "absolute_order": 2,
+      "iterators": [
+        "d"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ beta_0[d] -> b_beta[0] }",
+      "write_buffer_id": 3,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [],
+      "expression_representation": {
+        "expr_type": "val",
+        "str": "1.000000",
+        "dtype": "float64",
+        "children": []
+      },
+      "simplified_expression_representation": {
+        "expr_type": "val",
+        "str": "1.000000",
+        "dtype": "float64",
+        "children": []
+      }
+    },
+    "alpha_0": {
+      "absolute_order": 3,
+      "iterators": [
+        "d"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ alpha_0[d] -> b_alpha[0] }",
+      "write_buffer_id": 2,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": false,
+          "buffer_id": 0,
+          "access_str": "r(0)",
+          "access_matrix": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "minus",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "0",
+            "str": "r(0)",
+            "children": []
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "sub",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "val",
+            "str": "0.000000",
+            "dtype": "float64",
+            "children": []
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "0",
+            "str": "r(0)",
+            "halide_str": "(float64)b_r[0]",
+            "children": []
+          }
+        ]
+      }
+    },
+    "beta_1": {
+      "absolute_order": 4,
+      "iterators": [
+        "k"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ beta_1[k] -> b_beta[0] }",
+      "write_buffer_id": 3,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": false,
+          "buffer_id": 2,
+          "access_str": "alpha(0)",
+          "access_matrix": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 2,
+          "access_str": "alpha(0)",
+          "access_matrix": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": true,
+          "buffer_id": 3,
+          "access_str": "beta(0)",
+          "access_matrix": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "mul",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "sub",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "val",
+                "str": "1.000000",
+                "dtype": "float64",
+                "children": []
+              },
+              {
+                "expr_type": "mul",
+                "dtype": "float64",
+                "children": [
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "2",
+                    "str": "alpha(0)",
+                    "children": []
+                  },
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "2",
+                    "str": "alpha(0)",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "3",
+            "str": "beta(0)",
+            "children": []
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "mul",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "3",
+            "str": "beta(0)",
+            "halide_str": "(float64)b_beta[0]",
+            "children": []
+          },
+          {
+            "expr_type": "sub",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "val",
+                "str": "1.000000",
+                "dtype": "float64",
+                "children": []
+              },
+              {
+                "expr_type": "mul",
+                "dtype": "float64",
+                "children": [
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "2",
+                    "str": "alpha(0)",
+                    "halide_str": "(float64)b_alpha[0]",
+                    "children": []
+                  },
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "2",
+                    "str": "alpha(0)",
+                    "halide_str": "(float64)b_alpha[0]",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sum_1": {
+      "absolute_order": 5,
+      "iterators": [
+        "k"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ sum_1[k] -> b_sum[0] }",
+      "write_buffer_id": 4,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [],
+      "expression_representation": {
+        "expr_type": "val",
+        "str": "0.000000",
+        "dtype": "float64",
+        "children": []
+      },
+      "simplified_expression_representation": {
+        "expr_type": "val",
+        "str": "0.000000",
+        "dtype": "float64",
+        "children": []
+      }
+    },
+    "sum_2": {
+      "absolute_order": 6,
+      "iterators": [
+        "k",
+        "i"
+      ],
+      "comp_is_reduction": true,
+      "write_access_relation": "{ sum_2[k, i] -> b_sum[0] }",
+      "write_buffer_id": 4,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 4,
+          "access_str": "sum(0)",
+          "access_matrix": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 0,
+          "access_str": "r(((k - i) - 1))",
+          "access_matrix": [
+            [
+              1,
+              -1,
+              -1
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 1,
+          "access_str": "y(i)",
+          "access_matrix": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "4",
+            "str": "sum(0)",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    1,
+                    -1,
+                    -1
+                  ]
+                ],
+                "buffer_id": "0",
+                "str": "r(((k - i) - 1))",
+                "children": []
+              },
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "buffer_id": "1",
+                "str": "y(i)",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "4",
+            "str": "sum(0)",
+            "halide_str": "(float64)b_sum[0]",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    1,
+                    -1,
+                    -1
+                  ]
+                ],
+                "buffer_id": "0",
+                "str": "r(((k - i) - 1))",
+                "halide_str": "(float64)b_r[(k - i) + -1]",
+                "children": []
+              },
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "buffer_id": "1",
+                "str": "y(i)",
+                "halide_str": "(float64)b_y[i]",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "alpha_1": {
+      "absolute_order": 7,
+      "iterators": [
+        "k"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ alpha_1[k] -> b_alpha[0] }",
+      "write_buffer_id": 2,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": false,
+          "buffer_id": 0,
+          "access_str": "r(k)",
+          "access_matrix": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 4,
+          "access_str": "sum(0)",
+          "access_matrix": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 3,
+          "access_str": "beta(0)",
+          "access_matrix": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "div",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "minus",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "add",
+                "dtype": "float64",
+                "children": [
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "0",
+                    "str": "r(k)",
+                    "children": []
+                  },
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "4",
+                    "str": "sum(0)",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "3",
+            "str": "beta(0)",
+            "children": []
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "div",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "sub",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "val",
+                "str": "0.000000",
+                "dtype": "float64",
+                "children": []
+              },
+              {
+                "expr_type": "add",
+                "dtype": "float64",
+                "children": [
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        1,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "0",
+                    "str": "r(k)",
+                    "halide_str": "(float64)b_r[k]",
+                    "children": []
+                  },
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        0,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "4",
+                    "str": "sum(0)",
+                    "halide_str": "(float64)b_sum[0]",
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "3",
+            "str": "beta(0)",
+            "halide_str": "(float64)b_beta[0]",
+            "children": []
+          }
+        ]
+      }
+    },
+    "z": {
+      "absolute_order": 8,
+      "iterators": [
+        "k",
+        "i_0"
+      ],
+      "comp_is_reduction": true,
+      "write_access_relation": "{ z[k, i] -> b_z[i] }",
+      "write_buffer_id": 5,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": false,
+          "buffer_id": 1,
+          "access_str": "y(i)",
+          "access_matrix": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 2,
+          "access_str": "alpha(0)",
+          "access_matrix": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 1,
+          "access_str": "y(((k - i) - 1))",
+          "access_matrix": [
+            [
+              1,
+              -1,
+              -1
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "1",
+            "str": "y(i)",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "buffer_id": "2",
+                "str": "alpha(0)",
+                "children": []
+              },
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    1,
+                    -1,
+                    -1
+                  ]
+                ],
+                "buffer_id": "1",
+                "str": "y(((k - i) - 1))",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "1",
+            "str": "y(i)",
+            "halide_str": "(float64)b_y[i]",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "buffer_id": "2",
+                "str": "alpha(0)",
+                "halide_str": "(float64)b_alpha[0]",
+                "children": []
+              },
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    1,
+                    -1,
+                    -1
+                  ]
+                ],
+                "buffer_id": "1",
+                "str": "y(((k - i) - 1))",
+                "halide_str": "(float64)b_y[(k - i) + -1]",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "y_1": {
+      "absolute_order": 9,
+      "iterators": [
+        "k",
+        "i_1"
+      ],
+      "comp_is_reduction": true,
+      "write_access_relation": "{ y_1[k, i] -> b_y[i] }",
+      "write_buffer_id": 1,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": false,
+          "buffer_id": 5,
+          "access_str": "z(0, i)",
+          "access_matrix": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "access",
+        "dtype": "float64",
+        "access_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "buffer_id": "5",
+        "str": "z(0, i)",
+        "children": []
+      },
+      "simplified_expression_representation": {
+        "expr_type": "access",
+        "dtype": "float64",
+        "access_matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "buffer_id": "5",
+        "str": "z(0, i)",
+        "halide_str": "(float64)b_z[0]",
+        "children": []
+      }
+    },
+    "y_2": {
+      "absolute_order": 10,
+      "iterators": [
+        "k"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ y_2[k] -> b_y[k] }",
+      "write_buffer_id": 1,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": false,
+          "buffer_id": 2,
+          "access_str": "alpha(0)",
+          "access_matrix": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "access",
+        "dtype": "float64",
+        "access_matrix": [
+          [
+            0,
+            0
+          ]
+        ],
+        "buffer_id": "2",
+        "str": "alpha(0)",
+        "children": []
+      },
+      "simplified_expression_representation": {
+        "expr_type": "access",
+        "dtype": "float64",
+        "access_matrix": [
+          [
+            0,
+            0
+          ]
+        ],
+        "buffer_id": "2",
+        "str": "alpha(0)",
+        "halide_str": "(float64)b_alpha[0]",
+        "children": []
+      }
+    }
+  }
+}

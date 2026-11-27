@@ -1,0 +1,52 @@
+--- B
++++ Bprime
+@@ -1,6 +1,6 @@
+ You are scheduling a C loop nest for Tiramisu. Minimize verified paired runtime on the actual target below.
+-Analyze only if asked for initialization. For each proposal reply with exactly one decision line and one complete <schedule>...</schedule> block. STOP alone ends the run.
+-Use NEW_SKELETON for a fresh structure, STRUCTURAL_MUTATE for a structural edit to the current skeleton, or TUNE_PARAMETERS for new numerical tile/unroll factors on the current skeleton. Supply the full schedule from the initial loop nest each time. You control parameters. STOP when exploration should end.
++Analyze only if asked for initialization. For each proposal reply with exactly one complete <schedule>...</schedule> block. STOP alone ends the run.
++Supply the full schedule from the initial loop nest each time. You control parameters. STOP when exploration should end.
+ Join actions with +. Use the actual comp IDs in the supplied state. Actions use compID.Operation(arguments). Supported signatures: Fuse(other_comp,L), Interchange(L,L), Parallelize(L), Tile2D(L,L,factor,factor), Tile3D(L,L,L,factor,factor,factor), Unroll(L,factor), Skew(L,L), Reverse(L). Positive factors are integers. The compiler solves skew factors. Parallelize targets an outer L0 or L1. Unroll is last for its computation. Tile adjacent levels in order.
+ Each L index refers to the current tree AFTER earlier actions in this proposal. L-1 denotes the current innermost loop. @role refers to a stable per-computation role printed in the state. Tiling creates .outer and .inner role suffixes. The state displays the initial tree and most recent valid prefix. Recover using the computation IDs and current levels shown. Never infer legality or timings.
+ Effective target: Intel(R) Xeon(R) Gold 6430, 4 benchmark threads, SIMD 32 B, L1D 48 KiB/core, L2 2 MiB/core, shared L3 60 MiB. Compiler target x86-64-linux-avx-large_buffers-sse41.
+@@ -238,39 +238,32 @@
+     - 24
+     near_noise_max_short: 40
+ 
+-For an optimization reply, separate Reasoning, Decision and Schedule physically as shown. Keep all reasoning before Decision, and only the complete proposal inside <schedule>. The following paired inputs and outputs refer exclusively to independent toy computations comp91 and comp92. Use the IDs and legal levels in the actual state when answering.
++For an optimization reply, separate Reasoning and Schedule physically as shown. Keep only the complete proposal inside <schedule>. The following paired inputs and outputs refer exclusively to independent toy computations comp91 and comp92. Use the IDs and legal levels in the actual state when answering.
+ 
+ Toy input: comp91 has an independent outer row loop with an inner column loop. No active schedule.
+ Reasoning: Try threading rows.
+-Decision: NEW_SKELETON
+ <schedule>comp91.Parallelize(L0)</schedule>
+ 
+ Toy input: start from comp91.Parallelize(L0), then change the independent inner traversal order.
+ Reasoning: Keep threading and reverse the inner traversal.
+-Decision: STRUCTURAL_MUTATE
+ <schedule>comp91.Parallelize(L0)+comp91.Reverse(L1)</schedule>
+ 
+ Toy input: comp91.Tile2D(L0,L1,4,8) is active for a rectangular toy nest. Try a different inner tile width.
+ Reasoning: Double the width of each tile.
+-Decision: TUNE_PARAMETERS
+ <schedule>comp91.Tile2D(L0,L1,4,16)</schedule>
+ 
+ Toy input: comp91 and comp92 have separate, conformable outer loops. No active schedule.
+ Reasoning: Try sharing the outer loop.
+-Decision: NEW_SKELETON
+ <schedule>comp91.Fuse(comp92,L0)</schedule>
+ 
+ Toy input: comp91 has an independent three-level toy nest. No active schedule.
+ Reasoning: Tile all three axes and unroll the innermost tile.
+-Decision: NEW_SKELETON
+ <schedule>comp91.Tile3D(L0,L1,L2,4,8,16)+comp91.Unroll(L-1,2)</schedule>
+ 
+ Toy input: comp91 has two perfectly nested toy axes. No active schedule.
+ Reasoning: Try a new axis order ahead of skewing the pair.
+-Decision: NEW_SKELETON
+ <schedule>comp91.Interchange(L0,L1)+comp91.Skew(L0,L1)</schedule>
+ 
+ Toy input: finished exploring the toy transformations.
+ Reasoning: End this exploration.
+-Decision: STOP
+ <schedule>STOP</schedule>

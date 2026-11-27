@@ -1,0 +1,20 @@
+{
+ "run": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-gemm-LARGE-s11",
+ "kernel": "gemm",
+ "size": "LARGE",
+ "seed": 11,
+ "execution_profile_sha256": "563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc",
+ "scratch": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/formal/ac224b455f49be409105/scratch-ggcmrxkt",
+ "objects": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/formal/ac224b455f49be409105/objects",
+ "server": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/formal/ac224b455f49be409105/scratch-ggcmrxkt/function_gemm_LARGE_kukXB_server",
+ "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_LARGE_generator.cpp",
+ "generator_sha256": "8c079a56c0761e3df38e7d7eb143e518b3f418970cf141bb46137eb8d4990b70",
+ "server_sha256": "e89e8d6b7ae9915039e1fc14f29c6091cf4a3af41bc24908c6fa2e91a4494c0b",
+ "cpus": [
+  23,
+  85,
+  89,
+  94
+ ],
+ "primary_cpu": 23
+}

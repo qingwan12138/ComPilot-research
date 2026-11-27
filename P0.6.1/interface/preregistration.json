@@ -1,0 +1,514 @@
+{
+ "Bprime_sha256": "5a0a6bc731392db65c0d1e5513931fec7a5da469d35127138b02bdd5c30ccf1b",
+ "source_plan_sha256": "1509cb3bc559457bf38d0680e2eb36e222b2be04c075ff9396c91ec6326b064e",
+ "order": [
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 1,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s23-Bprime",
+   "matched_B": "P0-gemm-MEDIUM-s23-p002-s23-B",
+   "historical_dispatch_index": 4,
+   "source_request_sha256": "7ad0c9539336d1aaa8bf73246b02867ae947ef18989ab6b4455a719d66615453"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 2,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s23-Bprime",
+   "matched_B": "P0-gemm-MEDIUM-s23-p001-s23-B",
+   "historical_dispatch_index": 11,
+   "source_request_sha256": "1bb87873c9d5a5f143356493e1a6158ef8292e7c27d2a22981fad07d99c9ae8b"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 3,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s11-Bprime",
+   "matched_B": "P0-gemm-MEDIUM-s23-p001-s11-B",
+   "historical_dispatch_index": 12,
+   "source_request_sha256": "5c43031da790cc7c205ee02ac0e98a8b61d3d4ac24caef42ab80ff239afa57b1"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 4,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s23-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p008-s23-B",
+   "historical_dispatch_index": 30,
+   "source_request_sha256": "1ebd0f00d2f70ecaaa0b59c9b358375ecd6150b0d20be40cc5e94f85b83ce277"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 5,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s23-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p002-s23-B",
+   "historical_dispatch_index": 34,
+   "source_request_sha256": "2da226e87efb498e32d2cc2d22284b9e78cba4fe39fc6184e72699bf4c303904"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 6,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s11-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p018-s11-B",
+   "historical_dispatch_index": 40,
+   "source_request_sha256": "81104675ad1a40b1dbe8b4ffc911d268968971810fe75fa7ac17c60793cd5056"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 7,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s23-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p003-s23-B",
+   "historical_dispatch_index": 47,
+   "source_request_sha256": "4f46594517e8ebc229b9e7599afe9b80442d33c38aa0f6b20a28a4821557425d"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 8,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s23-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p004-s23-B",
+   "historical_dispatch_index": 55,
+   "source_request_sha256": "7fa1746b0bb1b5c8a0a44a33228375745cab765c40c421a8a25ff17561a6ed3a"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 9,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s23-Bprime",
+   "matched_B": "P0-cholesky-MEDIUM-s11-p048-s23-B",
+   "historical_dispatch_index": 59,
+   "source_request_sha256": "a179a8a626280cc79de82f1e15fd128931173e89e211cad8202ddad80bd1872b"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 10,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s11-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p020-s11-B",
+   "historical_dispatch_index": 65,
+   "source_request_sha256": "87f625352f6258277f3b730fed18792b415977152c6d315afb4e729798e05ed9"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 11,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s11-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p009-s11-B",
+   "historical_dispatch_index": 82,
+   "source_request_sha256": "9ac5764271837fe62f1d34bc2df5b5a512e572a1ad86d6378aa4aab8e4e001fc"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 12,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s23-Bprime",
+   "matched_B": "P05-gemm-LARGE-s11-p005-s23-B",
+   "historical_dispatch_index": 86,
+   "source_request_sha256": "e388c68a63d902751018c858f692a3c91c6d447ada4ae2f6c4701c68b15507c2"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 13,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s23-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p009-s23-B",
+   "historical_dispatch_index": 89,
+   "source_request_sha256": "18a7aad4b83aac9b40f40900d664e46a9d784afe7f85ca9720cb71921c594877"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 14,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s23-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p020-s23-B",
+   "historical_dispatch_index": 94,
+   "source_request_sha256": "280143e3bda0e481fa5d1a15c28d71cdb117b173a9855f437eba99de647cedcb"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 15,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s11-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p001-s11-B",
+   "historical_dispatch_index": 95,
+   "source_request_sha256": "5924187a92834fe45030c4e240433551b3ce2af5b66721b7a0f892e55b9a2cf7"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 16,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s11-Bprime",
+   "matched_B": "P05-gemm-LARGE-s11-p002-s11-B",
+   "historical_dispatch_index": 100,
+   "source_request_sha256": "b32762f4799181449b8a46b34dd17cd4514d94c8cbc0b9e29aff2c3d6bc436c7"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 17,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s11-Bprime",
+   "matched_B": "P0-gemm-MEDIUM-s23-p006-s11-B",
+   "historical_dispatch_index": 109,
+   "source_request_sha256": "c716d15b2245f54be25a359444c38c6f97e0577aef7d09c980a8e533d081c87b"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 18,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s23-Bprime",
+   "matched_B": "P05-cholesky-LARGE-s11-p002-s23-B",
+   "historical_dispatch_index": 110,
+   "source_request_sha256": "c1120e55a3ce4c289a3245266f84ddd40828accfb47ef53941e5431182d1b419"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 19,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s11-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s11-p018-s11-B",
+   "historical_dispatch_index": 111,
+   "source_request_sha256": "12cfd1b323eef9841b4283ad13479edddc5874d6807611c6e7bbf4a73135a525"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 20,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s11-Bprime",
+   "matched_B": "P05-cholesky-LARGE-s11-p005-s11-B",
+   "historical_dispatch_index": 113,
+   "source_request_sha256": "f5fc9656390414c20b1819276f335e219626f9dc40680ee9ea8ce8e1604255d2"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 21,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s23-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p018-s23-B",
+   "historical_dispatch_index": 120,
+   "source_request_sha256": "d0bc83c43de705951033200904ac9ab8dfd25d7866a62014f47f955b0dfe3a32"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 22,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s23-Bprime",
+   "matched_B": "P0-gemm-MEDIUM-s23-p006-s23-B",
+   "historical_dispatch_index": 130,
+   "source_request_sha256": "76c83fb4b7cc3764416d798de75b473b3d0eba143beb65f7ee6b627573bb5d59"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 23,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s11-Bprime",
+   "matched_B": "P0-cholesky-MEDIUM-s11-p048-s11-B",
+   "historical_dispatch_index": 131,
+   "source_request_sha256": "94fb5f045fcd10b58b0f4979d34b9607ea1041639af3a699c07856fd09b3531c"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 24,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s11-Bprime",
+   "matched_B": "P05-gemm-LARGE-s11-p005-s11-B",
+   "historical_dispatch_index": 134,
+   "source_request_sha256": "c8e05a7079c5bee9cf831fe9137cca1f3300cd72e4cb1c50c74fca960f53cea4"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 25,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s11-Bprime",
+   "matched_B": "P05-cholesky-LARGE-s11-p002-s11-B",
+   "historical_dispatch_index": 138,
+   "source_request_sha256": "f99b37bca9f555f48eab6b6d5d6603562d47c25846de35905aa9ef7d5780c901"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 26,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s11-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p008-s11-B",
+   "historical_dispatch_index": 147,
+   "source_request_sha256": "56d0d6888675f7170bde4b238200344e2e36b86a5b68fc8cd37ad57572fefe7f"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 27,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s23-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p008-s23-B",
+   "historical_dispatch_index": 149,
+   "source_request_sha256": "bd185972e7832b7c1a90e53fecac28b7fd9a5d27bb91010c7c345d4ce6e48597"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 28,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s11-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p004-s11-B",
+   "historical_dispatch_index": 157,
+   "source_request_sha256": "18b522d6c22a66cb5bc79b044588857bbb5b86017f464da7bbe08a41c406bc5f"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 29,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s11-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p002-s11-B",
+   "historical_dispatch_index": 161,
+   "source_request_sha256": "499deb52cbc8f63dd89688c58c9338c08a1999af309e349e36b49381c80d18f5"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 30,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s11-Bprime",
+   "matched_B": "P05-cholesky-LARGE-s11-p001-s11-B",
+   "historical_dispatch_index": 169,
+   "source_request_sha256": "373dddec8ee12d2248c73664e8737d92cac64357bb6b2879b311705dc826c2a6"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 31,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s23-Bprime",
+   "matched_B": "P05-cholesky-LARGE-s11-p005-s23-B",
+   "historical_dispatch_index": 179,
+   "source_request_sha256": "cc55bc0cae5f93b01a60a1d29eb40874fbae047f6f8c741188c9e0b710dd0f52"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 32,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s23-Bprime",
+   "matched_B": "P05-cholesky-LARGE-s11-p001-s23-B",
+   "historical_dispatch_index": 191,
+   "source_request_sha256": "da243e5f09424d315c7e15f193d5c846dec4fd54af836bccf74b98c99ace8bc1"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 33,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s11-Bprime",
+   "matched_B": "P0-gemm-MEDIUM-s23-p005-s11-B",
+   "historical_dispatch_index": 194,
+   "source_request_sha256": "69fb27159073cd07738f9c990e25b177666f8a3eb80b224ef895e5d06fd53128"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 34,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s23-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p011-s23-B",
+   "historical_dispatch_index": 206,
+   "source_request_sha256": "f20bf5518c9df35c1bfc0ce71c4f4f400e819fbe943052977dc9f512cffcb7d6"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 35,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s23-Bprime",
+   "matched_B": "P0-gemm-MEDIUM-s23-p005-s23-B",
+   "historical_dispatch_index": 216,
+   "source_request_sha256": "9d1efa6d25d6e22e845eb5cdccaffebf4784403843503e6a4b70635c08ec418b"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 36,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s11-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p001-s11-B",
+   "historical_dispatch_index": 225,
+   "source_request_sha256": "53a66087aa4e84fd6c3d66c562ba0af18f604c14c1709d1c6f949bb6f4c3de8e"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 37,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s11-Bprime",
+   "matched_B": "P0-cholesky-MEDIUM-s11-p047-s11-B",
+   "historical_dispatch_index": 226,
+   "source_request_sha256": "265b6456001a5c27d684ae0c4c9ba56c93d064ab82946309afef0fe0b339cfec"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 38,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s23-Bprime",
+   "matched_B": "P0-cholesky-MEDIUM-s11-p047-s23-B",
+   "historical_dispatch_index": 236,
+   "source_request_sha256": "bc30806cb7800b1502c23a404809d487f40ef58c79e15bffc821cf6d418ff288"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 39,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s23-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p001-s23-B",
+   "historical_dispatch_index": 238,
+   "source_request_sha256": "a47a0a92d9747db95f885c0684590e055a603345dda0feab99df98aeb90ab42f"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 40,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s11-Bprime",
+   "matched_B": "P0-gemm-MEDIUM-s23-p002-s11-B",
+   "historical_dispatch_index": 251,
+   "source_request_sha256": "727097235f4666ba8a2efe73c90549e1e657f5c3687dd89a512d2d4880f524fa"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 41,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s11-Bprime",
+   "matched_B": "P0-cholesky-MEDIUM-s11-p049-s11-B",
+   "historical_dispatch_index": 261,
+   "source_request_sha256": "7c108f926e5940a3e5e8c323b880f9801098fe1005a55f8c2fd8abe9d690a657"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 42,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s23-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p001-s23-B",
+   "historical_dispatch_index": 262,
+   "source_request_sha256": "fd43898f4c3b5586edd2d5869c58947485aad47542393d4acb711eec684a0598"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 43,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s11-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p008-s11-B",
+   "historical_dispatch_index": 270,
+   "source_request_sha256": "9de9ecc6660f14130cd3609edfce007ba9318e9f1961c80f5a030d0b8eaaec82"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 44,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s11-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s23-p011-s11-B",
+   "historical_dispatch_index": 275,
+   "source_request_sha256": "c845b2195c06e42155b1a597deb832ffc25ce461825b708369b6c2190d3311ab"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 45,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s23-Bprime",
+   "matched_B": "P0-jacobi2d-MEDIUM-s11-p018-s23-B",
+   "historical_dispatch_index": 276,
+   "source_request_sha256": "3adc627b3c1fcc280c311b6a5b3c3d00fc82d1ae79bcb7142d8921cd706d7caa"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "Bprime",
+   "seed": 11,
+   "dispatch_index": 46,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s11-Bprime",
+   "matched_B": "P0-2mm-MEDIUM-s11-p003-s11-B",
+   "historical_dispatch_index": 277,
+   "source_request_sha256": "780df4bb75f81f03b90579ea5e0ec1aa74b9585e54ce3676be693a7de00d4071"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 47,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s23-Bprime",
+   "matched_B": "P05-gemm-LARGE-s11-p002-s23-B",
+   "historical_dispatch_index": 281,
+   "source_request_sha256": "bfc0a7d87f26c19c6f4345e958cba43fe80790571020534ceced81b7b4123da8"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "Bprime",
+   "seed": 23,
+   "dispatch_index": 48,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s23-Bprime",
+   "matched_B": "P0-cholesky-MEDIUM-s11-p049-s23-B",
+   "historical_dispatch_index": 286,
+   "source_request_sha256": "a30135dc382de89cb05833ffe754b7f86fc42a533205441ec0cfb12ff36fed68"
+  }
+ ],
+ "user_decision_mentions": {
+  "P0-gemm-MEDIUM-s23-p001": [],
+  "P0-gemm-MEDIUM-s23-p002": [],
+  "P0-gemm-MEDIUM-s23-p005": [],
+  "P05-gemm-LARGE-s11-p002": [],
+  "P05-gemm-LARGE-s11-p005": [
+   "Recent results (proposal, outcome, verified time if available): [[\"\\n  FULL\\n\", \"format_invalid\", null, null], [\"NEW_SKELETON\", \"format_invalid\", null, null], [null, \"no_proposal\", null, null], [\"FULL\", \"duplicate\", null, null]]"
+  ],
+  "P0-gemm-MEDIUM-s23-p006": [],
+  "P0-2mm-MEDIUM-s11-p001": [],
+  "P0-2mm-MEDIUM-s11-p002": [],
+  "P0-2mm-MEDIUM-s11-p018": [],
+  "P0-2mm-MEDIUM-s11-p003": [],
+  "P0-2mm-MEDIUM-s11-p004": [],
+  "P0-2mm-MEDIUM-s11-p008": [],
+  "P0-jacobi2d-MEDIUM-s23-p001": [],
+  "P0-jacobi2d-MEDIUM-s23-p009": [],
+  "P0-jacobi2d-MEDIUM-s23-p011": [],
+  "P0-jacobi2d-MEDIUM-s11-p018": [],
+  "P0-jacobi2d-MEDIUM-s23-p008": [],
+  "P0-jacobi2d-MEDIUM-s23-p020": [],
+  "P05-cholesky-LARGE-s11-p001": [],
+  "P0-cholesky-MEDIUM-s11-p048": [],
+  "P0-cholesky-MEDIUM-s11-p049": [],
+  "P05-cholesky-LARGE-s11-p002": [],
+  "P05-cholesky-LARGE-s11-p005": [],
+  "P0-cholesky-MEDIUM-s11-p047": []
+ }
+}

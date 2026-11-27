@@ -1,0 +1,27 @@
+Original loop nest:
+for(int a=2; a<2000; a++){
+    // comp_ID: comp00
+    for(int b=1; b<a; b++){
+        // comp_ID: comp01
+        for(int c=0; c<b; c++){
+            // comp_ID: comp02
+            buf_0[a][b] = buf_0[a][b] - buf_0[a][c]*buf_0[b][c];
+        }
+        buf_0[a][b] = buf_0[a][b]/buf_0[b][b];
+    }
+    for(int d=0; d<a; d++){
+        // comp_ID: comp03
+        buf_0[a][a] = buf_0[a][a] - buf_0[a][d]**2;
+    }
+    buf_0[a][a] = sqrt(buf_0[a][a]);
+}
+Initial comp IDs, levels and roles: {"comp00": {"A_out": {"levels": {"L0": "@i"}, "uncertainty": null}}, "comp01": {"A_div": {"levels": {"L0": "@i", "L1": "@j"}, "uncertainty": null}}, "comp02": {"A_sub": {"levels": {"L0": "@i", "L1": "@j", "L2": "@k"}, "uncertainty": null}}, "comp03": {"A_diag": {"levels": {"L0": "@i", "L1": "@k_0"}, "uncertainty": null}}}
+Verified unscheduled median: 1149.829149 ms.
+
+Initial loop tree and action scope
+L0 i[A_sub,L0] parent=forest shared=comp00,comp01,comp02,comp03
+L1 j[A_sub,L1] parent=i[A_sub,L0] shared=comp01,comp02
+L1 k_0[A_diag,L1] parent=i[A_sub,L0] shared=comp03
+L2 k[A_sub,L2] parent=j[A_sub,L1] shared=comp02
+Mutually exclusive sibling branches under i[A_sub,L0]: j[A_sub,L1]=comp01,comp02 | k_0[A_diag,L1]=comp03
+For Tile2D and Interchange, selecting a comp ID also selects every computation sharing the outermost targeted iterator. All affected computations must share the requested inner iterator. Equal depths in sibling branches denote distinct iterators. Tile2D permits a missing trailing level only when the native binding certifies padding. Re-evaluate scope after each transformation.

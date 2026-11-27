@@ -1,0 +1,76 @@
+{
+ "raw_decision_tag": "Decision: TUNE_PARAMETERS",
+ "declared_decision": "TUNE_PARAMETERS",
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp01.Tile2D(L0,L1,8,8)+comp02.Tile3D(L0,L1,L2,8,8,8)+comp02.Unroll(L-1,2)",
+ "decision_audit": "incorrect",
+ "decision_phase": "pre_bind",
+ "derived_decision": null,
+ "explicit_correct": false,
+ "active_before": null,
+ "parent_skeleton_id": null,
+ "first_failure": "decision_precheck",
+ "record": {
+  "proposal": "comp01.Tile2D(L0,L1,8,8)+comp02.Tile3D(L0,L1,L2,8,8,8)+comp02.Unroll(L-1,2)",
+  "outcome": "decision_invalid",
+  "feedback": "this decision requires an active skeleton",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "this decision requires an active skeleton\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "bad-declaration:TUNE_PARAMETERS:comp01.Tile2D(L0,L1,8,8)+comp02.Tile3D(L0,L1,L2,8,8,8)+comp02.Unroll(L-1,2)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "A_out": {
+    "levels": {
+     "L0": "@i"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "A_div": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "A_sub": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "A_diag": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 19,
+ "q_prior": 19,
+ "q_after": 20
+}

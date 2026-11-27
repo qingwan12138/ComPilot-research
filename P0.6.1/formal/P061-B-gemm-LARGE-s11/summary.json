@@ -1,0 +1,344 @@
+{
+ "arm": "B",
+ "kernel": "gemm",
+ "size": "LARGE",
+ "seed": 11,
+ "T": 10,
+ "P": 14,
+ "Q": 15,
+ "Q_init": 1,
+ "Q_opt": 14,
+ "A": 11,
+ "S": 19,
+ "B": 2,
+ "E": 2,
+ "V": 2,
+ "H_s": 72.50873279571533,
+ "stop": "T10",
+ "explicit_correct": 5,
+ "explicit_assessable": 6,
+ "decision_audit_counts": {
+  "correct": 5,
+  "incorrect": 1,
+  "unassessable": 8
+ },
+ "derived_decisions": {},
+ "min_T": 10,
+ "proposal_cap": 48,
+ "stop_attempts": [
+  {
+   "p": 1,
+   "T": 0,
+   "min_T": 10,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 0,
+   "continuation": "The current speedup is not sufficient. Try more transformations to push for higher efficiency."
+  },
+  {
+   "p": 9,
+   "T": 6,
+   "min_T": 10,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 1,
+   "continuation": "Ending now might leave performance gains on the table. Could you revisit your choices and see if there's more to explore?"
+  },
+  {
+   "p": 10,
+   "T": 6,
+   "min_T": 10,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 2,
+   "continuation": "Optimization is an iterative process. Consider revisiting your strategy and testing different transformations."
+  }
+ ],
+ "raw_decision_tags": {
+  "Decision: STOP": 3,
+  "Decision: TUNE_PARAMETERS": 3,
+  "Decision: NEW_SKELETON": 5,
+  "Decision: STRUCTURAL_MUTATE": 3
+ },
+ "inferred_decisions": {
+  "STOP": 3,
+  "<unbound>": 11
+ },
+ "decision_inference_count": 0,
+ "planner_outcomes": {
+  "stop_attempt": 3,
+  "decision_invalid": 1,
+  "ran": 2,
+  "rebind_required": 6,
+  "duplicate": 1,
+  "illegal": 1
+ },
+ "Q_http": 15,
+ "Q_opt_http": 14,
+ "first_failures": {
+  "decision_precheck": 1,
+  "binding": 6,
+  "duplicate": 1,
+  "native_illegal": 1
+ },
+ "outcomes": {
+  "stop": 3,
+  "decision_invalid": 1,
+  "ran": 2,
+  "rebind_required": 6,
+  "duplicate": 1,
+  "illegal": 1
+ },
+ "truncated_http": 0,
+ "retries": 0,
+ "prompt_tokens": 50182,
+ "completion_tokens": 1018,
+ "confirmation": {
+  "kernel": "gemm",
+  "size": "LARGE",
+  "seed": 11,
+  "base_sha": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+  "selected_sha": "df3da27db4c4b6a5c493c6ebc2ccc5801b24c1d351b8a82f605d8cdf2534a43f",
+  "selected_schedule": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "selected_folder": "p003",
+  "base_verify": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "LARGE",
+   "seed": 47011,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.6486991792917252,
+   "library_sha256": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+    "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+    "a39816ea97aba6f8c6d883b3bfcb903cc663140ba65c9ede2eab3c226b7223ac"
+   ],
+   "expected_sha256": [
+    "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+    "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+    "fabb135a3f0520d7f43463071cc5083776c611bb30b9e00f6c5a476a67f3f413"
+   ],
+   "output_sha256": [
+    [
+     "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+     "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+     "0bca5dfeac6b34ee0b3c7f6dd0cedcd5aba26be0cdea5ccda5a68d1c482be598"
+    ],
+    [
+     "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+     "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+     "0bca5dfeac6b34ee0b3c7f6dd0cedcd5aba26be0cdea5ccda5a68d1c482be598"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 1.5987211554602254e-14
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 1.5987211554602254e-14
+      }
+     }
+    }
+   ],
+   "wall_s": 2.4307666793465614,
+   "verify_s": 2.4869774281978607,
+   "verify_rc": 0
+  },
+  "selected_verify": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "LARGE",
+   "seed": 47011,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.7258353233337402,
+   "library_sha256": "df3da27db4c4b6a5c493c6ebc2ccc5801b24c1d351b8a82f605d8cdf2534a43f",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+    "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+    "a39816ea97aba6f8c6d883b3bfcb903cc663140ba65c9ede2eab3c226b7223ac"
+   ],
+   "expected_sha256": [
+    "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+    "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+    "fabb135a3f0520d7f43463071cc5083776c611bb30b9e00f6c5a476a67f3f413"
+   ],
+   "output_sha256": [
+    [
+     "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+     "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+     "0bca5dfeac6b34ee0b3c7f6dd0cedcd5aba26be0cdea5ccda5a68d1c482be598"
+    ],
+    [
+     "150858fddb27ce976670e90b9b73a66e7ac4ea5e48eac69a3b9c0b3f8c44d165",
+     "70bde89541e22006470c86b27ffeca8737dcca46a879fb38dc73ec7d169be3e8",
+     "0bca5dfeac6b34ee0b3c7f6dd0cedcd5aba26be0cdea5ccda5a68d1c482be598"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 1.5987211554602254e-14
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 1.5987211554602254e-14
+      }
+     }
+    }
+   ],
+   "wall_s": 1.5756891518831253,
+   "verify_s": 1.6377845853567123,
+   "verify_rc": 0
+  },
+  "blocks": 7,
+  "raw_ms": [
+   182.287931,
+   189.962149,
+   177.463055,
+   182.45101,
+   177.313089,
+   190.943003,
+   206.626177
+  ],
+  "baseline_raw_ms": [
+   670.266867,
+   657.773972,
+   675.26412,
+   670.743942,
+   690.971851,
+   639.627934,
+   655.128956
+  ],
+  "latency_ms": 182.45101,
+  "baseline_median_ms": 670.266867,
+  "normalized_latency": 0.27201290772149833,
+  "paired_speedup": 3.6762961301228203,
+  "median_paired_speedup": 3.6762961301228203,
+  "scaled_MAD": 0.31673975850958536,
+  "tier": "middle",
+  "tier_reference_ms": 639.295816,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "raw_file": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-gemm-LARGE-s11/confirmation/times.jsonl",
+  "warmups_per_arm": 1,
+  "median_selected_ms": 182.45101
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "canonical": "T2(L1,L2,16,128,comps=['C_out'])",
+ "key": "ast:T2(L1,L2,16,128,comps=['C_out'])",
+ "proposal": "comp01.Tile2D(L1,L2,16,128)",
+ "T": 1,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": false,
+ "legality_schedule": "T2(L1,L2,16,128,comps=['C_out'])",
+ "solver_s": 0.1126634031534195,
+ "legality": true,
+ "compile_s": 1.4709930792450905,
+ "object_sha256": "3145c60ea2267669d0b00b3241d428eadd130d6a04f69639d4d1a244f987abae",
+ "object": "7f0f47c2c8fe4afdf4188484d917e6b25c1559876aae84d1a8b1444995078615",
+ "baseline_sha256": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+ "verification": {
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "LARGE",
+  "seed": 11,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.6921098753809929,
+  "library_sha256": "7f0f47c2c8fe4afdf4188484d917e6b25c1559876aae84d1a8b1444995078615",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+   "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+   "a71657b229bcf56ef6503d5688127a7c8c3885c7c3e6a3c2a6fed02d6f80d990"
+  ],
+  "expected_sha256": [
+   "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+   "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+   "ceebd386fd1c5045921ad18e668c9d2da26cb43283cb470b7a9cec0837241639"
+  ],
+  "output_sha256": [
+   [
+    "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+    "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+    "eee866a343400b0038f8a1c60472b9b34c553321e1508ba68a1356b3674ff29f"
+   ],
+   [
+    "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+    "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+    "eee866a343400b0038f8a1c60472b9b34c553321e1508ba68a1356b3674ff29f"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     }
+    }
+   }
+  ],
+  "wall_s": 2.519952282309532,
+  "verify_s": 2.575485475361347,
+  "verify_rc": 0
+ },
+ "blocks": 3,
+ "raw_ms": [
+  738.316059,
+  680.776119,
+  693.878174
+ ],
+ "baseline_raw_ms": [
+  684.207916,
+  665.404081,
+  678.08795
+ ],
+ "latency_ms": 693.878174,
+ "baseline_median_ms": 678.08795,
+ "normalized_latency": 1.0232863952235105,
+ "paired_speedup": 0.9772435211371846,
+ "median_paired_speedup": 0.9772435211371846,
+ "scaled_MAD": 0.0002614009622668986,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-gemm-LARGE-s11/p005/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 693.878 ms (paired 0.9772x).",
+ "wall_s": 13.838928803801537,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "function_gemm_LARGE_CxOqL.o.h",
+   "bytes": 95464
+  },
+  {
+   "file": "candidate.so",
+   "bytes": 116728
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 150
+  }
+ ]
+}

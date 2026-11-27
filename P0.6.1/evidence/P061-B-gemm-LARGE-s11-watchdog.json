@@ -1,0 +1,23 @@
+[
+  {
+    "kernel": "gemm",
+    "arm": "B",
+    "out": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-gemm-LARGE-s11",
+    "start": 1795782404.345571,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-9",
+      "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+      "-B",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/formal_driver.py",
+      "--arm",
+      "B",
+      "--kernel",
+      "gemm",
+      "--out",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-gemm-LARGE-s11"
+    ],
+    "pid": 27833
+  }
+]

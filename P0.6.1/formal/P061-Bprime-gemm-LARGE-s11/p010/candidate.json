@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp00.Unroll(L0,2)",
+ "outcome": "illegal",
+ "feedback": "illegal at action 2 comp00.Unroll(L0,2): ValueError: native legality rejected this prefix\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

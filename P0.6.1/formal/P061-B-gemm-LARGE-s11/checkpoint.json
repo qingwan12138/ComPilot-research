@@ -1,0 +1,219 @@
+{
+ "stage": "P0.6.1",
+ "arm": "B",
+ "kernel": "gemm",
+ "size": "LARGE",
+ "seed": 11,
+ "budget": 10,
+ "proposal_cap": 48,
+ "min_T": 10,
+ "reference_min_nb_suggestions": 30,
+ "reference_max_llm_responses": 50,
+ "continuations_sha256": "1f656ca901aca6d953a95a7b4b18731cc2471c3a8de7cb1e16c25a97d6566f65",
+ "prompt_sha256": "cc6cb67c2253ed7d720b0306957e5052d26eafce742775bca26f6a2745b836a1",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "model": "p0-qwen",
+ "P": 14,
+ "T": 10,
+ "A": 11,
+ "S": 19,
+ "B": 2,
+ "E": 2,
+ "V": 2,
+ "Q": 15,
+ "Q_init": 1,
+ "Q_opt": 14,
+ "started_unix": 1795782404.5290055,
+ "seen": [
+  "ast:P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "ast:U(L1,4,comps=['C_init'])|U(L1,5,comps=['C_out'])",
+  "bad-declaration:TUNE_PARAMETERS:comp00.Tile2D(L0,L1,5,10)+comp01.Tile2D(L0,L1,5,10)",
+  "text:comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+  "text:comp00.Parallelize(L1)+comp01.Parallelize(L1)",
+  "text:comp00.Tile2D(L0,L1,4,6)+comp01.Tile2D(L0,L1,3,8)",
+  "text:comp00.Tile2D(L0,L1,5,10)+comp01.Tile2D(L0,L1,5,10)",
+  "text:comp00.Tile2D(L0,L1,5,10)+comp01.Tile2D(L0,L2,5,10)",
+  "text:comp00.Tile2D(L0,L1,5,6)+comp01.Tile2D(L0,L1,5,6)",
+  "text:comp00.Unroll(L1,4)+comp01.Unroll(L1,5)"
+ ],
+ "history": [
+  [
+   null,
+   "stop_attempt",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,5,10)+comp01.Tile2D(L0,L1,5,10)",
+   "decision_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "ran",
+   183.377981,
+   3.614984213522256
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Unroll(L1,4)+comp01.Unroll(L1,5)",
+   "ran",
+   690.642118,
+   0.977917421190348
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L1)+comp01.Parallelize(L1)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   null,
+   "stop_attempt",
+   null,
+   null
+  ],
+  [
+   null,
+   "stop_attempt",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,5,10)+comp01.Tile2D(L0,L1,5,10)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,6)+comp01.Tile2D(L0,L1,3,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,5,10)+comp01.Tile2D(L0,L2,5,10)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,5,6)+comp01.Tile2D(L0,L1,5,6)",
+   "rebind_required",
+   null,
+   null
+  ]
+ ],
+ "bound_history": [
+  {
+   "skeleton_id": "c26d1dead98ec2c5b8276861a78da792b19a5185c56ab796a5d70a64e7008867",
+   "skeleton": [
+    [
+     "comp00",
+     "Parallelize",
+     [
+      [
+       "C_init",
+       "i"
+      ]
+     ]
+    ],
+    [
+     "comp01",
+     "Parallelize",
+     [
+      [
+       "C_out",
+       "i"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp00.Parallelize(L0)+comp01.Parallelize(L0)"
+  },
+  {
+   "skeleton_id": "95b9eda2b72d964676771e0abc3cc3b8e054fb62415d45d6edbe5af05b715b99",
+   "skeleton": [
+    [
+     "comp00",
+     "Unroll",
+     [
+      [
+       "C_init",
+       "j"
+      ]
+     ]
+    ],
+    [
+     "comp01",
+     "Unroll",
+     [
+      [
+       "C_out",
+       "k"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp00.Unroll(L1,4)+comp01.Unroll(L1,5)"
+  }
+ ],
+ "stop_attempts": [
+  {
+   "p": 1,
+   "T": 0,
+   "min_T": 10,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 0,
+   "continuation": "The current speedup is not sufficient. Try more transformations to push for higher efficiency."
+  },
+  {
+   "p": 9,
+   "T": 6,
+   "min_T": 10,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 1,
+   "continuation": "Ending now might leave performance gains on the table. Could you revisit your choices and see if there's more to explore?"
+  },
+  {
+   "p": 10,
+   "T": 6,
+   "min_T": 10,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 2,
+   "continuation": "Optimization is an iterative process. Consider revisiting your strategy and testing different transformations."
+  }
+ ],
+ "continuation": null,
+ "analysis": "Reasoning: Analyze the loop dependencies to identify potential opportunities for parallelization and optimizations.\n\nDecision: STOP\n<schedule>STOP</schedule>",
+ "current": "comp00.Unroll(L1,4)+comp01.Unroll(L1,5)",
+ "current_skeleton": "95b9eda2b72d964676771e0abc3cc3b8e054fb62415d45d6edbe5af05b715b99",
+ "H_s": 72.51613259315491,
+ "feedback": "rebind_required at action 1 comp00.Tile2D(L0,L1,5,6): ValueError: Tile2D: C_out does not share the requested iterator on L1\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "current_canonical": "U(L1,4,comps=['C_init'])|U(L1,5,comps=['C_out'])",
+ "stop": "T10",
+ "completed": true
+}

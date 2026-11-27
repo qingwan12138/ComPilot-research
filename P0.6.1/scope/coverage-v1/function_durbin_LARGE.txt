@@ -1,0 +1,10 @@
+DIAGNOSTIC ONLY: frozen formal summary rejected the original ID mapping.
+Initial loop tree and action scope
+L0 d[y_0,L0] parent=forest shared=NO_DISPLAYED_ID(alpha_0),NO_DISPLAYED_ID(beta_0),NO_DISPLAYED_ID(y_0)
+L0 k[beta_1,L0] parent=forest shared=comp00,comp01,comp02,comp03
+L1 i[sum_2,L1] parent=k[beta_1,L0] shared=comp01
+L1 i_0[z,L1] parent=k[beta_1,L0] shared=comp02
+L1 i_1[y_1,L1] parent=k[beta_1,L0] shared=comp03
+Mutually exclusive sibling branches under forest: d[y_0,L0]=NO_DISPLAYED_ID(alpha_0),NO_DISPLAYED_ID(beta_0),NO_DISPLAYED_ID(y_0) | k[beta_1,L0]=comp00,comp01,comp02,comp03
+Mutually exclusive sibling branches under k[beta_1,L0]: i[sum_2,L1]=comp01 | i_0[z,L1]=comp02 | i_1[y_1,L1]=comp03
+For Tile2D and Interchange, selecting a comp ID also selects every computation sharing the outermost targeted iterator. All affected computations must share the requested inner iterator. Equal depths in sibling branches denote distinct iterators. Tile2D permits a missing trailing level only when the native binding certifies padding. Re-evaluate scope after each transformation.

@@ -1,0 +1,35 @@
+{
+ "winners": [
+  {
+   "object": "df3da27db4c4b6a5c493c6ebc2ccc5801b24c1d351b8a82f605d8cdf2534a43f",
+   "canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+   "latency_ms": 183.377981,
+   "paired_speedup": 3.614984213522256,
+   "normalized_latency": 0.2766263809007484,
+   "parallel": true,
+   "folder": "p003",
+   "baseline": false
+  },
+  {
+   "object": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+   "canonical": "",
+   "latency_ms": 639.295816,
+   "paired_speedup": 1.0,
+   "normalized_latency": 1.0,
+   "parallel": false,
+   "folder": "unscheduled",
+   "baseline": true
+  },
+  {
+   "object": "7216d446f60c5313ea80fee0c7a60f8296066230e8267cff1ef18b91768a2519",
+   "canonical": "U(L1,4,comps=['C_init'])|U(L1,5,comps=['C_out'])",
+   "latency_ms": 690.642118,
+   "paired_speedup": 0.977917421190348,
+   "normalized_latency": 1.0225812306143116,
+   "parallel": false,
+   "folder": "p005",
+   "baseline": false
+  }
+ ],
+ "objects": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/formal/ac224b455f49be409105/objects"
+}

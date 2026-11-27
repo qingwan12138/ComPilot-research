@@ -1,0 +1,65 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "10-15",
+    "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+    "-m",
+    "vllm.entrypoints.openai.api_server",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "17604",
+    "--model",
+    "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "--served-model-name",
+    "p0-qwen",
+    "--dtype",
+    "half",
+    "--max-model-len",
+    "8192",
+    "--max-num-seqs",
+    "8",
+    "--gpu-memory-utilization",
+    "0.87",
+    "--enforce-eager",
+    "--structured-outputs-config",
+    "{\"backend\": \"xgrammar\", \"disable_fallback\": true}"
+  ],
+  "pid": 26504,
+  "start": 1795782178.8923001,
+  "ready": 1795782253.9762163,
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "p0-qwen",
+        "object": "model",
+        "created": 1795782253,
+        "owned_by": "vllm",
+        "root": "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-d8d608d482f4446092a22e227753f3e3",
+            "object": "model_permission",
+            "created": 1795782253,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "end": 1795782751.511839,
+  "rc": 0,
+  "port_open_after": false
+}

@@ -1,0 +1,719 @@
+{
+  "function_name": "function_2mm_LARGE",
+  "memory_size": "",
+  "iterators": {
+    "i": {
+      "lower_bound": "0",
+      "upper_bound": "800",
+      "parent_iterator": null,
+      "child_iterators": [
+        "l"
+      ],
+      "computations_list": []
+    },
+    "l": {
+      "lower_bound": "0",
+      "upper_bound": "900",
+      "parent_iterator": "i",
+      "child_iterators": [
+        "k"
+      ],
+      "computations_list": [
+        "tmp_init"
+      ]
+    },
+    "k": {
+      "lower_bound": "0",
+      "upper_bound": "1100",
+      "parent_iterator": "l",
+      "child_iterators": [],
+      "computations_list": [
+        "tmp_prod"
+      ]
+    },
+    "i_1": {
+      "lower_bound": "0",
+      "upper_bound": "800",
+      "parent_iterator": null,
+      "child_iterators": [
+        "j"
+      ],
+      "computations_list": []
+    },
+    "j": {
+      "lower_bound": "0",
+      "upper_bound": "1200",
+      "parent_iterator": "i_1",
+      "child_iterators": [
+        "l_1"
+      ],
+      "computations_list": [
+        "D_beta"
+      ]
+    },
+    "l_1": {
+      "lower_bound": "0",
+      "upper_bound": "900",
+      "parent_iterator": "j",
+      "child_iterators": [],
+      "computations_list": [
+        "D_prod"
+      ]
+    }
+  },
+  "buffers": {
+    "buffers_info": {
+      "b_A": {
+        "buffer_id": 0,
+        "buffer_dimensions": [
+          800,
+          1100
+        ],
+        "dtype": "float64",
+        "argtype": "input"
+      },
+      "b_B": {
+        "buffer_id": 1,
+        "buffer_dimensions": [
+          1100,
+          900
+        ],
+        "dtype": "float64",
+        "argtype": "input"
+      },
+      "b_C": {
+        "buffer_id": 2,
+        "buffer_dimensions": [
+          900,
+          1200
+        ],
+        "dtype": "float64",
+        "argtype": "input"
+      },
+      "b_D": {
+        "buffer_id": 3,
+        "buffer_dimensions": [
+          800,
+          1200
+        ],
+        "dtype": "float64",
+        "argtype": "output"
+      },
+      "b_tmp": {
+        "buffer_id": 4,
+        "buffer_dimensions": [
+          800,
+          900
+        ],
+        "dtype": "float64",
+        "argtype": "temporary"
+      }
+    },
+    "comp_buf_mapping": {
+      "D_prod": "b_D",
+      "D_beta": "b_D",
+      "tmp_prod": "b_tmp",
+      "tmp_init": "b_tmp",
+      "tmp": "b_tmp",
+      "B": "b_B",
+      "D": "b_D",
+      "C": "b_C",
+      "A": "b_A"
+    }
+  },
+  "computations": {
+    "tmp_init": {
+      "absolute_order": 1,
+      "iterators": [
+        "i",
+        "l"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ tmp_init[i, l] -> b_tmp[i' = i, l' = l] }",
+      "write_buffer_id": 4,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [],
+      "expression_representation": {
+        "expr_type": "val",
+        "str": "0.000000",
+        "dtype": "float64",
+        "children": []
+      },
+      "simplified_expression_representation": {
+        "expr_type": "val",
+        "str": "0.000000",
+        "dtype": "float64",
+        "children": []
+      }
+    },
+    "tmp_prod": {
+      "absolute_order": 2,
+      "iterators": [
+        "i",
+        "l",
+        "k"
+      ],
+      "comp_is_reduction": true,
+      "write_access_relation": "{ tmp_prod[i, l, k] -> b_tmp[i, l] }",
+      "write_buffer_id": 4,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 4,
+          "access_str": "tmp(i, l)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 0,
+          "access_str": "A(i, k)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 1,
+          "access_str": "B(k, l)",
+          "access_matrix": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "4",
+            "str": "tmp(i, l)",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "mul",
+                "dtype": "float64",
+                "children": [
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        1,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "0",
+                    "str": "A(i, k)",
+                    "children": []
+                  },
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        0,
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "1",
+                    "str": "B(k, l)",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "expr_type": "val",
+                "str": "1.500000",
+                "dtype": "float64",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "4",
+            "str": "tmp(i, l)",
+            "halide_str": "(float64)b_tmp[(i*900) + l]",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "mul",
+                "dtype": "float64",
+                "children": [
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        1,
+                        0,
+                        0,
+                        0
+                      ],
+                      [
+                        0,
+                        0,
+                        1,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "0",
+                    "str": "A(i, k)",
+                    "halide_str": "(float64)b_A[(i*1100) + k]",
+                    "children": []
+                  },
+                  {
+                    "expr_type": "access",
+                    "dtype": "float64",
+                    "access_matrix": [
+                      [
+                        0,
+                        0,
+                        1,
+                        0
+                      ],
+                      [
+                        0,
+                        1,
+                        0,
+                        0
+                      ]
+                    ],
+                    "buffer_id": "1",
+                    "str": "B(k, l)",
+                    "halide_str": "(float64)b_B[(k*900) + l]",
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "expr_type": "val",
+                "str": "1.500000",
+                "dtype": "float64",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "D_beta": {
+      "absolute_order": 3,
+      "iterators": [
+        "i_1",
+        "j"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ D_beta[i, j] -> b_D[i' = i, j' = j] }",
+      "write_buffer_id": 3,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 3,
+          "access_str": "D(i, j)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "mul",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "3",
+            "str": "D(i, j)",
+            "children": []
+          },
+          {
+            "expr_type": "val",
+            "str": "1.200000",
+            "dtype": "float64",
+            "children": []
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "mul",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "3",
+            "str": "D(i, j)",
+            "halide_str": "(float64)b_D[(i*1200) + j]",
+            "children": []
+          },
+          {
+            "expr_type": "val",
+            "str": "1.200000",
+            "dtype": "float64",
+            "children": []
+          }
+        ]
+      }
+    },
+    "D_prod": {
+      "absolute_order": 4,
+      "iterators": [
+        "i_1",
+        "j",
+        "l_1"
+      ],
+      "comp_is_reduction": true,
+      "write_access_relation": "{ D_prod[i, j, l] -> b_D[i, j] }",
+      "write_buffer_id": 3,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 3,
+          "access_str": "D(i, j)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 4,
+          "access_str": "tmp(i, l)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 2,
+          "access_str": "C(l, j)",
+          "access_matrix": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "3",
+            "str": "D(i, j)",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "buffer_id": "4",
+                "str": "tmp(i, l)",
+                "children": []
+              },
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "buffer_id": "2",
+                "str": "C(l, j)",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "3",
+            "str": "D(i, j)",
+            "halide_str": "(float64)b_D[(i*1200) + j]",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                ],
+                "buffer_id": "4",
+                "str": "tmp(i, l)",
+                "halide_str": "(float64)b_tmp[(i*900) + l]",
+                "children": []
+              },
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "buffer_id": "2",
+                "str": "C(l, j)",
+                "halide_str": "(float64)b_C[(l*1200) + j]",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

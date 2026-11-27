@@ -1,0 +1,139 @@
+{
+ "stage": "P0.6.1",
+ "arm": "Bprime",
+ "kernel": "cholesky",
+ "size": "LARGE",
+ "seed": 11,
+ "budget": 10,
+ "proposal_cap": 48,
+ "min_T": 10,
+ "reference_min_nb_suggestions": 30,
+ "reference_max_llm_responses": 50,
+ "continuations_sha256": "1f656ca901aca6d953a95a7b4b18731cc2471c3a8de7cb1e16c25a97d6566f65",
+ "prompt_sha256": "00381cb1fc7f84c453cc9f9ed4a4de560f2d14bcb3da1d7f2d9431a3b644a92c",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "model": "p0-qwen",
+ "P": 13,
+ "T": 10,
+ "A": 12,
+ "S": 10,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "Q": 14,
+ "Q_init": 1,
+ "Q_opt": 13,
+ "started_unix": 1795782479.6057673,
+ "seen": [
+  "malformed:l3@iouter@jmiddle@kinner",
+  "text:comp00.Parallelize(L0)",
+  "text:comp01.Interchange(L0,L1)",
+  "text:comp01.Interchange(L0,L1)+comp01.Tile2D(L0,L1,16,8)",
+  "text:comp01.Interchange(L0,L2)",
+  "text:comp01.Tile2D(L0,L0,8,4)",
+  "text:comp01.Tile2D(L0,L1,16,8)+comp02.Tile2D(L0,L1,8,16)",
+  "text:comp01.Tile2D(L0,L1,8,4)",
+  "text:comp01.Tile2D(L1,L2,4,8)",
+  "text:comp02.Tile2D(L0,L1,4,8)"
+ ],
+ "history": [
+  [
+   "comp00.Parallelize(L0)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,8,4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L0,8,4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,4,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L0,L1)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,8,4)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "L3 @i outer @j middle @k inner",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,4,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L0,L1)+comp01.Tile2D(L0,L1,16,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   null,
+   "stop_attempt",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,16,8)+comp02.Tile2D(L0,L1,8,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L0,L2)",
+   "rebind_required",
+   null,
+   null
+  ]
+ ],
+ "bound_history": [],
+ "stop_attempts": [
+  {
+   "p": 11,
+   "T": 8,
+   "min_T": 10,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 0,
+   "continuation": "The current speedup is not sufficient. Try more transformations to push for higher efficiency."
+  }
+ ],
+ "continuation": null,
+ "analysis": "Reasoning: Analyze the loop dependencies and identify potential opportunities for parallelization and tiling to minimize verified paired runtime on the specified target. Focus on maximizing data reuse and reducing memory hierarchy stalls.\n<schedule>STOP</schedule>",
+ "current": null,
+ "current_skeleton": null,
+ "H_s": 74.3462963104248,
+ "feedback": "rebind_required at action 1 comp01.Interchange(L0,L2): ValueError: comp01/A_div cannot bind L2 unambiguously\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "stop": "T10",
+ "completed": true
+}

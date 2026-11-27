@@ -1,0 +1,892 @@
+{
+  "function_name": "function_covariance_MEDIUM",
+  "memory_size": "",
+  "iterators": {
+    "j": {
+      "lower_bound": "0",
+      "upper_bound": "240",
+      "parent_iterator": null,
+      "child_iterators": [
+        "l"
+      ],
+      "computations_list": [
+        "mean_init",
+        "mean_div"
+      ]
+    },
+    "l": {
+      "lower_bound": "0",
+      "upper_bound": "260",
+      "parent_iterator": "j",
+      "child_iterators": [],
+      "computations_list": [
+        "mean_sum"
+      ]
+    },
+    "l_0": {
+      "lower_bound": "0",
+      "upper_bound": "260",
+      "parent_iterator": null,
+      "child_iterators": [
+        "j_2"
+      ],
+      "computations_list": []
+    },
+    "j_2": {
+      "lower_bound": "0",
+      "upper_bound": "240",
+      "parent_iterator": "l_0",
+      "child_iterators": [],
+      "computations_list": [
+        "data_sub"
+      ]
+    },
+    "i": {
+      "lower_bound": "0",
+      "upper_bound": "240",
+      "parent_iterator": null,
+      "child_iterators": [
+        "j_3"
+      ],
+      "computations_list": []
+    },
+    "j_3": {
+      "lower_bound": "i",
+      "upper_bound": "240",
+      "parent_iterator": "i",
+      "child_iterators": [
+        "k"
+      ],
+      "computations_list": [
+        "cov_init",
+        "cov_div",
+        "cov_sym"
+      ]
+    },
+    "k": {
+      "lower_bound": "0",
+      "upper_bound": "260",
+      "parent_iterator": "j_3",
+      "child_iterators": [],
+      "computations_list": [
+        "cov_prod"
+      ]
+    }
+  },
+  "buffers": {
+    "buffers_info": {
+      "b_data": {
+        "buffer_id": 0,
+        "buffer_dimensions": [
+          260,
+          240
+        ],
+        "dtype": "float64",
+        "argtype": "input"
+      },
+      "b_mean": {
+        "buffer_id": 1,
+        "buffer_dimensions": [
+          240
+        ],
+        "dtype": "float64",
+        "argtype": "temporary"
+      },
+      "b_cov": {
+        "buffer_id": 2,
+        "buffer_dimensions": [
+          240,
+          240
+        ],
+        "dtype": "float64",
+        "argtype": "output"
+      }
+    },
+    "comp_buf_mapping": {
+      "cov_init": "b_cov",
+      "mean_div": "b_mean",
+      "mean_sum": "b_mean",
+      "cov_sym": "b_cov",
+      "cov_div": "b_cov",
+      "cov_prod": "b_cov",
+      "data_sub": "b_data",
+      "mean_init": "b_mean",
+      "cov": "b_cov",
+      "mean": "b_mean",
+      "data": "b_data"
+    }
+  },
+  "computations": {
+    "mean_init": {
+      "absolute_order": 1,
+      "iterators": [
+        "j"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ mean_init[j] -> b_mean[j' = j] }",
+      "write_buffer_id": 1,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [],
+      "expression_representation": {
+        "expr_type": "val",
+        "str": "0.000000",
+        "dtype": "float64",
+        "children": []
+      },
+      "simplified_expression_representation": {
+        "expr_type": "val",
+        "str": "0.000000",
+        "dtype": "float64",
+        "children": []
+      }
+    },
+    "mean_sum": {
+      "absolute_order": 2,
+      "iterators": [
+        "j",
+        "l"
+      ],
+      "comp_is_reduction": true,
+      "write_access_relation": "{ mean_sum[j, l] -> b_mean[j] }",
+      "write_buffer_id": 1,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 1,
+          "access_str": "mean(j)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 0,
+          "access_str": "data(l, j)",
+          "access_matrix": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "1",
+            "str": "mean(j)",
+            "children": []
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "0",
+            "str": "data(l, j)",
+            "children": []
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "1",
+            "str": "mean(j)",
+            "halide_str": "(float64)b_mean[j]",
+            "children": []
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "0",
+            "str": "data(l, j)",
+            "halide_str": "(float64)b_data[(l*240) + j]",
+            "children": []
+          }
+        ]
+      }
+    },
+    "mean_div": {
+      "absolute_order": 3,
+      "iterators": [
+        "j"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ mean_div[j] -> b_mean[j] }",
+      "write_buffer_id": 1,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 1,
+          "access_str": "mean(j)",
+          "access_matrix": [
+            [
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "div",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "1",
+            "str": "mean(j)",
+            "children": []
+          },
+          {
+            "expr_type": "cast",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "val",
+                "str": "260",
+                "dtype": "int32",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "mul",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "1",
+            "str": "mean(j)",
+            "halide_str": "(float64)b_mean[j]",
+            "children": []
+          },
+          {
+            "expr_type": "val",
+            "str": "0.003846",
+            "dtype": "float64",
+            "children": []
+          }
+        ]
+      }
+    },
+    "data_sub": {
+      "absolute_order": 4,
+      "iterators": [
+        "l_0",
+        "j_2"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ data_sub[l, j] -> b_data[l' = l, j' = j] }",
+      "write_buffer_id": 0,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 0,
+          "access_str": "data(l, j)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 1,
+          "access_str": "mean(j)",
+          "access_matrix": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "sub",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "0",
+            "str": "data(l, j)",
+            "children": []
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "1",
+            "str": "mean(j)",
+            "children": []
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "sub",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "0",
+            "str": "data(l, j)",
+            "halide_str": "(float64)b_data[(l*240) + j]",
+            "children": []
+          },
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "1",
+            "str": "mean(j)",
+            "halide_str": "(float64)b_mean[j]",
+            "children": []
+          }
+        ]
+      }
+    },
+    "cov_init": {
+      "absolute_order": 5,
+      "iterators": [
+        "i",
+        "j_3"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ cov_init[i, j] -> b_cov[i' = i, j' = j] }",
+      "write_buffer_id": 2,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [],
+      "expression_representation": {
+        "expr_type": "val",
+        "str": "0.000000",
+        "dtype": "float64",
+        "children": []
+      },
+      "simplified_expression_representation": {
+        "expr_type": "val",
+        "str": "0.000000",
+        "dtype": "float64",
+        "children": []
+      }
+    },
+    "cov_prod": {
+      "absolute_order": 6,
+      "iterators": [
+        "i",
+        "j_3",
+        "k"
+      ],
+      "comp_is_reduction": true,
+      "write_access_relation": "{ cov_prod[i, j, k] -> b_cov[i, j] }",
+      "write_buffer_id": 2,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 2,
+          "access_str": "cov(i, j)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 0,
+          "access_str": "data(k, i)",
+          "access_matrix": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "access_is_reduction": false,
+          "buffer_id": 0,
+          "access_str": "data(k, j)",
+          "access_matrix": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "2",
+            "str": "cov(i, j)",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "buffer_id": "0",
+                "str": "data(k, i)",
+                "children": []
+              },
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "buffer_id": "0",
+                "str": "data(k, j)",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "add",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0
+              ]
+            ],
+            "buffer_id": "2",
+            "str": "cov(i, j)",
+            "halide_str": "(float64)b_cov[(i*240) + j]",
+            "children": []
+          },
+          {
+            "expr_type": "mul",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                ],
+                "buffer_id": "0",
+                "str": "data(k, i)",
+                "halide_str": "(float64)b_data[(k*240) + i]",
+                "children": []
+              },
+              {
+                "expr_type": "access",
+                "dtype": "float64",
+                "access_matrix": [
+                  [
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  [
+                    0,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "buffer_id": "0",
+                "str": "data(k, j)",
+                "halide_str": "(float64)b_data[(k*240) + j]",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cov_div": {
+      "absolute_order": 7,
+      "iterators": [
+        "i",
+        "j_3"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ cov_div[i, j] -> b_cov[i, j] }",
+      "write_buffer_id": 2,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 2,
+          "access_str": "cov(i, j)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "div",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "2",
+            "str": "cov(i, j)",
+            "children": []
+          },
+          {
+            "expr_type": "cast",
+            "dtype": "float64",
+            "children": [
+              {
+                "expr_type": "val",
+                "str": "259",
+                "dtype": "int32",
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      "simplified_expression_representation": {
+        "expr_type": "mul",
+        "dtype": "float64",
+        "children": [
+          {
+            "expr_type": "access",
+            "dtype": "float64",
+            "access_matrix": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "buffer_id": "2",
+            "str": "cov(i, j)",
+            "halide_str": "(float64)b_cov[(i*240) + j]",
+            "children": []
+          },
+          {
+            "expr_type": "val",
+            "str": "0.003861",
+            "dtype": "float64",
+            "children": []
+          }
+        ]
+      }
+    },
+    "cov_sym": {
+      "absolute_order": 8,
+      "iterators": [
+        "i",
+        "j_3"
+      ],
+      "comp_is_reduction": false,
+      "write_access_relation": "{ cov_sym[i, j] -> b_cov[j, i] }",
+      "write_buffer_id": 2,
+      "data_type": "float64",
+      "data_type_size": 0,
+      "accesses": [
+        {
+          "access_is_reduction": true,
+          "buffer_id": 2,
+          "access_str": "cov(i, j)",
+          "access_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      ],
+      "expression_representation": {
+        "expr_type": "access",
+        "dtype": "float64",
+        "access_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "buffer_id": "2",
+        "str": "cov(i, j)",
+        "children": []
+      },
+      "simplified_expression_representation": {
+        "expr_type": "access",
+        "dtype": "float64",
+        "access_matrix": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "buffer_id": "2",
+        "str": "cov(i, j)",
+        "halide_str": "(float64)b_cov[(i*240) + j]",
+        "children": []
+      }
+    }
+  }
+}

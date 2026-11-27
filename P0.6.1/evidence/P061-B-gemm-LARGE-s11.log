@@ -1,0 +1,14 @@
+gemm P1 Q2 T0 stop
+gemm P2 Q3 T1 decision_invalid
+gemm P3 Q4 T2 ran
+gemm P4 Q5 T3 rebind_required
+gemm P5 Q6 T4 ran
+gemm P6 Q7 T4 duplicate
+gemm P7 Q8 T5 illegal
+gemm P8 Q9 T6 rebind_required
+gemm P9 Q10 T6 stop
+gemm P10 Q11 T6 stop
+gemm P11 Q12 T7 rebind_required
+gemm P12 Q13 T8 rebind_required
+gemm P13 Q14 T9 rebind_required
+gemm P14 Q15 T10 rebind_required

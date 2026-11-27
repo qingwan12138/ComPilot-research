@@ -1,0 +1,65 @@
+{
+ "raw_decision_tag": "Decision: STOP",
+ "declared_decision": "STOP",
+ "inferred_decision": "STOP",
+ "decision_inferred": false,
+ "decision_reason": "explicit stop",
+ "decision": "STOP",
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": null,
+ "decision_audit": "correct",
+ "decision_phase": "stop",
+ "derived_decision": null,
+ "explicit_correct": true,
+ "active_before": "comp00.Unroll(L1,4)+comp01.Unroll(L1,5)",
+ "parent_skeleton_id": "95b9eda2b72d964676771e0abc3cc3b8e054fb62415d45d6edbe5af05b715b99",
+ "stop_attempt": {
+  "p": 9,
+  "T": 6,
+  "min_T": 10,
+  "accepted": false,
+  "outcome": "stop_attempt",
+  "continuation_index": 1,
+  "continuation": "Ending now might leave performance gains on the table. Could you revisit your choices and see if there's more to explore?"
+ },
+ "record": {
+  "proposal": "",
+  "outcome": "stop",
+  "feedback": "Planner explicitly requested STOP.",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Planner explicitly requested STOP.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 0,
+ "p": 9,
+ "q_prior": 9,
+ "q_after": 10
+}

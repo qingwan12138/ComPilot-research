@@ -1,0 +1,94 @@
+[
+  {
+    "kernel": "gemm",
+    "arm": "B",
+    "out": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-gemm-LARGE-s11",
+    "start": 1795782404.345571,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-9",
+      "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+      "-B",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/formal_driver.py",
+      "--arm",
+      "B",
+      "--kernel",
+      "gemm",
+      "--out",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-gemm-LARGE-s11"
+    ],
+    "pid": 27833,
+    "end": 1795782477.3637445,
+    "rc": 0
+  },
+  {
+    "kernel": "cholesky",
+    "arm": "Bprime",
+    "out": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-cholesky-LARGE-s11",
+    "start": 1795782479.481559,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-9",
+      "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+      "-B",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/formal_driver.py",
+      "--arm",
+      "Bprime",
+      "--kernel",
+      "cholesky",
+      "--out",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-cholesky-LARGE-s11"
+    ],
+    "pid": 29294,
+    "end": 1795782554.4996183,
+    "rc": 0
+  },
+  {
+    "kernel": "gemm",
+    "arm": "Bprime",
+    "out": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-gemm-LARGE-s11",
+    "start": 1795782554.6141536,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-9",
+      "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+      "-B",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/formal_driver.py",
+      "--arm",
+      "Bprime",
+      "--kernel",
+      "gemm",
+      "--out",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-Bprime-gemm-LARGE-s11"
+    ],
+    "pid": 30521,
+    "end": 1795782669.644108,
+    "rc": 0
+  },
+  {
+    "kernel": "cholesky",
+    "arm": "B",
+    "out": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-cholesky-LARGE-s11",
+    "start": 1795782669.7588503,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-9",
+      "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+      "-B",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/formal_driver.py",
+      "--arm",
+      "B",
+      "--kernel",
+      "cholesky",
+      "--out",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-cholesky-LARGE-s11"
+    ],
+    "pid": 31549,
+    "end": 1795782749.2812457,
+    "rc": 0
+  }
+]

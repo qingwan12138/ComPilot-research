@@ -1,0 +1,50 @@
+|2026-11-27 20:25:15,593|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+produce  {
+ for (c1, 0, 2000) {
+  for (c3, 0, c1) {
+   for (c5, 0, int32((float32)floor_f32(float32((c3/4))))) {
+    unrolled (c7, 0, 4) {
+     b_A[(c1*2000) + c3] = b_A[(c1*2000) + c3] - (b_A[(c1*2000) + ((c5*4) + c7)]*b_A[(c3*2000) + ((c5*4) + c7)])
+    }
+   }
+   for (c5, (c3/4)*4, c3 % 4) {
+    b_A[(c1*2000) + c3] = b_A[(c1*2000) + c3] - (b_A[(c1*2000) + c5]*b_A[(c3*2000) + c5])
+   }
+   b_A[(c1*2000) + c3] = b_A[(c1*2000) + c3]/b_A[c3*2001]
+  }
+  for (c3, 0, c1) {
+   b_A[c1*2001] = b_A[c1*2001] - (b_A[(c1*2000) + c3]*b_A[(c1*2000) + c3])
+  }
+  b_A[c1*2001] = (float64)sqrt_f64(b_A[c1*2001])
+ }
+}
+
+inner-reduction VALID
+|2026-11-27 20:25:24,019|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+produce  {
+ for (c1, 0, 2000) {
+  for (c3, 0, c1) {
+   for (c5, 0, c3) {
+    b_A[(c1*2000) + c3] = b_A[(c1*2000) + c3] - (b_A[(c1*2000) + c5]*b_A[(c3*2000) + c5])
+   }
+   b_A[(c1*2000) + c3] = b_A[(c1*2000) + c3]/b_A[c3*2001]
+  }
+  for (c3, 0, int32((float32)floor_f32(float32((c1/4))))) {
+   unrolled (c5, 0, 4) {
+    b_A[c1*2001] = b_A[c1*2001] - (b_A[(c1*2000) + ((c3*4) + c5)]*b_A[(c1*2000) + ((c3*4) + c5)])
+   }
+  }
+  for (c3, (c1/4)*4, c1 % 4) {
+   b_A[c1*2001] = b_A[c1*2001] - (b_A[(c1*2000) + c3]*b_A[(c1*2000) + c3])
+  }
+  b_A[c1*2001] = (float64)sqrt_f64(b_A[c1*2001])
+ }
+}
+
+diagonal-branch VALID
+inner-tiling illegal
+sibling-negative rebind_required

@@ -1,0 +1,165 @@
+{
+ "stage": "P0.6.1",
+ "arm": "B",
+ "kernel": "cholesky",
+ "size": "LARGE",
+ "seed": 11,
+ "budget": 10,
+ "proposal_cap": 48,
+ "min_T": 10,
+ "reference_min_nb_suggestions": 30,
+ "reference_max_llm_responses": 50,
+ "continuations_sha256": "1f656ca901aca6d953a95a7b4b18731cc2471c3a8de7cb1e16c25a97d6566f65",
+ "prompt_sha256": "cc6cb67c2253ed7d720b0306957e5052d26eafce742775bca26f6a2745b836a1",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "model": "p0-qwen",
+ "P": 19,
+ "T": 10,
+ "A": 19,
+ "S": 4,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "Q": 20,
+ "Q_init": 1,
+ "Q_opt": 19,
+ "started_unix": 1795782669.8864365,
+ "seen": [
+  "bad-declaration:STRUCTURAL MUTATION - INTERCHANGE INNER LOOPS TO POTENTIALLY REMOVE DEPENDENCY AND IMPROVE PARALLELISM.:comp00.Parallelize(L0)+comp01.Interchange(L0,L1)",
+  "bad-declaration:STRUCTURAL_MUTATE:comp00.Parallelize(L0)+comp01.Interchange(L0,L1)",
+  "bad-declaration:STRUCTURAL_MUTATE:comp01.Interchange(L0,L1)",
+  "bad-declaration:TUNE_PARAMETERS:comp00.Tile2D(L1,L2,4,4)",
+  "bad-declaration:TUNE_PARAMETERS:comp01.Tile2D(L0,L1,8,8)+comp02.Tile3D(L0,L1,L2,8,8,8)+comp02.Unroll(L-1,2)",
+  "bad-declaration:__MULTIPLE__:comp00.Parallelize(L0)",
+  "malformed:comp00.fuse(comp02,comp03,l0)",
+  "malformed:comp00.parallelize(l0}",
+  "text:comp00.Fuse(comp01,L0)+comp02.Fuse(comp03,L0)+comp00.Tile2D(L0,L1,4,8)",
+  "text:comp00.Parallelize(L0)"
+ ],
+ "history": [
+  [
+   "comp00.Parallelize(L0)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L0,L1)",
+   "decision_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp02.Fuse(comp03,L0)+comp00.Tile2D(L0,L1,4,8)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0}",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Interchange(L0,L1)",
+   "decision_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "decision_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L1,L2,4,4)",
+   "decision_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Interchange(L0,L1)",
+   "decision_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Fuse(comp02,comp03,L0)",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,8,8)+comp02.Tile3D(L0,L1,L2,8,8,8)+comp02.Unroll(L-1,2)",
+   "decision_invalid",
+   null,
+   null
+  ]
+ ],
+ "bound_history": [],
+ "stop_attempts": [],
+ "continuation": null,
+ "analysis": "Reasoning: Analyze the loop dependencies to identify potential opportunities for parallelization and optimizations such as tiling and fusion. The outer loop with variable `a` has multiple dependent inner loops, which suggests that parallelizing the outer loop could lead to significant performance improvement. Additionally, the inner loops can be optimized by tiling to reduce cache misses and improve locality. Fusion of related loops can further reduce overhead and increase data reuse.\n\nDecision: NEW_SKELETON",
+ "current": null,
+ "current_skeleton": null,
+ "H_s": 79.09411263465881,
+ "feedback": "this decision requires an active skeleton\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "stop": "T10",
+ "completed": true
+}

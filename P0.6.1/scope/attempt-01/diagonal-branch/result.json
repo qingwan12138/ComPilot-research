@@ -1,0 +1,14 @@
+{
+ "label": "diagonal-branch",
+ "dsl": "comp03.Unroll(L1,4)",
+ "size": "LARGE",
+ "kernel": "cholesky",
+ "valid": true,
+ "canonical": "U(L1,4,comps=['A_diag'])",
+ "legal": true,
+ "object": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/scope/attempt-01/diagonal-branch/function_cholesky_LARGE_lgjJs.o",
+ "library": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6.1/scope/attempt-01/diagonal-branch/function_cholesky_LARGE_lgjJs.o.so",
+ "object_sha256": "42a9b895d4931dd9c566f93faa08079e976da110bcf070265fecc6505c16dd32",
+ "library_sha256": "7753c702a7b401e203ab7e879fee166c982ff1a430363eaa8a9f51dbbc183b25",
+ "outcome": "VALID"
+}

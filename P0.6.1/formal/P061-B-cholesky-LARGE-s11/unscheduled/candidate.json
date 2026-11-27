@@ -1,0 +1,138 @@
+{
+ "canonical": "",
+ "key": "[]",
+ "proposal": "unscheduled",
+ "T": 0,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": false,
+ "legality_schedule": "",
+ "solver_s": 0.14879833906888962,
+ "legality": true,
+ "compile_s": 1.3725349679589272,
+ "object_sha256": "e156619d376d464a31e05c4c3e0bd2c6bcd0ea3831905d7c78da865427524047",
+ "object": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+ "baseline_sha256": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+ "verification": {
+  "status": "VALID",
+  "kernel": "cholesky",
+  "size": "LARGE",
+  "seed": 11,
+  "input_mode": "cached",
+  "reference_sha256": "94b3838ec1e63da2dde8e2eff4c08e15f075796c8546bf1a4864667de840d429",
+  "reference_s": 1.1776374131441116,
+  "library_sha256": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+  "buffer_order": [
+   "A"
+  ],
+  "input_sha256": [
+   "6f048a59f0937afee7a52491c3c577bb4b6312a320dba6a90ba48324d8bc21e9"
+  ],
+  "expected_sha256": [
+   "445c41dcab9ed10f70bd7d80a3b257b8f8866ec30bceccfb0c780e4c75f0cc0b"
+  ],
+  "output_sha256": [
+   [
+    "445c41dcab9ed10f70bd7d80a3b257b8f8866ec30bceccfb0c780e4c75f0cc0b"
+   ],
+   [
+    "445c41dcab9ed10f70bd7d80a3b257b8f8866ec30bceccfb0c780e4c75f0cc0b"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 1e-11,
+  "rtol": 2e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_all_values": true,
+     "positive_diagonal": true,
+     "upper_unchanged": true,
+     "LLt_minus_A": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {
+     "LLt_minus_A": 1.9438918348406972e-15
+    },
+    "buffers": {
+     "A": {
+      "role": "mutable",
+      "max_abs_error": 0.0
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_all_values": true,
+     "positive_diagonal": true,
+     "upper_unchanged": true,
+     "LLt_minus_A": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {
+     "LLt_minus_A": 1.9438918348406972e-15
+    },
+    "buffers": {
+     "A": {
+      "role": "mutable",
+      "max_abs_error": 0.0
+     }
+    }
+   }
+  ],
+  "wall_s": 4.597444593906403,
+  "verify_s": 4.654606647789478,
+  "verify_rc": 0
+ },
+ "blocks": 3,
+ "raw_ms": [
+  1149.829149,
+  1189.821959,
+  1146.28315
+ ],
+ "baseline_raw_ms": [
+  1151.754856,
+  1181.040049,
+  1151.818037
+ ],
+ "latency_ms": 1149.829149,
+ "baseline_median_ms": 1151.818037,
+ "normalized_latency": 0.9983280235460105,
+ "paired_speedup": 1.0016747766410992,
+ "median_paired_speedup": 1.0016747766410992,
+ "scaled_MAD": 0.004675786316916549,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/feasibility-v1.1/P0.6.1/formal/P061-B-cholesky-LARGE-s11/unscheduled/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 1149.83 ms (paired 1.002x).",
+ "wall_s": 15.724262565374374,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "function_cholesky_LARGE_hcdss.o.h",
+   "bytes": 95410
+  },
+  {
+   "file": "candidate.so",
+   "bytes": 112640
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 150
+  }
+ ]
+}

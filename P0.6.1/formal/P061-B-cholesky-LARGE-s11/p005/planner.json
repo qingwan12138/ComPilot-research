@@ -1,0 +1,74 @@
+{
+ "raw_decision_tag": "Decision: NEW_SKELETON",
+ "declared_decision": "NEW_SKELETON",
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp00.Parallelize(L0)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": null,
+ "parent_skeleton_id": null,
+ "first_failure": "duplicate",
+ "record": {
+  "proposal": "comp00.Parallelize(L0)",
+  "outcome": "duplicate",
+  "feedback": "Repeated concrete proposal.",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Repeated concrete proposal.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "A_out": {
+    "levels": {
+     "L0": "@i"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "A_div": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "A_sub": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "A_diag": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 5,
+ "q_prior": 5,
+ "q_after": 6
+}

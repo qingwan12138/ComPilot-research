@@ -1,0 +1,175 @@
+{
+ "stage": "P0.6-final",
+ "arm": "B",
+ "kernel": "gemm",
+ "size": "LARGE",
+ "seed": 11,
+ "budget": 10,
+ "proposal_cap": 48,
+ "min_T": 10,
+ "reference_min_nb_suggestions": 30,
+ "reference_max_llm_responses": 50,
+ "continuations_sha256": "1f656ca901aca6d953a95a7b4b18731cc2471c3a8de7cb1e16c25a97d6566f65",
+ "prompt_sha256": "cc6cb67c2253ed7d720b0306957e5052d26eafce742775bca26f6a2745b836a1",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "model": "p0-qwen",
+ "P": 10,
+ "T": 10,
+ "A": 10,
+ "S": 15,
+ "B": 3,
+ "E": 3,
+ "V": 3,
+ "Q": 11,
+ "Q_init": 1,
+ "Q_opt": 10,
+ "started_unix": 1795780307.7888339,
+ "seen": [
+  "ast:F(L0,comps=['C_init', 'C_out'])",
+  "ast:F(L0,comps=['C_out', 'C_init'])",
+  "ast:I(L1,L2,comps=['C_out'])",
+  "malformed:comp00.fuse(comp01,l0)+comp01.interchange(l1,l2)+comp01.tile3d(l2,l1,5,10,15)",
+  "malformed:comp01.tile3d(l1,l2,5,10,15)",
+  "text:comp00.Fuse(comp01,L0)",
+  "text:comp00.Fuse(comp01,L0)+comp00.Interchange(L1,L2)",
+  "text:comp00.Interchange(L0,L1)+comp01.Interchange(L1,L2)+comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)",
+  "text:comp00.Interchange(L0,L1)+comp01.Interchange(L1,L2)+comp00.Tile3D(L0,L1,L2,6,6,6)",
+  "text:comp00.Interchange(L0,L1)+comp01.Tile2D(L0,L1,10,10)",
+  "text:comp01.Fuse(comp00,L0)",
+  "text:comp01.Interchange(L1,L2)",
+  "text:comp01.Tile3D(L0,L1,L2,5,10,15)"
+ ],
+ "history": [
+  [
+   "comp00.Fuse(comp01,L0)",
+   "ran",
+   658.45418,
+   0.9982961153170375
+  ],
+  [
+   "comp01.Interchange(L1,L2)",
+   "ran",
+   1599.973917,
+   0.44727354202237285
+  ],
+  [
+   "comp01.Tile3D(L0,L1,L2,5,10,15)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp01.Tile2D(L0,L1,10,10)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile3D(L1,L2,5,10,15)",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp01.Interchange(L1,L2)+comp01.Tile3D(L2,L1,5,10,15)",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp01.Interchange(L1,L2)+comp00.Tile3D(L0,L1,L2,6,6,6)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Interchange(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Fuse(comp00,L0)",
+   "ran",
+   902.855158,
+   0.9728415363386561
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp01.Interchange(L1,L2)+comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)",
+   "rebind_required",
+   null,
+   null
+  ]
+ ],
+ "bound_history": [
+  {
+   "skeleton_id": "8924b6ad3db4fc3dc2980a177c6492722d17819cc3c7d4b20d3a1dd92d8821c3",
+   "skeleton": [
+    [
+     "comp00",
+     "Fuse",
+     [
+      [
+       "C_init",
+       "i"
+      ],
+      [
+       "C_out",
+       "i"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp00.Fuse(comp01,L0)"
+  },
+  {
+   "skeleton_id": "949d4d8322faaf0d28310b6325d3005abd7129ba0a20a5010f7cbb82b82696a8",
+   "skeleton": [
+    [
+     "comp01",
+     "Interchange",
+     [
+      [
+       "C_out",
+       "k"
+      ],
+      [
+       "C_out",
+       "j_0"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp01.Interchange(L1,L2)"
+  },
+  {
+   "skeleton_id": "2ae80650eeea927c564b8dd4c1f264ca7bb558dd3019657ee6de1233e83320ce",
+   "skeleton": [
+    [
+     "comp01",
+     "Fuse",
+     [
+      [
+       "C_out",
+       "i"
+      ],
+      [
+       "C_init",
+       "i"
+      ]
+     ]
+    ]
+   ],
+   "candidate_text": "comp01.Fuse(comp00,L0)"
+  }
+ ],
+ "stop_attempts": [],
+ "continuation": null,
+ "analysis": "Reasoning: Analyze the loop dependencies and identify potential opportunities for parallelization and tiling to minimize verified paired runtime on the specified target. Focus on maximizing data reuse and reducing memory hierarchy stalls.\nDecision: NEW_SKELETON\n<schedule></schedule>",
+ "current": "comp01.Fuse(comp00,L0)",
+ "current_skeleton": "2ae80650eeea927c564b8dd4c1f264ca7bb558dd3019657ee6de1233e83320ce",
+ "H_s": 122.50333738327026,
+ "feedback": "rebind_required at action 1 comp00.Interchange(L0,L1): ValueError: action computation scope differs from native iterator ownership\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "stop": "T10",
+ "completed": true
+}

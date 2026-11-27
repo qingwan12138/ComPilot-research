@@ -1,0 +1,664 @@
+{
+ "context_id": "P0-gemm-MEDIUM-s23-p006",
+ "arm": "R",
+ "seed": 23,
+ "dispatch_index": 185,
+ "logical_id": "P0-gemm-MEDIUM-s23-p006-s23-R",
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "stratum": "multistep_changed",
+ "historical_outcome": "ran",
+ "P0_success_context": true,
+ "http_paths": [
+  "http/P0-gemm-MEDIUM-s23-p006-s23-R.attempt1.json"
+ ],
+ "http_ids": [
+  "h0369"
+ ],
+ "http_attempts": 1,
+ "finish_reason": "stop",
+ "request_id": "chatcmpl-interface-P0-gemm-MEDIUM-s23-p006-s23-R-1",
+ "complete": true,
+ "action": true,
+ "wrapper_satisfied": false,
+ "parsed": true,
+ "bound": true,
+ "legal": true,
+ "strict_decision_ok": true,
+ "decision_required": false,
+ "novel_legal": false,
+ "effective": false,
+ "historical_exact": false,
+ "stop": false,
+ "stop_class": "NONE",
+ "role_mode": "L_ONLY",
+ "role_arguments": 0,
+ "L_arguments": 2,
+ "role_resolved": 0,
+ "L_resolved": 2,
+ "duplicate_text": true,
+ "duplicate_ast": true,
+ "diagnostic": null,
+ "judgment_path": "judgments/P0-gemm-MEDIUM-s23-p006-s23-R.json",
+ "audit_recovered_dsl": null,
+ "audit_recovered_form": null,
+ "standalone_stop": false,
+ "raw_role_mentions": [],
+ "raw_level_mentions": [
+  "L1",
+  "L2"
+ ],
+ "declared_decision": null,
+ "raw_decision": null,
+ "dsl": "comp01.Tile2D(L1,L2,32,32)",
+ "parser_form": "tag",
+ "steps": [
+  {
+   "step": 1,
+   "action": "comp01.Tile2D(L1,L2,32,32)",
+   "before": {
+    "comp00": {
+     "C_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "C_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 199",
+        "parent": null,
+        "children": [
+         [
+          "C_init",
+          1
+         ],
+         [
+          "C_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_init",
+         "C_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "C_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "C_init",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "C_init"
+        ],
+        "members": [
+         "C_init"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "C_init",
+        "C_out"
+       ],
+       [
+        "C_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "C_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "C_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 199",
+        "parent": null,
+        "children": [
+         [
+          "C_init",
+          1
+         ],
+         [
+          "C_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_init",
+         "C_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "k",
+        "node_id": [
+         "C_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "C_init",
+         0
+        ],
+        "children": [
+         [
+          "C_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0",
+        "node_id": [
+         "C_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "C_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "C_out"
+        ],
+        "members": [
+         "C_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "k",
+       "j_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "C_init",
+        "C_out"
+       ],
+       [
+        "C_out"
+       ],
+       [
+        "C_out"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "C_out",
+     "input": "L1",
+     "level": 1,
+     "schedule_level": 1,
+     "role": "k",
+     "node_id": [
+      "C_out",
+      1
+     ],
+     "name": "c3_1",
+     "lower": 0,
+     "upper": 240,
+     "ast_line": 4,
+     "ast_name": "c3",
+     "condition": "c3 <= 239",
+     "parent": [
+      "C_init",
+      0
+     ],
+     "children": [
+      [
+       "C_out",
+       2
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "C_out"
+     ]
+    },
+    {
+     "comp": "C_out",
+     "input": "L2",
+     "level": 2,
+     "schedule_level": 2,
+     "role": "j_0",
+     "node_id": [
+      "C_out",
+      2
+     ],
+     "name": "c5",
+     "lower": 0,
+     "upper": 220,
+     "ast_line": 5,
+     "ast_name": "c5",
+     "condition": "c5 <= 219",
+     "parent": [
+      "C_out",
+      1
+     ],
+     "children": [],
+     "direct": [
+      "C_out"
+     ],
+     "members": [
+      "C_out"
+     ]
+    }
+   ],
+   "isl_c_ast": "for (int c1 = 0; c1 <= 199; c1 += 1) {\n  for (int c3 = 0; c3 <= 219; c3 += 1)\n    C_init(0, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n  for (int c3 = 0; c3 <= 7; c3 += 1)\n    for (int c5 = 0; c5 <= 6; c5 += 1)\n      for (int c7 = 0; c7 <= min(31, -32 * c3 + 239); c7 += 1)\n        for (int c9 = 0; c9 <= min(31, -32 * c5 + 219); c9 += 1)\n          C_out(0, c1, 10, c3, 0, c5, 0, c7, 0, c9, 0);\n}\n",
+   "source_computations": {
+    "C_init": "C_init",
+    "C_out": "C_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 6|1\n3|iterator|c7|0|c7 <= min(31, -32 * c3 + 239)|1\n4|iterator|c9|0|c9 <= min(31, -32 * c5 + 219)|1\n5|computation|C_out\n",
+   "native_maps": {
+    "C_init": "{ C_init[t10, t11] -> [i = t10, j = t11] : 0 <= t10 <= 199 and 0 <= t11 <= 219 }",
+    "C_out": "{ C_out[t13, t14, t15] -> [t36 = t13, t38, t31, t40, t33] : (-t14 + t40) mod 32 = 0 and (-t15 + t33) mod 32 = 0 and 0 <= t13 <= 199 and 0 <= t14 <= 239 and 0 <= t15 <= 219 and -31 + t14 <= 32t38 <= t14 and -31 + t15 <= 32t31 <= t15 and 0 <= t40 <= 31 and 0 <= t33 <= 31 }"
+   },
+   "coordinate_proofs": {
+    "C_init": {
+     "previous": "{ C_init[t10, t11] -> [i = t10, j = t11] : 0 <= t10 <= 199 and 0 <= t11 <= 219 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "C_out": {
+     "previous": "{ C_out[t13, t14, t15] -> [i = t13, k = t14, j = t15] : 0 <= t13 <= 199 and 0 <= t14 <= 239 and 0 <= t15 <= 219 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1)/32),floor((x2)/32),(x1 mod 32),(x2 mod 32)] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "C_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "C_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 199",
+        "parent": null,
+        "children": [
+         [
+          "C_init",
+          1
+         ],
+         [
+          "C_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_init",
+         "C_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "C_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "C_init",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "C_init"
+        ],
+        "members": [
+         "C_init"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "C_init",
+        "C_out"
+       ],
+       [
+        "C_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "C_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "C_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 199",
+        "parent": null,
+        "children": [
+         [
+          "C_init",
+          1
+         ],
+         [
+          "C_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_init",
+         "C_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "k.outer",
+        "node_id": [
+         "C_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 7",
+        "parent": [
+         "C_init",
+         0
+        ],
+        "children": [
+         [
+          "C_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0.outer",
+        "node_id": [
+         "C_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 7,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 6",
+        "parent": [
+         "C_out",
+         1
+        ],
+        "children": [
+         [
+          "C_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "k.inner",
+        "node_id": [
+         "C_out",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(31, -32 * c3 + 239)",
+        "ast_line": 6,
+        "ast_name": "c7",
+        "condition": "c7 <= min(31, -32 * c3 + 239)",
+        "parent": [
+         "C_out",
+         2
+        ],
+        "children": [
+         [
+          "C_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "C_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_0.inner",
+        "node_id": [
+         "C_out",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": "min(31, -32 * c5 + 219)",
+        "ast_line": 7,
+        "ast_name": "c9",
+        "condition": "c9 <= min(31, -32 * c5 + 219)",
+        "parent": [
+         "C_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "C_out"
+        ],
+        "members": [
+         "C_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "k.outer",
+       "j_0.outer",
+       "k.inner",
+       "j_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "C_init",
+        "C_out"
+       ],
+       [
+        "C_out"
+       ],
+       [
+        "C_out"
+       ],
+       [
+        "C_out"
+       ],
+       [
+        "C_out"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "C_out"
+   ],
+   "native_action": "T2(L1,L2,32,32,comps=['C_out'])",
+   "canonical_prefix": "T2(L1,L2,32,32,comps=['C_out'])",
+   "native_call_indices": [
+    1
+   ]
+  }
+ ],
+ "prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 239|1\n2|iterator|c5|0|c5 <= 219|1\n3|computation|C_out\n",
+   "additional_info": "",
+   "seconds": 0.06247584521770477,
+   "isl_c_ast": "for (int c1 = 0; c1 <= 199; c1 += 1) {\n  for (int c3 = 0; c3 <= 219; c3 += 1)\n    C_init(0, c1, 0, c3, 0, 0, 0);\n  for (int c3 = 0; c3 <= 239; c3 += 1)\n    for (int c5 = 0; c5 <= 219; c5 += 1)\n      C_out(0, c1, 10, c3, 0, c5, 0);\n}\n",
+   "source_computations": {
+    "C_init": "C_init",
+    "C_out": "C_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 239|1\n2|iterator|c5|0|c5 <= 219|1\n3|computation|C_out\n",
+   "native_maps": {
+    "C_init": "{ C_init[t10, t11] -> [i = t10, j = t11] : 0 <= t10 <= 199 and 0 <= t11 <= 219 }",
+    "C_out": "{ C_out[t13, t14, t15] -> [i = t13, k = t14, j = t15] : 0 <= t13 <= 199 and 0 <= t14 <= 239 and 0 <= t15 <= 219 }"
+   },
+   "coordinate_proofs": {
+    "C_init": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "C_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,32,32,comps=['C_out'])",
+   "legality_dsl": "T2(L1,L2,32,32,comps=['C_out'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 6|1\n3|iterator|c7|0|c7 <= min(31, -32 * c3 + 239)|1\n4|iterator|c9|0|c9 <= min(31, -32 * c5 + 219)|1\n5|computation|C_out\n",
+   "additional_info": "",
+   "seconds": 0.15164383500814438
+  }
+ ],
+ "canonical": "T2(L1,L2,32,32,comps=['C_out'])",
+ "canonical_skeleton": [
+  [
+   "comp01",
+   "Tile2D",
+   [
+    [
+     "C_out",
+     "k"
+    ],
+    [
+     "C_out",
+     "j_0"
+    ]
+   ]
+  ]
+ ],
+ "final_legality_dsl": "T2(L1,L2,32,32,comps=['C_out'])",
+ "final_native_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 6|1\n3|iterator|c7|0|c7 <= min(31, -32 * c3 + 239)|1\n4|iterator|c9|0|c9 <= min(31, -32 * c5 + 219)|1\n5|computation|C_out\n",
+ "final_native_info": "",
+ "outcome": "duplicate"
+}

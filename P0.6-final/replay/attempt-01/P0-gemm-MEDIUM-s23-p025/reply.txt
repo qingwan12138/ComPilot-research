@@ -1,0 +1,5 @@
+Reasoning:
+In the top schedules, we've seen significant speedup with parallelizing `comp00` and performing some 2D tile and interchange operations. We haven't explored yet how parallelizing `comp01` affects performance further, as it currently operates on shared resources with `comp00`. Adding parallelism specifically to nested operations within `comp01`, combined with tiling and interchanging, could potentially achieve additional concurrency, benefiting from deeper data dependencies within these blocks. Let's attempt to parallelize both `comp00` and `comp01`.
+
+New full list of transformations:
+<schedule>comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Tile2D(L1,L2,32,32)+comp01.Interchange(L1,L2)</schedule>

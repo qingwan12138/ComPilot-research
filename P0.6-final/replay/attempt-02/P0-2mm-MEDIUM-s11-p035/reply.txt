@@ -1,0 +1,7 @@
+Reasoning:
+One way to potentially enhance performance further is by trying different tiling factors for the existing transformations, as well as exploring additional parallelizations. However, given the constraints and previously verified schedules, let's focus on slightly tweaking the tiling factors and adding a possible parallelization. We've seen that certain combinations of parallelization and tiling gave good results, so let's aim for a balanced approach that hasn't been fully explored yet.
+
+We'll try another combination of parallelizing the outer-loop and adjusting the tiling factors. This might help in achieving better cache usage and load balancing.
+
+New full list of transformations:
+<schedule>comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,35,40)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,35,40)</schedule>

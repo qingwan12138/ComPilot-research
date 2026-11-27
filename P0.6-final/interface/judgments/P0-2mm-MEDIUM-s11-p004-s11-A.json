@@ -1,0 +1,614 @@
+{
+ "context_id": "P0-2mm-MEDIUM-s11-p004",
+ "arm": "A",
+ "seed": 11,
+ "dispatch_index": 20,
+ "logical_id": "P0-2mm-MEDIUM-s11-p004-s11-A",
+ "kernel": "2mm",
+ "size": "MEDIUM",
+ "stratum": "multistep_changed",
+ "historical_outcome": "invalid",
+ "P0_success_context": false,
+ "http_paths": [
+  "http/P0-2mm-MEDIUM-s11-p004-s11-A.attempt1.json"
+ ],
+ "http_ids": [
+  "h0039"
+ ],
+ "http_attempts": 1,
+ "finish_reason": "stop",
+ "request_id": "chatcmpl-interface-P0-2mm-MEDIUM-s11-p004-s11-A-1",
+ "complete": true,
+ "action": true,
+ "wrapper_satisfied": false,
+ "parsed": true,
+ "bound": false,
+ "legal": false,
+ "strict_decision_ok": false,
+ "decision_required": true,
+ "novel_legal": false,
+ "effective": false,
+ "historical_exact": false,
+ "stop": false,
+ "stop_class": "NONE",
+ "role_mode": "L_ONLY",
+ "role_arguments": 0,
+ "L_arguments": 4,
+ "role_resolved": 0,
+ "L_resolved": 1,
+ "duplicate_text": false,
+ "duplicate_ast": false,
+ "diagnostic": "rebind_required at action 1 comp00.Unroll(L1,16): ValueError: subsequent action would require rebinding across separate native update blocks\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"tmp_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"tmp_prod\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"D_beta\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"D_prod\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@j\",\"L2\":\"@l_1\"},\"uncertainty\":null}}}",
+ "judgment_path": "judgments/P0-2mm-MEDIUM-s11-p004-s11-A.json",
+ "audit_recovered_dsl": null,
+ "audit_recovered_form": null,
+ "standalone_stop": false,
+ "raw_role_mentions": [],
+ "raw_level_mentions": [
+  "L1",
+  "L2",
+  "L0",
+  "L0"
+ ],
+ "declared_decision": null,
+ "raw_decision": null,
+ "dsl": "comp00.Unroll(L1,16)+comp01.Unroll(L2,16)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+ "parser_form": "tag",
+ "outcome": "rebind_required",
+ "steps": [
+  {
+   "step": 1,
+   "action": "comp00.Unroll(L1,16)",
+   "before": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "tmp_prod",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 209",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_prod"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_beta",
+        "D_prod"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "j",
+       "l_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_prod"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "tmp_init",
+     "input": "L1",
+     "level": 1,
+     "schedule_level": 1,
+     "role": "l",
+     "node_id": [
+      "tmp_init",
+      1
+     ],
+     "name": "c3",
+     "lower": 0,
+     "upper": 190,
+     "ast_line": 2,
+     "ast_name": "c3",
+     "condition": "c3 <= 189",
+     "parent": [
+      "tmp_init",
+      0
+     ],
+     "children": [
+      [
+       "tmp_prod",
+       2
+      ]
+     ],
+     "direct": [
+      "tmp_init"
+     ],
+     "members": [
+      "tmp_init",
+      "tmp_prod"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1) {\n    for (int c3 = 0; c3 <= 10; c3 += 1)\n      for (int c5 = 0; c5 <= 15; c5 += 1) {\n        _tmp_init_update_0(0, c1, 0, c3, 0, c5, 0, 0, 0, 0, 0);\n        for (int c7 = 0; c7 <= 209; c7 += 1)\n          _tmp_prod_update_0(0, c1, 0, c3, 0, c5, 0, c7, 0, 0, 10);\n      }\n    for (int c3 = 176; c3 <= 189; c3 += 1) {\n      _tmp_init_update_1(0, c1, 0, c3, 10, 0, 0, 0, 0, 0, 0);\n      for (int c5 = 0; c5 <= 209; c5 += 1)\n        _tmp_prod_update_1(0, c1, 0, c3, 20, c5, 0, 0, 0, 0, 0);\n    }\n  }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 219; c3 += 1) {\n      D_beta(10, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        D_prod(10, c1, 0, c3, 10, c5, 0, 0, 0, 0, 0);\n    }\n}\n",
+   "source_computations": {
+    "_tmp_init_update_0": "tmp_init",
+    "_tmp_prod_update_0": "tmp_prod",
+    "_tmp_init_update_1": "tmp_init",
+    "_tmp_prod_update_1": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 10|1\n2|iterator|c5|0|c5 <= 15|1\n3|computation|_tmp_init_update_0\n3|iterator|c7|0|c7 <= 209|1\n4|computation|_tmp_prod_update_0\n1|iterator|c3|176|c3 <= 189|1\n2|computation|_tmp_init_update_1\n2|iterator|c5|0|c5 <= 209|1\n3|computation|_tmp_prod_update_1\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "native_maps": {
+    "_tmp_init_update_0": "{ _tmp_init_update_0[t16, t17] -> [i = t16, t53, t55] : (-t17 + t55) mod 16 = 0 and 0 <= t16 <= 179 and 0 <= t17 <= 175 and -15 + t17 <= 16t53 <= t17 and 0 <= t55 <= 15 }",
+    "_tmp_prod_update_0": "{ _tmp_prod_update_0[t19, t20, t21] -> [i = t19, t91, t93, k = t21] : (-t20 + t93) mod 16 = 0 and 0 <= t19 <= 179 and 0 <= t20 <= 175 and 0 <= t21 <= 209 and -15 + t20 <= 16t91 <= t20 and 0 <= t93 <= 15 }",
+    "_tmp_init_update_1": "{ _tmp_init_update_1[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 176 <= t17 <= 189 }",
+    "_tmp_prod_update_1": "{ _tmp_prod_update_1[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 176 <= t20 <= 189 and 0 <= t21 <= 209 }",
+    "D_beta": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "_tmp_init_update_0": {
+     "previous": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,floor((x1)/16),(x1 mod 16)] }",
+     "verified": true,
+     "source": "tmp_init"
+    },
+    "_tmp_prod_update_0": {
+     "previous": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1)/16),(x1 mod 16),x2] }",
+     "verified": true,
+     "source": "tmp_prod"
+    },
+    "_tmp_init_update_1": {
+     "previous": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true,
+     "source": "tmp_init"
+    },
+    "_tmp_prod_update_1": {
+     "previous": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true,
+     "source": "tmp_prod"
+    },
+    "D_beta": {
+     "previous": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true,
+     "source": "D_beta"
+    },
+    "D_prod": {
+     "previous": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true,
+     "source": "D_prod"
+    }
+   },
+   "partition_proofs": {
+    "tmp_init": {
+     "full": "_tmp_init_update_0",
+     "tail": "_tmp_init_update_1",
+     "disjoint": true,
+     "covers_previous_domain": true
+    },
+    "tmp_prod": {
+     "full": "_tmp_prod_update_0",
+     "tail": "_tmp_prod_update_1",
+     "disjoint": true,
+     "covers_previous_domain": true
+    }
+   },
+   "error": "ValueError: subsequent action would require rebinding across separate native update blocks"
+  }
+ ],
+ "prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.1021375060081482,
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      tmp_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 209; c5 += 1)\n        tmp_prod(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 219; c3 += 1) {\n      D_beta(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        D_prod(10, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "tmp_init": "tmp_init",
+    "tmp_prod": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "native_maps": {
+    "tmp_init": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+    "tmp_prod": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+    "D_beta": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "tmp_init": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "tmp_prod": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "D_beta": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "D_prod": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "U(L1,16,comps=['tmp_init', 'tmp_prod'])",
+   "legality_dsl": "U(L1,16,comps=['tmp_init', 'tmp_prod'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 10|1\n2|iterator|c5|0|c5 <= 15|1\n3|computation|_tmp_init_update_0\n3|iterator|c7|0|c7 <= 209|1\n4|computation|_tmp_prod_update_0\n1|iterator|c3|176|c3 <= 189|1\n2|computation|_tmp_init_update_1\n2|iterator|c5|0|c5 <= 209|1\n3|computation|_tmp_prod_update_1\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.2437235340476036
+  }
+ ]
+}

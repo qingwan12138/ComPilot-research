@@ -1,0 +1,232 @@
+{
+ "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+ "kernel": "jacobi2d",
+ "size": "MEDIUM",
+ "group": "after_failure",
+ "stage": "P0",
+ "p": 18,
+ "history_seed": 11,
+ "program": "runs/P0-jacobi2d-MEDIUM-s11/program.json",
+ "source_receipt": "runs/P0-jacobi2d-MEDIUM-s11/q019.json",
+ "source_request_sha256": "858cbd555cd287d9a37f72b8f214e3b0f66fa369d610c38f3cb40c4ec1978312",
+ "original_user": "Here is the loop structure\n\nfor(int a=0; a<100; a++){\n    for(int b=1; b<249; b++){\n        for(int c=1; c<249; c++){\n            // comp_ID: comp00\n            buf_1[b][c] = 0.2*buf_0[b][c] + 0.2*buf_0[b][c - 1] + 0.2*buf_0[b][c + 1] + 0.2*buf_0[b - 1][c] + 0.2*buf_0[b + 1][c];\n        }\n    }\n    for(int d=1; d<249; d++){\n        for(int e=1; e<249; e++){\n            // comp_ID: comp01\n            buf_0[d][e] = 0.2*buf_1[d][e] + 0.2*buf_1[d][e - 1] + 0.2*buf_1[d][e + 1] + 0.2*buf_1[d - 1][e] + 0.2*buf_1[d + 1][e];\n        }\n    }\n}\n\nThe initial execution time is 6.646156ms.\n\nProgram analysis:\n### **Analysis Phase**\n\n**Overview:** \nThe provided code consists of nested loops performing a convolution-like operation on a buffer. It contains two loops: the outer loops handle updates on two separate buffers (`buf_0` and `buf_1`). Each loop computes values for subscripts `[b,c]` and `[d,e]`.\n\n**Loop Structure:**\n- We have an outer loop over `a` from `0` to `99`.\n- Inside `a`, we have two sections containing two nested loops each.\n  - In the first section, `b` ranges from `1` to `248` and `c` also from `1` to `248`.\n  - In the second section, `d` ranges from `1` to `248` and `e` also from `1` to `248`.\n\nThus, the overall structure includes six main nested loop levels:\n1. Outer loop: over `a` — `L0`.\n2. First Inner loop: `b` ranging from `1` to `248` — `L1`.\n3. Second Inner loop: `c` ranging from `1` to `248` — `L2`.\n4. First Section outer update loop for `buf_0` — `L3`.\n5. First Section inner loop: `b` from `1` to `248` (shared with `L1`) — `L4`.\n6. Second Section inner loop: `e` from `1` to `248` (shared with `L2`) — `L5`.\n\n**Computation Insight:** \nIn both computational blocks (`comp00` and `comp01`), the operations involved are simple and involve accessing adjacent elements in the buffers. This pattern makes several optimizations feasible due to possible data reuse\n\nExploration log (11 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L4)+comp01.Parallelize(L5) -> Loop level L4 does not exist for comp00 in \"comp00.Parallelize(L4)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #2 buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile+buff1_tile -> Malformed command \"buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #3 comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L3)+comp01.Parallelize(L5) -> Parallelization in \"comp00.Parallelize(L3)\" targets L3, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #4 comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)+comp00.Parallelize(L3)+comp01.Parallelize(L5) -> Parallelization in \"comp00.Parallelize(L3)\" targets L3, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #5 comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n  #6 comp00.Tile2D(L3,L4,32,32)+comp01.Tile2D(L3,L4,32,32) -> Loop level L3 does not exist for comp00 in \"comp00.Tile2D(L3,L4,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #7 comp00.Fuse(comp01,L4)+comp00.Unroll(L0,2) -> Loop level L4 does not exist for comp00 in \"comp00.Fuse(comp01,L4)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #8 comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,64,64) -> Cannot update the loop tree for an illegal schedule prefix.\n  #9 comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,80,80)+comp00.Parallelize(L0) -> Cannot update the loop tree for an illegal schedule prefix.\n  #10 comp00.Fuse(comp01,L3)+comp00.Parallelize(L0) -> Loop level L3 does not exist for comp00 in \"comp00.Fuse(comp01,L3)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #11 comp00.Tile2D(L5,L5,32,32)+comp01.Tile2D(L5,L5,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Loop level L5 does not exist for comp00 in \"comp00.Tile2D(L5,L5,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost).\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "user_delta": "--- before\n+++ after\n@@ -53,4 +53,7 @@\n   #10 comp00.Fuse(comp01,L3)+comp00.Parallelize(L0) -> Loop level L3 does not exist for comp00 in \"comp00.Fuse(comp01,L3)\": valid levels are L0 to L2 (or L-1 for the innermost).\n   #11 comp00.Tile2D(L5,L5,32,32)+comp01.Tile2D(L5,L5,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Loop level L5 does not exist for comp00 in \"comp00.Tile2D(L5,L5,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost).\n \n-Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.+Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\n+Initial loop roles per computation: {\"comp00\":{\"B_comp\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j\"}},\"comp01\":{\"A_comp\":{\"L0\":\"@t\",\"L1\":\"@i_0\",\"L2\":\"@j_0\"}}}\n+There is no earlier verified full schedule. The active tree is the initial tree shown.\n+Submit the next complete proposal from the original loop nest.",
+ "user": "Here is the loop structure\n\nfor(int a=0; a<100; a++){\n    for(int b=1; b<249; b++){\n        for(int c=1; c<249; c++){\n            // comp_ID: comp00\n            buf_1[b][c] = 0.2*buf_0[b][c] + 0.2*buf_0[b][c - 1] + 0.2*buf_0[b][c + 1] + 0.2*buf_0[b - 1][c] + 0.2*buf_0[b + 1][c];\n        }\n    }\n    for(int d=1; d<249; d++){\n        for(int e=1; e<249; e++){\n            // comp_ID: comp01\n            buf_0[d][e] = 0.2*buf_1[d][e] + 0.2*buf_1[d][e - 1] + 0.2*buf_1[d][e + 1] + 0.2*buf_1[d - 1][e] + 0.2*buf_1[d + 1][e];\n        }\n    }\n}\n\nThe initial execution time is 6.646156ms.\n\nProgram analysis:\n### **Analysis Phase**\n\n**Overview:** \nThe provided code consists of nested loops performing a convolution-like operation on a buffer. It contains two loops: the outer loops handle updates on two separate buffers (`buf_0` and `buf_1`). Each loop computes values for subscripts `[b,c]` and `[d,e]`.\n\n**Loop Structure:**\n- We have an outer loop over `a` from `0` to `99`.\n- Inside `a`, we have two sections containing two nested loops each.\n  - In the first section, `b` ranges from `1` to `248` and `c` also from `1` to `248`.\n  - In the second section, `d` ranges from `1` to `248` and `e` also from `1` to `248`.\n\nThus, the overall structure includes six main nested loop levels:\n1. Outer loop: over `a` — `L0`.\n2. First Inner loop: `b` ranging from `1` to `248` — `L1`.\n3. Second Inner loop: `c` ranging from `1` to `248` — `L2`.\n4. First Section outer update loop for `buf_0` — `L3`.\n5. First Section inner loop: `b` from `1` to `248` (shared with `L1`) — `L4`.\n6. Second Section inner loop: `e` from `1` to `248` (shared with `L2`) — `L5`.\n\n**Computation Insight:** \nIn both computational blocks (`comp00` and `comp01`), the operations involved are simple and involve accessing adjacent elements in the buffers. This pattern makes several optimizations feasible due to possible data reuse\n\nExploration log (11 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L4)+comp01.Parallelize(L5) -> Loop level L4 does not exist for comp00 in \"comp00.Parallelize(L4)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #2 buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile+buff1_tile -> Malformed command \"buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #3 comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L3)+comp01.Parallelize(L5) -> Parallelization in \"comp00.Parallelize(L3)\" targets L3, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #4 comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)+comp00.Parallelize(L3)+comp01.Parallelize(L5) -> Parallelization in \"comp00.Parallelize(L3)\" targets L3, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #5 comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n  #6 comp00.Tile2D(L3,L4,32,32)+comp01.Tile2D(L3,L4,32,32) -> Loop level L3 does not exist for comp00 in \"comp00.Tile2D(L3,L4,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #7 comp00.Fuse(comp01,L4)+comp00.Unroll(L0,2) -> Loop level L4 does not exist for comp00 in \"comp00.Fuse(comp01,L4)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #8 comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,64,64) -> Cannot update the loop tree for an illegal schedule prefix.\n  #9 comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,80,80)+comp00.Parallelize(L0) -> Cannot update the loop tree for an illegal schedule prefix.\n  #10 comp00.Fuse(comp01,L3)+comp00.Parallelize(L0) -> Loop level L3 does not exist for comp00 in \"comp00.Fuse(comp01,L3)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #11 comp00.Tile2D(L5,L5,32,32)+comp01.Tile2D(L5,L5,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Loop level L5 does not exist for comp00 in \"comp00.Tile2D(L5,L5,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost).\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\nInitial loop roles per computation: {\"comp00\":{\"B_comp\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j\"}},\"comp01\":{\"A_comp\":{\"L0\":\"@t\",\"L1\":\"@i_0\",\"L2\":\"@j_0\"}}}\nThere is no earlier verified full schedule. The active tree is the initial tree shown.\nSubmit the next complete proposal from the original loop nest.",
+ "user_sha256": "1b061a9b12d9deeb70a9b7bc05d7d85a3695ae38514a182087158240d96e5d9f",
+ "initial_tree": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+ "initial_role_map": {
+  "comp00": {
+   "B_comp": {
+    "L0": "@t",
+    "L1": "@i",
+    "L2": "@j"
+   }
+  },
+  "comp01": {
+   "A_comp": {
+    "L0": "@t",
+    "L1": "@i_0",
+    "L2": "@j_0"
+   }
+  }
+ },
+ "active": null,
+ "history": [
+  {
+   "p": 1,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p001/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 2,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p002/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 3,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p003/candidate.json",
+   "proposal": "comp00.Parallelize(L4)+comp01.Parallelize(L5)",
+   "outcome": "invalid",
+   "feedback": "Loop level L4 does not exist for comp00 in \"comp00.Parallelize(L4)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 4,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p004/candidate.json",
+   "proposal": "buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile+buff1_tile",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"buff0_tile=comp00.Tile2D(L1,L2,32,32);buff1_tile=comp01.Tile2D(L1,L2,32,32);buff0_tile\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 5,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p005/candidate.json",
+   "proposal": "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L3)+comp01.Parallelize(L5)",
+   "outcome": "invalid",
+   "feedback": "Parallelization in \"comp00.Parallelize(L3)\" targets L3, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 6,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p006/candidate.json",
+   "proposal": "comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)+comp00.Parallelize(L3)+comp01.Parallelize(L5)",
+   "outcome": "invalid",
+   "feedback": "Parallelization in \"comp00.Parallelize(L3)\" targets L3, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 7,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p007/candidate.json",
+   "proposal": "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "outcome": "illegal",
+   "feedback": "Tiramisu rejected the dependencies or parallelization.",
+   "canonical": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+   "latency_ms": null
+  },
+  {
+   "p": 8,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p008/candidate.json",
+   "proposal": "comp00.Tile2D(L3,L4,32,32)+comp01.Tile2D(L3,L4,32,32)",
+   "outcome": "invalid",
+   "feedback": "Loop level L3 does not exist for comp00 in \"comp00.Tile2D(L3,L4,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 9,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p009/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 10,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p010/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 11,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p011/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L4)+comp00.Unroll(L0,2)",
+   "outcome": "invalid",
+   "feedback": "Loop level L4 does not exist for comp00 in \"comp00.Fuse(comp01,L4)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 12,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p012/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 13,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p013/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,64,64)",
+   "outcome": "invalid",
+   "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 14,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p014/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L2)+comp00.Tile2D(L1,L2,80,80)+comp00.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 15,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p015/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 16,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p016/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L3)+comp00.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Loop level L3 does not exist for comp00 in \"comp00.Fuse(comp01,L3)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 17,
+   "source": "runs/P0-jacobi2d-MEDIUM-s11/p017/candidate.json",
+   "proposal": "comp00.Tile2D(L5,L5,32,32)+comp01.Tile2D(L5,L5,32,32)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Loop level L5 does not exist for comp00 in \"comp00.Tile2D(L5,L5,32,32)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  }
+ ],
+ "seen_text": [
+  "buff0_tile=comp00.tile2d(l1,l2,32,32);buff1_tile=comp01.tile2d(l1,l2,32,32);buff0_tile+buff1_tile",
+  "comp00.fuse(comp01,l2)+comp00.tile2d(l1,l2,64,64)",
+  "comp00.fuse(comp01,l2)+comp00.tile2d(l1,l2,80,80)+comp00.parallelize(l0)",
+  "comp00.fuse(comp01,l3)+comp00.parallelize(l0)",
+  "comp00.fuse(comp01,l4)+comp00.unroll(l0,2)",
+  "comp00.parallelize(l4)+comp01.parallelize(l5)",
+  "comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "comp00.tile2d(l1,l2,32,32)+comp01.tile2d(l1,l2,32,32)+comp00.parallelize(l3)+comp01.parallelize(l5)",
+  "comp00.tile2d(l1,l2,64,64)+comp01.tile2d(l1,l2,64,64)+comp00.parallelize(l3)+comp01.parallelize(l5)",
+  "comp00.tile2d(l3,l4,32,32)+comp01.tile2d(l3,l4,32,32)",
+  "comp00.tile2d(l5,l5,32,32)+comp01.tile2d(l5,l5,32,32)+comp00.parallelize(l0)+comp01.parallelize(l0)"
+ ],
+ "seen_ast": [
+  "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])"
+ ],
+ "historical_outcome": "ran",
+ "historical_proposal": "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,32,32)",
+ "historical_canonical": "F(L0,comps=['B_comp', 'A_comp'])|T2(L1,L2,32,32,comps=['B_comp'])",
+ "historical_target": "runs/P0-jacobi2d-MEDIUM-s11/p018/candidate.json",
+ "P0_success_context": true,
+ "sources": {
+  "runs/P0-jacobi2d-MEDIUM-s11/program.json": "a4cd93b55c0b28f474c1f321d3cad5308e9d1bb35d42ea3913db774a20bdf529",
+  "runs/P0-jacobi2d-MEDIUM-s11/q019.json": "e7c1380f80458616910b09ef3e282a5736c57643f74b45169090128402dcc11b",
+  "runs/P0-jacobi2d-MEDIUM-s11/p001/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-jacobi2d-MEDIUM-s11/p002/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-jacobi2d-MEDIUM-s11/p003/candidate.json": "e3bd9bdfac0d5da7b279e8abc512509279486ec72a1d092320d6ca6c6f5fa722",
+  "runs/P0-jacobi2d-MEDIUM-s11/p004/candidate.json": "fbdb60077e668e48d9d5834ab5157af91b4d006ec2c1d448790e28f6fdcbbbfe",
+  "runs/P0-jacobi2d-MEDIUM-s11/p005/candidate.json": "607f3a0a7ac6ec02d1bc1040b6ff811e76fdf458e0d702ea08a4bce67b82b676",
+  "runs/P0-jacobi2d-MEDIUM-s11/p006/candidate.json": "f16e93a4c437b11eb896308cdf55f3bf51bcd1102a3162c2a88e5ece14c6e3c3",
+  "runs/P0-jacobi2d-MEDIUM-s11/p007/candidate.json": "bbf2ee954a95f301d3046ed596d18f1f41a0ba654ed34f770c6172f157e3d0d5",
+  "runs/P0-jacobi2d-MEDIUM-s11/p008/candidate.json": "a73c38b365e0c16515c8364ad15cdc2d46b6d517bf7f6022d429dbec9f9e3926",
+  "runs/P0-jacobi2d-MEDIUM-s11/p009/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-jacobi2d-MEDIUM-s11/p010/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-jacobi2d-MEDIUM-s11/p011/candidate.json": "1592b1915546fa00a5694970b3275cd3a5366c5bab702f7c041aa21f1e97ebc0",
+  "runs/P0-jacobi2d-MEDIUM-s11/p012/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-jacobi2d-MEDIUM-s11/p013/candidate.json": "11715f304858e037a82d63a3bca66214c6990788a02260e74c82e016a2e49a00",
+  "runs/P0-jacobi2d-MEDIUM-s11/p014/candidate.json": "87af1a1cf89ff6f0238b35f1c7c298f6beea7409bf9f874313ff69cb607ddcdf",
+  "runs/P0-jacobi2d-MEDIUM-s11/p015/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-jacobi2d-MEDIUM-s11/p016/candidate.json": "5b7715f40d81449689aa9042b645279719b9eed3f8558adbdb3c5c9031437a19",
+  "runs/P0-jacobi2d-MEDIUM-s11/p017/candidate.json": "9ee447d5c593001cdadbd2695771f18333c98f74b12a601a17471323c4515858",
+  "runs/P0-jacobi2d-MEDIUM-s11/p018/candidate.json": "9aebed3853f78de437ac2452136712e9c437c2d95a00899a0a5694aaf78738d7"
+ }
+}

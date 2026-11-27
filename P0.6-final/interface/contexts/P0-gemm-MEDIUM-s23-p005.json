@@ -1,0 +1,103 @@
+{
+ "context_id": "P0-gemm-MEDIUM-s23-p005",
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "group": "after_legal",
+ "stage": "P0",
+ "p": 5,
+ "history_seed": 23,
+ "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+ "source_receipt": "runs/P0-gemm-MEDIUM-s23/q006.json",
+ "source_request_sha256": "419ef9016ec13e5231166b5fb7d45c44c88d9ec4483232f6ae59350ca002e2a4",
+ "original_user": "Here is the loop structure\n\nfor(int a=0; a<200; a++){\n    for(int b=0; b<220; b++){\n        // comp_ID: comp00\n        buf_2[a][b] = 1.2*buf_2[a][b];\n    }\n    for(int c=0; c<240; c++){\n        for(int d=0; d<220; d++){\n            // comp_ID: comp01\n            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];\n        }\n    }\n}\n\nThe initial execution time is 3.23081ms.\n\nProgram analysis:\n### Analysis:\n\nThe provided loop nest has three levels of nested loops, resulting in a total of \\(L0\\) through \\(L2\\), with the following characteristics:\n\n1. **Outer Loop (a)**: \n   - Start Index: 0\n   - End Index: 199\n   - Iteration Count: 200\n   - Levels of Nested Loops: \\(L1\\), \\(L2\\)\n   \n2. **Middle Loop (b)**:\n   - Start Index: 0\n   - End Index: 219\n   - Iteration Count: 220\n\n3. **Inner Loop (c)**: \n   - Start Index: 0\n   - End Index: 239\n   - Iteration Count: 240\n   \n4. **Innermost Loop (d)**:\n   - Start Index: 0\n   - End Index: 219\n   - Iteration Count: 220\n\n**Summary of Computational Steps:**\n- Computation Block `comp00`: Each iteration multiplies the element `buf_2[a][b]` by 1.2, indicating an operation on individual elements.\n- Computation Block `comp01`: Computed values depend on both `buf_0[a][c]` and `buf_1[c][d]`, then added to `buf_2[a][d]`.\n\n**Loop Dependencies:**\n- `comp00` is computed independently within each pair `(a,b)`.\n- `comp01` utilizes intermediate results from `buf_0[a][c]` (from `L1`) and `buf_1[c][d]` (from `L2`). It reads and modifies elements in `buf_2`, making `comp01` dependent on the state of `\n\nTop schedules so far (speedup > 1):\n  1. comp00.Parallelize(L0)+comp01.Parallelize(L0) - 1.4x\n  2. comp01.Tile2D(L1,L2,32,32) - 1.01x\n\nExploration log (3 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Verified, measured 2.30718 ms.\n  #2 comp01.Tile2D(L1,L2,8,8)+comp01.Parallelize(L1)+comp01.Parallelize(L2) -> Parallelization in \"comp01.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #3 comp01.Tile2D(L1,L2,32,32) -> Verified, measured 3.20911 ms.\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "user_delta": "--- before\n+++ after\n@@ -58,4 +58,17 @@\n   #2 comp01.Tile2D(L1,L2,8,8)+comp01.Parallelize(L1)+comp01.Parallelize(L2) -> Parallelization in \"comp01.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n   #3 comp01.Tile2D(L1,L2,32,32) -> Verified, measured 3.20911 ms.\n \n-Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.+Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\n+Initial loop roles per computation: {\"comp00\":{\"C_init\":{\"L0\":\"@i\",\"L1\":\"@j\"}},\"comp01\":{\"C_out\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"}}}\n+Most recent historically verified full schedule, including its numerical parameters: comp01.Tile2D(L1,L2,32,32)\n+Native iteration tree for that schedule:\n+0|iterator|c1|0|c1 <= 199|1\n+1|iterator|c3|0|c3 <= 219|1\n+2|computation|C_init\n+1|iterator|c3|0|c3 <= 7|1\n+2|iterator|c5|0|c5 <= 6|1\n+3|iterator|c7|0|c7 <= min(31, -32 * c3 + 239)|1\n+4|iterator|c9|0|c9 <= min(31, -32 * c5 + 219)|1\n+5|computation|C_out\n+\n+Submit the next complete proposal from the original loop nest.",
+ "user": "Here is the loop structure\n\nfor(int a=0; a<200; a++){\n    for(int b=0; b<220; b++){\n        // comp_ID: comp00\n        buf_2[a][b] = 1.2*buf_2[a][b];\n    }\n    for(int c=0; c<240; c++){\n        for(int d=0; d<220; d++){\n            // comp_ID: comp01\n            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];\n        }\n    }\n}\n\nThe initial execution time is 3.23081ms.\n\nProgram analysis:\n### Analysis:\n\nThe provided loop nest has three levels of nested loops, resulting in a total of \\(L0\\) through \\(L2\\), with the following characteristics:\n\n1. **Outer Loop (a)**: \n   - Start Index: 0\n   - End Index: 199\n   - Iteration Count: 200\n   - Levels of Nested Loops: \\(L1\\), \\(L2\\)\n   \n2. **Middle Loop (b)**:\n   - Start Index: 0\n   - End Index: 219\n   - Iteration Count: 220\n\n3. **Inner Loop (c)**: \n   - Start Index: 0\n   - End Index: 239\n   - Iteration Count: 240\n   \n4. **Innermost Loop (d)**:\n   - Start Index: 0\n   - End Index: 219\n   - Iteration Count: 220\n\n**Summary of Computational Steps:**\n- Computation Block `comp00`: Each iteration multiplies the element `buf_2[a][b]` by 1.2, indicating an operation on individual elements.\n- Computation Block `comp01`: Computed values depend on both `buf_0[a][c]` and `buf_1[c][d]`, then added to `buf_2[a][d]`.\n\n**Loop Dependencies:**\n- `comp00` is computed independently within each pair `(a,b)`.\n- `comp01` utilizes intermediate results from `buf_0[a][c]` (from `L1`) and `buf_1[c][d]` (from `L2`). It reads and modifies elements in `buf_2`, making `comp01` dependent on the state of `\n\nTop schedules so far (speedup > 1):\n  1. comp00.Parallelize(L0)+comp01.Parallelize(L0) - 1.4x\n  2. comp01.Tile2D(L1,L2,32,32) - 1.01x\n\nExploration log (3 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Verified, measured 2.30718 ms.\n  #2 comp01.Tile2D(L1,L2,8,8)+comp01.Parallelize(L1)+comp01.Parallelize(L2) -> Parallelization in \"comp01.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #3 comp01.Tile2D(L1,L2,32,32) -> Verified, measured 3.20911 ms.\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\nInitial loop roles per computation: {\"comp00\":{\"C_init\":{\"L0\":\"@i\",\"L1\":\"@j\"}},\"comp01\":{\"C_out\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"}}}\nMost recent historically verified full schedule, including its numerical parameters: comp01.Tile2D(L1,L2,32,32)\nNative iteration tree for that schedule:\n0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 6|1\n3|iterator|c7|0|c7 <= min(31, -32 * c3 + 239)|1\n4|iterator|c9|0|c9 <= min(31, -32 * c5 + 219)|1\n5|computation|C_out\n\nSubmit the next complete proposal from the original loop nest.",
+ "user_sha256": "8314a1c888f52a109d3bf94a7d7ab81fb4e1a7b55e5f54ee51dc414de26eecaf",
+ "initial_tree": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+ "initial_role_map": {
+  "comp00": {
+   "C_init": {
+    "L0": "@i",
+    "L1": "@j"
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "L0": "@i",
+    "L1": "@k",
+    "L2": "@j_0"
+   }
+  }
+ },
+ "active": {
+  "p": 4,
+  "dsl": "comp01.Tile2D(L1,L2,32,32)",
+  "canonical": "T2(L1,L2,32,32,comps=['C_out'])",
+  "evidence": "runs/P0-gemm-MEDIUM-s23/p004/candidate.json",
+  "tree": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=8, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=7, child_iterators=[('C_out', 3)], computations_list=[], level=2)\n         -> c7(id=('C_out', 3), lower_bound=0, upper_bound=min(31, -32 * c3 + 239), child_iterators=[('C_out', 4)], computations_list=[], level=3)\n            -> c9(id=('C_out', 4), lower_bound=0, upper_bound=min(31, -32 * c5 + 219), child_iterators=[], computations_list=['C_out'], level=4)\n               - C_out\n",
+  "isl_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 6|1\n3|iterator|c7|0|c7 <= min(31, -32 * c3 + 239)|1\n4|iterator|c9|0|c9 <= min(31, -32 * c5 + 219)|1\n5|computation|C_out\n",
+  "steps": 1,
+  "tree_changed": true
+ },
+ "history": [
+  {
+   "p": 1,
+   "source": "runs/P0-gemm-MEDIUM-s23/p001/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "outcome": "ran",
+   "feedback": "Verified, measured 2.30718 ms.",
+   "canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+   "latency_ms": 2.307177
+  },
+  {
+   "p": 2,
+   "source": "runs/P0-gemm-MEDIUM-s23/p002/candidate.json",
+   "proposal": "comp01.Tile2D(L1,L2,8,8)+comp01.Parallelize(L1)+comp01.Parallelize(L2)",
+   "outcome": "invalid",
+   "feedback": "Parallelization in \"comp01.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 3,
+   "source": "runs/P0-gemm-MEDIUM-s23/p003/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 4,
+   "source": "runs/P0-gemm-MEDIUM-s23/p004/candidate.json",
+   "proposal": "comp01.Tile2D(L1,L2,32,32)",
+   "outcome": "ran",
+   "feedback": "Verified, measured 3.20911 ms.",
+   "canonical": "T2(L1,L2,32,32,comps=['C_out'])",
+   "latency_ms": 3.209114
+  }
+ ],
+ "seen_text": [
+  "comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "comp01.tile2d(l1,l2,32,32)",
+  "comp01.tile2d(l1,l2,8,8)+comp01.parallelize(l1)+comp01.parallelize(l2)"
+ ],
+ "seen_ast": [
+  "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "T2(L1,L2,32,32,comps=['C_out'])"
+ ],
+ "historical_outcome": "ran",
+ "historical_proposal": "comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)",
+ "historical_canonical": "T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+ "historical_target": "runs/P0-gemm-MEDIUM-s23/p005/candidate.json",
+ "P0_success_context": true,
+ "sources": {
+  "runs/P0-gemm-MEDIUM-s23/program.json": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+  "runs/P0-gemm-MEDIUM-s23/q006.json": "856b60ce91e7317f9fec55f7d2446f8d55fe5ce5f484c0115a508a8fa41a5a64",
+  "runs/P0-gemm-MEDIUM-s23/p001/candidate.json": "fa8913042d8bfafcfee92a6cbd8184b8627024d3d15cc048db8b53c76c04c3ab",
+  "runs/P0-gemm-MEDIUM-s23/p002/candidate.json": "024b999dbf1b0a1e700f6cc73fd29fafaa4a780334ef0e3e4f98f3b544bdb9df",
+  "runs/P0-gemm-MEDIUM-s23/p003/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-gemm-MEDIUM-s23/p004/candidate.json": "a51f0870154df15a0df66c2798813f476c52b12e4cf755101dffbd02693c4071",
+  "runs/P0-gemm-MEDIUM-s23/p005/candidate.json": "346b5b1bb715bd1592815e182f9681ab801e8158a56b97cea9ce3609335a85b7"
+ }
+}

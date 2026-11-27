@@ -1,0 +1,32 @@
+{
+ "kernel": "cholesky",
+ "size": "MEDIUM",
+ "seed": 11,
+ "fixture": "unscheduled compile/check only",
+ "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/candidate",
+ "empty_candidate_outputs": true,
+ "wrapper": "/usr/bin/true",
+ "final_legality_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/function_cholesky_MEDIUM_lgjJs_server",
+  "legality",
+  ""
+ ],
+ "native_legal": true,
+ "build_attempted": true,
+ "compile_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/function_cholesky_MEDIUM_lgjJs_server",
+  "execution_no_check",
+  ""
+ ],
+ "compiled": true,
+ "new_object_sha256": "743143e512cc55162d300342c5e0fefe4d9ead857ed51171431a0790a53236b9",
+ "new_library_sha256": "835bc0cdc419c55a74925717cc4f7ffd7adcb8b96b224ffeae14a3b029dbd9ed",
+ "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/candidate/function_cholesky_MEDIUM_lgjJs.o",
+ "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/candidate/function_cholesky_MEDIUM_lgjJs.o.so",
+ "verification_attempted": true,
+ "parallel": false,
+ "verify_status": "VALID",
+ "verify_rc": 0,
+ "valid": true,
+ "outcome": "VALID"
+}

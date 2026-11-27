@@ -1,0 +1,29 @@
+{
+ "parsed": 41,
+ "dsl_equal": 41,
+ "bound": 41,
+ "canonical_equal": 41,
+ "native_legal": 41,
+ "build_attempted": 41,
+ "compiled": 41,
+ "verification_attempted": 41,
+ "valid": 41,
+ "total": 41,
+ "outcomes": {
+  "VALID": 41
+ },
+ "per_kernel": {
+  "2mm": {
+   "VALID": 19
+  },
+  "cholesky": {
+   "VALID": 1
+  },
+  "gemm": {
+   "VALID": 16
+  },
+  "jacobi2d": {
+   "VALID": 5
+  }
+ }
+}

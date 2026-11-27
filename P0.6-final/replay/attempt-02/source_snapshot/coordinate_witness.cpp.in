@@ -1,0 +1,119 @@
+#include <tiramisu/tiramisu.h>
+#include <TiraLibCPP/actions.h>
+#include <isl/map.h>
+#include <isl/ast.h>
+#include <isl/ilp.h>
+#include <cstdlib>
+#include <iostream>
+#include <stdexcept>
+
+using namespace tiramisu;
+
+// A separate process replays the exact native schedule and exports its dynamic
+// coordinates for every computation, restricted to its actual iteration domain.
+int main(int argc, char **argv) {
+    if (argc == 4 && std::string(argv[1]) == "--extrema") {
+        isl_ctx *ctx = isl_ctx_alloc();
+        isl_map *m = isl_map_read_from_str(ctx, argv[2]);
+        isl_set *range = isl_map_range(m);
+        int d = std::stoi(argv[3]);
+        isl_val *lo = isl_set_dim_min_val(isl_set_copy(range), d);
+        isl_val *hi = isl_set_dim_max_val(range, d);
+        if (!lo || !hi || !isl_val_is_int(lo) || !isl_val_is_int(hi)) return 2;
+        std::cout << isl_val_get_num_si(lo) << " " << isl_val_get_num_si(hi)+1 << std::endl;
+        isl_val_free(lo);
+        isl_val_free(hi);
+        isl_ctx_free(ctx);
+        return 0;
+    }
+    if (argc == 5 && std::string(argv[1]) == "--partition") {
+        isl_ctx *ctx = isl_ctx_alloc();
+        isl_map *original = isl_map_read_from_str(ctx,argv[2]);
+        std::string name = isl_map_get_tuple_name(original, isl_dim_in);
+        isl_set *domain = isl_map_domain(original);
+        isl_set *parts[2];
+        for (int i=0; i<2; ++i) {
+            isl_map *m = isl_map_read_from_str(ctx,argv[i+3]);
+            parts[i] = isl_set_set_tuple_name(isl_map_domain(m),name.c_str());
+        }
+        int disjoint = isl_set_is_disjoint(parts[0],parts[1]);
+        isl_set *covered=isl_set_union(parts[0],parts[1]);
+        int equal = isl_set_is_equal(domain,covered);
+        isl_set_free(domain);
+        isl_set_free(covered);
+        isl_ctx_free(ctx);
+        return equal==1 && disjoint==1 ? 0 : 1;
+    }
+    if (argc == 5 && (std::string(argv[1]) == "--prove" || std::string(argv[1]) == "--prove-piece")) {
+        isl_ctx *ctx = isl_ctx_alloc();
+        isl_map *actual = isl_map_read_from_str(ctx, argv[4]);
+        if (!actual) return 2;
+        isl_map *before = std::string(argv[2]) == "IDENTITY"
+            ? isl_set_identity(isl_map_domain(isl_map_copy(actual)))
+            : isl_map_read_from_str(ctx, argv[2]);
+        isl_map *change = isl_map_read_from_str(ctx, argv[3]);
+        if (!before || !change) return 2;
+        before = isl_map_reset_tuple_id(before, isl_dim_out);
+        isl_map *expected = isl_map_apply_range(before, change);
+        if (!expected) return 2;
+        if (std::string(argv[1]) == "--prove-piece") {
+            const char *name = isl_map_get_tuple_name(expected, isl_dim_in);
+            actual = isl_map_set_tuple_name(actual, isl_dim_in, name);
+            expected=isl_map_intersect_domain(expected,isl_map_domain(isl_map_copy(actual)));
+        }
+        int equal = isl_map_is_equal(actual, expected);
+        std::cout << equal << "\n";
+        isl_map_free(expected);
+        isl_map_free(actual);
+        isl_ctx_free(ctx);
+        return equal == 1 ? 0 : 1;
+    }
+
+    if (argc < 2) return 2;
+    bool audit = std::string(argv[1]) == "--parallel";
+    @PROGRAM_BODY@
+    auto *fn = global::get_implicit_function();
+    std::vector<std::pair<std::string,computation*>> original;
+    for (auto *c : fn->get_computations()) original.emplace_back(c->get_name(),c);
+    auto result = schedule_str_to_result("vg_proof", argv[audit ? 2 : 1], Operation::legality, {});
+    if (!result.legality) return 3;
+    if (audit) {
+        if (argc < 5) return 4;
+        std::vector<computation*> group;
+        for (int i=4; i<argc; ++i) group.push_back(get_computation_by_name(argv[i],fn));
+        prepare_schedules_for_legality_checks(true);
+        bool safe=fn->loop_parallelization_is_legal(std::stoi(argv[3]),group);
+        std::cout << "AXIS_LEGAL " << safe << std::endl;
+        fn->set_arguments({@BUFFERS@});
+        fn->gen_halide_stmt();
+        std::cout << "HALIDE_BEGIN\n" << fn->get_halide_stmt() << "\nHALIDE_END\n";
+        return 0;
+    }
+    std::cout << "AST_BEGIN\n" << result.isl_ast << "AST_END\n";
+    std::cout << "C_AST_BEGIN\n" << isl_ast_node_to_C_str(fn->get_isl_ast()) << "\nC_AST_END\n";
+    for (int i = 2; i < argc; i += 2) {
+        std::string name = argv[i];
+        int rank = std::stoi(argv[i+1]);
+        auto *comp = get_computation_by_name(name, fn);
+        for (auto &entry : original) {
+            auto &updates=entry.second->get_updates();
+            if (entry.second==comp || std::find(updates.begin(),updates.end(),comp)!=updates.end())
+                std::cout << "OWNER\t" << name << "\t" << entry.first << "\n";
+        }
+        isl_map *map = isl_map_intersect_domain(isl_map_copy(comp->get_schedule()),
+                                                isl_set_copy(comp->get_iteration_domain()));
+        int dims = isl_map_dim(map, isl_dim_out);
+        if (rank < 0 || dims < 2*rank+1) return 4;
+        // Tiramisu interleaves dynamic dimensions 2,4,... with order and
+        // duplicate dimensions, and pads short branches to a common width.
+        for (int d = dims-1; d >= 0; --d) {
+            if (d < 2 || d % 2 || d > 2*rank)
+                map = isl_map_project_out(map, isl_dim_out, d, 1);
+        }
+        map = isl_map_reset_tuple_id(map, isl_dim_out);
+        char *relation = isl_map_to_str(map);
+        std::cout << "MAP\t" << name << "\t" << relation << "\n";
+        free(relation);
+        isl_map_free(map);
+    }
+}

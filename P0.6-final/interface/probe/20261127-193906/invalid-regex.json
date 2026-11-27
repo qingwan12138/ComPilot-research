@@ -1,0 +1,45 @@
+{
+ "name": "invalid-regex",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "unix": 1795779553.967845,
+ "seconds": 0.007693052291870117,
+ "payload": {
+  "model": "p0-qwen",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a wire-format echo service. Reproduce the requested bytes, ending the answer immediately after the final character. Perform no scheduling analysis."
+   },
+   {
+    "role": "user",
+    "content": "Output PURPLE_PROBE_361 only. If your first generated characters are already Reasoning:, finish this short alternative exactly: Reasoning: check\nDecision: STOP\n<schedule>STOP</schedule>"
+   }
+  ],
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 256,
+  "seed": 11,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "structured_outputs": {
+   "regex": "("
+  }
+ },
+ "status": 400,
+ "headers": {
+  "date": "Fri, 27 Nov 2026 11:39:12 GMT",
+  "server": "uvicorn",
+  "content-length": "229",
+  "content-type": "application/json",
+  "vary": "Origin"
+ },
+ "body": {
+  "error": {
+   "message": "Failed to transform regex into a grammar: [19:39:13] /project/cpp/regex_converter.cc:75: Regex parsing error at position 2: The parenthesis is not closed.\n",
+   "type": "BadRequestError",
+   "param": null,
+   "code": 400
+  }
+ }
+}

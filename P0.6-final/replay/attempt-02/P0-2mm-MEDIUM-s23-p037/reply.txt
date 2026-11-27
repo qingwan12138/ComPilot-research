@@ -1,0 +1,17 @@
+Reasoning:
+The current best results come from schedules that fuse computations, interchange loops, and apply various tiling strategies combined with parallelism. To build on the top schedules and potentially achieve further performance gains:
+
+1. **Fusion:** Further fuse `comp00` and `comp01` since they operate on the same buffer (`buf_4`) and perform similar operations involving `buf_0` and `buf_1`.
+2. **Tiling and Interchange:** Introduce tiling and interchange to better balance computation across cores while avoiding high imbalance issues seen previously.
+3. **Parallelism:** Continue to parallelize to take advantage of available processors, but ensure that the overall schedule remains valid and efficient.
+
+Proposed New Schedule:
+<schedule> 
+comp00.Fuse(comp01, L1) + comp02.Fuse(comp03, L1) + comp00.Interchange(L0, L1) + comp02.Interchange(L0, L1) + comp00.Tile2D(L0, L1, 90, 95) + comp02.Tile2D(L0, L1, 100, 95) + comp00.Parallelize(L0) + comp02.Parallelize(L0)
+</schedule>
+
+Explanation:
+- **Fuse**: Combining `comp00` and `comp01` reduces unnecessary data movement between different memory locations within the same inner loop. This reduces cache misses and improves spatial locality.
+- **Interchange**: `L0` and `L1` are interchanged to better exploit the processor's capacity. This helps in balancing work load across different iterations.
+- **Tiling**: Applying tiling increases the size of the computational blocks processed in a single chunk, which can lead to improved parallel efficiency by reducing the overhead per thread.
+- **Parallel

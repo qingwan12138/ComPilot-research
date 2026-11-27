@@ -1,0 +1,11 @@
+Reasoning:
+Given the successful experiments with loop fusion and parallelization, and knowing that tiling can optimize cache locality, I propose the following schedule. This schedule builds upon the best results found so far by adding tiling layers while keeping the fusion and parallelization intact.
+
+1. Fusion: Combining operations within regions to reduce overhead.
+2. Interchange and Tiling: Improving cache locality by reorganizing data access patterns.
+3. Parallelization: Utilizing the hardware parallelism available.
+
+These transforms together aim to maximize both computational overlap and spatially coherent accesses.
+
+New full list of transformations:
+<schedule>comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,180,90)+comp02.Tile2D(L0,L1,90,190)+comp00.Parallelize(L0)+comp02.Parallelize(L0)</schedule>

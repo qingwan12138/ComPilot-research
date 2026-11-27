@@ -1,0 +1,11 @@
+{
+ "argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/server-gemm/function_gemm_MEDIUM_GMB2V_server",
+  "legality",
+  "P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])|P(L1,comps=['C_out'])"
+ ],
+ "cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/P0-gemm-MEDIUM-s23-p016",
+ "rc": 0,
+ "stdout_sha256": "98a6c342fd3a2119078b5e3b3efb399eaefbdf204926d4fd269135749052b7e7",
+ "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

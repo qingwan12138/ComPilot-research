@@ -1,0 +1,110 @@
+|2026-11-27 19:08:15,421|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+produce  {
+ allocate _C_out_b4[float64 * 220 * 240 * 200] in Heap
+ allocate _C_init_b3[float64 * 220 * 200] in Heap
+ allocate _C_b2[float64 * 220 * 200] in Heap
+ allocate _B_b1[float64 * 220 * 240] in Heap
+ allocate _A_b0[float64 * 240 * 200] in Heap
+ for (c1, 0, 200) {
+  for (c3, 0, 220) {
+   b_C[(c1*220) + c3] = b_C[(c1*220) + c3]*1.200000
+  }
+  for (c3, 0, 240) {
+   for (c5, 0, 220) {
+    b_C[(c1*220) + c5] = b_C[(c1*220) + c5] + ((b_A[(c1*240) + c3]*b_B[(c3*220) + c5])*1.500000)
+   }
+  }
+ }
+}
+
+fixture gemm VALID
+|2026-11-27 19:08:24,155|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_D.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_D"))
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+let b_D = (void *)_halide_buffer_get_host((halide_buffer_t *)b_D.buffer)
+produce  {
+ allocate b_tmp[float64 * 190 * 180] in Heap
+ allocate _tmp_prod_b6[float64 * 210 * 190 * 180] in Heap
+ allocate _tmp_init_b5[float64 * 190 * 180] in Heap
+ allocate _tmp_b4[float64 * 190 * 180] in Heap
+ allocate _D_prod_b8[float64 * 190 * 220 * 180] in Heap
+ allocate _D_beta_b7[float64 * 220 * 180] in Heap
+ allocate _D_b3[float64 * 220 * 180] in Heap
+ allocate _C_b2[float64 * 220 * 190] in Heap
+ allocate _B_b1[float64 * 190 * 210] in Heap
+ allocate _A_b0[float64 * 210 * 180] in Heap
+ for (c1, 0, 180) {
+  for (c3, 0, 190) {
+   b_tmp[(c1*190) + c3] = 0.000000
+   for (c5, 0, 210) {
+    b_tmp[(c1*190) + c3] = b_tmp[(c1*190) + c3] + ((b_A[(c1*210) + c5]*b_B[(c5*190) + c3])*1.500000)
+   }
+  }
+ }
+ for (c1, 0, 180) {
+  for (c3, 0, 220) {
+   b_D[(c1*220) + c3] = b_D[(c1*220) + c3]*1.200000
+   for (c5, 0, 190) {
+    b_D[(c1*220) + c3] = b_D[(c1*220) + c3] + (b_tmp[(c1*190) + c5]*b_C[(c5*220) + c3])
+   }
+  }
+ }
+}
+
+fixture 2mm VALID
+|2026-11-27 19:08:32,063|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+produce  {
+ allocate _B_comp_b2[float64 * 248 * 248 * 100] in Heap
+ allocate _B_b1[float64 * 250 * 250] in Heap
+ allocate _A_comp_b3[float64 * 248 * 248 * 100] in Heap
+ allocate _A_b0[float64 * 250 * 250] in Heap
+ for (c1, 0, 100) {
+  for (c3, 1, 248) {
+   for (c5, 1, 248) {
+    b_B[(c3*250) + c5] = (b_A[((c3*250) + c5) + -250] + (b_A[((c3*250) + c5) + 250] + (b_A[((c3*250) + c5) + 1] + (b_A[(c3*250) + c5] + b_A[((c3*250) + c5) + -1]))))*0.200000
+   }
+  }
+  for (c3, 1, 248) {
+   for (c5, 1, 248) {
+    b_A[(c3*250) + c5] = (b_B[((c3*250) + c5) + -250] + (b_B[((c3*250) + c5) + 250] + (b_B[((c3*250) + c5) + 1] + (b_B[(c3*250) + c5] + b_B[((c3*250) + c5) + -1]))))*0.200000
+   }
+  }
+ }
+}
+
+fixture jacobi2d VALID
+|2026-11-27 19:08:40,365|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+produce  {
+ for (c1, 0, 400) {
+  for (c3, 0, c1) {
+   for (c5, 0, c3) {
+    b_A[(c1*400) + c3] = b_A[(c1*400) + c3] - (b_A[(c1*400) + c5]*b_A[(c3*400) + c5])
+   }
+   b_A[(c1*400) + c3] = b_A[(c1*400) + c3]/b_A[c3*401]
+  }
+  for (c3, 0, c1) {
+   b_A[c1*401] = b_A[c1*401] - (b_A[(c1*400) + c3]*b_A[(c1*400) + c3])
+  }
+  b_A[c1*401] = (float64)sqrt_f64(b_A[c1*401])
+ }
+}
+
+fixture cholesky VALID
+negative fixture INVALID

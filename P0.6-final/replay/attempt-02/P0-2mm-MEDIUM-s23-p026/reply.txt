@@ -1,0 +1,5 @@
+Reasoning:
+The current best result has a speedup of 1.05x. We will consider fusion of related computations and try additional tiling and parallelization to see if we can achieve further improvements. We aim to fuse comp00 and comp01, then fuse comp02 and comp03. Following these fusions, we will attempt to interchange the loops, tile them for better locality, and finally parallelize the outermost loops.
+
+New full list of transformations:
+<schedule>comp00.Fuse(comp01, L1) + comp02.Fuse(comp03, L1) + comp00.Interchange(L0, L1) + comp02.Interchange(L0, L1) + comp00.Tile2D(L0, L1, 90, 100) + comp02.Tile2D(L0, L1, 100, 95) + comp00.Parallelize(L0) + comp02.Parallelize(L0)</schedule>

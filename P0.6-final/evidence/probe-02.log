@@ -1,0 +1,12 @@
+{"passed": false, "checks": {"server_schema": true, "models": true, "control_violates": true, "guided_obeys": false, "unsupported_regex_is_rejected": true, "arbitrary_syntax_returned": false, "regex_body_is_unrestricted": true, "service_log": true}, "endpoint": "http://127.0.0.1:17604/v1", "model": "p0-qwen", "regex": "(Reasoning:([^\\n]|\\n)*\\nDecision: (NEW_SKELETON|STRUCTURAL_MUTATE|TUNE_PARAMETERS|STOP)\\n<schedule>([^\\n]|\\n)*</schedule>)", "origin_log": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/evidence/model-02.log", "log_begin_byte": 8694, "log_end_byte": 9616, "excerpt_sha256": "92e692f7710957ff461a6a3b8d3c6d224ee0b5d591a14a29db24820490c064f8", "receipts": "probe/20261127-193644", "at": 1795779413.4837172}
+Traceback (most recent call last):
+  File "/root/ComPilot-research/feasibility-v1.1/P0.6-final/interface/driver.py", line 118, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/ComPilot-research/feasibility-v1.1/P0.6-final/interface/driver.py", line 113, in main
+    if a.command=='probe':probe(a.service_log)
+                          ^^^^^^^^^^^^^^^^^^^^
+  File "/root/ComPilot-research/feasibility-v1.1/P0.6-final/interface/driver.py", line 59, in probe
+    if not result['passed']:raise RuntimeError('API capability unverified; no formal requests permitted')
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: API capability unverified; no formal requests permitted

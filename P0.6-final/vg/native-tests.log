@@ -1,0 +1,252 @@
+fixture {'comp00': ['first'], 'comp01': ['second']}
+|2026-11-27 19:28:33,531|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_second.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_second"))
+assert((uint64)reinterpret((halide_buffer_t *)b_first.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_first"))
+assert((uint64)reinterpret((halide_buffer_t *)b_X.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_X"))
+let b_X = (void *)_halide_buffer_get_host((halide_buffer_t *)b_X.buffer)
+let b_first = (void *)_halide_buffer_get_host((halide_buffer_t *)b_first.buffer)
+let b_second = (void *)_halide_buffer_get_host((halide_buffer_t *)b_second.buffer)
+produce  {
+ allocate _second_b2[float64 * 24 * 24 * 24] in Heap
+ allocate _first_b1[float64 * 24 * 24 * 24] in Heap
+ allocate _X_b0[float64 * 24 * 24 * 24] in Heap
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_first[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)] + 1.000000
+   }
+  }
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_second[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)]*2.000000
+   }
+  }
+ }
+}
+
+PASS Fuse distinct roots accepted
+gemm {'comp00': ['C_init'], 'comp01': ['C_out']}
+isl_tab_pip.c:713: unbounded optimum
+|2026-11-27 19:28:47,865|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+produce  {
+ allocate _C_out_b4[float64 * 1100 * 1200 * 1000] in Heap
+ allocate _C_init_b3[float64 * 1100 * 1000] in Heap
+ allocate _C_b2[float64 * 1100 * 1000] in Heap
+ allocate _B_b1[float64 * 1100 * 1200] in Heap
+ allocate _A_b0[float64 * 1200 * 1000] in Heap
+ for (c1, 0, 1000) {
+  for (c3, 0, 1100) {
+   b_C[(c1*1100) + c3] = b_C[(c1*1100) + c3]*1.200000
+  }
+  for (c3, 0, 2299) {
+   for (c5, max(c3, 1199) + -1199, min(min(1099 - c3, c3 + -1199), -100) + 1200) {
+    b_C[(c1*1100) + c5] = b_C[(c1*1100) + c5] + ((b_A[(c1*1200) + (c3 - c5)]*b_B[(c5*-1099) + (c3*1100)])*1.500000)
+   }
+  }
+ }
+}
+
+PASS Skew solver coordinates accepted
+|2026-11-27 19:28:49,482|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_second.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_second"))
+assert((uint64)reinterpret((halide_buffer_t *)b_first.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_first"))
+assert((uint64)reinterpret((halide_buffer_t *)b_X.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_X"))
+let b_X = (void *)_halide_buffer_get_host((halide_buffer_t *)b_X.buffer)
+let b_first = (void *)_halide_buffer_get_host((halide_buffer_t *)b_first.buffer)
+let b_second = (void *)_halide_buffer_get_host((halide_buffer_t *)b_second.buffer)
+produce  {
+ allocate _second_b2[float64 * 24 * 24 * 24] in Heap
+ allocate _first_b1[float64 * 24 * 24 * 24] in Heap
+ allocate _X_b0[float64 * 24 * 24 * 24] in Heap
+ for (c1, 0, 24) {
+  for (c3, -23, 24) {
+   for (c5, 0, 24) {
+    b_first[(c1*576) + ((c3*-24) + c5)] = b_X[(c1*576) + ((c3*-24) + c5)] + 1.000000
+   }
+  }
+ }
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_second[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)]*2.000000
+   }
+  }
+ }
+}
+
+PASS Reverse accepted
+|2026-11-27 19:28:51,630|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_second.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_second"))
+assert((uint64)reinterpret((halide_buffer_t *)b_first.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_first"))
+assert((uint64)reinterpret((halide_buffer_t *)b_X.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_X"))
+let b_X = (void *)_halide_buffer_get_host((halide_buffer_t *)b_X.buffer)
+let b_first = (void *)_halide_buffer_get_host((halide_buffer_t *)b_first.buffer)
+let b_second = (void *)_halide_buffer_get_host((halide_buffer_t *)b_second.buffer)
+produce  {
+ allocate _second_b2[float64 * 24 * 24 * 24] in Heap
+ allocate _first_b1[float64 * 24 * 24 * 24] in Heap
+ allocate _X_b0[float64 * 24 * 24 * 24] in Heap
+ for (c1, 0, 12) {
+  for (c3, 0, 8) {
+   for (c5, 0, 2) {
+    for (c7, 0, 3) {
+     for (c9, 0, 24) {
+      b_first[(((c1*2) + c5)*576) + ((((c3*3) + c7)*24) + c9)] = b_X[(((c1*2) + c5)*576) + ((((c3*3) + c7)*24) + c9)] + 1.000000
+     }
+    }
+   }
+  }
+ }
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_second[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)]*2.000000
+   }
+  }
+ }
+}
+
+PASS Tile2D accepted
+|2026-11-27 19:28:53,785|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_second.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_second"))
+assert((uint64)reinterpret((halide_buffer_t *)b_first.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_first"))
+assert((uint64)reinterpret((halide_buffer_t *)b_X.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_X"))
+let b_X = (void *)_halide_buffer_get_host((halide_buffer_t *)b_X.buffer)
+let b_first = (void *)_halide_buffer_get_host((halide_buffer_t *)b_first.buffer)
+let b_second = (void *)_halide_buffer_get_host((halide_buffer_t *)b_second.buffer)
+produce  {
+ allocate _second_b2[float64 * 24 * 24 * 24] in Heap
+ allocate _first_b1[float64 * 24 * 24 * 24] in Heap
+ allocate _X_b0[float64 * 24 * 24 * 24] in Heap
+ for (c1, 0, 12) {
+  for (c3, 0, 8) {
+   for (c5, 0, 6) {
+    for (c7, 0, 2) {
+     for (c9, 0, 3) {
+      for (c11, 0, 4) {
+       b_first[(((c1*2) + c7)*576) + ((((c3*3) + c9)*24) + ((c5*4) + c11))] = b_X[(((c1*2) + c7)*576) + ((((c3*3) + c9)*24) + ((c5*4) + c11))] + 1.000000
+      }
+     }
+    }
+   }
+  }
+ }
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_second[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)]*2.000000
+   }
+  }
+ }
+}
+
+PASS Tile3D accepted
+|2026-11-27 19:28:55,618|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_second.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_second"))
+assert((uint64)reinterpret((halide_buffer_t *)b_first.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_first"))
+assert((uint64)reinterpret((halide_buffer_t *)b_X.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_X"))
+let b_X = (void *)_halide_buffer_get_host((halide_buffer_t *)b_X.buffer)
+let b_first = (void *)_halide_buffer_get_host((halide_buffer_t *)b_first.buffer)
+let b_second = (void *)_halide_buffer_get_host((halide_buffer_t *)b_second.buffer)
+produce  {
+ allocate _second_b2[float64 * 24 * 24 * 24] in Heap
+ allocate _first_b1[float64 * 24 * 24 * 24] in Heap
+ allocate _X_b0[float64 * 24 * 24 * 24] in Heap
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_first[(c3*576) + ((c1*24) + c5)] = b_X[(c3*576) + ((c1*24) + c5)] + 1.000000
+   }
+  }
+ }
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_second[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)]*2.000000
+   }
+  }
+ }
+}
+
+PASS Interchange equal bounds accepted
+|2026-11-27 19:28:57,606|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_second.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_second"))
+assert((uint64)reinterpret((halide_buffer_t *)b_first.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_first"))
+assert((uint64)reinterpret((halide_buffer_t *)b_X.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_X"))
+let b_X = (void *)_halide_buffer_get_host((halide_buffer_t *)b_X.buffer)
+let b_first = (void *)_halide_buffer_get_host((halide_buffer_t *)b_first.buffer)
+let b_second = (void *)_halide_buffer_get_host((halide_buffer_t *)b_second.buffer)
+produce  {
+ allocate _second_b2[float64 * 24 * 24 * 24] in Heap
+ allocate _first_b1[float64 * 24 * 24 * 24] in Heap
+ allocate _X_b0[float64 * 24 * 24 * 24] in Heap
+ parallel (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_first[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)] + 1.000000
+   }
+  }
+ }
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_second[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)]*2.000000
+   }
+  }
+ }
+}
+
+PASS Parallelize accepted
+|2026-11-27 19:28:59,703|DEBUG| 
+assert((uint64)reinterpret((halide_buffer_t *)b_second.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_second"))
+assert((uint64)reinterpret((halide_buffer_t *)b_first.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_first"))
+assert((uint64)reinterpret((halide_buffer_t *)b_X.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_X"))
+let b_X = (void *)_halide_buffer_get_host((halide_buffer_t *)b_X.buffer)
+let b_first = (void *)_halide_buffer_get_host((halide_buffer_t *)b_first.buffer)
+let b_second = (void *)_halide_buffer_get_host((halide_buffer_t *)b_second.buffer)
+produce  {
+ allocate _second_b2[float64 * 24 * 24 * 24] in Heap
+ allocate _first_b1[float64 * 24 * 24 * 24] in Heap
+ allocate _X_b0[float64 * 24 * 24 * 24] in Heap
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 6) {
+    unrolled (c7, 0, 4) {
+     b_first[(c1*576) + ((c3*24) + ((c5*4) + c7))] = b_X[(c1*576) + ((c3*24) + ((c5*4) + c7))] + 1.000000
+    }
+   }
+  }
+ }
+ for (c1, 0, 24) {
+  for (c3, 0, 24) {
+   for (c5, 0, 24) {
+    b_second[(c1*576) + ((c3*24) + c5)] = b_X[(c1*576) + ((c3*24) + c5)]*2.000000
+   }
+  }
+ }
+}
+
+PASS Unroll quotient and lane accepted
+PASS Fuse followed by logical alias accepted
+PASS Tile then unroll inner accepted
+PASS Tile3D then interchange inner accepted
+PASS Interchange then unroll by role accepted
+2mm {'comp00': ['tmp_init'], 'comp01': ['tmp_prod'], 'comp02': ['D_beta'], 'comp03': ['D_prod']}
+PASS Fuse reversed operands already shared accepted
+PASS Lower-rank guarded tile accepted
+cholesky {'comp00': ['A_out'], 'comp01': ['A_div'], 'comp02': ['A_sub'], 'comp03': ['A_diag']}
+PASS Unroll full and tail accepted
+PASS Stale source role after tile rebind_required
+isl_tab_pip.c:713: unbounded optimum
+PASS Stale coordinate after skew rebind_required
+PASS Stale source role after fuse rebind_required
+PASS Out of range after interchange rebind_required
+PASS Unknown logical computation rebind_required
+PASS Reduction illegal illegal
+PASS all native operations, multi-step, stale references and corrupt witnesses

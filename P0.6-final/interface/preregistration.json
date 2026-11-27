@@ -1,0 +1,2333 @@
+{
+ "rows": [
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "group": "initial",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 1,
+   "P0_success_context": true,
+   "historical_outcome": "ran",
+   "user_sha256": "3c94988ab685f1744818ec2bc19b93271ae27bf3016a2b2277e5fc2a57eea7e0",
+   "case_sha256": "93fbc2bd4adac596a457bb06500ca7b13357ac48e0e819c631512ed2cf17f26f"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "group": "after_legal",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 2,
+   "P0_success_context": false,
+   "historical_outcome": "invalid",
+   "user_sha256": "401d388810809af5bcc5785f0a074ea1082b21742125b1c7abfc00bb0a8fe83d",
+   "case_sha256": "41c2e3614eb65a217355da88bbe26e7210fffb13e8264a21bb5b8237055f8828"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "group": "after_legal",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 5,
+   "P0_success_context": true,
+   "historical_outcome": "ran",
+   "user_sha256": "8314a1c888f52a109d3bf94a7d7ab81fb4e1a7b55e5f54ee51dc414de26eecaf",
+   "case_sha256": "c6646dc7dcdb1394131f78fea537cbc7fc313bad965478b854a09ab65c573aa0"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "group": "after_failure",
+   "kernel": "gemm",
+   "size": "LARGE",
+   "stage": "P05",
+   "p": 2,
+   "P0_success_context": false,
+   "historical_outcome": "format_invalid",
+   "user_sha256": "715516294d5c3a0df12cbfaae6e150fe899d6d305f59b93a3edaae1f932ab5fc",
+   "case_sha256": "b14e0a57ee44d5d3559401e6dbc981f172bd935b32c5a1b3959c42b2fca69929"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "group": "after_failure",
+   "kernel": "gemm",
+   "size": "LARGE",
+   "stage": "P05",
+   "p": 5,
+   "P0_success_context": false,
+   "historical_outcome": "no_proposal",
+   "user_sha256": "ff150a1e7cbb590093e25e4f4d5f1408b67ad3a0286490915f751e78120c50c3",
+   "case_sha256": "24142c6811e3f0bb42ceccb5f561e7d4ce5e9270a014959bdfc2bf29b92d6e3b"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "group": "multistep_changed",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 6,
+   "P0_success_context": true,
+   "historical_outcome": "ran",
+   "user_sha256": "22cfd96c65c171331fe470d26742751ad0b427c1d9ae1d68eb2020c196bfb752",
+   "case_sha256": "c1a493a88d84423acb7f83bc3b3576ef6b04c0fb17f7180fdb1713f9578fa068"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "group": "initial",
+   "kernel": "2mm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 1,
+   "P0_success_context": true,
+   "historical_outcome": "ran",
+   "user_sha256": "310f1abde1391f7d4e92c7cf9ce2bc9491428d4a81352556056e7e966d97ac3c",
+   "case_sha256": "398c87f825718db9d158d82d8ccce795d377fb393bb71e31efcf9f73137fbc45"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "group": "after_legal",
+   "kernel": "2mm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 2,
+   "P0_success_context": false,
+   "historical_outcome": "invalid",
+   "user_sha256": "543a691977a0421c68a80a3e67587d70605695e8342d2fc009a2635b5941a7ef",
+   "case_sha256": "d8824192606c97b068da00086b023a8dfe73ffdc3e2c1385819469bd801d55d2"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "group": "after_legal",
+   "kernel": "2mm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 18,
+   "P0_success_context": false,
+   "historical_outcome": "no_proposal",
+   "user_sha256": "82b335da5645e69579d311b3320bef2f45494aa55a720bbbf9ae6273e8ed62d1",
+   "case_sha256": "880491b2afaa2dd9ad14058ba0e1421e50572d83ea392c719592f8c839c6f639"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "group": "after_failure",
+   "kernel": "2mm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 3,
+   "P0_success_context": true,
+   "historical_outcome": "ran",
+   "user_sha256": "691869005d336bfb06bc2b43a87ee7534b863ab9a7f05ab7a8bdcb1cce5ff1c1",
+   "case_sha256": "f7b9feac445747b3ffc91b2c66dcedaf747fa6fa8f546d210cc23a5253d349cf"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "group": "multistep_changed",
+   "kernel": "2mm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 4,
+   "P0_success_context": false,
+   "historical_outcome": "invalid",
+   "user_sha256": "e744e85ea42c5a2e7a3114925da2dc65761a113bb92c55cd3050d52cf1ae17d4",
+   "case_sha256": "3bea89fc1c24970de2b6c487642d9acb727fa2a8eacd9eaaa461daabd654ff69"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "group": "multistep_changed",
+   "kernel": "2mm",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 8,
+   "P0_success_context": false,
+   "historical_outcome": "invalid",
+   "user_sha256": "6c5bd2a9034267e3c9122f8d3c246e6e20a6cefd169a6821dd125233206fce15",
+   "case_sha256": "cc9c65fcff64f11e23aef7122a06357e9960baffbd3bd5204dc6e7435e74367e"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "group": "initial",
+   "kernel": "jacobi2d",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 1,
+   "P0_success_context": false,
+   "historical_outcome": "invalid",
+   "user_sha256": "2b02df6088b3a4846d1d3415784338a4dc20fdaa163dc2238210005ba4ecd3b6",
+   "case_sha256": "7412ba4c53402def3bba34a1240f0c577912d964e87eb013280c226dc8e2870b"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "group": "after_legal",
+   "kernel": "jacobi2d",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 9,
+   "P0_success_context": false,
+   "historical_outcome": "no_proposal",
+   "user_sha256": "9866992481e83fef4d18bd1cab05a171ded359294834985dffa25a718f495c98",
+   "case_sha256": "582514b1f485403b156eecd5ef654cda22a53f2381f033f0589ff7edfa7d12f4"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "group": "after_legal",
+   "kernel": "jacobi2d",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 11,
+   "P0_success_context": false,
+   "historical_outcome": "no_proposal",
+   "user_sha256": "9b3f7c444923773b02e224f65a1544c93941894a672f1aa936b4eef9a8cee05d",
+   "case_sha256": "c338f4f3b4758d72b4bbb91f18c4be74ee8f85ab30dca43d43ed6586e6aa3f8d"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "group": "after_failure",
+   "kernel": "jacobi2d",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 18,
+   "P0_success_context": true,
+   "historical_outcome": "ran",
+   "user_sha256": "1b061a9b12d9deeb70a9b7bc05d7d85a3695ae38514a182087158240d96e5d9f",
+   "case_sha256": "5f558d096c70fb4234cff5a6f2d76d8fd9fbb72c2b0a798aa61eae55d1fca47e"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "group": "after_failure",
+   "kernel": "jacobi2d",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 8,
+   "P0_success_context": true,
+   "historical_outcome": "ran",
+   "user_sha256": "55fc8d00434a50803f8b5abb1897f74bac1d42d1d41cbd6be58614f958f176e9",
+   "case_sha256": "1e1c8a02a179d9a14ef0e315522fced3523ef5718fe35f41e3c7ed5167f35bdf"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "group": "multistep_changed",
+   "kernel": "jacobi2d",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 20,
+   "P0_success_context": false,
+   "historical_outcome": "invalid",
+   "user_sha256": "ad99965709dd209e51df14ae4c03e2ac7ed88a82a627240295e35b960828576b",
+   "case_sha256": "711ba0fc1b74c88775348d31c6534076bcf2552a238acf6900e5873b8a19ea2d"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "group": "initial",
+   "kernel": "cholesky",
+   "size": "LARGE",
+   "stage": "P05",
+   "p": 1,
+   "P0_success_context": false,
+   "historical_outcome": "no_proposal",
+   "user_sha256": "1ebd032f69993036bc4c7622d8a1c6e8a4f75b45f6ab7d826219c17d007a8cc8",
+   "case_sha256": "c8a0fc98ac82b24e3960e818009135dcde781cc52b156a245143254ee433237d"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "group": "after_legal",
+   "kernel": "cholesky",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 48,
+   "P0_success_context": false,
+   "historical_outcome": "no_proposal",
+   "user_sha256": "f1caf025f4e5ad192ce33912117ca8494d5376f8cabefb6b9542183570333fbe",
+   "case_sha256": "147add5a7dfeb8dfb49328e43674a5a5eac865b3b29d3b593578964d415504e1"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "group": "after_legal",
+   "kernel": "cholesky",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 49,
+   "P0_success_context": false,
+   "historical_outcome": "invalid",
+   "user_sha256": "86f171bf1d9eac9a215d77d77f7ec432934743778b71a2adfcca003ba7c6e129",
+   "case_sha256": "74622e96c6d6809a93b9da142129473281f64adaa54e591a31bb4c531c041682"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "group": "after_failure",
+   "kernel": "cholesky",
+   "size": "LARGE",
+   "stage": "P05",
+   "p": 2,
+   "P0_success_context": false,
+   "historical_outcome": "format_invalid",
+   "user_sha256": "e3d412061470cee042d6dd57d0abbca4e723ee6f23d14077ed183b99a8f82102",
+   "case_sha256": "6d6129cad77e5179c72481fc9abc478d1928ba70f7bee811bbf53855991b0ed5"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "group": "after_failure",
+   "kernel": "cholesky",
+   "size": "LARGE",
+   "stage": "P05",
+   "p": 5,
+   "P0_success_context": false,
+   "historical_outcome": "no_proposal",
+   "user_sha256": "790454774cb6fec479c1c86b066594a7c0ed656aead0c6bfdb2f2333f3b624b9",
+   "case_sha256": "a01068a8cf8093b218c6d06ae80fc2f9eb8564ee1464ea3b8535deac0acb2014"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "group": "after_failure",
+   "kernel": "cholesky",
+   "size": "MEDIUM",
+   "stage": "P0",
+   "p": 47,
+   "P0_success_context": true,
+   "historical_outcome": "ran",
+   "user_sha256": "79afefcf40fb592f58453ae1190e125d1bfe6898b7b6d95d0970446ca6d698f7",
+   "case_sha256": "315439a6a09ddc89f82e35ecd8c231e331b51a308902ac7c84d7fbc7c5629ab8"
+  }
+ ],
+ "order": [
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 1,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s11-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 2,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s23-R'"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 3,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s23-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 4,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s23-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 5,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s23-C"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 6,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s11-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 7,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s23-R"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 8,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s23-R"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 9,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s11-A"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 10,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s11-D"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 11,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s23-B"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 12,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s11-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 13,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s23-R"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 14,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s11-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 15,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s23-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 16,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s23-R'"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 17,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 18,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s23-A"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 19,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s23-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 20,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s11-A"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 21,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 22,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s23-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 23,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s11-R'"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 24,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s23-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 25,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s11-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 26,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s23-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 27,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s23-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 28,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 29,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s23-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 30,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 31,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s11-A"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 32,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s23-A"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 33,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s11-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 34,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s23-B"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 35,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s11-R"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 36,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s23-R'"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 37,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s23-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 38,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 39,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 40,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s11-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 41,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s11-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 42,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s23-R"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 43,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s23-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 44,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s23-R'"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 45,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 46,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s11-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 47,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s23-B"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 48,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 49,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s11-D"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 50,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s11-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 51,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s23-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 52,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s11-D"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 53,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s23-R"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 54,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s23-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 55,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s23-B"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 56,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s11-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 57,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 58,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s23-D"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 59,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 60,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s23-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 61,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s23-C"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 62,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s11-R'"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 63,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s23-R'"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 64,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 65,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s11-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 66,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s23-R'"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 67,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s11-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 68,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 69,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s11-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 70,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 71,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s23-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 72,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s11-R'"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 73,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s23-C"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 74,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s11-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 75,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s11-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 76,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s11-R"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 77,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s11-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 78,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s23-A"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 79,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s11-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 80,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s23-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 81,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s11-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 82,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s11-B"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 83,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s23-A"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 84,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 85,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s23-R'"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 86,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s23-B"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 87,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s11-A"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 88,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s23-R'"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 89,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 90,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s11-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 91,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s11-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 92,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 93,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s11-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 94,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 95,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s11-B"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 96,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s11-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 97,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s11-A"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 98,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s23-R"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 99,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s11-R"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 100,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s11-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 101,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s23-D"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 102,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s11-A"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 103,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s11-D"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 104,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s11-R"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 105,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 106,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s23-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 107,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s11-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 108,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s23-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 109,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s11-B"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 110,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 111,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s11-B"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 112,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s23-C"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 113,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s11-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 114,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 115,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s23-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 116,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s23-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 117,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s11-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 118,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s23-D"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 119,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s23-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 120,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s23-B"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 121,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s11-D"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 122,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s11-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 123,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s23-A"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 124,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 125,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s11-D"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 126,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s23-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 127,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s23-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 128,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s11-D"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 129,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s23-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 130,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s23-B"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 131,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s11-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 132,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s23-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 133,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s23-C"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 134,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s11-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 135,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s23-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 136,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s23-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 137,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s23-D"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 138,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s11-B"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 139,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s11-R"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 140,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s11-C"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 141,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s23-R'"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 142,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s11-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 143,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s11-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 144,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 145,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s11-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 146,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 147,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s11-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 148,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s23-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 149,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s23-B"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 150,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 151,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s23-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 152,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s11-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 153,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s23-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 154,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 155,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s11-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 156,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s23-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 157,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s11-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 158,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s11-R"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 159,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s11-C"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 160,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 161,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s11-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 162,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s11-C"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 163,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s23-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 164,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 165,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s11-R"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 166,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s11-R'"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 167,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 168,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s23-D"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 169,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s11-B"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 170,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s23-A"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 171,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 172,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s23-D"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 173,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s11-R"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 174,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s11-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 175,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s23-A"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 176,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s23-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 177,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s11-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 178,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s11-R'"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 179,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s23-B"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 180,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s23-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 181,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s11-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 182,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s23-D"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 183,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 184,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 185,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s23-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 186,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s11-A"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 187,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 188,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 189,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s23-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 190,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s23-R'"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 191,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s23-B"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 192,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 193,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s11-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 194,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s11-B"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 195,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s23-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 196,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s23-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 197,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s11-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 198,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 199,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s23-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 200,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s23-R'"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 201,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s23-R'"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 202,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s23-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 203,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 204,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s23-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 205,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s11-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 206,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s23-B"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p001",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 207,
+   "logical_id": "P0-gemm-MEDIUM-s23-p001-s23-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 208,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s11-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 209,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s11-D"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 210,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s23-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 211,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s11-D"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 212,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s11-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 213,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 214,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s11-C"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 215,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s23-A"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 216,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s23-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p002",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 217,
+   "logical_id": "P0-2mm-MEDIUM-s11-p002-s11-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 218,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s23-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 219,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s23-R"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 220,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s23-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 221,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s11-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 222,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s11-D"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p002",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 223,
+   "logical_id": "P05-cholesky-LARGE-s11-p002-s23-R"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 224,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s23-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 225,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s11-B"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 226,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s11-B"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 227,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s23-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 228,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s23-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 229,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s23-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 230,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s23-R'"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 231,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s23-D"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 232,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s23-R'"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 233,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s23-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 234,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s23-C"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 235,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s23-D"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 236,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 237,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 238,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s23-B"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p047",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 239,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p047-s23-R'"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 240,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s11-A"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 241,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s23-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 242,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s23-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 243,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s11-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p004",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 244,
+   "logical_id": "P0-2mm-MEDIUM-s11-p004-s23-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 245,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 246,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s11-C"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 247,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s11-A"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 248,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s23-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 249,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s11-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 250,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s23-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 251,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s11-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 252,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s11-A"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 253,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s11-C"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p005",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 254,
+   "logical_id": "P05-gemm-LARGE-s11-p005-s23-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 255,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s11-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 256,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s23-D"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p001",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 257,
+   "logical_id": "P05-cholesky-LARGE-s11-p001-s23-C"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p006",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 258,
+   "logical_id": "P0-gemm-MEDIUM-s23-p006-s23-D"
+  },
+  {
+   "context_id": "P05-cholesky-LARGE-s11-p005",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 259,
+   "logical_id": "P05-cholesky-LARGE-s11-p005-s23-R"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p002",
+   "arm": "R'",
+   "seed": 23,
+   "dispatch_index": 260,
+   "logical_id": "P0-gemm-MEDIUM-s23-p002-s23-R'"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 261,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s11-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p001",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 262,
+   "logical_id": "P0-2mm-MEDIUM-s11-p001-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 263,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s11-R"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 264,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s23-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 265,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 266,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s11-A"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 267,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s11-R"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "A",
+   "seed": 11,
+   "dispatch_index": 268,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s11-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 269,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s23-A"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 270,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p008-s11-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 271,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s11-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "R",
+   "seed": 11,
+   "dispatch_index": 272,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s11-R"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 273,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s11-D"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "D",
+   "seed": 11,
+   "dispatch_index": 274,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s11-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p011",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 275,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p011-s11-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s11-p018",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 276,
+   "logical_id": "P0-jacobi2d-MEDIUM-s11-p018-s23-B"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p003",
+   "arm": "B",
+   "seed": 11,
+   "dispatch_index": 277,
+   "logical_id": "P0-2mm-MEDIUM-s11-p003-s11-B"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "C",
+   "seed": 23,
+   "dispatch_index": 278,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s23-C"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p018",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 279,
+   "logical_id": "P0-2mm-MEDIUM-s11-p018-s11-R'"
+  },
+  {
+   "context_id": "P0-2mm-MEDIUM-s11-p008",
+   "arm": "R",
+   "seed": 23,
+   "dispatch_index": 280,
+   "logical_id": "P0-2mm-MEDIUM-s11-p008-s23-R"
+  },
+  {
+   "context_id": "P05-gemm-LARGE-s11-p002",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 281,
+   "logical_id": "P05-gemm-LARGE-s11-p002-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "D",
+   "seed": 23,
+   "dispatch_index": 282,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s23-D"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p020",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 283,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p020-s11-R'"
+  },
+  {
+   "context_id": "P0-gemm-MEDIUM-s23-p005",
+   "arm": "A",
+   "seed": 23,
+   "dispatch_index": 284,
+   "logical_id": "P0-gemm-MEDIUM-s23-p005-s23-A"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p048",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 285,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p048-s11-C"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "B",
+   "seed": 23,
+   "dispatch_index": 286,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s23-B"
+  },
+  {
+   "context_id": "P0-jacobi2d-MEDIUM-s23-p001",
+   "arm": "R'",
+   "seed": 11,
+   "dispatch_index": 287,
+   "logical_id": "P0-jacobi2d-MEDIUM-s23-p001-s11-R'"
+  },
+  {
+   "context_id": "P0-cholesky-MEDIUM-s11-p049",
+   "arm": "C",
+   "seed": 11,
+   "dispatch_index": 288,
+   "logical_id": "P0-cholesky-MEDIUM-s11-p049-s11-C"
+  }
+ ],
+ "order_seed": 2026112706,
+ "model": "p0-qwen",
+ "temperature": 1.0,
+ "top_p": 1.0,
+ "thinking": false,
+ "limits": [
+  512,
+  768
+ ],
+ "repeat_on": "length only, same seed once",
+ "wrapper": "Reasoning:[^\\n]*(\\n([^\\nD][^\\n]*|D[^\\ne][^\\n]*|De[^\\nc][^\\n]*|Dec[^\\ni][^\\n]*|Deci[^\\ns][^\\n]*|Decis[^\\ni][^\\n]*|Decisi[^\\no][^\\n]*|Decisio[^\\nn][^\\n]*|Decision[^\\n:][^\\n]*|D|De|Dec|Deci|Decis|Decisi|Decisio|Decision)?)*\\nDecision:[ \\t]*(NEW_SKELETON|STRUCTURAL_MUTATE|TUNE_PARAMETERS|STOP)[ \\t]*\\n[ \\t\\r\\n]*<schedule>[^<]*(<([^</][^<]*|/[^<s][^<]*|/s[^<c][^<]*|/sc[^<h][^<]*|/sch[^<e][^<]*|/sche[^<d][^<]*|/sched[^<u][^<]*|/schedu[^<l][^<]*|/schedul[^<e][^<]*|/schedule[^<>][^<]*|/|/s|/sc|/sch|/sche|/sched|/schedu|/schedul|/schedule)?)*</schedule>",
+ "prompts": {
+  "A": "1e471c9cd11b9852c31d51024039c17bc890a9f2eb702d40564d93e1a801d09f",
+  "B": "cc6cb67c2253ed7d720b0306957e5052d26eafce742775bca26f6a2745b836a1",
+  "C": "1e471c9cd11b9852c31d51024039c17bc890a9f2eb702d40564d93e1a801d09f",
+  "D": "cc6cb67c2253ed7d720b0306957e5052d26eafce742775bca26f6a2745b836a1",
+  "R": "aa4c67890841693a5ed40b64afb7ab75f0a50fb46435ad9893f6a4083b30b298",
+  "R'": "89e4e688a89531c51bf6d56a05ce1d70bbfc744e847d38cf95ee6105d1ef18c4"
+ },
+ "stratum_exception": "Cholesky has one legal single-step and zero legal historical multistep changes. Third failed context here and second multistep change in 2mm preserve real historical evidence, six per kernel and global 4/8/8/4.",
+ "as_of": "Original user message plus identical as-of annotations. Most recent verified historical proposal is designated active for strict decision comparison. Historical target is audit-only; it is excluded from the sent request.",
+ "model_retention": "Among requests whose original P0 target ran, rate of novel native-legal proposals. Also report same historical canonical.",
+ "stop_witness": "Confirmed legal complete schedule on the same source, absent from as-of text and canonical histories. Same-context contemporaneous or historical native witnesses, never synthetic fallback."
+}

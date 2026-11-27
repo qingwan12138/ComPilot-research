@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Fuse(comp01,L0)+comp00.Interchange(L1,L2)",
+ "outcome": "rebind_required",
+ "feedback": "rebind_required at action 2 comp00.Interchange(L1,L2): ValueError: comp00/C_init cannot bind L2 unambiguously\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

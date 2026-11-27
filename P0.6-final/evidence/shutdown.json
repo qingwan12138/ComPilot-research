@@ -1,0 +1,34 @@
+{
+  "phase": "GATE_A_HOLD",
+  "checks": {
+    "cholesky": {
+      "http": 12,
+      "length": 0,
+      "old_hardware_mentions": 0,
+      "T": 10,
+      "built": 0,
+      "verified": 0,
+      "executed": 0,
+      "elapsed_s": 91.95018339157104,
+      "early_stop_attempts": 0
+    },
+    "gemm": {
+      "http": 11,
+      "length": 0,
+      "old_hardware_mentions": 0,
+      "T": 10,
+      "built": 3,
+      "verified": 3,
+      "executed": 3,
+      "elapsed_s": 122.4992425441742,
+      "early_stop_attempts": 0
+    }
+  },
+  "port_open": false,
+  "captured": "2026-11-27T19:55:29.690623+08:00",
+  "gpu": "NVIDIA GeForce RTX 4090, 1 MiB",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/md0         50G   31G   20G  62% /root/autodl-tmp\noverlay          30G  5.5G   25G  19% /",
+  "watchdog_samples": 46,
+  "watchdog_terminations": 0,
+  "P1_started": false
+}

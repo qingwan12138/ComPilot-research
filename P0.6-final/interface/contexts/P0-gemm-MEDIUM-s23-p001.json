@@ -1,0 +1,46 @@
+{
+ "context_id": "P0-gemm-MEDIUM-s23-p001",
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "group": "initial",
+ "stage": "P0",
+ "p": 1,
+ "history_seed": 23,
+ "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+ "source_receipt": "runs/P0-gemm-MEDIUM-s23/q002.json",
+ "source_request_sha256": "3307224a9f4b901798e1a2346df90aead11a6d615c1a4683058a533e55aab9d6",
+ "original_user": "Here is the loop structure\n\nfor(int a=0; a<200; a++){\n    for(int b=0; b<220; b++){\n        // comp_ID: comp00\n        buf_2[a][b] = 1.2*buf_2[a][b];\n    }\n    for(int c=0; c<240; c++){\n        for(int d=0; d<220; d++){\n            // comp_ID: comp01\n            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];\n        }\n    }\n}\n\nThe initial execution time is 3.23081ms.\n\nProgram analysis:\n### Analysis:\n\nThe provided loop nest has three levels of nested loops, resulting in a total of \\(L0\\) through \\(L2\\), with the following characteristics:\n\n1. **Outer Loop (a)**: \n   - Start Index: 0\n   - End Index: 199\n   - Iteration Count: 200\n   - Levels of Nested Loops: \\(L1\\), \\(L2\\)\n   \n2. **Middle Loop (b)**:\n   - Start Index: 0\n   - End Index: 219\n   - Iteration Count: 220\n\n3. **Inner Loop (c)**: \n   - Start Index: 0\n   - End Index: 239\n   - Iteration Count: 240\n   \n4. **Innermost Loop (d)**:\n   - Start Index: 0\n   - End Index: 219\n   - Iteration Count: 220\n\n**Summary of Computational Steps:**\n- Computation Block `comp00`: Each iteration multiplies the element `buf_2[a][b]` by 1.2, indicating an operation on individual elements.\n- Computation Block `comp01`: Computed values depend on both `buf_0[a][c]` and `buf_1[c][d]`, then added to `buf_2[a][d]`.\n\n**Loop Dependencies:**\n- `comp00` is computed independently within each pair `(a,b)`.\n- `comp01` utilizes intermediate results from `buf_0[a][c]` (from `L1`) and `buf_1[c][d]` (from `L2`). It reads and modifies elements in `buf_2`, making `comp01` dependent on the state of `\n\nExploration log: no schedules tried yet.\n\nNow propose your first schedule to optimize this program. Place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags, e.g. <schedule>comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,32,32)</schedule>.",
+ "user_delta": "--- before\n+++ after\n@@ -51,4 +51,7 @@\n \n Exploration log: no schedules tried yet.\n \n-Now propose your first schedule to optimize this program. Place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags, e.g. <schedule>comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,32,32)</schedule>.+Now propose your first schedule to optimize this program. Place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags, e.g. <schedule>comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,32,32)</schedule>.\n+Initial loop roles per computation: {\"comp00\":{\"C_init\":{\"L0\":\"@i\",\"L1\":\"@j\"}},\"comp01\":{\"C_out\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"}}}\n+There is no earlier verified full schedule. The active tree is the initial tree shown.\n+Submit the next complete proposal from the original loop nest.",
+ "user": "Here is the loop structure\n\nfor(int a=0; a<200; a++){\n    for(int b=0; b<220; b++){\n        // comp_ID: comp00\n        buf_2[a][b] = 1.2*buf_2[a][b];\n    }\n    for(int c=0; c<240; c++){\n        for(int d=0; d<220; d++){\n            // comp_ID: comp01\n            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];\n        }\n    }\n}\n\nThe initial execution time is 3.23081ms.\n\nProgram analysis:\n### Analysis:\n\nThe provided loop nest has three levels of nested loops, resulting in a total of \\(L0\\) through \\(L2\\), with the following characteristics:\n\n1. **Outer Loop (a)**: \n   - Start Index: 0\n   - End Index: 199\n   - Iteration Count: 200\n   - Levels of Nested Loops: \\(L1\\), \\(L2\\)\n   \n2. **Middle Loop (b)**:\n   - Start Index: 0\n   - End Index: 219\n   - Iteration Count: 220\n\n3. **Inner Loop (c)**: \n   - Start Index: 0\n   - End Index: 239\n   - Iteration Count: 240\n   \n4. **Innermost Loop (d)**:\n   - Start Index: 0\n   - End Index: 219\n   - Iteration Count: 220\n\n**Summary of Computational Steps:**\n- Computation Block `comp00`: Each iteration multiplies the element `buf_2[a][b]` by 1.2, indicating an operation on individual elements.\n- Computation Block `comp01`: Computed values depend on both `buf_0[a][c]` and `buf_1[c][d]`, then added to `buf_2[a][d]`.\n\n**Loop Dependencies:**\n- `comp00` is computed independently within each pair `(a,b)`.\n- `comp01` utilizes intermediate results from `buf_0[a][c]` (from `L1`) and `buf_1[c][d]` (from `L2`). It reads and modifies elements in `buf_2`, making `comp01` dependent on the state of `\n\nExploration log: no schedules tried yet.\n\nNow propose your first schedule to optimize this program. Place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags, e.g. <schedule>comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,32,32)</schedule>.\nInitial loop roles per computation: {\"comp00\":{\"C_init\":{\"L0\":\"@i\",\"L1\":\"@j\"}},\"comp01\":{\"C_out\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"}}}\nThere is no earlier verified full schedule. The active tree is the initial tree shown.\nSubmit the next complete proposal from the original loop nest.",
+ "user_sha256": "3c94988ab685f1744818ec2bc19b93271ae27bf3016a2b2277e5fc2a57eea7e0",
+ "initial_tree": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+ "initial_role_map": {
+  "comp00": {
+   "C_init": {
+    "L0": "@i",
+    "L1": "@j"
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "L0": "@i",
+    "L1": "@k",
+    "L2": "@j_0"
+   }
+  }
+ },
+ "active": null,
+ "history": [],
+ "seen_text": [],
+ "seen_ast": [],
+ "historical_outcome": "ran",
+ "historical_proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+ "historical_canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+ "historical_target": "runs/P0-gemm-MEDIUM-s23/p001/candidate.json",
+ "P0_success_context": true,
+ "sources": {
+  "runs/P0-gemm-MEDIUM-s23/program.json": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+  "runs/P0-gemm-MEDIUM-s23/q002.json": "aac160f9f0dd636b65c0859762cd40bd2845fd517fa8124b0c0d5995b76bb351",
+  "runs/P0-gemm-MEDIUM-s23/p001/candidate.json": "fa8913042d8bfafcfee92a6cbd8184b8627024d3d15cc048db8b53c76c04c3ab"
+ }
+}

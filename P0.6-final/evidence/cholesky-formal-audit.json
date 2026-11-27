@@ -1,0 +1,31 @@
+{
+  "run": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-cholesky-LARGE-s11",
+  "raw_rows": 20,
+  "measured_rows": 16,
+  "log_files": 26,
+  "log_events": 31,
+  "physical_store": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/formal/c2a5cc8ed97d8ce31ef6",
+  "objects": {
+    "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693": 112640
+  },
+  "retained_bytes": 112640,
+  "scratch_survivors": [],
+  "unfinished_retention": false,
+  "temporary_cpp_o_so": [],
+  "outcomes": {
+    "rebind_required": 9,
+    "illegal": 1,
+    "duplicate": 1,
+    "ran": 1
+  },
+  "confirmation_blocks": 5,
+  "confirmation_tier": "slow",
+  "confirmation_speedup": 0.9984660549631726,
+  "selected_sha": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
+  "actual_cpus": {
+    "serial": [
+      23
+    ],
+    "multi": []
+  }
+}

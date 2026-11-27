@@ -1,0 +1,23 @@
+### Reasoning:
+
+1. **Previous Results**: We've already identified a successful speedup of 1.4x by parallelizing both `comp00` and `comp01` at their respective outermost levels (`L0`). This suggests that additional optimizations might be worthwhile.
+   
+2. **Potential Bottlenecks**: One significant observation could be whether there's scope for improving cache utilization or exploiting parallelism on the innermost level (`L2`) of `comp01`.
+
+3. **Tiling for Cache Locality**: Tile the innermost loop (`d` loop in `comp01`) to reduce memory access latency by accessing smaller chunks of data more frequently.
+   
+4. **Further Parallelization**: Given the successful parallelization of `L0`, further parallelization down to `L1` of `comp01` could offer additional speedup.
+
+5. **Avoiding Repetition**: The previously attempted tiling involving `comp01` at levels \(L1\) and \(L2\) was not beneficial. This suggests that we need to consider a different approach or parameter settings for tiling.
+
+### Next Schedule:
+
+Let's try a tiling transformation for `comp01` focusing on reducing cache misses while maintaining sufficient parallelism.
+
+```
+Reasoning:
+We aim to reduce cache misses and increase cache coherence by tiling `comp01` at levels L1 (middle loop) and L2 (innermost loop) with specific tiling factors that balance spatial reuse and temporal reuse.
+
+New full list of transformations:
+<schedule>comp01.Tile2D(L1, L2, 32, 32)</schedule>
+```

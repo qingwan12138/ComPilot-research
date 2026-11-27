@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "taskset",
+  "-c",
+  "23,85,89,94",
+  "/root/miniconda3/bin/python",
+  "/root/ComPilot-research/feasibility-v1.1/P0.5/verify/verify.py",
+  "gemm",
+  "MEDIUM",
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-02/P0-gemm-MEDIUM-s23-p007/function_gemm_MEDIUM_GMB2V.o.so",
+  "--seed",
+  "23"
+ ],
+ "rc": 0,
+ "stdout": "{\"status\": \"VALID\", \"kernel\": \"gemm\", \"size\": \"MEDIUM\", \"seed\": 23, \"input_mode\": \"generated\", \"reference_sha256\": \"1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc\", \"reference_s\": 0.005064450204372406, \"library_sha256\": \"b1da5c0d366b450feeb9d53ef5c51e1995cd3fa4587cf81b61bf1116c5589404\", \"buffer_order\": [\"A\", \"B\", \"C\"], \"input_sha256\": [\"3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7\", \"fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e\", \"5fe5958d7633c7856f918eee7c36902b4e9dbe2724613f97a40d67eb051cdadb\"], \"expected_sha256\": [\"3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7\", \"fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e\", \"a06b8288effebfe235e5ce7bde89044f35fae589564de81e87d6b7e933a4ecb6\"], \"output_sha256\": [[\"3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7\", \"fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e\", \"a06b8288effebfe235e5ce7bde89044f35fae589564de81e87d6b7e933a4ecb6\"], [\"3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7\", \"fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e\", \"a06b8288effebfe235e5ce7bde89044f35fae589564de81e87d6b7e933a4ecb6\"]], \"deterministic\": true, \"atol\": 2e-11, \"rtol\": 5e-12, \"residual_relative_limit\": 2e-12, \"steps\": 0, \"last_step_max_change\": {}, \"trials\": [{\"trial\": 1, \"returncode\": 0, \"checks\": {\"A_finite\": true, \"A_unchanged\": true, \"B_finite\": true, \"B_unchanged\": true, \"C_finite\": true, \"C_all_values\": true, \"candidate_rc_zero\": true}, \"residuals\": {}, \"buffers\": {\"A\": {\"role\": \"immutable\", \"byte_equal\": true}, \"B\": {\"role\": \"immutable\", \"byte_equal\": true}, \"C\": {\"role\": \"mutable\", \"max_abs_error\": 0.0}}}, {\"trial\": 2, \"returncode\": 0, \"checks\": {\"A_finite\": true, \"A_unchanged\": true, \"B_finite\": true, \"B_unchanged\": true, \"C_finite\": true, \"C_all_values\": true, \"candidate_rc_zero\": true}, \"residuals\": {}, \"buffers\": {\"A\": {\"role\": \"immutable\", \"byte_equal\": true}, \"B\": {\"role\": \"immutable\", \"byte_equal\": true}, \"C\": {\"role\": \"mutable\", \"max_abs_error\": 0.0}}}], \"wall_s\": 0.19925201684236526}\n",
+ "stderr": ""
+}

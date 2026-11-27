@@ -1,0 +1,125 @@
+{
+  "start": 1795780262.8529558,
+  "phase": "formal",
+  "runs": [
+    {
+      "kernel": "gemm",
+      "out": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-gemm-LARGE-s11",
+      "pid": 23935,
+      "start": 1795780307.606396,
+      "cmd": [
+        "taskset",
+        "-c",
+        "4-9",
+        "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+        "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/formal_driver.py",
+        "--arm",
+        "B",
+        "--kernel",
+        "gemm",
+        "--size",
+        "LARGE",
+        "--seed",
+        "11",
+        "--budget",
+        "10",
+        "--out",
+        "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-gemm-LARGE-s11"
+      ],
+      "end": 1795780430.6272624,
+      "rc": 0
+    },
+    {
+      "kernel": "cholesky",
+      "out": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-cholesky-LARGE-s11",
+      "pid": 23936,
+      "start": 1795780307.6076207,
+      "cmd": [
+        "taskset",
+        "-c",
+        "4-9",
+        "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+        "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/formal_driver.py",
+        "--arm",
+        "B",
+        "--kernel",
+        "cholesky",
+        "--size",
+        "LARGE",
+        "--seed",
+        "11",
+        "--budget",
+        "10",
+        "--out",
+        "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-cholesky-LARGE-s11"
+      ],
+      "end": 1795780400.6217098,
+      "rc": 0
+    }
+  ],
+  "pid": 23796,
+  "cmd": [
+    "taskset",
+    "-c",
+    "10-15",
+    "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+    "-m",
+    "vllm.entrypoints.openai.api_server",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "17604",
+    "--model",
+    "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "--served-model-name",
+    "p0-qwen",
+    "--dtype",
+    "half",
+    "--max-model-len",
+    "8192",
+    "--max-num-seqs",
+    "8",
+    "--gpu-memory-utilization",
+    "0.87",
+    "--enforce-eager",
+    "--structured-outputs-config",
+    "{\"backend\": \"xgrammar\", \"disable_fallback\": true}"
+  ],
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "p0-qwen",
+        "object": "model",
+        "created": 1795780306,
+        "owned_by": "vllm",
+        "root": "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-19d351317bea48f590f628c179e516ef",
+            "object": "model_permission",
+            "created": 1795780306,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "ready": 1795780306.9212217,
+  "resumed_panel_sha256": "28d3500e3fdf9bbb3be2b226fe42efa892bf664a15bdb3a4d5cca35b682faf87",
+  "winner": "B",
+  "outcome": "FORMAL_COMPLETED",
+  "end": 1795780434.1604812,
+  "service_rc": 0,
+  "port_open_after": false
+}

@@ -1,0 +1,58 @@
+{
+  "total": {
+    "logical": 288,
+    "http": 335,
+    "input_tokens": 1200918,
+    "output_tokens": 90964,
+    "logical_final_length": 46,
+    "http_length": 93
+  },
+  "per_arm": {
+    "R'": {
+      "logical": 48,
+      "http": 48,
+      "http_length": 0,
+      "input_tokens": 166274,
+      "output_tokens": 5262
+    },
+    "B": {
+      "logical": 48,
+      "http": 48,
+      "http_length": 0,
+      "input_tokens": 191042,
+      "output_tokens": 3778
+    },
+    "C": {
+      "logical": 48,
+      "http": 93,
+      "logical_final_length": 45,
+      "http_length": 90,
+      "input_tokens": 327135,
+      "output_tokens": 57884
+    },
+    "R": {
+      "logical": 48,
+      "http": 49,
+      "http_length": 1,
+      "input_tokens": 153073,
+      "output_tokens": 15150
+    },
+    "A": {
+      "logical": 48,
+      "http": 48,
+      "http_length": 0,
+      "input_tokens": 168434,
+      "output_tokens": 3604
+    },
+    "D": {
+      "logical": 48,
+      "http": 49,
+      "http_length": 2,
+      "input_tokens": 194960,
+      "output_tokens": 5286,
+      "logical_final_length": 1
+    }
+  },
+  "hardware_excerpts": [],
+  "distinct_service_ids": 335
+}

@@ -1,0 +1,12 @@
+{"name": "function_jacobi2d_MEDIUM_4cUuC","legality": 1,"isl_ast": "0|iterator|c1|0|c1 <= 99|1
+1|iterator|c3|0|c3 <= 7|1
+2|iterator|c5|0|c5 <= 7|1
+3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1
+4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1
+5|computation|B_comp
+1|iterator|c3|0|c3 <= 7|1
+2|iterator|c5|0|c5 <= 7|1
+3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1
+4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1
+5|computation|A_comp
+","exec_times": "","success": 1,"additional_info": ""}

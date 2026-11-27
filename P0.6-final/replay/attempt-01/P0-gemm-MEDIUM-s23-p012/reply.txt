@@ -1,0 +1,7 @@
+Reasoning:
+Based on the previous explorations, parallelizing both outer loops (`comp00.Parallelize(L0)` and `comp01.Parallelize(L0)`) yielded a significant speedup (1.4x). Additionally, tiling `comp01.L1` and `comp01.L2` was effective (1.01x), suggesting that further optimizations could involve tiling and possibly interchanging loops.
+
+In the top schedules, `comp01.Tile2D(L1,L2,32,32)` had marginal improvements. Therefore, I explore a slightly modified tiling strategy combined with interchange to potentially achieve better locality and parallelism.
+
+New full list of transformations:
+<schedule>comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)</schedule>

@@ -1,0 +1,5 @@
+Reasoning:
+To further optimize the performance, we will attempt to reduce memory access times by minimizing cache misses. One way to achieve this is by reducing the data dependencies and ensuring that the loops operate on contiguous data blocks. By fusing `comp01` with `comp00` and interleaving the loops, we might reduce data reuse and increase cache efficiency. Additionally, parallelizing the middle loop (`L1`) could help in reducing the dependency latency and overlapping computation with memory operations.
+
+New full list of transformations:
+<schedule>comp01.Fuse(comp00, L0)+comp01.Interchange(L1, L2)+comp01.Parallelize(L1)</schedule>

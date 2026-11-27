@@ -1,0 +1,124 @@
+{
+ "context_id": "P0-jacobi2d-MEDIUM-s23-p008",
+ "kernel": "jacobi2d",
+ "size": "MEDIUM",
+ "group": "after_failure",
+ "stage": "P0",
+ "p": 8,
+ "history_seed": 23,
+ "program": "runs/P0-jacobi2d-MEDIUM-s23/program.json",
+ "source_receipt": "runs/P0-jacobi2d-MEDIUM-s23/q009.json",
+ "source_request_sha256": "525c26b1f0acd57c2c83baaf8e67848a2bfd01ff57a5e1dfb9cf22583f0bae94",
+ "original_user": "Here is the loop structure\n\nfor(int a=0; a<100; a++){\n    for(int b=1; b<249; b++){\n        for(int c=1; c<249; c++){\n            // comp_ID: comp00\n            buf_1[b][c] = 0.2*buf_0[b][c] + 0.2*buf_0[b][c - 1] + 0.2*buf_0[b][c + 1] + 0.2*buf_0[b - 1][c] + 0.2*buf_0[b + 1][c];\n        }\n    }\n    for(int d=1; d<249; d++){\n        for(int e=1; e<249; e++){\n            // comp_ID: comp01\n            buf_0[d][e] = 0.2*buf_1[d][e] + 0.2*buf_1[d][e - 1] + 0.2*buf_1[d][e + 1] + 0.2*buf_1[d - 1][e] + 0.2*buf_1[d + 1][e];\n        }\n    }\n}\n\nThe initial execution time is 6.756067ms.\n\nProgram analysis:\n### Analysis:\n\nThe provided loop nest consists of two separate sets of nested loops computing values for two buffers, `buf_1` and `buf_0`. Each set of nested loops (L0) contains three levels of loops:\n\n1. **Outermost loop (L0):**\n   - Iterates over the variable `a` from `0` to `99`.\n\n2. **Middle loop (L1):**\n   - Iterates over the variable `b` from `1` to `248` for `buf_1`.\n   - Iterates over the variable `d` from `1` to `248` for `buf_0`.\n\n3. **Innermost loop (L2):**\n   - Iterates over the variable `c` from `1` to `248` for `buf_1`.\n   - Iterates over the variable `e` from `1` to `248` for `buf_0`.\n\nEach of the two nested sets calculates weighted averages of neighboring elements in the respective buffers. The buffers `buf_1` and `buf_0` are symmetrically updated in their own nested loops.\n\n#### Key Observations:\n1. **Symmetry in Calculation**: Both buffers (`buf_1` and `buf_0`) are computed based on the values of their neighbors. This indicates a high degree of redundancy and similarity in the computations performed on different iterations.\n\n2. **No Dependency Between Buffer Updates**: The updates to `buf_1` do not depend on the final value of `buf_0` from the previous iteration, and vice versa. Therefore, the computations for `buf_1` and `buf_0` can likely be executed independently without affecting each other's results.\n\n3. **Nested Dependence**: Although both computations share similar operations, they are executed in perfect synchrony within\n\nExploration log (3 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64) -> Cannot update the loop tree for an illegal schedule prefix.\n  #2 comp00.Fuse(comp01,L0)+comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64) -> Cannot update the loop tree for an illegal schedule prefix.\n  #3 comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n\nThis concrete schedule has already been submitted. Suggest a different schedule. Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "user_delta": "--- before\n+++ after\n@@ -47,4 +47,7 @@\n   #2 comp00.Fuse(comp01,L0)+comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64) -> Cannot update the loop tree for an illegal schedule prefix.\n   #3 comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n \n-This concrete schedule has already been submitted. Suggest a different schedule. Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.+This concrete schedule has already been submitted. Suggest a different schedule. Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\n+Initial loop roles per computation: {\"comp00\":{\"B_comp\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j\"}},\"comp01\":{\"A_comp\":{\"L0\":\"@t\",\"L1\":\"@i_0\",\"L2\":\"@j_0\"}}}\n+There is no earlier verified full schedule. The active tree is the initial tree shown.\n+Submit the next complete proposal from the original loop nest.",
+ "user": "Here is the loop structure\n\nfor(int a=0; a<100; a++){\n    for(int b=1; b<249; b++){\n        for(int c=1; c<249; c++){\n            // comp_ID: comp00\n            buf_1[b][c] = 0.2*buf_0[b][c] + 0.2*buf_0[b][c - 1] + 0.2*buf_0[b][c + 1] + 0.2*buf_0[b - 1][c] + 0.2*buf_0[b + 1][c];\n        }\n    }\n    for(int d=1; d<249; d++){\n        for(int e=1; e<249; e++){\n            // comp_ID: comp01\n            buf_0[d][e] = 0.2*buf_1[d][e] + 0.2*buf_1[d][e - 1] + 0.2*buf_1[d][e + 1] + 0.2*buf_1[d - 1][e] + 0.2*buf_1[d + 1][e];\n        }\n    }\n}\n\nThe initial execution time is 6.756067ms.\n\nProgram analysis:\n### Analysis:\n\nThe provided loop nest consists of two separate sets of nested loops computing values for two buffers, `buf_1` and `buf_0`. Each set of nested loops (L0) contains three levels of loops:\n\n1. **Outermost loop (L0):**\n   - Iterates over the variable `a` from `0` to `99`.\n\n2. **Middle loop (L1):**\n   - Iterates over the variable `b` from `1` to `248` for `buf_1`.\n   - Iterates over the variable `d` from `1` to `248` for `buf_0`.\n\n3. **Innermost loop (L2):**\n   - Iterates over the variable `c` from `1` to `248` for `buf_1`.\n   - Iterates over the variable `e` from `1` to `248` for `buf_0`.\n\nEach of the two nested sets calculates weighted averages of neighboring elements in the respective buffers. The buffers `buf_1` and `buf_0` are symmetrically updated in their own nested loops.\n\n#### Key Observations:\n1. **Symmetry in Calculation**: Both buffers (`buf_1` and `buf_0`) are computed based on the values of their neighbors. This indicates a high degree of redundancy and similarity in the computations performed on different iterations.\n\n2. **No Dependency Between Buffer Updates**: The updates to `buf_1` do not depend on the final value of `buf_0` from the previous iteration, and vice versa. Therefore, the computations for `buf_1` and `buf_0` can likely be executed independently without affecting each other's results.\n\n3. **Nested Dependence**: Although both computations share similar operations, they are executed in perfect synchrony within\n\nExploration log (3 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64) -> Cannot update the loop tree for an illegal schedule prefix.\n  #2 comp00.Fuse(comp01,L0)+comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64) -> Cannot update the loop tree for an illegal schedule prefix.\n  #3 comp00.Parallelize(L0)+comp01.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n\nThis concrete schedule has already been submitted. Suggest a different schedule. Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\nInitial loop roles per computation: {\"comp00\":{\"B_comp\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j\"}},\"comp01\":{\"A_comp\":{\"L0\":\"@t\",\"L1\":\"@i_0\",\"L2\":\"@j_0\"}}}\nThere is no earlier verified full schedule. The active tree is the initial tree shown.\nSubmit the next complete proposal from the original loop nest.",
+ "user_sha256": "55fc8d00434a50803f8b5abb1897f74bac1d42d1d41cbd6be58614f958f176e9",
+ "initial_tree": "-> t(id=('B_comp', 0), lower_bound=0, upper_bound=100, child_iterators=[('B_comp', 1), ('A_comp', 1)], computations_list=[], level=0)\n   -> i(id=('B_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('B_comp', 2)], computations_list=[], level=1)\n      -> j(id=('B_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['B_comp'], level=2)\n         - B_comp\n   -> i_0(id=('A_comp', 1), lower_bound=1, upper_bound=249, child_iterators=[('A_comp', 2)], computations_list=[], level=1)\n      -> j_0(id=('A_comp', 2), lower_bound=1, upper_bound=249, child_iterators=[], computations_list=['A_comp'], level=2)\n         - A_comp\n",
+ "initial_role_map": {
+  "comp00": {
+   "B_comp": {
+    "L0": "@t",
+    "L1": "@i",
+    "L2": "@j"
+   }
+  },
+  "comp01": {
+   "A_comp": {
+    "L0": "@t",
+    "L1": "@i_0",
+    "L2": "@j_0"
+   }
+  }
+ },
+ "active": null,
+ "history": [
+  {
+   "p": 1,
+   "source": "runs/P0-jacobi2d-MEDIUM-s23/p001/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)",
+   "outcome": "invalid",
+   "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 2,
+   "source": "runs/P0-jacobi2d-MEDIUM-s23/p002/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)",
+   "outcome": "duplicate",
+   "feedback": "Already submitted this schedule.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 3,
+   "source": "runs/P0-jacobi2d-MEDIUM-s23/p003/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L0)+comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)",
+   "outcome": "invalid",
+   "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 4,
+   "source": "runs/P0-jacobi2d-MEDIUM-s23/p004/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 5,
+   "source": "runs/P0-jacobi2d-MEDIUM-s23/p005/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "outcome": "illegal",
+   "feedback": "Tiramisu rejected the dependencies or parallelization.",
+   "canonical": "P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])",
+   "latency_ms": null
+  },
+  {
+   "p": 6,
+   "source": "runs/P0-jacobi2d-MEDIUM-s23/p006/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 7,
+   "source": "runs/P0-jacobi2d-MEDIUM-s23/p007/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)",
+   "outcome": "duplicate",
+   "feedback": "Already submitted this schedule.",
+   "canonical": null,
+   "latency_ms": null
+  }
+ ],
+ "seen_text": [
+  "comp00.fuse(comp01,l0)+comp00.parallelize(l0)+comp00.tile2d(l1,l2,64,64)",
+  "comp00.parallelize(l0)+comp01.parallelize(l0)",
+  "comp00.parallelize(l0)+comp01.parallelize(l0)+comp00.tile2d(l1,l2,64,64)+comp01.tile2d(l1,l2,64,64)"
+ ],
+ "seen_ast": [
+  "P(L0,comps=['B_comp', 'A_comp'])|P(L0,comps=['B_comp', 'A_comp'])"
+ ],
+ "historical_outcome": "ran",
+ "historical_proposal": "comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)",
+ "historical_canonical": "T2(L1,L2,64,64,comps=['B_comp'])|T2(L1,L2,64,64,comps=['A_comp'])",
+ "historical_target": "runs/P0-jacobi2d-MEDIUM-s23/p008/candidate.json",
+ "P0_success_context": true,
+ "sources": {
+  "runs/P0-jacobi2d-MEDIUM-s23/program.json": "a4cd93b55c0b28f474c1f321d3cad5308e9d1bb35d42ea3913db774a20bdf529",
+  "runs/P0-jacobi2d-MEDIUM-s23/q009.json": "84ac59d27bdca573390a4476aa485fd36a976a0b855aa5cc7465f89496cc2c2e",
+  "runs/P0-jacobi2d-MEDIUM-s23/p001/candidate.json": "e3e75d13230cac7b6fd3a7b6ffbf23dc03f40e11806afc807a832bf5d035f7a8",
+  "runs/P0-jacobi2d-MEDIUM-s23/p002/candidate.json": "e431b2623fae5d4dfed041a315a184bdf5392215ae81482cffc6ea3448f226da",
+  "runs/P0-jacobi2d-MEDIUM-s23/p003/candidate.json": "88ccc26eeb433766fdcf198d7b2473b267746755dc508472b1ef2c8a55799ac5",
+  "runs/P0-jacobi2d-MEDIUM-s23/p004/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-jacobi2d-MEDIUM-s23/p005/candidate.json": "38adbd2d0c04b079f7e73007a7e937a0d23005c802d1883732fa1513b86ffe77",
+  "runs/P0-jacobi2d-MEDIUM-s23/p006/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-jacobi2d-MEDIUM-s23/p007/candidate.json": "ccea2811fe7f3e3c94c821e181c3fe44e1efb9f95cef440f30404a9ea9b7b0af",
+  "runs/P0-jacobi2d-MEDIUM-s23/p008/candidate.json": "e8f8ed233cc3bb12f4cfc804f504a7f20493e53b01e7bfdc15451d186230db63"
+ }
+}

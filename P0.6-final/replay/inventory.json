@@ -1,0 +1,1191 @@
+[
+ {
+  "id": "P0-2mm-MEDIUM-s11-p001",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p001",
+  "q": "q002",
+  "request_id": "chatcmpl-0a9bf55914434a50b9ebc1f19ddb50ad",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)",
+  "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "1f39dfc73b521d3df879a1615e6aed2a132abcc4f87a34a464b22eb16a2b8036",
+  "original_library_sha256": "62274310a92551e7b14403a388aca3f418141e0e65edd3211e4d3eb177787079",
+  "original_verified": "VALID",
+  "reply_sha256": "35ee32ab720381655f560722f72a12d4148f5cea78bb21ec6d61dfa3853cf92e",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p001/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q002.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p001/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "a75b99ca4ceb38acf68a6038eb9817ba4158b237ff5d272051a1ae64489ef1e7",
+   "receipt": "003177d41cc2e425b2a264255ef02f6961947d111bdcd3cac66e8fd983c3bcda",
+   "measurement": "5e1fc44a5c8abdd29591893738102bf2976ff5658e63e6fcdfcc14690c82c44d",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s11-p003",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p003",
+  "q": "q004",
+  "request_id": "chatcmpl-d254e360076b44df8f5b1d02ab7f18f5",
+  "original_dsl": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)",
+  "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+  "original_object_sha256": "b57dbe3131c74cbd05ffc87e35168d466a0c917b6db6157cd30ba5ac68a79355",
+  "original_library_sha256": "d1e9b3b0364fb59d20b7a1eddfb68a10da625c07d8348f3992a8a4a0c8de3352",
+  "original_verified": "VALID",
+  "reply_sha256": "a537b49feed75974b79c4abf89da2379ed60f679c18cf987505d81d7b7f5eb1f",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p003/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q004.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p003/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "0ea0830bad7cebe7ff75a160a8c683e334f93b5d6d82e10f27acef0fbfe37626",
+   "receipt": "b066dc2d665e5e0d66069a580080cdfdcc8d9c8c26f75f83bd2a92ae55c2eb4c",
+   "measurement": "c631f26488e531130ad2a6e15703a77a928bb18ef26830705c9d8341ef66bdf5",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s11-p007",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p007",
+  "q": "q008",
+  "request_id": "chatcmpl-df4da6ba5e344827b49908bd4134315c",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35)",
+  "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "d8d9d82739a8daf8ee193f7c66b54766659cd005bfdc028d24c919591ba9f6b8",
+  "original_library_sha256": "e38b3201f71ddb9b33f7026aa9e5f302d77cce6bc6f824b8d80e0df3e8cdb7e3",
+  "original_verified": "VALID",
+  "reply_sha256": "45a4b70eac098772d5e7e04c42304b9f158016c21fbc1370550a4f14f881bbfa",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p007/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q008.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p007/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "f4240c1ab076055a5521d9f18e69172bbde5051ce33eab3cfe1f653b5206046b",
+   "receipt": "1cdf617a5f4b4a0175418bcae0b53675abe2afc9019377dbf1b4c8138b9eb799",
+   "measurement": "6e31a53b1e3c93f5e7868a8e242a6177ebec2df27900c35495ed5d55a76dcfdf",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s11-p017",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p017",
+  "q": "q018",
+  "request_id": "chatcmpl-132198fc56c9453cbbfaec8f3774d616",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)",
+  "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "a72ec33908ebba538bc205a3aeaf388401f98e9641c0255e57f8d486a4097eb1",
+  "original_library_sha256": "8c6d1aa143424f00953fad95dd3b2c2567c16bcae80cba8c96e133643e7e00fd",
+  "original_verified": "VALID",
+  "reply_sha256": "47d8c4ece71eb7fdfafa692a3de292040743cddab2387e29bf1f9c96e23bce9d",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p017/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q018.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p017/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "f23c6a8682dd8c955d9804be68cc6c58a5203e508948b6026031a11ac2f25422",
+   "receipt": "4426420e1f837e410e45a9fddaa7bdec8a6d2824ff1d79bfe6733558f227f1b4",
+   "measurement": "b3ab14a3692215d3cf2fa49cab87307495ef44fdd6e1f4a319828c429d0bac4a",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s11-p023",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p023",
+  "q": "q024",
+  "request_id": "chatcmpl-0c94ce25b338404a8dba4502642b9481",
+  "original_dsl": "comp00.Fuse(comp01,L0)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35)",
+  "original_canonical": "F(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "dd555616bf53999e3b7fe6de7660078d402ed9a5bf64047af109840744b686ac",
+  "original_library_sha256": "e2688b46835dd1d6946cae31f6e7136f8a764c7e12aefa8845f0da4f00754548",
+  "original_verified": "VALID",
+  "reply_sha256": "26f108ce615783dab604b29b17f2b0159d7add34ca8ae555496fa9cdc2b5443b",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p023/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q024.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p023/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "3b5d334925ff34271083bd29f89dc7fc59f1d1fe03e7d1f5af2d5853baa3c67a",
+   "receipt": "03ccf62599049ba16efd338d44c8d06f56fafd67699805d27586662a89a9973c",
+   "measurement": "1a1b71917f78db472632d5d639f6ca4f12e162760c6522d5dbc97f0baaf20316",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s11-p026",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p026",
+  "q": "q027",
+  "request_id": "chatcmpl-a6f873d3f43340bfb5cb6e2e3b6bb28e",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L0,L1,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L0,L1,15,20)",
+  "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L0,L1,15,20,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "533affcdef88e34a94934ead4cb0afce8224a1bfe333a34997f6f894de09f5c1",
+  "original_library_sha256": "4236b1d3263b037d106beea5cf0dce4b699a6740160796d47adc1e0a02ef1816",
+  "original_verified": "VALID",
+  "reply_sha256": "cece423bca4321d8d51b321e38c886ff917d72916dcb0b2390511805da73b152",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p026/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q027.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p026/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "c73152b5fbc90083134ac8cca9710de00d6251e448e0311f45ec556c1a4553c9",
+   "receipt": "d517b1a7d12ef054c09c90f6221242a67aa3f853053641ca1794ad84eac73cac",
+   "measurement": "669ab733330f56da470ba43759d86546cd3e50c82f81a83b489047796d12de6a",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s11-p033",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p033",
+  "q": "q034",
+  "request_id": "chatcmpl-73963a466e0e42fab4d7f611ea3d7d76",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)",
+  "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+  "original_object_sha256": "731d5cfae2138c0becf3b1b9de688e378ebfc5e560eb441efefcf9cd90dec1ff",
+  "original_library_sha256": "b044906e291a7ee334fc5c9de032a3113329e65dac4c8ae2784ca7596ba42092",
+  "original_verified": "VALID",
+  "reply_sha256": "8e452a2ec20d130cb7ee2f8114f98c214f35844b5958ef5315cff949a0a149c4",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p033/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q034.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p033/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "4e17afad4ce7fb7797905c5587698af7104b076ed53988d271fc5df7567b1c6b",
+   "receipt": "c9861063d99827fb9f90e0afdddbb40ef5bb0f3ae0912adfb58e053e00ccc421",
+   "measurement": "cff46acc9d78f052b602f79895c37761174588b8724328b13eafc539d0df2559",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s11-p035",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p035",
+  "q": "q036",
+  "request_id": "chatcmpl-6f62e8a1f54341658313fb161b019a68",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,35,40)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,35,40)",
+  "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,35,40,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,35,40,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "a1f3c83c8ae5a18cb5b128813fac7db18e8129c426a32c3954fa302bcb033317",
+  "original_library_sha256": "72a296b794735ced8b03c79bed5c280d79680b0bd50af46bf029ae7f4081469b",
+  "original_verified": "VALID",
+  "reply_sha256": "2e54772af12bccf5c4990f38fafc501a3ddf853c2a1c4af7dfc66542b283b845",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p035/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q036.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p035/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "d01f9044ce6a7f54980b0b8f82da9d20bc2055fe5868823d26e05c4f36b27ccf",
+   "receipt": "d71715d7c677ce9e8b2b21e75c85a21a0abd0a1e413943afb5f39be6e46ff50e",
+   "measurement": "8e1fa71a4be96bcd0c6c5707530cec5ba98de3d445f65c36d8fa8e478709bf28",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s11-p042",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p042",
+  "q": "q043",
+  "request_id": "chatcmpl-e83e7aed050e49e390056190d25f87d1",
+  "original_dsl": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,40)",
+  "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,40,comps=['tmp_init', 'tmp_prod'])",
+  "original_object_sha256": "cc78468313ef57a70145b86cc7c1701d3421da540e233fde32d9c4e105ee37de",
+  "original_library_sha256": "67c68a6e5a8ac65a433b3a331e47ea9af7f456cd22d314a51a3051c149942f8d",
+  "original_verified": "VALID",
+  "reply_sha256": "fe8be61e890e20026d44602ef68fc5b1df2e1d7b22fddedc64dde69c5768d58c",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s11/p042/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s11/q043.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s11/p042/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "d57722ab5a6c5bab61b755e2fcc90b6c4fad4f76e80c2e3200c338410cf948d6",
+   "receipt": "d49eaaf6f6dcf046b2333372f9ad0da2b5d26f38748b5fa3e82fb56f15fd31be",
+   "measurement": "0f09a07fc4a140b177bfc8dee1418105608b33bcb36dbd8c155f7b22c65359ff",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p015",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p015",
+  "q": "q016",
+  "request_id": "chatcmpl-3dda2a1d5dcc4f768fd9266f6568b570",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,180,85)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,180,85,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "17cf7710b44f1df940be334c6257739bd2877b07fb1390a203f28a1a103b8f69",
+  "original_library_sha256": "5ea9653c1d0a9e31199626c3eeed462db06e3b024948ddd9c40bc7fd9b3f6284",
+  "original_verified": "VALID",
+  "reply_sha256": "a82e0b9fc5c2e0445693e1f447170211bd0efa8f8f1a1b12043bd41442f510d6",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p015/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q016.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p015/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "f0903404fdff8242243c612f0cb25a83e12e7a88ad748fa5d34d55c7b6e9af0c",
+   "receipt": "e58687a44b480d1c33322d8d31ba5f06c9b887c2e0e1683fb5c208daa8dd744b",
+   "measurement": "0d96207fd63cb6dd1fad49f0a21536a17e80717910b2ba9e174a9943439e267d",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p026",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p026",
+  "q": "q027",
+  "request_id": "chatcmpl-549ff5005512465cbc67120bb7c65d6d",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,100,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "7198126e83412ad8cfe8d48532fd9298d704187138835a13547094a23c66a015",
+  "original_library_sha256": "168a2872d3691f2a95db5f928eb40995839f63c194b30a4a24b4386521ef98ff",
+  "original_verified": "VALID",
+  "reply_sha256": "645cb2efa2dacf0b2933034a44b7d3783e926d29919dcecdb1b3a2559323f0ed",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p026/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q027.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p026/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "e227977c987391759e280c81c1f6f3c81e302c490d7a160c486b4a32b0a28368",
+   "receipt": "6c9ee65c9f4fac98528b0252f4bf76757717d4fed804cffae5a6980ae1347a54",
+   "measurement": "45e2f633879c0c7db33a0c382e4d94669a48c51038d3d70771ee41ec8dbae07a",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p032",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p032",
+  "q": "q033",
+  "request_id": "chatcmpl-27a7d161aace45598df490974b69a854",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp00.Reverse(L1)+comp02.Reverse(L1)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,100,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|R(L1,comps=['tmp_init', 'tmp_prod'])|R(L1,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "c9777df3fad7d65d0a3b757c5d2f40d2ea6d4bec34c71f8db680ff66480ab378",
+  "original_library_sha256": "41d5cc9562c7deb1cf034be6df7b41a8ef5d74224dc231a48ae59978c64bef16",
+  "original_verified": "VALID",
+  "reply_sha256": "a560a43bc06f9635f196a9209391b9bfc2e6dc4141e5355a3478b2a9246d7861",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p032/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q033.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p032/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "b069aa6ba74e2f23420727866f0bc82df6c879cf3f22c8e44cad29bfcfb50a9a",
+   "receipt": "cab64cabab21cb42a30db197cc43b12b76a86a10b3a2a44d78ee5af315e9bd14",
+   "measurement": "bce869ee5e5f4c533b1c7bc1b5724d027cd772f5920d6f90b3453755cd2d2510",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p034",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p034",
+  "q": "q035",
+  "request_id": "chatcmpl-54a0feacf0bf4556b714b813676bc4d7",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,180,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,100,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,180,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "8638ac6c5ad7350fec78ce483310ba209f324d56cc2baa8533a7fecfae7da2d1",
+  "original_library_sha256": "fb5c9bbcafe4ec4fa92ce11247680db1938e3441f6a0d2b32bb305a4ace5731e",
+  "original_verified": "VALID",
+  "reply_sha256": "1565437677ba33e15d3c58c4275812645d4fc2f5d84de9357806a0d94cb97fc7",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p034/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q035.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p034/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "b5db8ad0c41d97d234df397e4471e7319ff7ddd47fa30ca66a2fa6db0ac19442",
+   "receipt": "6e3d42943c6714874bb5327d08584cce34d7dfe6d544671f16f709a4c4f5d5b1",
+   "measurement": "581bb93fa277477bddb5dfae7febf76b2273a23dbece7f58a9a43cbc53f4f54c",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p035",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p035",
+  "q": "q036",
+  "request_id": "chatcmpl-7cbac2021b9e41c99ebe3e1ef6572b7f",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,180,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,180,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "44a434fe457965351f4713ebe2d778cf070a009e29f3bac33c3a2b4ca3782d87",
+  "original_library_sha256": "7c600d3ce6da43a093ea7be3e1688c6d6cab11d52e8f82df971d192ee57dd370",
+  "original_verified": "VALID",
+  "reply_sha256": "617e44acb2e3fa47c983dada09e3d6e74a8b144efe2456b064651ee756d455bc",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p035/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q036.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p035/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "985ac24c3dbfdc3b1049c67153e17fd157fa1499aea43798ff086d0fe3be54fd",
+   "receipt": "3605c6e7b49b3aed983cb0de7b88e7c40de7b38ab167872df2e0619e34b45aeb",
+   "measurement": "7166d0917fbfd8a7d9215212b4ca3b96997ffcc8cfcee5dbe04c276cd0bca413",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p037",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p037",
+  "q": "q038",
+  "request_id": "chatcmpl-1486a7ed177943419b3b947d5213e918",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "dd30fbda4daa4db7e273e0d2468485e59c25b4fc6193c7f63441c9f296ba83cf",
+  "original_library_sha256": "4af57eb0ebb6439907c33ed7f9fac472abfbf82c1d348e5a77aa924ef5fdb8e6",
+  "original_verified": "VALID",
+  "reply_sha256": "571529d7b59e074d802c9e227b980218c4a10f0d3ff65fd073d657d719f48725",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p037/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q038.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p037/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "b68af317fcab52ff4bca64d23c334ddbde571620eb19ad551c778cc40bdf1a43",
+   "receipt": "f89f76a625509d7cc30d23e9df286651a5179425501a8560d4683f5ddb70812a",
+   "measurement": "6f7684ac29cd368a2b9b84f3f4bba5b01ef0b7b3bbd03f4ec8a433bad5959ac7",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p039",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p039",
+  "q": "q040",
+  "request_id": "chatcmpl-a4dedbd112bf4340966d25d364d323af",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,90,190)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,90,190,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "0f9bd837fcfb75853bf4908732218ed30877eeaedb8eb226c5ddba80727691f1",
+  "original_library_sha256": "ef0ee60a012d8b553b943fc9e3abcd6dbeae7a82b8bc433a33d7ad8ecb281f06",
+  "original_verified": "VALID",
+  "reply_sha256": "e95e9089a27545c85985c6bcb27696f7d67aefd0ecbf7dd230deeb76eb48a678",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p039/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q040.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p039/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "f55bc77f9d8e08708941ba7f221250ee0a1c2c6e7be003c2a40cc190b5aa13f2",
+   "receipt": "41696099d2faf97bfa120451411cfc02b8ed084d674a915ff478cf6f42ef0cf1",
+   "measurement": "d8a7f889ba0c811eab0a9f0c71530775698c3400530bbfded7f36be7ea32130d",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p041",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p041",
+  "q": "q042",
+  "request_id": "chatcmpl-4d75f135161d4586baa4bfae63dda75e",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,100,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp00.Reverse(L1)+comp02.Reverse(L1)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,100,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|R(L1,comps=['tmp_init', 'tmp_prod'])|R(L1,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "3fc1f0843bf83270e82e6e82814125efd55e7ac877653c52b709e7320a8e2e9c",
+  "original_library_sha256": "e86f5dbbca54e39e26a99635327ea724830cd315bbe35caa98681cf683724460",
+  "original_verified": "VALID",
+  "reply_sha256": "c19db78e40c534c02fc068b176fabe7298a91151487a06e60d05504eeefe7746",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p041/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q042.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p041/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "152bf008f2694c4f862fb0b361a4752521996d6b9435f6672b13966053478197",
+   "receipt": "e6c5e1f213c8961d90698520b09d1aeb1f867d882b6cab5bb6885cde257bfe02",
+   "measurement": "4b6f7dcda76b06e89d471885d6e879091b25f17ac3e946d3f13ddd0138cc78e5",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p044",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p044",
+  "q": "q045",
+  "request_id": "chatcmpl-85586ea2724749689b21da1312f2470d",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,100,95)+comp02.Tile2D(L0,L1,5,5)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,90,95,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,100,95,comps=['D_beta', 'D_prod'])|T2(L0,L1,5,5,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "5f004f8f6f21b009221e274d8516b1e32fc1cdf8948dede480e3772956c30068",
+  "original_library_sha256": "d5130f5a14d9ed07354335fd3ca48589cb8072a8723ebdebf86e52572b6da50e",
+  "original_verified": "VALID",
+  "reply_sha256": "30df1f9f2e435384ca9c3b36cec61f71a3b1250dc420e38eac4e1dfea0e4b21a",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p044/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q045.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p044/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "32b4f1ff9a425262a9132f9bb54965bcee36ea46a490118ce17bea903b745631",
+   "receipt": "f09af1162e68124031187984d96c18f35726b930b52cf3f096ee28073719c2c0",
+   "measurement": "88e5ea0b0f1541e6042a80a66c77e367ac320fae14a8d3c9172020496f934a44",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-2mm-MEDIUM-s23-p045",
+  "kernel": "2mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p045",
+  "q": "q046",
+  "request_id": "chatcmpl-8c085b59d01947aa941ef1eb93002972",
+  "original_dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,180,90)+comp02.Tile2D(L0,L1,90,190)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+  "original_canonical": "F(L1,comps=['tmp_init', 'tmp_prod'])|F(L1,comps=['D_beta', 'D_prod'])|I(L0,L1,comps=['tmp_init', 'tmp_prod'])|I(L0,L1,comps=['D_beta', 'D_prod'])|T2(L0,L1,180,90,comps=['tmp_init', 'tmp_prod'])|T2(L0,L1,90,190,comps=['D_beta', 'D_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "original_object_sha256": "ed48001ec46ec8a8bef642aa8bc49d946822c980925f6298474cb91d49f0e480",
+  "original_library_sha256": "5f0752617e468307f37ab8fc6ec60ad688fd47173df0f6782f86840ca560e4f4",
+  "original_verified": "VALID",
+  "reply_sha256": "d16ab744574c4f39986f37fda12e91eb7d125e30f80e93f59539d0beafebcb8d",
+  "paths": {
+   "candidate": "runs/P0-2mm-MEDIUM-s23/p045/candidate.json",
+   "receipt": "runs/P0-2mm-MEDIUM-s23/q046.json",
+   "measurement": "runs/P0-2mm-MEDIUM-s23/p045/measure.json",
+   "program": "runs/P0-2mm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "b8104b1fab412661441b39116d19a462891e390964741a10b76c194cc1fe28d5",
+   "receipt": "29abaf98be100afcfe4b9c2b83b6f042c43b27f95d95146e331a9a51423e5825",
+   "measurement": "227dfadeed5c774b78b41ebca9dc7b633beaf1504e1cf6ab4ca656038432f8e8",
+   "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+   "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+  }
+ },
+ {
+  "id": "P0-cholesky-MEDIUM-s11-p047",
+  "kernel": "cholesky",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p047",
+  "q": "q048",
+  "request_id": "chatcmpl-e5655df8b605455e887ff020f8292a12",
+  "original_dsl": "comp02.Unroll(L2,4)",
+  "original_canonical": "U(L2,4,comps=['A_sub'])",
+  "original_object_sha256": "3b4a3a3d8e26ea3a86abaaba74ba86ef6ea72ef7641105765f74547e46827e27",
+  "original_library_sha256": "7a7b35aabcc885034c127c2bf5ac9cafbb6725aeba99d0ab39003df2553f3542",
+  "original_verified": "VALID",
+  "reply_sha256": "b3fb974bf77c4e538e701c9dc3b49adc131526da8f78b16e49f211d03395413c",
+  "paths": {
+   "candidate": "runs/P0-cholesky-MEDIUM-s11/p047/candidate.json",
+   "receipt": "runs/P0-cholesky-MEDIUM-s11/q048.json",
+   "measurement": "runs/P0-cholesky-MEDIUM-s11/p047/measure.json",
+   "program": "runs/P0-cholesky-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/solvers/cholesky/function_cholesky_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "f61966aa953834958212e3915e43514f159e6d62ec28fbeef7d83a8fcdb966ee",
+   "receipt": "90b44a1ed3b4eda0a46e7221884e09f23ab19a24513343611a9895cfc014899a",
+   "measurement": "d6dbb8d11e16f15bbed663fa7c1d1f3687e0e58c9b0e02809d06948bc2542890",
+   "program": "9e611b3d7ac1b02a4d2cd9ada5c5357e033b1a551c4c31e465c89c6627ead837",
+   "generator": "1e5b48ec60da0d76dee8425d7bbb3db13393cd64197697b232bd1b40804df5cc"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s11-p003",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p003",
+  "q": "q004",
+  "request_id": "chatcmpl-25cd62fbcccc4f32ac26ac414f0bd14e",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+  "original_canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "original_object_sha256": "d576945dea0fdb4d030e1be0152b414972e92cd3f663f79bde6e5cfced486afc",
+  "original_library_sha256": "0275592d0b82e1770caec9caa745f3097ef56710c60f1784cea89d3efd19e4e8",
+  "original_verified": "VALID",
+  "reply_sha256": "5ec3b9a946906e735bb268867a5c718dd30d8e62660eba3bb9e810d134b5ebdc",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s11/p003/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s11/q004.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s11/p003/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "75dcc76f5722a047f08cbf2af2385bd26b2a5dd93813c6612807dfdac63eba24",
+   "receipt": "fdf8b37a671e1a137291ab03d7346a7baa659c50125638c77a9cde135b924f7c",
+   "measurement": "4ef1059d76d856bcbd22ecf995ff184160083c853c2969522474c56ba62fe987",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s11-p004",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p004",
+  "q": "q005",
+  "request_id": "chatcmpl-043045a714cd478e910cc9371f2080e8",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Tile2D(L1,L2,64,64)",
+  "original_canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,64,64,comps=['C_out'])",
+  "original_object_sha256": "da3cc4027a5514f5e078ddd2eb4a9ceb7a7654c291f29c86057dd03d509f4f15",
+  "original_library_sha256": "8eec084d6580454e80446c9305837b0268278e5b6b088fe24d45a89a11505b66",
+  "original_verified": "VALID",
+  "reply_sha256": "3f6cd38032ae872f8f8b30c16d3acf2c96d6f6772ac35100ebc95a9c8b3c08b3",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s11/p004/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s11/q005.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s11/p004/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "3a9381181909762b6e730cd9987c169206b6adcbb138a83a33ee1d0d64a9fa0b",
+   "receipt": "3e52c1559d31d6ae99220f681e0720eb16ed2a215ee76c6472a107ca250c4bcf",
+   "measurement": "e887f4be857a8d956d8b3e4f93855041298a79998fd48f25fa608528d6937119",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s11-p025",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p025",
+  "q": "q026",
+  "request_id": "chatcmpl-9fc42b9d0f5745bfa0d103e1e2476232",
+  "original_dsl": "comp00.Fuse(comp01,L0)+comp00.Parallelize(L0)",
+  "original_canonical": "F(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "original_object_sha256": "d576945dea0fdb4d030e1be0152b414972e92cd3f663f79bde6e5cfced486afc",
+  "original_library_sha256": "0275592d0b82e1770caec9caa745f3097ef56710c60f1784cea89d3efd19e4e8",
+  "original_verified": "VALID",
+  "reply_sha256": "64a343222dc33ca75162fe3372a7de605d9c434759ce92c5aeddca4f9c37e75c",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s11/p025/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s11/q026.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s11/p025/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "61744353a7a855d302f59258656b96d2839142d2a71ffe592aaac7091158a8d8",
+   "receipt": "c9a82aaeae4cf5904ea6d11ca0875f55e197f4c1eba36c2962ea64413b7a4687",
+   "measurement": "64c900c86cfc249a0151be97591626bba1263bdcd28d78938d8114884f5d48f4",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p001",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p001",
+  "q": "q002",
+  "request_id": "chatcmpl-e8228204d6464268bbb21ccb0246c107",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+  "original_canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "original_object_sha256": "d576945dea0fdb4d030e1be0152b414972e92cd3f663f79bde6e5cfced486afc",
+  "original_library_sha256": "0275592d0b82e1770caec9caa745f3097ef56710c60f1784cea89d3efd19e4e8",
+  "original_verified": "VALID",
+  "reply_sha256": "d6d1042817ea93827931468fd263a4bbc15e7c3cc9b4e6f58cddb5bdae5ce0f0",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p001/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q002.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p001/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "fa8913042d8bfafcfee92a6cbd8184b8627024d3d15cc048db8b53c76c04c3ab",
+   "receipt": "aac160f9f0dd636b65c0859762cd40bd2845fd517fa8124b0c0d5995b76bb351",
+   "measurement": "3e48f91d40b159db86e4eafe7bde0b9ed9da5002119f77f19f5e46c910b0b5d6",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p004",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p004",
+  "q": "q005",
+  "request_id": "chatcmpl-b6573d12c22340d8bf0bc7a6ca5f2c50",
+  "original_dsl": "comp01.Tile2D(L1,L2,32,32)",
+  "original_canonical": "T2(L1,L2,32,32,comps=['C_out'])",
+  "original_object_sha256": "9d7e64de82b54dd76546a3096e1c7048de606a4f5b01877d7f864528e7577fe1",
+  "original_library_sha256": "5a9179871e286a6f3711743d0d7248d1a69b555eb5a72cf24fa3ddb14b8f57cf",
+  "original_verified": "VALID",
+  "reply_sha256": "05d3e60f335fb78dc4b16b8f029e1c43585f53e6abf5e0be6e5f897d217e4728",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p004/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q005.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p004/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "a51f0870154df15a0df66c2798813f476c52b12e4cf755101dffbd02693c4071",
+   "receipt": "1fc3bbd63c10255f22781f160bd3b5fe6dbc36b84ef84b34763ac0d6e72650e0",
+   "measurement": "fcea7461c11a684ad04a4bc604ad13836c718f8dee50f27abcb2bafb014aa8c9",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p005",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p005",
+  "q": "q006",
+  "request_id": "chatcmpl-57efdb8d378140ea8b39d0292b72712e",
+  "original_dsl": "comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)",
+  "original_canonical": "T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+  "original_object_sha256": "9619f8c217beb7cf5bcdf2562effaad2bf1acc79a767d9ec32162a3a2145776e",
+  "original_library_sha256": "a6fa71202a812d64ab8f642b6403ed411d99e173b439a19eebbc91b615972ef4",
+  "original_verified": "VALID",
+  "reply_sha256": "d47eee8a0191e51d982deb2e9667cd5014e99a5640494d943dc525b4daf2769d",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p005/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q006.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p005/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "346b5b1bb715bd1592815e182f9681ab801e8158a56b97cea9ce3609335a85b7",
+   "receipt": "856b60ce91e7317f9fec55f7d2446f8d55fe5ce5f484c0115a508a8fa41a5a64",
+   "measurement": "5b1d2797898ff1c33df1497de38460bb2e716207597d19da093d3df74fc8deb2",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p006",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p006",
+  "q": "q007",
+  "request_id": "chatcmpl-18b497326f364f328d523f1c05e12707",
+  "original_dsl": "comp01.Tile2D(L1,L2,32,32)+comp01.Interchange(L1,L2)+comp01.Parallelize(L1)",
+  "original_canonical": "T2(L1,L2,32,32,comps=['C_out'])|I(L1,L2,comps=['C_out'])|P(L1,comps=['C_out'])",
+  "original_object_sha256": "8b4d907c76114ac65e1803d1bdd68aa74a0b934d089f03b8f04225599b9b45d4",
+  "original_library_sha256": "605924a6fa7b8fe5d9c3830bb05dbe64fecc41b638ec28d153743204d88cb484",
+  "original_verified": "VALID",
+  "reply_sha256": "e3bb4d9a14521a7d353fe2733ecb666cdb05647c096fd597cc56dca6488ef820",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p006/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q007.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p006/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "3ec6594eb08e69faaa72090693f8b65c854f614bde119de1c35c9221a14e3da5",
+   "receipt": "d8702b3a4782a91c2d01f38985ece5cea9d02c802283b8e7366bdd0e80f3c63d",
+   "measurement": "bd828750b08a6c4757fc8a78bc5e35da39c9088948ff57d5bda341cd3e9a2ce9",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p007",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p007",
+  "q": "q008",
+  "request_id": "chatcmpl-6445edad1c2f4c0992b526bd751d4420",
+  "original_dsl": "comp00.Fuse(comp01,L0)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)+comp00.Parallelize(L1)",
+  "original_canonical": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,32,comps=['C_out'])|P(L0,comps=['C_init', 'C_out'])|P(L1,comps=['C_init'])",
+  "original_object_sha256": "315bfb5ed63bda992ff42f40730a58c74e8f8d501caff0b6d16099020278856e",
+  "original_library_sha256": "b1da5c0d366b450feeb9d53ef5c51e1995cd3fa4587cf81b61bf1116c5589404",
+  "original_verified": "VALID",
+  "reply_sha256": "313baa4b9ce381a96d954bce7fca6c4e7b629e11c53c7751918c9ec126ab6cb3",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p007/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q008.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p007/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "3990187c91c3d875d9735299956479188fe3619556d89340a43762d1d75c5ee4",
+   "receipt": "4341fe059246f5a8fbd115efffedde03afa984208b8ca464f10c78733ce6ca14",
+   "measurement": "690d3b8eacb22fdeac5cc92708f29724ff9a33876432b94430491ef700507d95",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p012",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p012",
+  "q": "q013",
+  "request_id": "chatcmpl-285a3c063df9432d8256c6dab609d325",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)",
+  "original_canonical": "P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+  "original_object_sha256": "6fa7c038b076d11e4503b8a1ecd1b9a4308deeab9df77ea81d562e69127b2c66",
+  "original_library_sha256": "76b140a1b34cc0fa1ca1d2246bcab35193a18c571504add64a6c6037c9c8e531",
+  "original_verified": "VALID",
+  "reply_sha256": "6f4df367eecaad013261b650edb1b07ebde8625a1672326d98599eed2bf22855",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p012/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q013.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p012/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "9aa3d55da4019f10ab75abd5ad991cf2b64bda2d00ed72d9c1f589f32f90d806",
+   "receipt": "70e15cd98b5f7131ea3ef8d3e073e14209e5c264f5b9ce5f84936c78dce8d869",
+   "measurement": "f4449dc9ce06143f9d1a43145b511aad10799841b16acc1840fa756fd8d0c6de",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p016",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p016",
+  "q": "q017",
+  "request_id": "chatcmpl-86fc358f8cbe4a5b9be155011ebcf04b",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)+comp01.Parallelize(L1)",
+  "original_canonical": "P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])|P(L1,comps=['C_out'])",
+  "original_object_sha256": "750ac700d24630f0e876f5f5cd64673b7dfc67770991d33687d6eed318fc5137",
+  "original_library_sha256": "276ea7c15d8fd211a8e604232c5a90a2df416d988333787d118b852c2fe9071a",
+  "original_verified": "VALID",
+  "reply_sha256": "89153971ba7e44771904a644f70bd71d782330dccec29ee89e036dedc8546ea1",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p016/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q017.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p016/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "1115928d96a32dab673d044c479399bd3eb47c4138a314a9da80a180b31d48f2",
+   "receipt": "018394ab703111dc8f16b7d537ed3f396152ef5b37dc20a73384c1a0e172ddbf",
+   "measurement": "ce50337c15636ca4b2158d2689fe043564b24877fedfaaa54430fd4d7ef12f97",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p017",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p017",
+  "q": "q018",
+  "request_id": "chatcmpl-fd386f9e5bbe4de1a0257f83f99cc878",
+  "original_dsl": "comp00.Fuse(comp01,L0)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L0)",
+  "original_canonical": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,32,comps=['C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "original_object_sha256": "71b91d6e85a9465121211b1f3355fba7f0cddd4041ea8a3da40392c5067b7a81",
+  "original_library_sha256": "09573ba5a76a98e6879a4d5285d793e107a8e2aac2b4f774b6a3a0e6c95bfb14",
+  "original_verified": "VALID",
+  "reply_sha256": "e2b90d627e525b2997dc87555ec84af4efe80eced609ee356ca3558ee4822299",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p017/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q018.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p017/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "e29fd91ca9b82d99fb0a50832923a760752ae99f6e029d1506e7cb84880e867a",
+   "receipt": "08e41e2469e4857a7f0950286b18232394f6ca1e87e8357b1bf6a9167a6bcbaa",
+   "measurement": "32d03e7b95cb59bf5a873aed73d611988e984675296f5c0106c67a8455fb5907",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p024",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p024",
+  "q": "q025",
+  "request_id": "chatcmpl-92bb35a76cfe430283fc8d5ba0dbf033",
+  "original_dsl": "comp01.Tile2D(L1,L2,64,32)+comp01.Interchange(L1,L2)",
+  "original_canonical": "T2(L1,L2,64,32,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+  "original_object_sha256": "87be3773838d437b7df27f7732009133cdae3f818251ca85cea52f4a136fa31d",
+  "original_library_sha256": "9ec4e1c8f14ba4330bd61ba3574893eba2225cdb4cc4f8f91acb746e5ad9f57f",
+  "original_verified": "VALID",
+  "reply_sha256": "2ce4cafa11ffd9776e4319f45382d58e28dc1801981f11627f9f01cb8ce56940",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p024/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q025.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p024/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "69104592f6a04e7e91d7f39210ea410a3620307c0b80124f46b968884fd37c81",
+   "receipt": "ef64d3a339142555f557c245a3027af4492b890b9a79f545463b7d69f4a08077",
+   "measurement": "4af686f5526f73a56ab13fe773735ec924583fa20fac00989066500ea28ed4b0",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p025",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p025",
+  "q": "q026",
+  "request_id": "chatcmpl-055fc8593faa4f06bdf2fb5634ce619b",
+  "original_dsl": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Tile2D(L1,L2,32,32)+comp01.Interchange(L1,L2)",
+  "original_canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,32,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+  "original_object_sha256": "33d553fce465a871e8846df39dfcf28e34dff82c3a49da83362c179cf2427946",
+  "original_library_sha256": "124819ee36e5b05db98ef59d6cee3e790dd640cb8703c0980c149202c5c92cd2",
+  "original_verified": "VALID",
+  "reply_sha256": "5ddfd61d0100d0e1b27ee3378789ddbc700b794ccb5be505addd851097b88f7c",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p025/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q026.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p025/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "58da78a9b4b1d411e95a3419ae614f2536961777dac9a51b7ef6c29e0f91c7ef",
+   "receipt": "f303d6c406ef242b4b81f4d552f704b4f328bc538eec2a54ed34a61d4e76c023",
+   "measurement": "8c5684ee52f85a613a2954347917f3d19f92bd361eb2d7fd1f9236df3670dabe",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p040",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p040",
+  "q": "q041",
+  "request_id": "chatcmpl-3a5c0bd675f44e98814307ad8579b900",
+  "original_dsl": "comp01.Fuse(comp00,L0)+comp01.Interchange(L1,L2)+comp01.Parallelize(L1)",
+  "original_canonical": "F(L0,comps=['C_out', 'C_init'])|I(L1,L2,comps=['C_out'])|P(L1,comps=['C_out'])",
+  "original_object_sha256": "339eeca6b46f44ea50cb52750a07ce29189c8d172fa7713f2bd77588d90fa128",
+  "original_library_sha256": "927002adb5b51cf53f80361cdb7cc9463af920c42ae0633ffbc57eb2e1746fbd",
+  "original_verified": "VALID",
+  "reply_sha256": "c97fef486d19785f27a3aa7e7f1ae66e985e747f809ac4fa0a025248f621c1cc",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p040/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q041.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p040/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "9e40f631d580593890733adf9e21db29cf0f514717e68bd7c72a8bc607e450d3",
+   "receipt": "b9171de42261fefe041e5157e0de017e9ce3988a38cbbcdfe4c3e322723c8b05",
+   "measurement": "521d81ea5deb51474b3eb876e6eca5010907af40ae1b874a1381a2f423d77ac1",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p041",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p041",
+  "q": "q042",
+  "request_id": "chatcmpl-5e93915c03e7457f97b28d3f3b1d744f",
+  "original_dsl": "comp00.Fuse(comp01,L0)+comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)",
+  "original_canonical": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+  "original_object_sha256": "9619f8c217beb7cf5bcdf2562effaad2bf1acc79a767d9ec32162a3a2145776e",
+  "original_library_sha256": "a6fa71202a812d64ab8f642b6403ed411d99e173b439a19eebbc91b615972ef4",
+  "original_verified": "VALID",
+  "reply_sha256": "d7d50b4f0e0c2ddd00fee3df6f7d9fbf029894759f177a2c75c3d5d92254450d",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p041/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q042.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p041/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "a5ea4330dcf066c75228ca3ca8dcc8df2827329cced3c09cff38a0d76e643dd1",
+   "receipt": "cc2361a316000c9a54487693bb95d3657d1b83d291ec5053f11fd47c86d1103a",
+   "measurement": "89eb9a24167db25142ecf1d45358757026e9d59ae65beea40e2f3db5a7e1a9ad",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-gemm-MEDIUM-s23-p045",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p045",
+  "q": "q046",
+  "request_id": "chatcmpl-7d06f56d44594dae8bf325677385f2f3",
+  "original_dsl": "comp00.Parallelize(L0)",
+  "original_canonical": "P(L0,comps=['C_init', 'C_out'])",
+  "original_object_sha256": "d576945dea0fdb4d030e1be0152b414972e92cd3f663f79bde6e5cfced486afc",
+  "original_library_sha256": "0275592d0b82e1770caec9caa745f3097ef56710c60f1784cea89d3efd19e4e8",
+  "original_verified": "VALID",
+  "reply_sha256": "791e1208effb7de1ecb06159c23aa5f47dd1c145180398a73f717c43d892d96f",
+  "paths": {
+   "candidate": "runs/P0-gemm-MEDIUM-s23/p045/candidate.json",
+   "receipt": "runs/P0-gemm-MEDIUM-s23/q046.json",
+   "measurement": "runs/P0-gemm-MEDIUM-s23/p045/measure.json",
+   "program": "runs/P0-gemm-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "8095d3c50f1acfaaf20550d31610fdffc622cb28c63159c261ee5f60ab310f04",
+   "receipt": "ef4350eaf28f00ceda66e195a5a145775031d6aa3bc7b44ebcf78d0bee2986bf",
+   "measurement": "03467889fd45106f618f8ed7d5e8690cef84ee7850e6b2751c8346f11e4bdcff",
+   "program": "1917c6ab65ed4f042644c2922de0a9fb70f1a81dd32a0f4762985d41d87a46a9",
+   "generator": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7"
+  }
+ },
+ {
+  "id": "P0-jacobi2d-MEDIUM-s11-p018",
+  "kernel": "jacobi2d",
+  "size": "MEDIUM",
+  "seed": 11,
+  "p": "p018",
+  "q": "q019",
+  "request_id": "chatcmpl-2a279f4ede5d4649be96bd28c18354d7",
+  "original_dsl": "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,32,32)",
+  "original_canonical": "F(L0,comps=['B_comp', 'A_comp'])|T2(L1,L2,32,32,comps=['B_comp'])",
+  "original_object_sha256": "48cec3768ae8693926f4603489804f33b11dbbdf66535c5e20111cc5585fed71",
+  "original_library_sha256": "3c23c6fe131794f6007bc7b884fe9047058d96a77680bd9aebc8e351640720a3",
+  "original_verified": "VALID",
+  "reply_sha256": "4d9348138ba6cf1ede2dd44d07cf81fa703002ee641cb392f0082806559e830e",
+  "paths": {
+   "candidate": "runs/P0-jacobi2d-MEDIUM-s11/p018/candidate.json",
+   "receipt": "runs/P0-jacobi2d-MEDIUM-s11/q019.json",
+   "measurement": "runs/P0-jacobi2d-MEDIUM-s11/p018/measure.json",
+   "program": "runs/P0-jacobi2d-MEDIUM-s11/program.json",
+   "generator": "dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "9aebed3853f78de437ac2452136712e9c437c2d95a00899a0a5694aaf78738d7",
+   "receipt": "e7c1380f80458616910b09ef3e282a5736c57643f74b45169090128402dcc11b",
+   "measurement": "4a6b2aaef7965d012f5b999f633d9d9b935c59c8b5243e18b49f5fa03131bc55",
+   "program": "a4cd93b55c0b28f474c1f321d3cad5308e9d1bb35d42ea3913db774a20bdf529",
+   "generator": "62e2262f5a7f986ad3813de7bd9769c9fa3a7ab91d17a24715551462f7affbd6"
+  }
+ },
+ {
+  "id": "P0-jacobi2d-MEDIUM-s23-p008",
+  "kernel": "jacobi2d",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p008",
+  "q": "q009",
+  "request_id": "chatcmpl-bf8ec803f19b4f18a9321244cbfa9a10",
+  "original_dsl": "comp00.Tile2D(L1,L2,64,64)+comp01.Tile2D(L1,L2,64,64)",
+  "original_canonical": "T2(L1,L2,64,64,comps=['B_comp'])|T2(L1,L2,64,64,comps=['A_comp'])",
+  "original_object_sha256": "1e78ca8b25e73d398a4303029298539b83914ba9b9e34eb65b1df3133fa7def0",
+  "original_library_sha256": "2c9bace09d24112c45942c77f95f16c1c32c80b233bbf279ed88579669bed365",
+  "original_verified": "VALID",
+  "reply_sha256": "75acff51f33fb9cad5cac93c5e81d9629797c75991b800e7f6cb59b27b201e0f",
+  "paths": {
+   "candidate": "runs/P0-jacobi2d-MEDIUM-s23/p008/candidate.json",
+   "receipt": "runs/P0-jacobi2d-MEDIUM-s23/q009.json",
+   "measurement": "runs/P0-jacobi2d-MEDIUM-s23/p008/measure.json",
+   "program": "runs/P0-jacobi2d-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "e8f8ed233cc3bb12f4cfc804f504a7f20493e53b01e7bfdc15451d186230db63",
+   "receipt": "84ac59d27bdca573390a4476aa485fd36a976a0b855aa5cc7465f89496cc2c2e",
+   "measurement": "0313391c9d42a497265bbd46314318d100b2c6fbc816d8dd93f310f63c8121cf",
+   "program": "a4cd93b55c0b28f474c1f321d3cad5308e9d1bb35d42ea3913db774a20bdf529",
+   "generator": "62e2262f5a7f986ad3813de7bd9769c9fa3a7ab91d17a24715551462f7affbd6"
+  }
+ },
+ {
+  "id": "P0-jacobi2d-MEDIUM-s23-p010",
+  "kernel": "jacobi2d",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p010",
+  "q": "q011",
+  "request_id": "chatcmpl-6ea4766c721d46699dc184b900601608",
+  "original_dsl": "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)",
+  "original_canonical": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+  "original_object_sha256": "9072730b871fa77960cff6081dd10f67a79b60ed9d3caf71fffe645e8f67e0cf",
+  "original_library_sha256": "17d5775b9237d12b4dad8c580866230cd84558f4c1ffff7f9f13a4933e7c1dc2",
+  "original_verified": "VALID",
+  "reply_sha256": "048b508cdf06aa0850653cba6d14a912b51df1608594206c5e48fa0264449c40",
+  "paths": {
+   "candidate": "runs/P0-jacobi2d-MEDIUM-s23/p010/candidate.json",
+   "receipt": "runs/P0-jacobi2d-MEDIUM-s23/q011.json",
+   "measurement": "runs/P0-jacobi2d-MEDIUM-s23/p010/measure.json",
+   "program": "runs/P0-jacobi2d-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "6ee0586795ac4b5fcdb6209ee3e1a510c5cf143420a78bed7bae18a7aa0c58a9",
+   "receipt": "161e287a35aed8a7a052542214da96782a1b11772044e5c515deb4677f016e9c",
+   "measurement": "cf8252b5259236d847d57ce523f02cbf767fb11e1714885a1ee5f0370e8366b3",
+   "program": "a4cd93b55c0b28f474c1f321d3cad5308e9d1bb35d42ea3913db774a20bdf529",
+   "generator": "62e2262f5a7f986ad3813de7bd9769c9fa3a7ab91d17a24715551462f7affbd6"
+  }
+ },
+ {
+  "id": "P0-jacobi2d-MEDIUM-s23-p019",
+  "kernel": "jacobi2d",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p019",
+  "q": "q020",
+  "request_id": "chatcmpl-d880a7d3c5eb465b8486d9976961f7c6",
+  "original_dsl": "comp00.Tile2D(L1,L2,128,128)+comp01.Tile2D(L1,L2,128,128)+comp00.Parallelize(L1)",
+  "original_canonical": "T2(L1,L2,128,128,comps=['B_comp'])|T2(L1,L2,128,128,comps=['A_comp'])|P(L1,comps=['B_comp'])",
+  "original_object_sha256": "fa9e5ea143641ac4dafb60763a30f4a84cefd65a5c203654bb7e19b14aeaee8d",
+  "original_library_sha256": "009e1455ca2acc03f3c662146053bd994937f528d2deaf4f7396ba83bf42fa8f",
+  "original_verified": "VALID",
+  "reply_sha256": "a7e9b4d103d1f767781ebe09645bd6f9eb151ed12b86d8f240e58c688cbc4913",
+  "paths": {
+   "candidate": "runs/P0-jacobi2d-MEDIUM-s23/p019/candidate.json",
+   "receipt": "runs/P0-jacobi2d-MEDIUM-s23/q020.json",
+   "measurement": "runs/P0-jacobi2d-MEDIUM-s23/p019/measure.json",
+   "program": "runs/P0-jacobi2d-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "c5bfd180831a29e6125265a83b27e1f62fe6bd4f82aa08bbe2b0185c90a73477",
+   "receipt": "4db18b381ae291b2c7c9ac9af9f5c8be8d8e7b5cfebd500cb5761963d7054445",
+   "measurement": "31ec67f86b165d116c8a1d55557d6dc7debcb589771a96d79abd0815828e6fd3",
+   "program": "a4cd93b55c0b28f474c1f321d3cad5308e9d1bb35d42ea3913db774a20bdf529",
+   "generator": "62e2262f5a7f986ad3813de7bd9769c9fa3a7ab91d17a24715551462f7affbd6"
+  }
+ },
+ {
+  "id": "P0-jacobi2d-MEDIUM-s23-p029",
+  "kernel": "jacobi2d",
+  "size": "MEDIUM",
+  "seed": 23,
+  "p": "p029",
+  "q": "q030",
+  "request_id": "chatcmpl-4b61a5e2b63549d7982bd5cf4682bbfb",
+  "original_dsl": "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L1)+comp01.Parallelize(L1)",
+  "original_canonical": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])|P(L1,comps=['B_comp'])|P(L1,comps=['A_comp'])",
+  "original_object_sha256": "86799c079f9f9341e8044f06a19f7b0be6693cdc8ce4b56cfa2198d910a74d00",
+  "original_library_sha256": "b9a51912ebf40a409bcb8615cf79ba549ea0244e1980ec4acc6264a8c46d0b5b",
+  "original_verified": "VALID",
+  "reply_sha256": "6d2af595e043a7f51b0d2ece434a66eca88242eee214004eb6af274dc90d5f4b",
+  "paths": {
+   "candidate": "runs/P0-jacobi2d-MEDIUM-s23/p029/candidate.json",
+   "receipt": "runs/P0-jacobi2d-MEDIUM-s23/q030.json",
+   "measurement": "runs/P0-jacobi2d-MEDIUM-s23/p029/measure.json",
+   "program": "runs/P0-jacobi2d-MEDIUM-s23/program.json",
+   "generator": "dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_MEDIUM_generator.cpp"
+  },
+  "sha256": {
+   "candidate": "9df8d1702bbf00a514f50299d2f7ed393a4196b818d41bcadbd28f2761220b56",
+   "receipt": "bf9ec56cbd1ada14fe881979608a24b888cd075312245a2ec5f241777a2e86e7",
+   "measurement": "3a2d7260cfbfb9c31b8e441c82d707fa11ac7b5835d7706c6c655ed3dca2a390",
+   "program": "a4cd93b55c0b28f474c1f321d3cad5308e9d1bb35d42ea3913db774a20bdf529",
+   "generator": "62e2262f5a7f986ad3813de7bd9769c9fa3a7ab91d17a24715551462f7affbd6"
+  }
+ }
+]

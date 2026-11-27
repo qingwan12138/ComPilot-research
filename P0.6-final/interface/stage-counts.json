@@ -1,0 +1,490 @@
+{
+ "A": {
+  "complete": {
+   "numerator": 39,
+   "denominator": 48
+  },
+  "action": {
+   "numerator": 29,
+   "denominator": 48
+  },
+  "parsed": {
+   "numerator": 19,
+   "denominator": 48
+  },
+  "bound": {
+   "numerator": 10,
+   "denominator": 48
+  },
+  "legal": {
+   "numerator": 9,
+   "denominator": 48
+  },
+  "novel_legal": {
+   "numerator": 8,
+   "denominator": 48
+  },
+  "effective": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "stop": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "retention": {
+   "novel_legal": {
+    "numerator": 5,
+    "denominator": 16
+   },
+   "effective": {
+    "numerator": 0,
+    "denominator": 16
+   },
+   "historical_exact": {
+    "numerator": 0,
+    "denominator": 16
+   }
+  },
+  "stop_witness": {
+   "CONFIRMED_PREMATURE": 0,
+   "UNJUDGED": 0
+  },
+  "roles": {
+   "L_ONLY": {
+    "count": 19,
+    "bound": 10,
+    "examples": [
+     "judgments/P0-2mm-MEDIUM-s11-p004-s11-A.json",
+     "judgments/P0-jacobi2d-MEDIUM-s23-p011-s11-A.json",
+     "judgments/P0-gemm-MEDIUM-s23-p002-s11-A.json"
+    ]
+   },
+   "ROLE_ONLY": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "MIXED": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "NONE": {
+    "count": 29,
+    "bound": 0,
+    "examples": [
+     "judgments/P0-cholesky-MEDIUM-s11-p048-s11-A.json",
+     "judgments/P05-cholesky-LARGE-s11-p001-s11-A.json",
+     "judgments/P0-jacobi2d-MEDIUM-s23-p011-s23-A.json"
+    ]
+   }
+  }
+ },
+ "B": {
+  "complete": {
+   "numerator": 48,
+   "denominator": 48
+  },
+  "action": {
+   "numerator": 46,
+   "denominator": 48
+  },
+  "parsed": {
+   "numerator": 41,
+   "denominator": 48
+  },
+  "bound": {
+   "numerator": 27,
+   "denominator": 48
+  },
+  "legal": {
+   "numerator": 16,
+   "denominator": 48
+  },
+  "novel_legal": {
+   "numerator": 16,
+   "denominator": 48
+  },
+  "effective": {
+   "numerator": 12,
+   "denominator": 48
+  },
+  "stop": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "retention": {
+   "novel_legal": {
+    "numerator": 10,
+    "denominator": 16
+   },
+   "effective": {
+    "numerator": 8,
+    "denominator": 16
+   },
+   "historical_exact": {
+    "numerator": 0,
+    "denominator": 16
+   }
+  },
+  "stop_witness": {
+   "CONFIRMED_PREMATURE": 0,
+   "UNJUDGED": 0
+  },
+  "roles": {
+   "L_ONLY": {
+    "count": 41,
+    "bound": 27,
+    "examples": [
+     "judgments/P0-gemm-MEDIUM-s23-p002-s23-B.json",
+     "judgments/P0-gemm-MEDIUM-s23-p001-s23-B.json",
+     "judgments/P0-gemm-MEDIUM-s23-p001-s11-B.json"
+    ]
+   },
+   "ROLE_ONLY": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "MIXED": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "NONE": {
+    "count": 7,
+    "bound": 0,
+    "examples": [
+     "judgments/P0-cholesky-MEDIUM-s11-p048-s23-B.json",
+     "judgments/P0-jacobi2d-MEDIUM-s23-p020-s23-B.json",
+     "judgments/P05-gemm-LARGE-s11-p002-s11-B.json"
+    ]
+   }
+  }
+ },
+ "C": {
+  "complete": {
+   "numerator": 3,
+   "denominator": 48
+  },
+  "action": {
+   "numerator": 35,
+   "denominator": 48
+  },
+  "parsed": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "bound": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "legal": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "novel_legal": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "effective": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "stop": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "retention": {
+   "novel_legal": {
+    "numerator": 0,
+    "denominator": 16
+   },
+   "effective": {
+    "numerator": 0,
+    "denominator": 16
+   },
+   "historical_exact": {
+    "numerator": 0,
+    "denominator": 16
+   }
+  },
+  "stop_witness": {
+   "CONFIRMED_PREMATURE": 0,
+   "UNJUDGED": 0
+  },
+  "roles": {
+   "L_ONLY": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "ROLE_ONLY": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "MIXED": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "NONE": {
+    "count": 48,
+    "bound": 0,
+    "examples": [
+     "judgments/P0-2mm-MEDIUM-s11-p004-s23-C.json",
+     "judgments/P0-2mm-MEDIUM-s11-p003-s23-C.json",
+     "judgments/P05-cholesky-LARGE-s11-p005-s23-C.json"
+    ]
+   }
+  }
+ },
+ "D": {
+  "complete": {
+   "numerator": 46,
+   "denominator": 48
+  },
+  "action": {
+   "numerator": 46,
+   "denominator": 48
+  },
+  "parsed": {
+   "numerator": 38,
+   "denominator": 48
+  },
+  "bound": {
+   "numerator": 26,
+   "denominator": 48
+  },
+  "legal": {
+   "numerator": 14,
+   "denominator": 48
+  },
+  "novel_legal": {
+   "numerator": 14,
+   "denominator": 48
+  },
+  "effective": {
+   "numerator": 12,
+   "denominator": 48
+  },
+  "stop": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "retention": {
+   "novel_legal": {
+    "numerator": 9,
+    "denominator": 16
+   },
+   "effective": {
+    "numerator": 7,
+    "denominator": 16
+   },
+   "historical_exact": {
+    "numerator": 1,
+    "denominator": 16
+   }
+  },
+  "stop_witness": {
+   "CONFIRMED_PREMATURE": 0,
+   "UNJUDGED": 0
+  },
+  "roles": {
+   "L_ONLY": {
+    "count": 38,
+    "bound": 26,
+    "examples": [
+     "judgments/P0-cholesky-MEDIUM-s11-p049-s11-D.json",
+     "judgments/P0-jacobi2d-MEDIUM-s23-p001-s23-D.json",
+     "judgments/P0-2mm-MEDIUM-s11-p004-s11-D.json"
+    ]
+   },
+   "ROLE_ONLY": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "MIXED": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "NONE": {
+    "count": 10,
+    "bound": 0,
+    "examples": [
+     "judgments/P05-gemm-LARGE-s11-p005-s11-D.json",
+     "judgments/P0-cholesky-MEDIUM-s11-p049-s23-D.json",
+     "judgments/P0-cholesky-MEDIUM-s11-p048-s23-D.json"
+    ]
+   }
+  }
+ },
+ "R": {
+  "complete": {
+   "numerator": 32,
+   "denominator": 48
+  },
+  "action": {
+   "numerator": 43,
+   "denominator": 48
+  },
+  "parsed": {
+   "numerator": 19,
+   "denominator": 48
+  },
+  "bound": {
+   "numerator": 7,
+   "denominator": 48
+  },
+  "legal": {
+   "numerator": 5,
+   "denominator": 48
+  },
+  "novel_legal": {
+   "numerator": 4,
+   "denominator": 48
+  },
+  "effective": {
+   "numerator": 4,
+   "denominator": 48
+  },
+  "stop": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "retention": {
+   "novel_legal": {
+    "numerator": 2,
+    "denominator": 16
+   },
+   "effective": {
+    "numerator": 2,
+    "denominator": 16
+   },
+   "historical_exact": {
+    "numerator": 0,
+    "denominator": 16
+   }
+  },
+  "stop_witness": {
+   "CONFIRMED_PREMATURE": 0,
+   "UNJUDGED": 0
+  },
+  "roles": {
+   "L_ONLY": {
+    "count": 19,
+    "bound": 7,
+    "examples": [
+     "judgments/P0-2mm-MEDIUM-s11-p001-s23-R.json",
+     "judgments/P05-cholesky-LARGE-s11-p005-s11-R.json",
+     "judgments/P05-cholesky-LARGE-s11-p002-s11-R.json"
+    ]
+   },
+   "ROLE_ONLY": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "MIXED": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "NONE": {
+    "count": 29,
+    "bound": 0,
+    "examples": [
+     "judgments/P0-cholesky-MEDIUM-s11-p049-s11-R.json",
+     "judgments/P0-jacobi2d-MEDIUM-s23-p009-s23-R.json",
+     "judgments/P0-cholesky-MEDIUM-s11-p048-s23-R.json"
+    ]
+   }
+  }
+ },
+ "R'": {
+  "complete": {
+   "numerator": 46,
+   "denominator": 48
+  },
+  "action": {
+   "numerator": 33,
+   "denominator": 48
+  },
+  "parsed": {
+   "numerator": 24,
+   "denominator": 48
+  },
+  "bound": {
+   "numerator": 13,
+   "denominator": 48
+  },
+  "legal": {
+   "numerator": 12,
+   "denominator": 48
+  },
+  "novel_legal": {
+   "numerator": 9,
+   "denominator": 48
+  },
+  "effective": {
+   "numerator": 9,
+   "denominator": 48
+  },
+  "stop": {
+   "numerator": 0,
+   "denominator": 48
+  },
+  "retention": {
+   "novel_legal": {
+    "numerator": 2,
+    "denominator": 16
+   },
+   "effective": {
+    "numerator": 2,
+    "denominator": 16
+   },
+   "historical_exact": {
+    "numerator": 0,
+    "denominator": 16
+   }
+  },
+  "stop_witness": {
+   "CONFIRMED_PREMATURE": 0,
+   "UNJUDGED": 0
+  },
+  "roles": {
+   "L_ONLY": {
+    "count": 24,
+    "bound": 13,
+    "examples": [
+     "judgments/P0-cholesky-MEDIUM-s11-p048-s11-R'.json",
+     "judgments/P0-2mm-MEDIUM-s11-p018-s23-R'.json",
+     "judgments/P0-gemm-MEDIUM-s23-p002-s11-R'.json"
+    ]
+   },
+   "ROLE_ONLY": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "MIXED": {
+    "count": 0,
+    "bound": 0,
+    "examples": []
+   },
+   "NONE": {
+    "count": 24,
+    "bound": 0,
+    "examples": [
+     "judgments/P05-cholesky-LARGE-s11-p005-s23-R'.json",
+     "judgments/P0-2mm-MEDIUM-s11-p002-s23-R'.json",
+     "judgments/P0-gemm-MEDIUM-s23-p001-s11-R'.json"
+    ]
+   }
+  }
+ }
+}

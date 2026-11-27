@@ -1,0 +1,9 @@
+**Reasoning:**
+Given the initial schedules and performance, it seems that tiling and/or parallelization have been useful so far. However, tiling with overly large factors caused issues. Let’s attempt another tiling strategy with smaller factors and explore if combining the parallelization from the best-performing schedules helps. We aim to balance computational load and parallel execution.
+
+**Suggested Schedule:**
+```cpp
+<schedule>comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)</schedule>
+```
+
+This schedule uses smaller tiling factors than previously attempted and maintains parallelization from the best-performing schedules. It targets the inner loop levels (`L1` and `L2`) with tiling while keeping parallelization at the outermost level (`L0`). Smaller tiling factors are generally less likely to produce excessive overhead without significantly compromising performance.

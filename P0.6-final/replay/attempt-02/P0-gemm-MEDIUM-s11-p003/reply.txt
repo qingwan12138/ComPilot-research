@@ -1,0 +1,5 @@
+Reasoning:
+It seems like attempting to fuse and tile directly didn't produce a valid transformation due to the combination of operations and data dependencies. Let's try to improve the performance by focusing on the innermost loop, which contains a significant number of operations. We'll attempt to parallelize both `comp00` and `comp01` and see if it helps with locality.
+
+New full list of transformations:
+<schedule>comp00.Parallelize(L0) + comp01.Parallelize(L0)</schedule>

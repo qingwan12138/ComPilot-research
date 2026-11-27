@@ -1,0 +1,17 @@
+### Reasoning:
+From the initial analysis, several strategies were explored:
+
+1. Fusing and tiling `comp00` and `comp01` led to performance gains due to reduced memory accesses.
+2. Parallelizing the outermost loops of each computation block improved concurrency.
+3. However, attempts involving complex interplays such as fusion, unrolling, and tiling together often resulted in conflicts.
+
+Given these results, we aim to refine the approach, focusing on maximizing parallelism while maintaining simplicity and avoiding known pitfalls. One promising direction is to explore combining parallelization and tiling carefully without overlapping transformations.
+
+### New Full List of Transformations:
+<schedule>comp00.Parallelize(L0)+comp01.Tile2D(L0,L1,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L0,L1,15,20)</schedule>
+
+This sequence aims to:
+- Parallelize the outermost loops (`comp00` and `comp02`) ensuring concurrent execution of independent tasks.
+- Apply 2D tiling (`comp01` and `comp03`) to reduce data access latency and cache contention by breaking tasks into smaller blocks and reducing thread count overhead.
+
+By separating parallelization and tiling, we hope to achieve better load balancing and fewer conflicts, potentially leading to greater speedups than previously observed schedules.

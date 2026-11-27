@@ -1,0 +1,30 @@
+--- before
++++ after
+@@ -48,18 +48,15 @@
+ # Benchmarking Setup:
+ Your suggested transformations will be applied using the Tiramisu compiler. Execution time will be measured on a machine equipped with the following CPU:
+ 
+-Model name: Intel(R) Xeon(R) CPU E5-2695 v2 @ 2.40GHz  
+-Thread(s) per core: 2  
+-Core(s) per socket: 12  
+-Socket(s): 2  
+-CPU(s): 48  
+-CPU max MHz: 3200.0000  
+-CPU min MHz: 1200.0000  
+-Caches (sum of all):  
+-    L1d: 768 KiB (24 instances)  
+-    L1i: 768 KiB (24 instances)  
+-    L2: 6 MiB (24 instances)  
+-    L3: 60 MiB (2 instances)
++Model name: Intel(R) Xeon(R) Gold 6430
++Benchmark threads: 4; CPU affinity: [23, 85, 89, 94]
++NUMA policy: socket 0, same NUMA node; pinned first touch
++L1d per core: 49152 bytes
++L2 per core: 2097152 bytes
++L3 per sharing group: 62914560 bytes; CPU groups: ['0-31,64-95', '32-63,96-127']
++Cache line: 64 bytes
++Compiler target: x86-64-linux-avx-large_buffers-sse41; enabled ISA: sse41, avx
++Effective SIMD width: 32 bytes
+ 
+ # Rules to keep a schedule valid (following these avoids rejected suggestions):
+ - Unrolling must be the LAST transformation applied to a given computation. Place every Unroll(...) command at the end of your schedule.

@@ -1,0 +1,162 @@
+{
+ "canonical": "I(L1,L2,comps=['C_out'])",
+ "key": "ast:I(L1,L2,comps=['C_out'])",
+ "proposal": "comp01.Interchange(L1,L2)",
+ "T": 1,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": false,
+ "legality_schedule": "I(L1,L2,comps=['C_out'])",
+ "solver_s": 0.07877013832330704,
+ "legality": true,
+ "compile_s": 1.5348249897360802,
+ "object_sha256": "e895380fc5d109254e456a93c0727b0721949fb45747a6db8c0bcf069d644988",
+ "object": "1cb4a6aa138dd69eb7f6ab03d5c1e67f974c83d4cc5ac32d9715bb9b967ab7d0",
+ "baseline_sha256": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+ "verification": {
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "LARGE",
+  "seed": 11,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.7164701744914055,
+  "library_sha256": "1cb4a6aa138dd69eb7f6ab03d5c1e67f974c83d4cc5ac32d9715bb9b967ab7d0",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+   "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+   "a71657b229bcf56ef6503d5688127a7c8c3885c7c3e6a3c2a6fed02d6f80d990"
+  ],
+  "expected_sha256": [
+   "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+   "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+   "ceebd386fd1c5045921ad18e668c9d2da26cb43283cb470b7a9cec0837241639"
+  ],
+  "output_sha256": [
+   [
+    "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+    "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+    "eee866a343400b0038f8a1c60472b9b34c553321e1508ba68a1356b3674ff29f"
+   ],
+   [
+    "8b6548fe15ea4c8effbf9ff4af99900ca85919d272bbfbf86c132222b664f9a7",
+    "7c8b32ae62bd876c7231a877e3d9ff2648f93ceba2bd604d28f35bba34db5e0a",
+    "eee866a343400b0038f8a1c60472b9b34c553321e1508ba68a1356b3674ff29f"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     }
+    }
+   }
+  ],
+  "wall_s": 4.407933674752712,
+  "verify_s": 4.472118258476257,
+  "verify_rc": 0
+ },
+ "blocks": 3,
+ "raw_ms": [
+  1622.54405,
+  1599.973917,
+  1552.235126
+ ],
+ "baseline_raw_ms": [
+  712.543964,
+  715.626001,
+  704.631805
+ ],
+ "latency_ms": 1599.973917,
+ "baseline_median_ms": 712.543964,
+ "normalized_latency": 2.235768285059838,
+ "paired_speedup": 0.44727354202237285,
+ "median_paired_speedup": 0.44727354202237285,
+ "scaled_MAD": 0.00989342528019508,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-gemm-LARGE-s11/p002/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 1599.97 ms (paired 0.4473x).",
+ "wall_s": 15.64659920334816,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "function_gemm_LARGE_fyCMs.o.h",
+   "bytes": 95464
+  },
+  {
+   "file": "candidate.so",
+   "bytes": 116728
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 150
+  }
+ ]
+}

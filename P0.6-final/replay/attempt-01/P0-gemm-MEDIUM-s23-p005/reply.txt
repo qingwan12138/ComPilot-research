@@ -1,0 +1,11 @@
+### Reasoning:
+The top schedules involve parallelizing both `comp00` and `comp01` at the outermost level. While parallelizing `comp01` helped slightly, it seems like additional local optimizations could still lead to performance improvements. Given the high degree of parallelism in `comp01`, let's attempt to further optimize it using 2D tiling and possibly interchanging some loops to better leverage cache locality.
+
+Given `comp01` depends on `buf_0[a][c]`, which is accessed across rows (`c`), and `buf_1[c][d]`, which is accessed across columns (`c`, `d`). By tiling both dimensions, we can reduce false sharing within the tiles and potentially improve data locality. Additionally, we might interchange the order of loops to align the data access pattern with cache lines. However, caution must be exercised to ensure that the interchange does not break dependencies.
+
+### Proposed Schedule:
+```cpp
+<schedule>comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)</schedule>
+```
+
+This schedule attempts to improve the spatial locality of memory accesses by tiling both dimensions of the inner loops of `comp01`, and then interchanging those loops to make better use of cache coherence. This approach might help mitigate the false sharing within the tiles, leading to reduced contention and improved performance.

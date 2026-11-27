@@ -1,0 +1,58 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:comp00.parallelize(l0)+comp01.parallelize(l0)",
+ "canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+ "bindings": [
+  {
+   "action": "P(L0,comps=['C_init', 'C_out'])",
+   "before": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "after": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "bound_params": "[('C_init', 0)]"
+  },
+  {
+   "action": "P(L0,comps=['C_init', 'C_out'])",
+   "before": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "after": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "bound_params": "[('C_out', 0)]"
+  }
+ ],
+ "parse_s": 0.0008538439869880676,
+ "legality_ast": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+ "solver_s": 0.07304093986749649,
+ "isl_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 239|1\n2|iterator|c5|0|c5 <= 219|1\n3|computation|C_out\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/P0-gemm-MEDIUM-s23/function_gemm_MEDIUM_45rZt_server",
+  "execution_no_check",
+  "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])"
+ ],
+ "server_wall_s": 1.6677813529968262,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.3553659915924072,
+ "latency_ms": 2.307177,
+ "raw_ms": [
+  2.307177,
+  3.004074,
+  2.729177
+ ],
+ "object": "0275592d0b82e1770caec9caa745f3097ef56710c60f1784cea89d3efd19e4e8",
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 239|1\n2|iterator|c5|0|c5 <= 219|1\n3|computation|C_out\n",
+   "additional_info": "",
+   "wall_s": 0.07303369790315628
+  }
+ ],
+ "solver_total_s": 0.07303369790315628,
+ "outcome": "ran",
+ "feedback": "Verified, measured 2.30718 ms.",
+ "wall_s": 1.7425724118947983
+}

@@ -1,0 +1,144 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "case": "Fuse distinct roots",
+   "kernel": "fixture",
+   "dsl": "comp00.Fuse(comp01,L0)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Skew solver coordinates",
+   "kernel": "gemm",
+   "dsl": "comp01.Skew(L1,L2)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Reverse",
+   "kernel": "fixture",
+   "dsl": "comp00.Reverse(L1)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Tile2D",
+   "kernel": "fixture",
+   "dsl": "comp00.Tile2D(L0,L1,2,3)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Tile3D",
+   "kernel": "fixture",
+   "dsl": "comp00.Tile3D(L0,L1,L2,2,3,4)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Interchange equal bounds",
+   "kernel": "fixture",
+   "dsl": "comp00.Interchange(L0,L1)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Parallelize",
+   "kernel": "fixture",
+   "dsl": "comp00.Parallelize(L0)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Unroll quotient and lane",
+   "kernel": "fixture",
+   "dsl": "comp00.Unroll(L2,4)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Fuse followed by logical alias",
+   "kernel": "fixture",
+   "dsl": "comp00.Fuse(comp01,L0)+comp01.Parallelize(@fused1_axis0)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Tile then unroll inner",
+   "kernel": "gemm",
+   "dsl": "comp01.Tile2D(L1,L2,16,16)+comp01.Unroll(@k.inner,4)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Tile3D then interchange inner",
+   "kernel": "fixture",
+   "dsl": "comp00.Tile3D(L0,L1,L2,2,3,4)+comp00.Interchange(@i.inner,@j.inner)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Interchange then unroll by role",
+   "kernel": "gemm",
+   "dsl": "comp01.Interchange(L1,L2)+comp01.Unroll(@k,4)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Fuse reversed operands already shared",
+   "kernel": "2mm",
+   "dsl": "comp01.Fuse(comp00,L0)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Lower-rank guarded tile",
+   "kernel": "2mm",
+   "dsl": "comp01.Tile2D(L1,L2,16,16)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Unroll full and tail",
+   "kernel": "cholesky",
+   "dsl": "comp02.Unroll(L2,4)",
+   "outcome": "accepted"
+  },
+  {
+   "case": "Stale source role after tile",
+   "kernel": "fixture",
+   "dsl": "comp00.Tile2D(L0,L1,2,3)+comp00.Reverse(@i)",
+   "outcome": "rebind_required"
+  },
+  {
+   "case": "Stale coordinate after skew",
+   "kernel": "gemm",
+   "dsl": "comp01.Skew(L1,L2)+comp01.Reverse(@k)",
+   "outcome": "rebind_required"
+  },
+  {
+   "case": "Stale source role after fuse",
+   "kernel": "fixture",
+   "dsl": "comp00.Fuse(comp01,L0)+comp00.Reverse(@i)",
+   "outcome": "rebind_required"
+  },
+  {
+   "case": "Out of range after interchange",
+   "kernel": "gemm",
+   "dsl": "comp01.Interchange(L1,L2)+comp01.Parallelize(L7)",
+   "outcome": "rebind_required"
+  },
+  {
+   "case": "Unknown logical computation",
+   "kernel": "gemm",
+   "dsl": "comp99.Unroll(L1,4)",
+   "outcome": "rebind_required"
+  },
+  {
+   "case": "Reduction illegal",
+   "kernel": "gemm",
+   "dsl": "comp01.Parallelize(L1)",
+   "outcome": "illegal"
+  }
+ ],
+ "executable_checks": 8,
+ "tamper_tests": [
+  "iterator name",
+  "parent",
+  "children",
+  "lower",
+  "upper",
+  "direct owner",
+  "equal bounds incorrect role map"
+ ],
+ "raw": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/vg/native-test-raw.json",
+ "tested_source": "attempt-02-source.sha256",
+ "original_test_program": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/vg/staging/test_matrix.py"
+}

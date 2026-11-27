@@ -1,0 +1,75 @@
+{
+ "records_checked": 41,
+ "component_fingerprints": {
+  "binding": "3862ce7ecd3808fd0816fd3290e082b220acc1624fc8ee26cc89709560b34ca4",
+  "coordinates": "814f8159c6ec15be052f1e6152de05b9addbaf5cfd1ef80bedeae8f9a2c7b55b",
+  "semantics": "e07b565474deca479bb706af5183273ed2a3664b45c5e9d12f675e9fba7573d5",
+  "protocol": "8fa5aeb0bd7c292b998cd287cbd94ae5c64fdc6bec82d66ae256f5ef1f04fa58",
+  "native_tree": "bc67afa92bc92a5d8ded7d40cee630d942cb9c719fad43a8ea45be359beb355c",
+  "split_proof": "ba80312f3c348494113044f885f6dd35899a0d16a7f66c3eed5be45e631eb226",
+  "ownership": "c41595160df63dacab2217e3b6784e62718422fae2e877dd040e38fa1f5b473b"
+ },
+ "new_native_rebuilds": 37,
+ "valid": 37,
+ "failed_with_diagnostics": 4,
+ "by_diagnostic": {
+  "ValueError: unresolved coordinate/stride at native line 2: c7/1": [
+   {
+    "id": "P0-2mm-MEDIUM-s11-p033",
+    "p": "p033",
+    "q": "q034",
+    "first_divergence": {
+     "stage": "binding",
+     "step": 4,
+     "action": "comp01.Tile2D(L1,L2,30,35)",
+     "old": "T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+     "new": null,
+     "reason": "ValueError: unresolved coordinate/stride at native line 2: c7/1"
+    }
+   }
+  ],
+  "ValueError: unresolved coordinate/stride at native line 9: c5/1": [
+   {
+    "id": "P0-2mm-MEDIUM-s23-p039",
+    "p": "p039",
+    "q": "q040",
+    "first_divergence": {
+     "stage": "binding",
+     "step": 6,
+     "action": "comp02.Tile2D(L0,L1,90,190)",
+     "old": "T2(L0,L1,90,190,comps=['D_beta', 'D_prod'])",
+     "new": null,
+     "reason": "ValueError: unresolved coordinate/stride at native line 9: c5/1"
+    }
+   },
+   {
+    "id": "P0-2mm-MEDIUM-s23-p045",
+    "p": "p045",
+    "q": "q046",
+    "first_divergence": {
+     "stage": "binding",
+     "step": 6,
+     "action": "comp02.Tile2D(L0,L1,90,190)",
+     "old": "T2(L0,L1,90,190,comps=['D_beta', 'D_prod'])",
+     "new": null,
+     "reason": "ValueError: unresolved coordinate/stride at native line 9: c5/1"
+    }
+   }
+  ],
+  "ValueError: unresolved coordinate/stride at native line 8: c5/1": [
+   {
+    "id": "P0-2mm-MEDIUM-s23-p044",
+    "p": "p044",
+    "q": "q045",
+    "first_divergence": {
+     "stage": "binding",
+     "step": 7,
+     "action": "comp02.Tile2D(L0,L1,5,5)",
+     "old": "T2(L0,L1,5,5,comps=['D_beta', 'D_prod'])",
+     "new": null,
+     "reason": "ValueError: unresolved coordinate/stride at native line 8: c5/1"
+    }
+   }
+  ]
+ }
+}

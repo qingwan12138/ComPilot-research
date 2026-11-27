@@ -1,0 +1,612 @@
+{
+ "context_id": "P0-cholesky-MEDIUM-s11-p047",
+ "arm": "R",
+ "seed": 11,
+ "dispatch_index": 173,
+ "logical_id": "P0-cholesky-MEDIUM-s11-p047-s11-R",
+ "kernel": "cholesky",
+ "size": "MEDIUM",
+ "stratum": "after_failure",
+ "historical_outcome": "ran",
+ "P0_success_context": true,
+ "http_paths": [
+  "http/P0-cholesky-MEDIUM-s11-p047-s11-R.attempt1.json"
+ ],
+ "http_ids": [
+  "h0345"
+ ],
+ "http_attempts": 1,
+ "finish_reason": "stop",
+ "request_id": "chatcmpl-interface-P0-cholesky-MEDIUM-s11-p047-s11-R-1",
+ "complete": true,
+ "action": true,
+ "wrapper_satisfied": false,
+ "parsed": true,
+ "bound": false,
+ "legal": false,
+ "strict_decision_ok": false,
+ "decision_required": false,
+ "novel_legal": false,
+ "effective": false,
+ "historical_exact": false,
+ "stop": false,
+ "stop_class": "NONE",
+ "role_mode": "L_ONLY",
+ "role_arguments": 0,
+ "L_arguments": 3,
+ "role_resolved": 0,
+ "L_resolved": 2,
+ "duplicate_text": false,
+ "duplicate_ast": false,
+ "diagnostic": "rebind_required at action 1 comp01.Interchange(L0,L1): ValueError: action computation scope differs from native iterator ownership\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "judgment_path": "judgments/P0-cholesky-MEDIUM-s11-p047-s11-R.json",
+ "audit_recovered_dsl": null,
+ "audit_recovered_form": null,
+ "standalone_stop": false,
+ "raw_role_mentions": [],
+ "raw_level_mentions": [
+  "L0",
+  "L1",
+  "L0"
+ ],
+ "declared_decision": null,
+ "raw_decision": null,
+ "dsl": "comp01.Interchange(L0,L1)+comp00.Parallelize(L0)",
+ "parser_form": "tag",
+ "outcome": "rebind_required",
+ "steps": [
+  {
+   "step": 1,
+   "action": "comp01.Interchange(L0,L1)",
+   "before": {
+    "comp00": {
+     "A_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "A_sub",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 400,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 399",
+        "parent": null,
+        "children": [
+         [
+          "A_sub",
+          1
+         ],
+         [
+          "A_diag",
+          1
+         ]
+        ],
+        "direct": [
+         "A_out"
+        ],
+        "members": [
+         "A_sub",
+         "A_div",
+         "A_diag",
+         "A_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_sub",
+        "A_div",
+        "A_diag",
+        "A_out"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "A_div": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "A_sub",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 400,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 399",
+        "parent": null,
+        "children": [
+         [
+          "A_sub",
+          1
+         ],
+         [
+          "A_diag",
+          1
+         ]
+        ],
+        "direct": [
+         "A_out"
+        ],
+        "members": [
+         "A_sub",
+         "A_div",
+         "A_diag",
+         "A_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "A_sub",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": "c3 < c1",
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 < c1",
+        "parent": [
+         "A_sub",
+         0
+        ],
+        "children": [
+         [
+          "A_sub",
+          2
+         ]
+        ],
+        "direct": [
+         "A_div"
+        ],
+        "members": [
+         "A_sub",
+         "A_div"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_sub",
+        "A_div",
+        "A_diag",
+        "A_out"
+       ],
+       [
+        "A_sub",
+        "A_div"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "A_sub": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "A_sub",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 400,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 399",
+        "parent": null,
+        "children": [
+         [
+          "A_sub",
+          1
+         ],
+         [
+          "A_diag",
+          1
+         ]
+        ],
+        "direct": [
+         "A_out"
+        ],
+        "members": [
+         "A_sub",
+         "A_div",
+         "A_diag",
+         "A_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "A_sub",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": "c3 < c1",
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 < c1",
+        "parent": [
+         "A_sub",
+         0
+        ],
+        "children": [
+         [
+          "A_sub",
+          2
+         ]
+        ],
+        "direct": [
+         "A_div"
+        ],
+        "members": [
+         "A_sub",
+         "A_div"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "A_sub",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": "c5 < c3",
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 < c3",
+        "parent": [
+         "A_sub",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "A_sub"
+        ],
+        "members": [
+         "A_sub"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "j",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_sub",
+        "A_div",
+        "A_diag",
+        "A_out"
+       ],
+       [
+        "A_sub",
+        "A_div"
+       ],
+       [
+        "A_sub"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "A_diag": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "A_sub",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 400,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 399",
+        "parent": null,
+        "children": [
+         [
+          "A_sub",
+          1
+         ],
+         [
+          "A_diag",
+          1
+         ]
+        ],
+        "direct": [
+         "A_out"
+        ],
+        "members": [
+         "A_sub",
+         "A_div",
+         "A_diag",
+         "A_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "k_0",
+        "node_id": [
+         "A_diag",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": "c3 < c1",
+        "ast_line": 6,
+        "ast_name": "c3",
+        "condition": "c3 < c1",
+        "parent": [
+         "A_sub",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "A_diag"
+        ],
+        "members": [
+         "A_diag"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "k_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_sub",
+        "A_div",
+        "A_diag",
+        "A_out"
+       ],
+       [
+        "A_diag"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "A_div",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i",
+     "node_id": [
+      "A_sub",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 400,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 399",
+     "parent": null,
+     "children": [
+      [
+       "A_sub",
+       1
+      ],
+      [
+       "A_diag",
+       1
+      ]
+     ],
+     "direct": [
+      "A_out"
+     ],
+     "members": [
+      "A_sub",
+      "A_div",
+      "A_diag",
+      "A_out"
+     ]
+    },
+    {
+     "comp": "A_div",
+     "input": "L1",
+     "level": 1,
+     "schedule_level": 1,
+     "role": "j",
+     "node_id": [
+      "A_sub",
+      1
+     ],
+     "name": "c3",
+     "lower": 0,
+     "upper": "c3 < c1",
+     "ast_line": 2,
+     "ast_name": "c3",
+     "condition": "c3 < c1",
+     "parent": [
+      "A_sub",
+      0
+     ],
+     "children": [
+      [
+       "A_sub",
+       2
+      ]
+     ],
+     "direct": [
+      "A_div"
+     ],
+     "members": [
+      "A_sub",
+      "A_div"
+     ]
+    }
+   ],
+   "error": "ValueError: action computation scope differs from native iterator ownership"
+  }
+ ],
+ "prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 399|1\n1|iterator|c3|0|c3 < c1|1\n2|iterator|c5|0|c5 < c3|1\n3|computation|A_sub\n2|computation|A_div\n1|iterator|c3|0|c3 < c1|1\n2|computation|A_diag\n1|computation|A_out\n",
+   "additional_info": "",
+   "seconds": 0.2031063809990883,
+   "isl_c_ast": "for (int c1 = 0; c1 <= 399; c1 += 1) {\n  for (int c3 = 0; c3 < c1; c3 += 1) {\n    for (int c5 = 0; c5 < c3; c5 += 1)\n      A_sub(0, c1, 0, c3, 0, c5, 0);\n    A_div(0, c1, 0, c3, 10, 0, 0);\n  }\n  for (int c3 = 0; c3 < c1; c3 += 1)\n    A_diag(0, c1, 10, c3, 0, 0, 0);\n  A_out(0, c1, 20, 0, 0, 0, 0);\n}\n",
+   "source_computations": {
+    "A_sub": "A_sub",
+    "A_div": "A_div",
+    "A_diag": "A_diag",
+    "A_out": "A_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 399|1\n1|iterator|c3|0|c3 < c1|1\n2|iterator|c5|0|c5 < c3|1\n3|computation|A_sub\n2|computation|A_div\n1|iterator|c3|0|c3 < c1|1\n2|computation|A_diag\n1|computation|A_out\n",
+   "native_maps": {
+    "A_sub": "{ A_sub[t5, t6, t7] -> [i = t5, j = t6, k = t7] : t5 <= 399 and 0 <= t6 < t5 and 0 <= t7 < t6 }",
+    "A_div": "{ A_div[t9, t10] -> [i = t9, j = t10] : 0 <= t9 <= 399 and 0 <= t10 < t9 }",
+    "A_diag": "{ A_diag[t12, t13] -> [i = t12, k = t13] : 0 <= t12 <= 399 and 0 <= t13 < t12 }",
+    "A_out": "{ A_out[t15] -> [i = t15] : 0 <= t15 <= 399 }"
+   },
+   "coordinate_proofs": {
+    "A_sub": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "A_div": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "A_diag": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "A_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0] -> [x0] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": [
+    {
+     "comp": "A_out",
+     "edge": "lower",
+     "representative": "A_sub",
+     "source": 2,
+     "native": 0,
+     "member_bounds": {
+      "A_sub": 2,
+      "A_div": 1,
+      "A_diag": 1,
+      "A_out": 0
+     }
+    },
+    {
+     "comp": "A_div",
+     "edge": "lower",
+     "representative": "A_sub",
+     "source": 2,
+     "native": 0,
+     "member_bounds": {
+      "A_sub": 2,
+      "A_div": 1,
+      "A_diag": 1,
+      "A_out": 0
+     }
+    },
+    {
+     "comp": "A_div",
+     "edge": "lower",
+     "representative": "A_sub",
+     "source": 1,
+     "native": 0,
+     "member_bounds": {
+      "A_sub": 1,
+      "A_div": 0
+     }
+    },
+    {
+     "comp": "A_sub",
+     "edge": "lower",
+     "representative": "A_sub",
+     "source": 2,
+     "native": 0,
+     "member_bounds": {
+      "A_sub": 2,
+      "A_div": 1,
+      "A_diag": 1,
+      "A_out": 0
+     }
+    },
+    {
+     "comp": "A_sub",
+     "edge": "lower",
+     "representative": "A_sub",
+     "source": 1,
+     "native": 0,
+     "member_bounds": {
+      "A_sub": 1,
+      "A_div": 0
+     }
+    },
+    {
+     "comp": "A_diag",
+     "edge": "lower",
+     "representative": "A_sub",
+     "source": 2,
+     "native": 0,
+     "member_bounds": {
+      "A_sub": 2,
+      "A_div": 1,
+      "A_diag": 1,
+      "A_out": 0
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+**Reasoning:**  
+Based on our exploration so far, tiling seems to have helped reduce execution time by breaking down the loops into smaller chunks, facilitating better cache utilization. The current best improvement was achieved with 2D tiling by a factor of 64 for both buffers. Next, we can explore 2D tiling with a smaller factor of 32 and then parallelizing the middle loop to see if this combination improves performance further. By placing the parallelization step early, it might help in overlapping computations across threads, leading to a reduction in overall execution time.
+
+<schedule>comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)+comp00.Parallelize(L1)+comp01.Parallelize(L1)</schedule>

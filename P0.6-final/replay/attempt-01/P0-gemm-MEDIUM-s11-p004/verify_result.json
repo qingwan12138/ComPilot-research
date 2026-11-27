@@ -1,0 +1,104 @@
+{
+ "status": "VALID",
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "seed": 11,
+ "input_mode": "generated",
+ "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+ "reference_s": 0.004797607660293579,
+ "library_sha256": "8eec084d6580454e80446c9305837b0268278e5b6b088fe24d45a89a11505b66",
+ "buffer_order": [
+  "A",
+  "B",
+  "C"
+ ],
+ "input_sha256": [
+  "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+  "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+  "bb1dcb18a6dd81cc91eaebc691f79a67111c193b07f332fb9e5f5aff798120b9"
+ ],
+ "expected_sha256": [
+  "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+  "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+  "c0528e79852c532a7643e618ffdee57193e4ed5b18f3e1a99cfe14d15b0686bf"
+ ],
+ "output_sha256": [
+  [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+   "c0528e79852c532a7643e618ffdee57193e4ed5b18f3e1a99cfe14d15b0686bf"
+  ],
+  [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+   "c0528e79852c532a7643e618ffdee57193e4ed5b18f3e1a99cfe14d15b0686bf"
+  ]
+ ],
+ "deterministic": true,
+ "atol": 2e-11,
+ "rtol": 5e-12,
+ "residual_relative_limit": 2e-12,
+ "steps": 0,
+ "last_step_max_change": {},
+ "trials": [
+  {
+   "trial": 1,
+   "returncode": 0,
+   "checks": {
+    "A_finite": true,
+    "A_unchanged": true,
+    "B_finite": true,
+    "B_unchanged": true,
+    "C_finite": true,
+    "C_all_values": true,
+    "candidate_rc_zero": true
+   },
+   "residuals": {},
+   "buffers": {
+    "A": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "B": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "C": {
+     "role": "mutable",
+     "max_abs_error": 0.0
+    }
+   }
+  },
+  {
+   "trial": 2,
+   "returncode": 0,
+   "checks": {
+    "A_finite": true,
+    "A_unchanged": true,
+    "B_finite": true,
+    "B_unchanged": true,
+    "C_finite": true,
+    "C_all_values": true,
+    "candidate_rc_zero": true
+   },
+   "residuals": {},
+   "buffers": {
+    "A": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "B": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "C": {
+     "role": "mutable",
+     "max_abs_error": 0.0
+    }
+   }
+  }
+ ],
+ "wall_s": 0.18683964014053345,
+ "verify_s": 0.24597404897212982,
+ "verify_rc": 0
+}

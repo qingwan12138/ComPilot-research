@@ -1,0 +1,8 @@
+[1;36m(APIServer pid=19453)[0;0m INFO:     127.0.0.1:56612 - "GET /openapi.json HTTP/1.1" 200 OK
+[1;36m(APIServer pid=19453)[0;0m INFO:     127.0.0.1:56622 - "GET /v1/models HTTP/1.1" 200 OK
+[1;36m(APIServer pid=19453)[0;0m INFO:     127.0.0.1:56638 - "GET /version HTTP/1.1" 200 OK
+[1;36m(APIServer pid=19453)[0;0m INFO 11-27 19:41:18 [chat_utils.py:557] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+[1;36m(APIServer pid=19453)[0;0m INFO:     127.0.0.1:56648 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=19453)[0;0m INFO:     127.0.0.1:56658 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+[1;36m(APIServer pid=19453)[0;0m INFO:     127.0.0.1:56660 - "POST /v1/chat/completions HTTP/1.1" 400 Bad Request
+[1;36m(APIServer pid=19453)[0;0m INFO:     127.0.0.1:56668 - "POST /v1/chat/completions HTTP/1.1" 200 OK

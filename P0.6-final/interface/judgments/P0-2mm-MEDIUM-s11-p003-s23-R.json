@@ -1,0 +1,1533 @@
+{
+ "context_id": "P0-2mm-MEDIUM-s11-p003",
+ "arm": "R",
+ "seed": 23,
+ "dispatch_index": 219,
+ "logical_id": "P0-2mm-MEDIUM-s11-p003-s23-R",
+ "kernel": "2mm",
+ "size": "MEDIUM",
+ "stratum": "after_failure",
+ "historical_outcome": "ran",
+ "P0_success_context": true,
+ "http_paths": [
+  "http/P0-2mm-MEDIUM-s11-p003-s23-R.attempt1.json"
+ ],
+ "http_ids": [
+  "h0437"
+ ],
+ "http_attempts": 1,
+ "finish_reason": "stop",
+ "request_id": "chatcmpl-interface-P0-2mm-MEDIUM-s11-p003-s23-R-1",
+ "complete": true,
+ "action": true,
+ "wrapper_satisfied": false,
+ "parsed": true,
+ "bound": false,
+ "legal": false,
+ "strict_decision_ok": false,
+ "decision_required": false,
+ "novel_legal": false,
+ "effective": false,
+ "historical_exact": false,
+ "stop": false,
+ "stop_class": "NONE",
+ "role_mode": "L_ONLY",
+ "role_arguments": 0,
+ "L_arguments": 6,
+ "role_resolved": 0,
+ "L_resolved": 2,
+ "duplicate_text": false,
+ "duplicate_ast": false,
+ "diagnostic": "rebind_required at action 2 comp00.Parallelize(L0): InvalidScheduleError: comp00.Parallelize(L0) cannot follow comp00.Unroll(L0,10): unrolling must be the last transformation on a computation — put all Unroll(...) at the end.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"tmp_init\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@i.inner\",\"L2\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"tmp_prod\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@i.inner\",\"L2\":\"@l\",\"L3\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"D_beta\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"D_prod\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@j\",\"L2\":\"@l_1\"},\"uncertainty\":null}}}",
+ "judgment_path": "judgments/P0-2mm-MEDIUM-s11-p003-s23-R.json",
+ "audit_recovered_dsl": null,
+ "audit_recovered_form": null,
+ "standalone_stop": false,
+ "raw_role_mentions": [],
+ "raw_level_mentions": [
+  "L0",
+  "L0",
+  "L0",
+  "L1",
+  "L2",
+  "L3"
+ ],
+ "declared_decision": null,
+ "raw_decision": null,
+ "dsl": "comp00.Unroll(L0,10)+comp00.Parallelize(L0)+comp03.Tile3D(L0,L1,L2,15,4,4)+comp03.Parallelize(L3)",
+ "parser_form": "tag",
+ "outcome": "rebind_required",
+ "steps": [
+  {
+   "step": 1,
+   "action": "comp00.Unroll(L0,10)",
+   "before": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "tmp_prod",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 209",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_prod"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_beta",
+        "D_prod"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "j",
+       "l_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_prod"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "tmp_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i",
+     "node_id": [
+      "tmp_init",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 180,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 179",
+     "parent": null,
+     "children": [
+      [
+       "tmp_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "tmp_init",
+      "tmp_prod"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 17; c1 += 1)\n    for (int c3 = 0; c3 <= 9; c3 += 1)\n      for (int c5 = 0; c5 <= 189; c5 += 1) {\n        tmp_init(0, c1, 0, c3, 0, c5, 0, 0, 0, 0, 0);\n        for (int c7 = 0; c7 <= 209; c7 += 1)\n          tmp_prod(0, c1, 0, c3, 0, c5, 0, c7, 0, 0, 10);\n      }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 219; c3 += 1) {\n      D_beta(10, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        D_prod(10, c1, 0, c3, 10, c5, 0, 0, 0, 0, 0);\n    }\n}\n",
+   "source_computations": {
+    "tmp_init": "tmp_init",
+    "tmp_prod": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 17|1\n1|iterator|c3|0|c3 <= 9|1\n2|iterator|c5|0|c5 <= 189|1\n3|computation|tmp_init\n3|iterator|c7|0|c7 <= 209|1\n4|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "native_maps": {
+    "tmp_init": "{ tmp_init[t16, t17] -> [t50, t52, l = t17] : (-t16 + t52) mod 10 = 0 and 0 <= t16 <= 179 and 0 <= t17 <= 189 and -9 + t16 <= 10t50 <= t16 and 0 <= t52 <= 9 }",
+    "tmp_prod": "{ tmp_prod[t19, t20, t21] -> [t83, t85, l = t20, k = t21] : (-t19 + t85) mod 10 = 0 and 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 and -9 + t19 <= 10t83 <= t19 and 0 <= t85 <= 9 }",
+    "D_beta": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "tmp_init": {
+     "previous": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [floor((x0)/10),(x0 mod 10),x1] }",
+     "verified": true
+    },
+    "tmp_prod": {
+     "previous": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+     "expected_change": "{ [x0,x1,x2] -> [floor((x0)/10),(x0 mod 10),x1,x2] }",
+     "verified": true
+    },
+    "D_beta": {
+     "previous": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "D_prod": {
+     "previous": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i.outer",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 18,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 17",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.inner",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 10,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 9",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          3
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i.outer",
+       "i.inner",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i.outer",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 18,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 17",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.inner",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 10,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 9",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          3
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "k",
+        "node_id": [
+         "tmp_prod",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 5,
+        "ast_name": "c7",
+        "condition": "c7 <= 209",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i.outer",
+       "i.inner",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_prod"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 7,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 8,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_beta",
+        "D_prod"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 7,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 8,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "j",
+       "l_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_prod"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "tmp_init",
+    "tmp_prod"
+   ],
+   "native_action": "U(L0,10,comps=['tmp_init', 'tmp_prod'])",
+   "canonical_prefix": "U(L0,10,comps=['tmp_init', 'tmp_prod'])",
+   "native_call_indices": [
+    1
+   ]
+  },
+  {
+   "step": 2,
+   "action": "comp00.Parallelize(L0)",
+   "before": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i.outer",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 18,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 17",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.inner",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 10,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 9",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          3
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i.outer",
+       "i.inner",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i.outer",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 18,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 17",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.inner",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 10,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 9",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          3
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "k",
+        "node_id": [
+         "tmp_prod",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 5,
+        "ast_name": "c7",
+        "condition": "c7 <= 209",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i.outer",
+       "i.inner",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_init",
+        "tmp_prod"
+       ],
+       [
+        "tmp_prod"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 7,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 8,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_beta",
+        "D_prod"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 7,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 8,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "j",
+       "l_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_beta",
+        "D_prod"
+       ],
+       [
+        "D_prod"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "tmp_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i.outer",
+     "node_id": [
+      "tmp_init",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 18,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 17",
+     "parent": null,
+     "children": [
+      [
+       "tmp_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "tmp_init",
+      "tmp_prod"
+     ]
+    }
+   ],
+   "error": "InvalidScheduleError: comp00.Parallelize(L0) cannot follow comp00.Unroll(L0,10): unrolling must be the last transformation on a computation — put all Unroll(...) at the end."
+  }
+ ],
+ "prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.10591843724250793,
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      tmp_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 209; c5 += 1)\n        tmp_prod(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 219; c3 += 1) {\n      D_beta(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        D_prod(10, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "tmp_init": "tmp_init",
+    "tmp_prod": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "native_maps": {
+    "tmp_init": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+    "tmp_prod": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+    "D_beta": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "tmp_init": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "tmp_prod": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "D_beta": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "D_prod": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "U(L0,10,comps=['tmp_init', 'tmp_prod'])",
+   "legality_dsl": "U(L0,10,comps=['tmp_init', 'tmp_prod'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 17|1\n1|iterator|c3|0|c3 <= 9|1\n2|iterator|c5|0|c5 <= 189|1\n3|computation|tmp_init\n3|iterator|c7|0|c7 <= 209|1\n4|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.21006961166858673
+  }
+ ]
+}

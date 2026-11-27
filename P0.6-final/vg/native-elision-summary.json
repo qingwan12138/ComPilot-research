@@ -1,0 +1,58 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "dsl": "comp00.Tile2D(L0,L1,24,4)",
+   "outcome": "ok",
+   "historical_id": null
+  },
+  {
+   "dsl": "comp00.Tile2D(L0,L1,4,24)+comp00.Parallelize(L0)",
+   "outcome": "ok",
+   "historical_id": null
+  },
+  {
+   "dsl": "comp00.Tile2D(L0,L1,24,4)+comp00.Parallelize(L0)",
+   "outcome": "ok",
+   "historical_id": null
+  },
+  {
+   "dsl": "comp00.Tile2D(L0,L1,24,4)+comp00.Reverse(L0)",
+   "outcome": "rebind_required",
+   "historical_id": null
+  },
+  {
+   "dsl": "comp00.Tile2D(L0,L1,24,4)+comp01.Parallelize(L0)",
+   "outcome": "ok",
+   "historical_id": null
+  },
+  {
+   "dsl": "comp01.Tile2D(L1,L2,1200,1100)+comp01.Parallelize(L1)",
+   "outcome": "illegal",
+   "historical_id": null
+  },
+  {
+   "dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)",
+   "outcome": "ok",
+   "historical_id": "s11-p033"
+  },
+  {
+   "dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,90,190)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "outcome": "ok",
+   "historical_id": "s23-p039"
+  },
+  {
+   "dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,100,95)+comp02.Tile2D(L0,L1,5,5)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "outcome": "ok",
+   "historical_id": "s23-p044"
+  },
+  {
+   "dsl": "comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,180,90)+comp02.Tile2D(L0,L1,90,190)+comp00.Parallelize(L0)+comp02.Parallelize(L0)",
+   "outcome": "ok",
+   "historical_id": "s23-p045"
+  }
+ ],
+ "raw": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/vg/native-elision-raw.json",
+ "tested_source": "attempt-02-source.sha256",
+ "original_test_program": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/vg/staging/test_elided.py"
+}

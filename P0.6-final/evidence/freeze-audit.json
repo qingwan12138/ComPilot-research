@@ -1,0 +1,55 @@
+{
+  "sha_evidence": {
+    "P05-before": {
+      "checked": 483,
+      "changed": []
+    },
+    "P05-data-before": {
+      "checked": 133,
+      "changed": []
+    },
+    "reference-before": {
+      "checked": 4,
+      "changed": []
+    },
+    "frozen-stack": {
+      "checked": 21,
+      "changed": []
+    },
+    "arm-inputs": {
+      "checked": 7,
+      "changed": []
+    }
+  },
+  "new_P05_files": [],
+  "missing_P05_files": [],
+  "reference": "0344d337125541272edd068a3a05949ed0f39cd1",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "four_weight_sha_matches_config": true,
+  "hardware": "Intel(R) Xeon(R) Gold 6430",
+  "threads": 4,
+  "cpu_affinity": [
+    23,
+    85,
+    89,
+    94
+  ],
+  "primary": 23,
+  "simd_B": 32,
+  "perf": false,
+  "M4": "StaticOnly",
+  "full_arm": false,
+  "original_qa": {
+    "valid": 24,
+    "negative_rejected": 15,
+    "byte_checks": 20,
+    "files": 8,
+    "timing_processes": 12,
+    "verification_comparison_processes": 4,
+    "logical_cache_bytes": 256192000,
+    "allocated_cache_bytes": 356667392
+  },
+  "input_cache_count": 8,
+  "input_cache_bytes": 256192000,
+  "pass": true
+}

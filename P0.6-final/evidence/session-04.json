@@ -1,0 +1,68 @@
+{
+  "start": 1795779634.0747778,
+  "phase": "analysis",
+  "runs": [],
+  "pid": 19453,
+  "cmd": [
+    "taskset",
+    "-c",
+    "10-15",
+    "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+    "-m",
+    "vllm.entrypoints.openai.api_server",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "17604",
+    "--model",
+    "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "--served-model-name",
+    "p0-qwen",
+    "--dtype",
+    "half",
+    "--max-model-len",
+    "8192",
+    "--max-num-seqs",
+    "8",
+    "--gpu-memory-utilization",
+    "0.87",
+    "--enforce-eager",
+    "--structured-outputs-config",
+    "{\"backend\": \"xgrammar\", \"disable_fallback\": true}"
+  ],
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "p0-qwen",
+        "object": "model",
+        "created": 1795779677,
+        "owned_by": "vllm",
+        "root": "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-72d3000e6a834d37888020c38f0f0f2f",
+            "object": "model_permission",
+            "created": 1795779677,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "ready": 1795779677.1512046,
+  "error": "RuntimeError('analysis exited 1')",
+  "end": 1795780222.99388,
+  "service_rc": 0,
+  "port_open_after": false
+}

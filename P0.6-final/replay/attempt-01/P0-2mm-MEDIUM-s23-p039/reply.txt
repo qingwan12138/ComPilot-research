@@ -1,0 +1,10 @@
+Reasoning:
+From the existing exploration, it's clear that a combination of fusion, interchange, tiling, and parallelization yielded high speedups. One potential area to target further would be to consider loop unrolling to take advantage of cache locality and reduce overhead for small loops. However, we cannot unroll innermost loops directly in this case according to the rules. Instead, we can try to increase the tiling factor for better cache utilization while ensuring that the resulting loops are feasible.
+
+New full list of transformations:
+
+```
+<schedule>comp00.Fuse(comp01,L1) + comp02.Fuse(comp03,L1) + comp00.Interchange(L0,L1) + comp02.Interchange(L0,L1) + comp00.Tile2D(L0,L1,90,95) + comp02.Tile2D(L0,L1,90,190) + comp00.Parallelize(L0) + comp02.Parallelize(L0)</schedule>
+```
+
+This schedule aims to increase the tiling factor for the inner loop without exceeding the maximum allowed dimension for the innermost loop (190). The hope is that this will lead to better cache performance and further improvement in execution time.

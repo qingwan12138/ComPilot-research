@@ -1,0 +1,70 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:comp00.parallelize(l0)+comp01.parallelize(l0)+comp02.parallelize(l0)+comp03.parallelize(l0)",
+ "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+ "bindings": [
+  {
+   "action": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+   "before": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "after": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "bound_params": "[('tmp_init', 0)]"
+  },
+  {
+   "action": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+   "before": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "after": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "bound_params": "[('tmp_prod', 0)]"
+  },
+  {
+   "action": "P(L0,comps=['D_beta', 'D_prod'])",
+   "before": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "after": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "bound_params": "[('D_beta', 0)]"
+  },
+  {
+   "action": "P(L0,comps=['D_beta', 'D_prod'])",
+   "before": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "after": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+   "bound_params": "[('D_prod', 0)]"
+  }
+ ],
+ "parse_s": 0.002600632607936859,
+ "legality_ast": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+ "solver_s": 0.12125329673290253,
+ "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/P0-2mm-MEDIUM-s11/function_2mm_MEDIUM_avgJP_server",
+  "execution_no_check",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])"
+ ],
+ "server_wall_s": 1.717674732208252,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.4365713596343994,
+ "latency_ms": 4.143,
+ "raw_ms": [
+  4.143,
+  5.160093,
+  7.052898
+ ],
+ "object": "62274310a92551e7b14403a388aca3f418141e0e65edd3211e4d3eb177787079",
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "wall_s": 0.12124663591384888
+  }
+ ],
+ "solver_total_s": 0.12124663591384888,
+ "outcome": "ran",
+ "feedback": "Verified, measured 4.143 ms.",
+ "wall_s": 1.842185229063034
+}

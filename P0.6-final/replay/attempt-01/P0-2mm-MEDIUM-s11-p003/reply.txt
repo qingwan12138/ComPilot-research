@@ -1,0 +1,5 @@
+Reasoning:
+It seems that tiling has been attempted with little improvement in terms of performance. Let's try combining parallelism, tiling, and some interchanges to better expose parallelism and reduce dependencies.
+
+New full list of transformations:
+<schedule>comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1, L2, 30, 35)</schedule>

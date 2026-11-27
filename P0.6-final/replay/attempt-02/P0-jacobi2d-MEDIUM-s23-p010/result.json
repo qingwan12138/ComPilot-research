@@ -1,0 +1,1865 @@
+{
+ "id": "P0-jacobi2d-MEDIUM-s23-p010",
+ "kernel": "jacobi2d",
+ "size": "MEDIUM",
+ "seed": 23,
+ "p": "p010",
+ "q": "q011",
+ "request_id": "chatcmpl-6ea4766c721d46699dc184b900601608",
+ "original_dsl": "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)",
+ "original_canonical": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+ "original_object_sha256": "9072730b871fa77960cff6081dd10f67a79b60ed9d3caf71fffe645e8f67e0cf",
+ "original_library_sha256": "17d5775b9237d12b4dad8c580866230cd84558f4c1ffff7f9f13a4933e7c1dc2",
+ "original_verified": "VALID",
+ "reply_sha256": "048b508cdf06aa0850653cba6d14a912b51df1608594206c5e48fa0264449c40",
+ "paths": {
+  "candidate": "runs/P0-jacobi2d-MEDIUM-s23/p010/candidate.json",
+  "receipt": "runs/P0-jacobi2d-MEDIUM-s23/q011.json",
+  "measurement": "runs/P0-jacobi2d-MEDIUM-s23/p010/measure.json",
+  "program": "runs/P0-jacobi2d-MEDIUM-s23/program.json",
+  "generator": "dependencies/polybench-tiramisu/stencils/jacobi_2d/function_jacobi2d_MEDIUM_generator.cpp"
+ },
+ "sha256": {
+  "candidate": "6ee0586795ac4b5fcdb6209ee3e1a510c5cf143420a78bed7bae18a7aa0c58a9",
+  "receipt": "161e287a35aed8a7a052542214da96782a1b11772044e5c515deb4677f016e9c",
+  "measurement": "cf8252b5259236d847d57ce523f02cbf767fb11e1714885a1ee5f0370e8366b3",
+  "program": "a4cd93b55c0b28f474c1f321d3cad5308e9d1bb35d42ea3913db774a20bdf529",
+  "generator": "62e2262f5a7f986ad3813de7bd9769c9fa3a7ab91d17a24715551462f7affbd6"
+ },
+ "parsed": true,
+ "bound": true,
+ "dsl_equal": true,
+ "native_legal": true,
+ "build_attempted": true,
+ "compiled": true,
+ "verification_attempted": true,
+ "valid": true,
+ "canonical_equal": true,
+ "original_decision_requirement": "not applicable",
+ "runtime_module_evidence": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-02/modules.json",
+ "original_finish_reason": "stop",
+ "schedule_blocks": [
+  "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)"
+ ],
+ "new_dsl": "comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)",
+ "parser_form": "tag",
+ "declared_decision": null,
+ "raw_decision_tag": null,
+ "new_canonical": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+ "steps": [
+  {
+   "step": 1,
+   "action": "comp00.Tile2D(L1,L2,32,32)",
+   "before": {
+    "comp00": {
+     "B_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i",
+        "node_id": [
+         "B_comp",
+         1
+        ],
+        "name": "c3",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 248",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "B_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "B_comp",
+         2
+        ],
+        "name": "c5",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 248",
+        "parent": [
+         "B_comp",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "B_comp"
+        ],
+        "members": [
+         "B_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "B_comp",
+        "A_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "A_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_0",
+        "node_id": [
+         "A_comp",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 5,
+        "ast_name": "c3",
+        "condition": "c3 <= 248",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "A_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "A_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0",
+        "node_id": [
+         "A_comp",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 6,
+        "ast_name": "c5",
+        "condition": "c5 <= 248",
+        "parent": [
+         "A_comp",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "A_comp"
+        ],
+        "members": [
+         "A_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_0",
+       "j_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "B_comp",
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "B_comp",
+     "input": "L1",
+     "level": 1,
+     "schedule_level": 1,
+     "role": "i",
+     "node_id": [
+      "B_comp",
+      1
+     ],
+     "name": "c3",
+     "lower": 1,
+     "upper": 249,
+     "ast_line": 2,
+     "ast_name": "c3",
+     "condition": "c3 <= 248",
+     "parent": [
+      "B_comp",
+      0
+     ],
+     "children": [
+      [
+       "B_comp",
+       2
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "B_comp"
+     ]
+    },
+    {
+     "comp": "B_comp",
+     "input": "L2",
+     "level": 2,
+     "schedule_level": 2,
+     "role": "j",
+     "node_id": [
+      "B_comp",
+      2
+     ],
+     "name": "c5",
+     "lower": 1,
+     "upper": 249,
+     "ast_line": 3,
+     "ast_name": "c5",
+     "condition": "c5 <= 248",
+     "parent": [
+      "B_comp",
+      1
+     ],
+     "children": [],
+     "direct": [
+      "B_comp"
+     ],
+     "members": [
+      "B_comp"
+     ]
+    }
+   ],
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 0; c3 <= 7; c3 += 1)\n    for (int c5 = 0; c5 <= 7; c5 += 1)\n      for (int c7 = max(0, -32 * c3 + 1); c7 <= min(31, -32 * c3 + 248); c7 += 1)\n        for (int c9 = max(0, -32 * c5 + 1); c9 <= min(31, -32 * c5 + 248); c9 += 1)\n          B_comp(0, c1, 0, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 1; c3 <= 248; c3 += 1)\n    for (int c5 = 1; c5 <= 248; c5 += 1)\n      A_comp(0, c1, 10, c3, 0, c5, 0, 0, 0, 0, 0);\n}\n",
+   "source_computations": {
+    "B_comp": "B_comp",
+    "A_comp": "A_comp"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|B_comp\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|A_comp\n",
+   "native_maps": {
+    "B_comp": "{ B_comp[t7, t8, t9] -> [t32 = t7, t34, t27, t36, t29] : (-t8 + t36) mod 32 = 0 and (-t9 + t29) mod 32 = 0 and 0 <= t7 <= 99 and 0 < t8 <= 248 and 0 < t9 <= 248 and -31 + t8 <= 32t34 <= t8 and -31 + t9 <= 32t27 <= t9 and 0 <= t36 <= 31 and 0 <= t29 <= 31 }",
+    "A_comp": "{ A_comp[t11, t12, t13] -> [t = t11, i = t12, j = t13] : 0 <= t11 <= 99 and 0 < t12 <= 248 and 0 < t13 <= 248 }"
+   },
+   "coordinate_proofs": {
+    "B_comp": {
+     "previous": "{ B_comp[t7, t8, t9] -> [t = t7, i = t8, j = t9] : 0 <= t7 <= 99 and 0 < t8 <= 248 and 0 < t9 <= 248 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1)/32),floor((x2)/32),(x1 mod 32),(x2 mod 32)] }",
+     "verified": true
+    },
+    "A_comp": {
+     "previous": "{ A_comp[t11, t12, t13] -> [t = t11, i = t12, j = t13] : 0 <= t11 <= 99 and 0 < t12 <= 248 and 0 < t13 <= 248 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "B_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "B_comp",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 7",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "B_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j.outer",
+        "node_id": [
+         "B_comp",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 7",
+        "parent": [
+         "B_comp",
+         1
+        ],
+        "children": [
+         [
+          "B_comp",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "B_comp",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(0, -32 * c3 + 1)",
+        "upper": "min(31, -32 * c3 + 248)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(31, -32 * c3 + 248)",
+        "parent": [
+         "B_comp",
+         2
+        ],
+        "children": [
+         [
+          "B_comp",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j.inner",
+        "node_id": [
+         "B_comp",
+         4
+        ],
+        "name": "c9",
+        "lower": "max(0, -32 * c5 + 1)",
+        "upper": "min(31, -32 * c5 + 248)",
+        "ast_line": 5,
+        "ast_name": "c9",
+        "condition": "c9 <= min(31, -32 * c5 + 248)",
+        "parent": [
+         "B_comp",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "B_comp"
+        ],
+        "members": [
+         "B_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j.outer",
+       "i.inner",
+       "j.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_comp",
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "A_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_0",
+        "node_id": [
+         "A_comp",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 248",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "A_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "A_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0",
+        "node_id": [
+         "A_comp",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 8,
+        "ast_name": "c5",
+        "condition": "c5 <= 248",
+        "parent": [
+         "A_comp",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "A_comp"
+        ],
+        "members": [
+         "A_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_0",
+       "j_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_comp",
+        "B_comp"
+       ],
+       [
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "B_comp"
+   ],
+   "native_action": "T2(L1,L2,32,32,comps=['B_comp'])",
+   "canonical_prefix": "T2(L1,L2,32,32,comps=['B_comp'])",
+   "native_call_indices": [
+    1
+   ]
+  },
+  {
+   "step": 2,
+   "action": "comp01.Tile2D(L1,L2,32,32)",
+   "before": {
+    "comp00": {
+     "B_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "B_comp",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 7",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "B_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j.outer",
+        "node_id": [
+         "B_comp",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 7",
+        "parent": [
+         "B_comp",
+         1
+        ],
+        "children": [
+         [
+          "B_comp",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "B_comp",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(0, -32 * c3 + 1)",
+        "upper": "min(31, -32 * c3 + 248)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(31, -32 * c3 + 248)",
+        "parent": [
+         "B_comp",
+         2
+        ],
+        "children": [
+         [
+          "B_comp",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j.inner",
+        "node_id": [
+         "B_comp",
+         4
+        ],
+        "name": "c9",
+        "lower": "max(0, -32 * c5 + 1)",
+        "upper": "min(31, -32 * c5 + 248)",
+        "ast_line": 5,
+        "ast_name": "c9",
+        "condition": "c9 <= min(31, -32 * c5 + 248)",
+        "parent": [
+         "B_comp",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "B_comp"
+        ],
+        "members": [
+         "B_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j.outer",
+       "i.inner",
+       "j.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_comp",
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "A_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_0",
+        "node_id": [
+         "A_comp",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 248",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "A_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "A_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0",
+        "node_id": [
+         "A_comp",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 8,
+        "ast_name": "c5",
+        "condition": "c5 <= 248",
+        "parent": [
+         "A_comp",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "A_comp"
+        ],
+        "members": [
+         "A_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_0",
+       "j_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_comp",
+        "B_comp"
+       ],
+       [
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "A_comp",
+     "input": "L1",
+     "level": 1,
+     "schedule_level": 1,
+     "role": "i_0",
+     "node_id": [
+      "A_comp",
+      1
+     ],
+     "name": "c3_1",
+     "lower": 1,
+     "upper": 249,
+     "ast_line": 7,
+     "ast_name": "c3",
+     "condition": "c3 <= 248",
+     "parent": [
+      "B_comp",
+      0
+     ],
+     "children": [
+      [
+       "A_comp",
+       2
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "A_comp"
+     ]
+    },
+    {
+     "comp": "A_comp",
+     "input": "L2",
+     "level": 2,
+     "schedule_level": 2,
+     "role": "j_0",
+     "node_id": [
+      "A_comp",
+      2
+     ],
+     "name": "c5_1",
+     "lower": 1,
+     "upper": 249,
+     "ast_line": 8,
+     "ast_name": "c5",
+     "condition": "c5 <= 248",
+     "parent": [
+      "A_comp",
+      1
+     ],
+     "children": [],
+     "direct": [
+      "A_comp"
+     ],
+     "members": [
+      "A_comp"
+     ]
+    }
+   ],
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 0; c3 <= 7; c3 += 1)\n    for (int c5 = 0; c5 <= 7; c5 += 1)\n      for (int c7 = max(0, -32 * c3 + 1); c7 <= min(31, -32 * c3 + 248); c7 += 1)\n        for (int c9 = max(0, -32 * c5 + 1); c9 <= min(31, -32 * c5 + 248); c9 += 1)\n          B_comp(0, c1, 0, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 0; c3 <= 7; c3 += 1)\n    for (int c5 = 0; c5 <= 7; c5 += 1)\n      for (int c7 = max(0, -32 * c3 + 1); c7 <= min(31, -32 * c3 + 248); c7 += 1)\n        for (int c9 = max(0, -32 * c5 + 1); c9 <= min(31, -32 * c5 + 248); c9 += 1)\n          A_comp(0, c1, 10, c3, 0, c5, 0, c7, 0, c9, 0);\n}\n",
+   "source_computations": {
+    "B_comp": "B_comp",
+    "A_comp": "A_comp"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|B_comp\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|A_comp\n",
+   "native_maps": {
+    "B_comp": "{ B_comp[t7, t8, t9] -> [t32 = t7, t34, t27, t36, t29] : (-t8 + t36) mod 32 = 0 and (-t9 + t29) mod 32 = 0 and 0 <= t7 <= 99 and 0 < t8 <= 248 and 0 < t9 <= 248 and -31 + t8 <= 32t34 <= t8 and -31 + t9 <= 32t27 <= t9 and 0 <= t36 <= 31 and 0 <= t29 <= 31 }",
+    "A_comp": "{ A_comp[t11, t12, t13] -> [t56 = t11, t58, t51, t60, t53] : (-t12 + t60) mod 32 = 0 and (-t13 + t53) mod 32 = 0 and 0 <= t11 <= 99 and 0 < t12 <= 248 and 0 < t13 <= 248 and -31 + t12 <= 32t58 <= t12 and -31 + t13 <= 32t51 <= t13 and 0 <= t60 <= 31 and 0 <= t53 <= 31 }"
+   },
+   "coordinate_proofs": {
+    "B_comp": {
+     "previous": "{ B_comp[t7, t8, t9] -> [t32 = t7, t34, t27, t36, t29] : (-t8 + t36) mod 32 = 0 and (-t9 + t29) mod 32 = 0 and 0 <= t7 <= 99 and 0 < t8 <= 248 and 0 < t9 <= 248 and -31 + t8 <= 32t34 <= t8 and -31 + t9 <= 32t27 <= t9 and 0 <= t36 <= 31 and 0 <= t29 <= 31 }",
+     "expected_change": "{ [x0,x1,x2,x3,x4] -> [x0,x1,x2,x3,x4] }",
+     "verified": true
+    },
+    "A_comp": {
+     "previous": "{ A_comp[t11, t12, t13] -> [t = t11, i = t12, j = t13] : 0 <= t11 <= 99 and 0 < t12 <= 248 and 0 < t13 <= 248 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1)/32),floor((x2)/32),(x1 mod 32),(x2 mod 32)] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "B_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "B_comp",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 7",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "B_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j.outer",
+        "node_id": [
+         "B_comp",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 7",
+        "parent": [
+         "B_comp",
+         1
+        ],
+        "children": [
+         [
+          "B_comp",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "B_comp",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(0, -32 * c3 + 1)",
+        "upper": "min(31, -32 * c3 + 248)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(31, -32 * c3 + 248)",
+        "parent": [
+         "B_comp",
+         2
+        ],
+        "children": [
+         [
+          "B_comp",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j.inner",
+        "node_id": [
+         "B_comp",
+         4
+        ],
+        "name": "c9",
+        "lower": "max(0, -32 * c5 + 1)",
+        "upper": "min(31, -32 * c5 + 248)",
+        "ast_line": 5,
+        "ast_name": "c9",
+        "condition": "c9 <= min(31, -32 * c5 + 248)",
+        "parent": [
+         "B_comp",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "B_comp"
+        ],
+        "members": [
+         "B_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j.outer",
+       "i.inner",
+       "j.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_comp",
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "A_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_0.outer",
+        "node_id": [
+         "A_comp",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 7",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "A_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "A_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0.outer",
+        "node_id": [
+         "A_comp",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 8,
+        "ast_line": 8,
+        "ast_name": "c5",
+        "condition": "c5 <= 7",
+        "parent": [
+         "A_comp",
+         1
+        ],
+        "children": [
+         [
+          "A_comp",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "A_comp"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i_0.inner",
+        "node_id": [
+         "A_comp",
+         3
+        ],
+        "name": "c7_1",
+        "lower": "max(0, -32 * c3 + 1)",
+        "upper": "min(31, -32 * c3 + 248)",
+        "ast_line": 9,
+        "ast_name": "c7",
+        "condition": "c7 <= min(31, -32 * c3 + 248)",
+        "parent": [
+         "A_comp",
+         2
+        ],
+        "children": [
+         [
+          "A_comp",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "A_comp"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_0.inner",
+        "node_id": [
+         "A_comp",
+         4
+        ],
+        "name": "c9_1",
+        "lower": "max(0, -32 * c5 + 1)",
+        "upper": "min(31, -32 * c5 + 248)",
+        "ast_line": 10,
+        "ast_name": "c9",
+        "condition": "c9 <= min(31, -32 * c5 + 248)",
+        "parent": [
+         "A_comp",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "A_comp"
+        ],
+        "members": [
+         "A_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_0.outer",
+       "j_0.outer",
+       "i_0.inner",
+       "j_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "A_comp",
+        "B_comp"
+       ],
+       [
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "A_comp"
+   ],
+   "native_action": "T2(L1,L2,32,32,comps=['A_comp'])",
+   "canonical_prefix": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+   "native_call_indices": [
+    2
+   ]
+  }
+ ],
+ "native_prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|B_comp\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|A_comp\n",
+   "additional_info": "",
+   "seconds": 0.1497344747185707,
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 1; c3 <= 248; c3 += 1)\n    for (int c5 = 1; c5 <= 248; c5 += 1)\n      B_comp(0, c1, 0, c3, 0, c5, 0);\n  for (int c3 = 1; c3 <= 248; c3 += 1)\n    for (int c5 = 1; c5 <= 248; c5 += 1)\n      A_comp(0, c1, 10, c3, 0, c5, 0);\n}\n",
+   "source_computations": {
+    "B_comp": "B_comp",
+    "A_comp": "A_comp"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|B_comp\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|A_comp\n",
+   "native_maps": {
+    "B_comp": "{ B_comp[t7, t8, t9] -> [t = t7, i = t8, j = t9] : 0 <= t7 <= 99 and 0 < t8 <= 248 and 0 < t9 <= 248 }",
+    "A_comp": "{ A_comp[t11, t12, t13] -> [t = t11, i = t12, j = t13] : 0 <= t11 <= 99 and 0 < t12 <= 248 and 0 < t13 <= 248 }"
+   },
+   "coordinate_proofs": {
+    "B_comp": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "A_comp": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,32,32,comps=['B_comp'])",
+   "legality_dsl": "T2(L1,L2,32,32,comps=['B_comp'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|B_comp\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|A_comp\n",
+   "additional_info": "",
+   "seconds": 0.2773686945438385
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+   "legality_dsl": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|B_comp\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|max(0, -32 * c3 + 1)|c7 <= min(31, -32 * c3 + 248)|1\n4|iterator|c9|max(0, -32 * c5 + 1)|c9 <= min(31, -32 * c5 + 248)|1\n5|computation|A_comp\n",
+   "additional_info": "",
+   "seconds": 0.36632149666547775
+  }
+ ],
+ "final_state": {
+  "comp00": {
+   "B_comp": {
+    "levels": [
+     {
+      "level": 0,
+      "schedule_level": 0,
+      "role": "t",
+      "node_id": [
+       "B_comp",
+       0
+      ],
+      "name": "c1",
+      "lower": 0,
+      "upper": 100,
+      "ast_line": 1,
+      "ast_name": "c1",
+      "condition": "c1 <= 99",
+      "parent": null,
+      "children": [
+       [
+        "B_comp",
+        1
+       ],
+       [
+        "A_comp",
+        1
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "B_comp",
+       "A_comp"
+      ]
+     },
+     {
+      "level": 1,
+      "schedule_level": 1,
+      "role": "i.outer",
+      "node_id": [
+       "B_comp",
+       1
+      ],
+      "name": "c3",
+      "lower": 0,
+      "upper": 8,
+      "ast_line": 2,
+      "ast_name": "c3",
+      "condition": "c3 <= 7",
+      "parent": [
+       "B_comp",
+       0
+      ],
+      "children": [
+       [
+        "B_comp",
+        2
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "B_comp"
+      ]
+     },
+     {
+      "level": 2,
+      "schedule_level": 2,
+      "role": "j.outer",
+      "node_id": [
+       "B_comp",
+       2
+      ],
+      "name": "c5",
+      "lower": 0,
+      "upper": 8,
+      "ast_line": 3,
+      "ast_name": "c5",
+      "condition": "c5 <= 7",
+      "parent": [
+       "B_comp",
+       1
+      ],
+      "children": [
+       [
+        "B_comp",
+        3
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "B_comp"
+      ]
+     },
+     {
+      "level": 3,
+      "schedule_level": 3,
+      "role": "i.inner",
+      "node_id": [
+       "B_comp",
+       3
+      ],
+      "name": "c7",
+      "lower": "max(0, -32 * c3 + 1)",
+      "upper": "min(31, -32 * c3 + 248)",
+      "ast_line": 4,
+      "ast_name": "c7",
+      "condition": "c7 <= min(31, -32 * c3 + 248)",
+      "parent": [
+       "B_comp",
+       2
+      ],
+      "children": [
+       [
+        "B_comp",
+        4
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "B_comp"
+      ]
+     },
+     {
+      "level": 4,
+      "schedule_level": 4,
+      "role": "j.inner",
+      "node_id": [
+       "B_comp",
+       4
+      ],
+      "name": "c9",
+      "lower": "max(0, -32 * c5 + 1)",
+      "upper": "min(31, -32 * c5 + 248)",
+      "ast_line": 5,
+      "ast_name": "c9",
+      "condition": "c9 <= min(31, -32 * c5 + 248)",
+      "parent": [
+       "B_comp",
+       3
+      ],
+      "children": [],
+      "direct": [
+       "B_comp"
+      ],
+      "members": [
+       "B_comp"
+      ]
+     }
+    ],
+    "uncertainty": null,
+    "schedule_roles": [
+     "t",
+     "i.outer",
+     "j.outer",
+     "i.inner",
+     "j.inner"
+    ],
+    "elided": [],
+    "schedule_members": [
+     [
+      "A_comp",
+      "B_comp"
+     ],
+     [
+      "B_comp"
+     ],
+     [
+      "B_comp"
+     ],
+     [
+      "B_comp"
+     ],
+     [
+      "B_comp"
+     ]
+    ]
+   }
+  },
+  "comp01": {
+   "A_comp": {
+    "levels": [
+     {
+      "level": 0,
+      "schedule_level": 0,
+      "role": "t",
+      "node_id": [
+       "B_comp",
+       0
+      ],
+      "name": "c1",
+      "lower": 0,
+      "upper": 100,
+      "ast_line": 1,
+      "ast_name": "c1",
+      "condition": "c1 <= 99",
+      "parent": null,
+      "children": [
+       [
+        "B_comp",
+        1
+       ],
+       [
+        "A_comp",
+        1
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "B_comp",
+       "A_comp"
+      ]
+     },
+     {
+      "level": 1,
+      "schedule_level": 1,
+      "role": "i_0.outer",
+      "node_id": [
+       "A_comp",
+       1
+      ],
+      "name": "c3_1",
+      "lower": 0,
+      "upper": 8,
+      "ast_line": 7,
+      "ast_name": "c3",
+      "condition": "c3 <= 7",
+      "parent": [
+       "B_comp",
+       0
+      ],
+      "children": [
+       [
+        "A_comp",
+        2
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "A_comp"
+      ]
+     },
+     {
+      "level": 2,
+      "schedule_level": 2,
+      "role": "j_0.outer",
+      "node_id": [
+       "A_comp",
+       2
+      ],
+      "name": "c5_1",
+      "lower": 0,
+      "upper": 8,
+      "ast_line": 8,
+      "ast_name": "c5",
+      "condition": "c5 <= 7",
+      "parent": [
+       "A_comp",
+       1
+      ],
+      "children": [
+       [
+        "A_comp",
+        3
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "A_comp"
+      ]
+     },
+     {
+      "level": 3,
+      "schedule_level": 3,
+      "role": "i_0.inner",
+      "node_id": [
+       "A_comp",
+       3
+      ],
+      "name": "c7_1",
+      "lower": "max(0, -32 * c3 + 1)",
+      "upper": "min(31, -32 * c3 + 248)",
+      "ast_line": 9,
+      "ast_name": "c7",
+      "condition": "c7 <= min(31, -32 * c3 + 248)",
+      "parent": [
+       "A_comp",
+       2
+      ],
+      "children": [
+       [
+        "A_comp",
+        4
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "A_comp"
+      ]
+     },
+     {
+      "level": 4,
+      "schedule_level": 4,
+      "role": "j_0.inner",
+      "node_id": [
+       "A_comp",
+       4
+      ],
+      "name": "c9_1",
+      "lower": "max(0, -32 * c5 + 1)",
+      "upper": "min(31, -32 * c5 + 248)",
+      "ast_line": 10,
+      "ast_name": "c9",
+      "condition": "c9 <= min(31, -32 * c5 + 248)",
+      "parent": [
+       "A_comp",
+       3
+      ],
+      "children": [],
+      "direct": [
+       "A_comp"
+      ],
+      "members": [
+       "A_comp"
+      ]
+     }
+    ],
+    "uncertainty": null,
+    "schedule_roles": [
+     "t",
+     "i_0.outer",
+     "j_0.outer",
+     "i_0.inner",
+     "j_0.inner"
+    ],
+    "elided": [],
+    "schedule_members": [
+     [
+      "A_comp",
+      "B_comp"
+     ],
+     [
+      "A_comp"
+     ],
+     [
+      "A_comp"
+     ],
+     [
+      "A_comp"
+     ],
+     [
+      "A_comp"
+     ]
+    ]
+   }
+  }
+ },
+ "skeleton": [
+  [
+   "comp00",
+   "Tile2D",
+   [
+    [
+     "B_comp",
+     "i"
+    ],
+    [
+     "B_comp",
+     "j"
+    ]
+   ]
+  ],
+  [
+   "comp01",
+   "Tile2D",
+   [
+    [
+     "A_comp",
+     "i_0"
+    ],
+    [
+     "A_comp",
+     "j_0"
+    ]
+   ]
+  ]
+ ],
+ "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-02/P0-jacobi2d-MEDIUM-s23-p010",
+ "empty_candidate_outputs": true,
+ "wrapper": "/usr/bin/true",
+ "final_legality_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-02/server-jacobi2d/function_jacobi2d_MEDIUM_4cUuC_server",
+  "legality",
+  "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])"
+ ],
+ "compile_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-02/server-jacobi2d/function_jacobi2d_MEDIUM_4cUuC_server",
+  "execution_no_check",
+  "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])"
+ ],
+ "new_object_sha256": "9072730b871fa77960cff6081dd10f67a79b60ed9d3caf71fffe645e8f67e0cf",
+ "new_library_sha256": "17d5775b9237d12b4dad8c580866230cd84558f4c1ffff7f9f13a4933e7c1dc2",
+ "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-02/P0-jacobi2d-MEDIUM-s23-p010/function_jacobi2d_MEDIUM_4cUuC.o",
+ "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-02/P0-jacobi2d-MEDIUM-s23-p010/function_jacobi2d_MEDIUM_4cUuC.o.so",
+ "parallel": false,
+ "verify_status": "VALID",
+ "verify_rc": 0,
+ "outcome": "VALID",
+ "last_certified_prefix": "T2(L1,L2,32,32,comps=['B_comp'])|T2(L1,L2,32,32,comps=['A_comp'])",
+ "explicit_native_rejection": false,
+ "first_divergence": null,
+ "object_hash_equal": true,
+ "library_hash_equal": true
+}

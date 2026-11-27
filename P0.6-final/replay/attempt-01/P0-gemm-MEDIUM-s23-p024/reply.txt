@@ -1,0 +1,18 @@
+### Reasoning:
+
+We've observed several schedules that improve performance over the baseline, including parallelizing `comp00` and fusing `comp01` with `comp00` at `L0`, tiling, and interleaving. Given these patterns, we aim to build on the top-performing schedule without duplicating invalid approaches.
+
+Since `comp00` is already parallelized once, it's likely less impactful to repeat this transformation. Instead, we might consider further optimizing `comp01` by exploring tiling and interleaving again. Additionally, we could look into potential fusion opportunities if they haven't been explored yet.
+
+Given the previous success of tiling and interchange, let's try a new configuration that builds from those ideas:
+
+- Start with a nested tiled and interleaved version of `comp01`.
+- Optionally, fuse if beneficial but avoid redundant fusion.
+
+This approach leverages the proven effective strategies while diversifying slightly to maximize potential improvements.
+
+### New Full List of Transformations:
+
+```cpp
+<schedule> comp01.Tile2D(L1, L2, 64, 32) + comp01.Interchange(L1, L2) </schedule>
+```

@@ -1,0 +1,106 @@
+{
+ "context_id": "P0-2mm-MEDIUM-s11-p004",
+ "kernel": "2mm",
+ "size": "MEDIUM",
+ "group": "multistep_changed",
+ "stage": "P0",
+ "p": 4,
+ "history_seed": 11,
+ "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+ "source_receipt": "runs/P0-2mm-MEDIUM-s11/q005.json",
+ "source_request_sha256": "0a9d34a64dd99394bb0ce7dec2f857baab6cb4de5e7fe630d8478859986dbc43",
+ "original_user": "Here is the loop structure\n\nfor(int a=0; a<180; a++){\n    for(int b=0; b<190; b++){\n        // comp_ID: comp00\n        buf_4[a][b] = 0.0;\n        for(int c=0; c<210; c++){\n            // comp_ID: comp01\n            buf_4[a][b] = 1.5*buf_0[a][c]*buf_1[c][b] + buf_4[a][b];\n        }\n    }\n}\nfor(int d=0; d<180; d++){\n    for(int e=0; e<220; e++){\n        // comp_ID: comp02\n        buf_3[d][e] = 1.2*buf_3[d][e];\n        for(int f=0; f<190; f++){\n            // comp_ID: comp03\n            buf_3[d][e] = buf_2[f][e]*buf_4[d][f] + buf_3[d][e];\n        }\n    }\n}\n\nThe initial execution time is 9.315014ms.\n\nProgram analysis:\n### **Analysis Phase**\n\n**Overview:** \nThe provided code consists of two main loops:\n1. The outermost loop runs over indices `a` from `0` to `179` and `b` from `0` to `189`, containing an inner loop over index `c`.\n2. Another set of loops run over indices `d` from `0` to `179`, `e` from `0` to `219`, and `f` from `0` to `189`.\n\n**Loop Structure:**\n- The nested loops within both primary loops perform computations and update buffer arrays.\n- Specifically, the second set of loops also contain updates to the same array `buf_3`.\n\n**Nesting Depth:**\n- In the first set of loops, we have the following levels of nesting:\n  - L0 Outermost loops over `a` and `b`.\n  - L1 Inner loop over `c` in `buf_0[a][c] * buf_1[c][b]`.\n\n- Similarly, in the second set of loops, the levels of indexing can be considered similarly:\n  - L0 Outermost loops over `d` and `e`.\n  - L1 Inner loop over `f` in `buf_2[f][e] * buf_4[d][f]`.\n\n**Key Observations:**\n1. **Sequential Dependencies**: Both loop sets involve sequential operations that depend on elements calculated earlier within the same loop.\n2. **Buffer Updates**: `buf_4` and `buf_3` are updated across different levels of indexing. This means their modifications might affect the current and next computations, especially in the first set.\n\n3. **Potential Parallelism**: \n   - The first loop set involves calculations that do not depend on each other. These are candidate candidates for parallelization. \n\n\nTop schedules so far (speedup > 1):\n  1. comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0) - 2.25x\n  2. comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) - 2.16x\n\nExploration log (3 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0) -> Verified, measured 4.143 ms.\n  #2 comp02.Tile2D(L0,L1,15,18)+comp03.Tile2D(L0,L1,15,18)+comp02.Parallelize(L2)+comp03.Parallelize(L2) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #3 comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) -> Verified, measured 4.31204 ms.\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "user_delta": "--- before\n+++ after\n@@ -61,4 +61,21 @@\n   #2 comp02.Tile2D(L0,L1,15,18)+comp03.Tile2D(L0,L1,15,18)+comp02.Parallelize(L2)+comp03.Parallelize(L2) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n   #3 comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) -> Verified, measured 4.31204 ms.\n \n-Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.+Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\n+Initial loop roles per computation: {\"comp00\":{\"tmp_init\":{\"L0\":\"@i\",\"L1\":\"@l\"}},\"comp01\":{\"tmp_prod\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"}},\"comp02\":{\"D_beta\":{\"L0\":\"@i_1\",\"L1\":\"@j\"}},\"comp03\":{\"D_prod\":{\"L0\":\"@i_1\",\"L1\":\"@j\",\"L2\":\"@l_1\"}}}\n+Most recent historically verified full schedule, including its numerical parameters: comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)\n+Native iteration tree for that schedule:\n+0|iterator|c1|0|c1 <= 179|1\n+1|iterator|c3|0|c3 <= 6|1\n+2|iterator|c5|0|c5 <= 5|1\n+3|iterator|c7|0|c7 <= min(29, -30 * c3 + 189)|1\n+4|computation|tmp_init\n+4|iterator|c9|0|c9 <= 34|1\n+5|computation|tmp_prod\n+0|iterator|c1|0|c1 <= 179|1\n+1|iterator|c3|0|c3 <= 219|1\n+2|computation|D_beta\n+2|iterator|c5|0|c5 <= 189|1\n+3|computation|D_prod\n+\n+Submit the next complete proposal from the original loop nest.",
+ "user": "Here is the loop structure\n\nfor(int a=0; a<180; a++){\n    for(int b=0; b<190; b++){\n        // comp_ID: comp00\n        buf_4[a][b] = 0.0;\n        for(int c=0; c<210; c++){\n            // comp_ID: comp01\n            buf_4[a][b] = 1.5*buf_0[a][c]*buf_1[c][b] + buf_4[a][b];\n        }\n    }\n}\nfor(int d=0; d<180; d++){\n    for(int e=0; e<220; e++){\n        // comp_ID: comp02\n        buf_3[d][e] = 1.2*buf_3[d][e];\n        for(int f=0; f<190; f++){\n            // comp_ID: comp03\n            buf_3[d][e] = buf_2[f][e]*buf_4[d][f] + buf_3[d][e];\n        }\n    }\n}\n\nThe initial execution time is 9.315014ms.\n\nProgram analysis:\n### **Analysis Phase**\n\n**Overview:** \nThe provided code consists of two main loops:\n1. The outermost loop runs over indices `a` from `0` to `179` and `b` from `0` to `189`, containing an inner loop over index `c`.\n2. Another set of loops run over indices `d` from `0` to `179`, `e` from `0` to `219`, and `f` from `0` to `189`.\n\n**Loop Structure:**\n- The nested loops within both primary loops perform computations and update buffer arrays.\n- Specifically, the second set of loops also contain updates to the same array `buf_3`.\n\n**Nesting Depth:**\n- In the first set of loops, we have the following levels of nesting:\n  - L0 Outermost loops over `a` and `b`.\n  - L1 Inner loop over `c` in `buf_0[a][c] * buf_1[c][b]`.\n\n- Similarly, in the second set of loops, the levels of indexing can be considered similarly:\n  - L0 Outermost loops over `d` and `e`.\n  - L1 Inner loop over `f` in `buf_2[f][e] * buf_4[d][f]`.\n\n**Key Observations:**\n1. **Sequential Dependencies**: Both loop sets involve sequential operations that depend on elements calculated earlier within the same loop.\n2. **Buffer Updates**: `buf_4` and `buf_3` are updated across different levels of indexing. This means their modifications might affect the current and next computations, especially in the first set.\n\n3. **Potential Parallelism**: \n   - The first loop set involves calculations that do not depend on each other. These are candidate candidates for parallelization. \n\n\nTop schedules so far (speedup > 1):\n  1. comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0) - 2.25x\n  2. comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) - 2.16x\n\nExploration log (3 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0) -> Verified, measured 4.143 ms.\n  #2 comp02.Tile2D(L0,L1,15,18)+comp03.Tile2D(L0,L1,15,18)+comp02.Parallelize(L2)+comp03.Parallelize(L2) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #3 comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) -> Verified, measured 4.31204 ms.\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\nInitial loop roles per computation: {\"comp00\":{\"tmp_init\":{\"L0\":\"@i\",\"L1\":\"@l\"}},\"comp01\":{\"tmp_prod\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"}},\"comp02\":{\"D_beta\":{\"L0\":\"@i_1\",\"L1\":\"@j\"}},\"comp03\":{\"D_prod\":{\"L0\":\"@i_1\",\"L1\":\"@j\",\"L2\":\"@l_1\"}}}\nMost recent historically verified full schedule, including its numerical parameters: comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)\nNative iteration tree for that schedule:\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 6|1\n2|iterator|c5|0|c5 <= 5|1\n3|iterator|c7|0|c7 <= min(29, -30 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= 34|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n\nSubmit the next complete proposal from the original loop nest.",
+ "user_sha256": "e744e85ea42c5a2e7a3114925da2dc65761a113bb92c55cd3050d52cf1ae17d4",
+ "initial_tree": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+ "initial_role_map": {
+  "comp00": {
+   "tmp_init": {
+    "L0": "@i",
+    "L1": "@l"
+   }
+  },
+  "comp01": {
+   "tmp_prod": {
+    "L0": "@i",
+    "L1": "@l",
+    "L2": "@k"
+   }
+  },
+  "comp02": {
+   "D_beta": {
+    "L0": "@i_1",
+    "L1": "@j"
+   }
+  },
+  "comp03": {
+   "D_prod": {
+    "L0": "@i_1",
+    "L1": "@j",
+    "L2": "@l_1"
+   }
+  }
+ },
+ "active": {
+  "p": 3,
+  "dsl": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)",
+  "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+  "evidence": "runs/P0-2mm-MEDIUM-s11/p003/candidate.json",
+  "tree": "-> c1(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> c3(id=('tmp_init', 1), lower_bound=0, upper_bound=7, child_iterators=[('tmp_init', 2)], computations_list=[], level=1)\n      -> c5(id=('tmp_init', 2), lower_bound=0, upper_bound=6, child_iterators=[('tmp_init', 3)], computations_list=[], level=2)\n         -> c7(id=('tmp_init', 3), lower_bound=0, upper_bound=min(29, -30 * c3 + 189), child_iterators=[('tmp_prod', 4)], computations_list=['tmp_init'], level=3)\n            - tmp_init\n            -> c9(id=('tmp_prod', 4), lower_bound=0, upper_bound=35, child_iterators=[], computations_list=['tmp_prod'], level=4)\n               - tmp_prod\n-> c1_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> c3_1(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> c5_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+  "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 6|1\n2|iterator|c5|0|c5 <= 5|1\n3|iterator|c7|0|c7 <= min(29, -30 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= 34|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+  "steps": 3,
+  "tree_changed": true
+ },
+ "history": [
+  {
+   "p": 1,
+   "source": "runs/P0-2mm-MEDIUM-s11/p001/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)",
+   "outcome": "ran",
+   "feedback": "Verified, measured 4.143 ms.",
+   "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+   "latency_ms": 4.143
+  },
+  {
+   "p": 2,
+   "source": "runs/P0-2mm-MEDIUM-s11/p002/candidate.json",
+   "proposal": "comp02.Tile2D(L0,L1,15,18)+comp03.Tile2D(L0,L1,15,18)+comp02.Parallelize(L2)+comp03.Parallelize(L2)",
+   "outcome": "invalid",
+   "feedback": "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 3,
+   "source": "runs/P0-2mm-MEDIUM-s11/p003/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)",
+   "outcome": "ran",
+   "feedback": "Verified, measured 4.31204 ms.",
+   "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+   "latency_ms": 4.312038
+  }
+ ],
+ "seen_text": [
+  "comp00.parallelize(l0)+comp01.parallelize(l0)+comp02.parallelize(l0)+comp03.parallelize(l0)",
+  "comp00.parallelize(l0)+comp02.parallelize(l0)+comp01.tile2d(l1,l2,30,35)",
+  "comp02.tile2d(l0,l1,15,18)+comp03.tile2d(l0,l1,15,18)+comp02.parallelize(l2)+comp03.parallelize(l2)"
+ ],
+ "seen_ast": [
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])"
+ ],
+ "historical_outcome": "invalid",
+ "historical_proposal": "comp02.Fuse(comp03,L1)+comp02.Tile2D(L2,L3,18,20)+comp02.Parallelize(L3)",
+ "historical_canonical": null,
+ "historical_target": "runs/P0-2mm-MEDIUM-s11/p004/candidate.json",
+ "P0_success_context": false,
+ "sources": {
+  "runs/P0-2mm-MEDIUM-s11/program.json": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+  "runs/P0-2mm-MEDIUM-s11/q005.json": "ecbaf240c2118df8c862423a885e5ab31c11c91609551f334f9239c9a1e47cea",
+  "runs/P0-2mm-MEDIUM-s11/p001/candidate.json": "a75b99ca4ceb38acf68a6038eb9817ba4158b237ff5d272051a1ae64489ef1e7",
+  "runs/P0-2mm-MEDIUM-s11/p002/candidate.json": "829d03860f6bc016789d677738ff798412a5f6651fec576cdbb924eb427f0cd8",
+  "runs/P0-2mm-MEDIUM-s11/p003/candidate.json": "0ea0830bad7cebe7ff75a160a8c683e334f93b5d6d82e10f27acef0fbfe37626",
+  "runs/P0-2mm-MEDIUM-s11/p004/candidate.json": "9c1d4b4e50ef6ba160ee4cf31e970f8464decccd37e1a48ff71434029006dbfd"
+ }
+}

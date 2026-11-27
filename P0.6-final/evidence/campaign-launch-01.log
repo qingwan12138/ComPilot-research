@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/ComPilot-research/feasibility-v1.1/P0.6-final/campaign.py", line 72, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/ComPilot-research/feasibility-v1.1/P0.6-final/campaign.py", line 34, in main
+    if svc.poll() is not None:raise RuntimeError('service exited during startup')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: service exited during startup

@@ -1,0 +1,23 @@
+{
+ "passed": true,
+ "checks": {
+  "server_version": true,
+  "server_schema": true,
+  "models": true,
+  "control_violates": true,
+  "guided_obeys": true,
+  "unsupported_regex_is_rejected": true,
+  "arbitrary_syntax_returned": true,
+  "regex_body_is_unrestricted": true,
+  "service_log": true
+ },
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "model": "p0-qwen",
+ "regex": "Reasoning:[^\\n]*(\\n([^\\nD][^\\n]*|D[^\\ne][^\\n]*|De[^\\nc][^\\n]*|Dec[^\\ni][^\\n]*|Deci[^\\ns][^\\n]*|Decis[^\\ni][^\\n]*|Decisi[^\\no][^\\n]*|Decisio[^\\nn][^\\n]*|Decision[^\\n:][^\\n]*|D|De|Dec|Deci|Decis|Decisi|Decisio|Decision)?)*\\nDecision:[ \\t]*(NEW_SKELETON|STRUCTURAL_MUTATE|TUNE_PARAMETERS|STOP)[ \\t]*\\n[ \\t\\r\\n]*<schedule>[^<]*(<([^</][^<]*|/[^<s][^<]*|/s[^<c][^<]*|/sc[^<h][^<]*|/sch[^<e][^<]*|/sche[^<d][^<]*|/sched[^<u][^<]*|/schedu[^<l][^<]*|/schedul[^<e][^<]*|/schedule[^<>][^<]*|/|/s|/sc|/sch|/sche|/sched|/schedu|/schedul|/schedule)?)*</schedule>",
+ "origin_log": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/evidence/model-04.log",
+ "log_begin_byte": 8937,
+ "log_end_byte": 9859,
+ "excerpt_sha256": "fe6992d76869c8187827fbefc7df55c3508dac38973876f2727ca2305d53bcfb",
+ "receipts": "probe/20261127-194117",
+ "at": 1795779682.9050145
+}

@@ -1,0 +1,31 @@
+{
+  "run": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-gemm-LARGE-s11",
+  "raw_rows": 48,
+  "measured_rows": 38,
+  "log_files": 24,
+  "log_events": 35,
+  "physical_store": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/formal/bd9387f2a11e7bbecea0",
+  "objects": {
+    "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6": 116728,
+    "1cb4a6aa138dd69eb7f6ab03d5c1e67f974c83d4cc5ac32d9715bb9b967ab7d0": 116728
+  },
+  "retained_bytes": 233456,
+  "scratch_survivors": [],
+  "unfinished_retention": false,
+  "temporary_cpp_o_so": [],
+  "outcomes": {
+    "ran": 4,
+    "rebind_required": 5,
+    "format_invalid": 2
+  },
+  "confirmation_blocks": 7,
+  "confirmation_tier": "middle",
+  "confirmation_speedup": 0.9946774142026468,
+  "selected_sha": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+  "actual_cpus": {
+    "serial": [
+      23
+    ],
+    "multi": []
+  }
+}

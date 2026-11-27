@@ -1,0 +1,13 @@
+**Reasoning:**
+Based on our analysis and previous results, we observe the following trends:
+- Parallelizing `comp00` and `comp02` significantly improves performance.
+- Tiling `comp01` slightly improves performance.
+- Unrolling inner loops is not beneficial for either set of loops.
+- Fusion has been previously explored without significant improvement.
+
+Considering these observations, we aim to explore a combination of parallelization and tiling of the inner loop. It's worth noting that `buffer_0` and `buffer_1` are accessed inside the inner loop of `comp01`. If tiling can reduce cache misses, that could lead to a better overall speedup. We'll first try tiling `comp01` and then parallelizing both the fused pairs.
+
+<suggestion>
+New full list of transformations:
+<schedule>comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,40)</schedule>
+</suggestion>

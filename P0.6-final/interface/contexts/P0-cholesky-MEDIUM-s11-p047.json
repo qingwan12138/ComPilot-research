@@ -1,0 +1,553 @@
+{
+ "context_id": "P0-cholesky-MEDIUM-s11-p047",
+ "kernel": "cholesky",
+ "size": "MEDIUM",
+ "group": "after_failure",
+ "stage": "P0",
+ "p": 47,
+ "history_seed": 11,
+ "program": "runs/P0-cholesky-MEDIUM-s11/program.json",
+ "source_receipt": "runs/P0-cholesky-MEDIUM-s11/q048.json",
+ "source_request_sha256": "a52b11ba89d35a5c3d6b1b52a80a2b59677306af3d0878a6ccd105d85accabf3",
+ "original_user": "Here is the loop structure\n\nfor(int a=2; a<400; a++){\n    // comp_ID: comp00\n    for(int b=1; b<a; b++){\n        // comp_ID: comp01\n        for(int c=0; c<b; c++){\n            // comp_ID: comp02\n            buf_0[a][b] = buf_0[a][b] - buf_0[a][c]*buf_0[b][c];\n        }\n        buf_0[a][b] = buf_0[a][b]/buf_0[b][b];\n    }\n    for(int d=0; d<a; d++){\n        // comp_ID: comp03\n        buf_0[a][a] = buf_0[a][a] - buf_0[a][d]**2;\n    }\n    buf_0[a][a] = sqrt(buf_0[a][a]);\n}\n\nThe initial execution time is 7.503033ms.\n\nProgram analysis:\n### **Analysis Phase**\n\n**Loop Structure:**\n\n```cpp\nfor(int a=2; a<400; a++){                   // L0\n    // comp_ID: comp00\n    for(int b=1; b<a; b++){               // L1\n        // comp_ID: comp01\n        for(int c=0; c<b; c++){           // L2\n            // comp_ID: comp02\n            buf_0[a][b] = buf_0[a][b] - buf_0[a][c]*buf_0[b][c];\n        }\n        buf_0[a][b] = buf_0[a][b]/buf_0[b][b];\n    }\n    for(int d=0; d<a; d++){               // L1\n        // comp_ID: comp03\n        buf_0[a][a] = buf_0[a][a] - buf_0[a][d]**2;\n    }\n    buf_0[a][a] = sqrt(buf_0[a][a]);      // L0\n}\n```\n\n**Observations:**\n\n1. **Loop Nest Depth:** \n   - Innermost: `comp02` has a depth of 3 (`L2`). The rest of the computations are at level 1 (`L1`) and 0 (`L0`).\n\n2. **Computation Breakdown**:\n   - `comp00`: This loop iterates over `a = 2` to `399`.\n   - `comp01`: This loop iterates over `b = 1` to `a-1` inside `comp00`.\n   - `comp02`: This triple-nested loop updates `buf_0[a][b]` with respect to `buf_0[a][c]` and `\n\nExploration log (28 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n  #2 comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.TilPleasenotethatI'veupdatedtheresponseformattoincludetheproposedschedulecorrectlywithinthe<schedule> -> Loop level L1 does not exist for comp00 in \"comp00.Interchange(L1,L2)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #3 comp02.Tile2D(L2,L3,16,16)+comp00.Parallelize(L0) -> Loop level L3 does not exist for comp02 in \"comp02.Tile2D(L2,L3,16,16)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #4 comp03.Fuse(comp00+comp01+comp02,L1)+comp03.Interchange(L0,L1)+comp03.Tile2D(L0,L1,64,64)+comp03.Unroll(L2,16) -> Malformed command \"comp03.Fuse(comp00\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).\n  #5 comp00.Fuse(comp01+comp02,L1)+comp00.TilE2D(L1,L2,16,16)+comp00.Parallelize(L1)+comp02.Unroll(L2,16) -> Malformed command \"comp00.Fuse(comp01\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).\n  #6 comp00.Fuse(comp01,L1)+comp00.Tile2D(L1,L2,16,16)+comp00.Interchange(L0,L1)+comp00.Parallelize(L0)+comp02.Unroll(L2,16) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #7 comp01.Parallelize(L1)+comp01.Unroll(L1,16) -> Tiramisu rejected the dependencies or parallelization.\n  #8 comp00.Fuse(comp03,L1)+comp00.Parallelize(L0)+comp01.Parallelize(L1)+comp02.Unroll(L2,2) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp03,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #9 comp00.Fuse(comp01,L1)+comp02.Unroll(L2,16) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #10 comp01Fuse(comp02,L1)+comp01.Tile2D(L1,L2,16,16)+comp00.Parallelize(L0) -> Malformed command \"comp01Fuse(comp02,L1)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #11 comp02.Tile2D(L2,L1,16,16) -> Tiling needs adjacent loop levels (e.g. L1, L2), not \"comp02.Tile2D(L2,L1,16,16)\".\n  #12 comp00.Interchange(L1,L2)+comp01Fuse(comp02+,L2)+comp00.Parallelize(L0) -> Loop level L1 does not exist for comp00 in \"comp00.Interchange(L1,L2)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #13 comp02.Parallelize(L2) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #14 comp02.Fuse(comp03,L1)+comp02.Tile2D(L1,L2,16,16)+comp02.Parallelize(L2)+comp02.Unroll(L1,2) -> Cannot update the loop tree for an illegal schedule prefix.\n  #15 comp01Fuse(comp02,L1)+comp3.Tile2D(L1,L2,16,16)+comp3.Parallelize(L1) -> Malformed command \"comp01Fuse(comp02,L1)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #16 comp01.Fuse(comp02,L0)+comp01.Interchange(L0,L1)+comp00.Parallelize(L0) -> Cannot update the loop tree for an illegal schedule prefix.\n  #17 comp00.Parallelize(L0)+comp02.Tile2D(L1,L2,16,8)+comp02.Unroll(L3,16) -> Cannot update the loop tree for an illegal schedule prefix.\n  #18 comp00.Fuse(comp01,L1)+comp00.Fuse(comp02,L1)+comp00.Parallelize(L0)+comp00.Tile2D(L2,L3,16,16) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #19 comp01Fusecomp02L2+comp01ParallelizeL0 -> Malformed command \"comp01Fusecomp02L2\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #20 comp02.Parallelize(L2)+comp01.Unroll(L1,16) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #21 comp00.Fuse(comp01+comp02,L1)+comp01.Tile2D(L2,L3,32,32)+comp01.Unroll(L3,16) -> Malformed command \"comp00.Fuse(comp01\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).\n  #22 comp00.Parallelize(L0)+comp03.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n  #23 comp00.Fuse(comp01,L1)+comp00.Tile2D(L0,L1,16,16)+comp00.Parallelize(L0) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #24 comp01.Fuse(comp02,L1)+comp03.Fuse(comp01+comp02,L0)+comp03.Tile2D(L1,L2,16,16)+comp03.Parallelize(L0) -> Cannot update the loop tree for an illegal schedule prefix.\n  #25 comp02.Fuse(comp00+comp01,L1)+comp02.TilE2D(L1,L2,16,16)+comp02.Parallelize(L1)+comp00.Unroll(L1,16) -> Malformed command \"comp02.Fuse(comp00\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).\n  #26 comp03.Parallelize(L0)+comp01.Tile2D(L1,L2,16,16)+comp02.Fuse(comp01,L2)+comp02.Unroll(L0,8) -> Loop level L2 does not exist for comp01 in \"comp01.Tile2D(L1,L2,16,16)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #27 comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,128,128)+comp02.Unroll(L2,16) -> Loop level L1 does not exist for comp00 in \"comp00.Tile2D(L1,L2,128,128)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #28 comp02.Tile2D(L2,L3,4,4)+comp02.Unroll(L3,2) -> Loop level L3 does not exist for comp02 in \"comp02.Tile2D(L2,L3,4,4)\": valid levels are L0 to L2 (or L-1 for the innermost).\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "user_delta": "--- before\n+++ after\n@@ -83,4 +83,7 @@\n   #27 comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,128,128)+comp02.Unroll(L2,16) -> Loop level L1 does not exist for comp00 in \"comp00.Tile2D(L1,L2,128,128)\": valid levels are L0 to L0 (or L-1 for the innermost).\n   #28 comp02.Tile2D(L2,L3,4,4)+comp02.Unroll(L3,2) -> Loop level L3 does not exist for comp02 in \"comp02.Tile2D(L2,L3,4,4)\": valid levels are L0 to L2 (or L-1 for the innermost).\n \n-Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.+Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\n+Initial loop roles per computation: {\"comp00\":{\"A_out\":{\"L0\":\"@i\"}},\"comp01\":{\"A_div\":{\"L0\":\"@i\",\"L1\":\"@j\"}},\"comp02\":{\"A_sub\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"}},\"comp03\":{\"A_diag\":{\"L0\":\"@i\",\"L1\":\"@k_0\"}}}\n+There is no earlier verified full schedule. The active tree is the initial tree shown.\n+Submit the next complete proposal from the original loop nest.",
+ "user": "Here is the loop structure\n\nfor(int a=2; a<400; a++){\n    // comp_ID: comp00\n    for(int b=1; b<a; b++){\n        // comp_ID: comp01\n        for(int c=0; c<b; c++){\n            // comp_ID: comp02\n            buf_0[a][b] = buf_0[a][b] - buf_0[a][c]*buf_0[b][c];\n        }\n        buf_0[a][b] = buf_0[a][b]/buf_0[b][b];\n    }\n    for(int d=0; d<a; d++){\n        // comp_ID: comp03\n        buf_0[a][a] = buf_0[a][a] - buf_0[a][d]**2;\n    }\n    buf_0[a][a] = sqrt(buf_0[a][a]);\n}\n\nThe initial execution time is 7.503033ms.\n\nProgram analysis:\n### **Analysis Phase**\n\n**Loop Structure:**\n\n```cpp\nfor(int a=2; a<400; a++){                   // L0\n    // comp_ID: comp00\n    for(int b=1; b<a; b++){               // L1\n        // comp_ID: comp01\n        for(int c=0; c<b; c++){           // L2\n            // comp_ID: comp02\n            buf_0[a][b] = buf_0[a][b] - buf_0[a][c]*buf_0[b][c];\n        }\n        buf_0[a][b] = buf_0[a][b]/buf_0[b][b];\n    }\n    for(int d=0; d<a; d++){               // L1\n        // comp_ID: comp03\n        buf_0[a][a] = buf_0[a][a] - buf_0[a][d]**2;\n    }\n    buf_0[a][a] = sqrt(buf_0[a][a]);      // L0\n}\n```\n\n**Observations:**\n\n1. **Loop Nest Depth:** \n   - Innermost: `comp02` has a depth of 3 (`L2`). The rest of the computations are at level 1 (`L1`) and 0 (`L0`).\n\n2. **Computation Breakdown**:\n   - `comp00`: This loop iterates over `a = 2` to `399`.\n   - `comp01`: This loop iterates over `b = 1` to `a-1` inside `comp00`.\n   - `comp02`: This triple-nested loop updates `buf_0[a][b]` with respect to `buf_0[a][c]` and `\n\nExploration log (28 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n  #2 comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.TilPleasenotethatI'veupdatedtheresponseformattoincludetheproposedschedulecorrectlywithinthe<schedule> -> Loop level L1 does not exist for comp00 in \"comp00.Interchange(L1,L2)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #3 comp02.Tile2D(L2,L3,16,16)+comp00.Parallelize(L0) -> Loop level L3 does not exist for comp02 in \"comp02.Tile2D(L2,L3,16,16)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #4 comp03.Fuse(comp00+comp01+comp02,L1)+comp03.Interchange(L0,L1)+comp03.Tile2D(L0,L1,64,64)+comp03.Unroll(L2,16) -> Malformed command \"comp03.Fuse(comp00\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).\n  #5 comp00.Fuse(comp01+comp02,L1)+comp00.TilE2D(L1,L2,16,16)+comp00.Parallelize(L1)+comp02.Unroll(L2,16) -> Malformed command \"comp00.Fuse(comp01\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).\n  #6 comp00.Fuse(comp01,L1)+comp00.Tile2D(L1,L2,16,16)+comp00.Interchange(L0,L1)+comp00.Parallelize(L0)+comp02.Unroll(L2,16) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #7 comp01.Parallelize(L1)+comp01.Unroll(L1,16) -> Tiramisu rejected the dependencies or parallelization.\n  #8 comp00.Fuse(comp03,L1)+comp00.Parallelize(L0)+comp01.Parallelize(L1)+comp02.Unroll(L2,2) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp03,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #9 comp00.Fuse(comp01,L1)+comp02.Unroll(L2,16) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #10 comp01Fuse(comp02,L1)+comp01.Tile2D(L1,L2,16,16)+comp00.Parallelize(L0) -> Malformed command \"comp01Fuse(comp02,L1)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #11 comp02.Tile2D(L2,L1,16,16) -> Tiling needs adjacent loop levels (e.g. L1, L2), not \"comp02.Tile2D(L2,L1,16,16)\".\n  #12 comp00.Interchange(L1,L2)+comp01Fuse(comp02+,L2)+comp00.Parallelize(L0) -> Loop level L1 does not exist for comp00 in \"comp00.Interchange(L1,L2)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #13 comp02.Parallelize(L2) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #14 comp02.Fuse(comp03,L1)+comp02.Tile2D(L1,L2,16,16)+comp02.Parallelize(L2)+comp02.Unroll(L1,2) -> Cannot update the loop tree for an illegal schedule prefix.\n  #15 comp01Fuse(comp02,L1)+comp3.Tile2D(L1,L2,16,16)+comp3.Parallelize(L1) -> Malformed command \"comp01Fuse(comp02,L1)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #16 comp01.Fuse(comp02,L0)+comp01.Interchange(L0,L1)+comp00.Parallelize(L0) -> Cannot update the loop tree for an illegal schedule prefix.\n  #17 comp00.Parallelize(L0)+comp02.Tile2D(L1,L2,16,8)+comp02.Unroll(L3,16) -> Cannot update the loop tree for an illegal schedule prefix.\n  #18 comp00.Fuse(comp01,L1)+comp00.Fuse(comp02,L1)+comp00.Parallelize(L0)+comp00.Tile2D(L2,L3,16,16) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #19 comp01Fusecomp02L2+comp01ParallelizeL0 -> Malformed command \"comp01Fusecomp02L2\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #20 comp02.Parallelize(L2)+comp01.Unroll(L1,16) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #21 comp00.Fuse(comp01+comp02,L1)+comp01.Tile2D(L2,L3,32,32)+comp01.Unroll(L3,16) -> Malformed command \"comp00.Fuse(comp01\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).\n  #22 comp00.Parallelize(L0)+comp03.Parallelize(L0) -> Tiramisu rejected the dependencies or parallelization.\n  #23 comp00.Fuse(comp01,L1)+comp00.Tile2D(L0,L1,16,16)+comp00.Parallelize(L0) -> Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #24 comp01.Fuse(comp02,L1)+comp03.Fuse(comp01+comp02,L0)+comp03.Tile2D(L1,L2,16,16)+comp03.Parallelize(L0) -> Cannot update the loop tree for an illegal schedule prefix.\n  #25 comp02.Fuse(comp00+comp01,L1)+comp02.TilE2D(L1,L2,16,16)+comp02.Parallelize(L1)+comp00.Unroll(L1,16) -> Malformed command \"comp02.Fuse(comp00\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).\n  #26 comp03.Parallelize(L0)+comp01.Tile2D(L1,L2,16,16)+comp02.Fuse(comp01,L2)+comp02.Unroll(L0,8) -> Loop level L2 does not exist for comp01 in \"comp01.Tile2D(L1,L2,16,16)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #27 comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,128,128)+comp02.Unroll(L2,16) -> Loop level L1 does not exist for comp00 in \"comp00.Tile2D(L1,L2,128,128)\": valid levels are L0 to L0 (or L-1 for the innermost).\n  #28 comp02.Tile2D(L2,L3,4,4)+comp02.Unroll(L3,2) -> Loop level L3 does not exist for comp02 in \"comp02.Tile2D(L2,L3,4,4)\": valid levels are L0 to L2 (or L-1 for the innermost).\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\nInitial loop roles per computation: {\"comp00\":{\"A_out\":{\"L0\":\"@i\"}},\"comp01\":{\"A_div\":{\"L0\":\"@i\",\"L1\":\"@j\"}},\"comp02\":{\"A_sub\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"}},\"comp03\":{\"A_diag\":{\"L0\":\"@i\",\"L1\":\"@k_0\"}}}\nThere is no earlier verified full schedule. The active tree is the initial tree shown.\nSubmit the next complete proposal from the original loop nest.",
+ "user_sha256": "79afefcf40fb592f58453ae1190e125d1bfe6898b7b6d95d0970446ca6d698f7",
+ "initial_tree": "-> i(id=('A_sub', 0), lower_bound=2, upper_bound=400, child_iterators=[('A_sub', 1), ('A_diag', 1)], computations_list=['A_out'], level=0)\n   -> j(id=('A_sub', 1), lower_bound=1, upper_bound=(i - 1)+1, child_iterators=[('A_sub', 2)], computations_list=['A_div'], level=1)\n      -> k(id=('A_sub', 2), lower_bound=0, upper_bound=(j - 1)+1, child_iterators=[], computations_list=['A_sub'], level=2)\n         - A_sub\n      - A_div\n   -> k_0(id=('A_diag', 1), lower_bound=0, upper_bound=(i - 1)+1, child_iterators=[], computations_list=['A_diag'], level=1)\n      - A_diag\n   - A_out\n",
+ "initial_role_map": {
+  "comp00": {
+   "A_out": {
+    "L0": "@i"
+   }
+  },
+  "comp01": {
+   "A_div": {
+    "L0": "@i",
+    "L1": "@j"
+   }
+  },
+  "comp02": {
+   "A_sub": {
+    "L0": "@i",
+    "L1": "@j",
+    "L2": "@k"
+   }
+  },
+  "comp03": {
+   "A_diag": {
+    "L0": "@i",
+    "L1": "@k_0"
+   }
+  }
+ },
+ "active": null,
+ "history": [
+  {
+   "p": 1,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p001/candidate.json",
+   "proposal": "comp00.Parallelize(L0)",
+   "outcome": "illegal",
+   "feedback": "Tiramisu rejected the dependencies or parallelization.",
+   "canonical": "P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+   "latency_ms": null
+  },
+  {
+   "p": 2,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p002/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 3,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p003/candidate.json",
+   "proposal": "comp03.Parallelize(L0)",
+   "outcome": "duplicate",
+   "feedback": "Already evaluated this concrete schedule.",
+   "canonical": "P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+   "latency_ms": null
+  },
+  {
+   "p": 4,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p004/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 5,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p005/candidate.json",
+   "proposal": "comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)+comp00.TilPleasenotethatI'veupdatedtheresponseformattoincludetheproposedschedulecorrectlywithinthe<schedule>",
+   "outcome": "invalid",
+   "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Interchange(L1,L2)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 6,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p006/candidate.json",
+   "proposal": "no_further_transformations",
+   "outcome": "stop",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 7,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p007/candidate.json",
+   "proposal": "comp02.Tile2D(L2,L3,16,16)+comp00.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Loop level L3 does not exist for comp02 in \"comp02.Tile2D(L2,L3,16,16)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 8,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p008/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 9,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p009/candidate.json",
+   "proposal": "comp03.Fuse(comp00+comp01+comp02,L1)+comp03.Interchange(L0,L1)+comp03.Tile2D(L0,L1,64,64)+comp03.Unroll(L2,16)",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"comp03.Fuse(comp00\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 10,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p010/candidate.json",
+   "proposal": "no_further_transformations",
+   "outcome": "stop",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 11,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p011/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 12,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p012/candidate.json",
+   "proposal": "comp00.Fuse(comp01+comp02,L1)+comp00.TilE2D(L1,L2,16,16)+comp00.Parallelize(L1)+comp02.Unroll(L2,16)",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"comp00.Fuse(comp01\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 13,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p013/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L1)+comp00.Tile2D(L1,L2,16,16)+comp00.Interchange(L0,L1)+comp00.Parallelize(L0)+comp02.Unroll(L2,16)",
+   "outcome": "invalid",
+   "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 14,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p014/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 15,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p015/candidate.json",
+   "proposal": "comp01.Parallelize(L1)+comp01.Unroll(L1,16)",
+   "outcome": "illegal",
+   "feedback": "Tiramisu rejected the dependencies or parallelization.",
+   "canonical": "P(L1,comps=['A_sub', 'A_div'])|U(L1,16,comps=['A_sub', 'A_div'])",
+   "latency_ms": null
+  },
+  {
+   "p": 16,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p016/candidate.json",
+   "proposal": "comp00.Fuse(comp03,L1)+comp00.Parallelize(L0)+comp01.Parallelize(L1)+comp02.Unroll(L2,2)",
+   "outcome": "invalid",
+   "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp03,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 17,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p017/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L1)+comp02.Unroll(L2,16)",
+   "outcome": "invalid",
+   "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 18,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p018/candidate.json",
+   "proposal": "comp00.Parallelize(L0)",
+   "outcome": "duplicate",
+   "feedback": "Already submitted this schedule.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 19,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p019/candidate.json",
+   "proposal": "comp01Fuse(comp02,L1)+comp01.Tile2D(L1,L2,16,16)+comp00.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"comp01Fuse(comp02,L1)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 20,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p020/candidate.json",
+   "proposal": "comp02.Tile2D(L2,L1,16,16)",
+   "outcome": "invalid",
+   "feedback": "Tiling needs adjacent loop levels (e.g. L1, L2), not \"comp02.Tile2D(L2,L1,16,16)\".",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 21,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p021/candidate.json",
+   "proposal": "comp00.Interchange(L1,L2)+comp01Fuse(comp02+,L2)+comp00.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Interchange(L1,L2)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 22,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p022/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 23,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p023/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 24,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p024/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 25,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p025/candidate.json",
+   "proposal": "comp02.Parallelize(L2)",
+   "outcome": "invalid",
+   "feedback": "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 26,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p026/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 27,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p027/candidate.json",
+   "proposal": "comp02.Fuse(comp03,L1)+comp02.Tile2D(L1,L2,16,16)+comp02.Parallelize(L2)+comp02.Unroll(L1,2)",
+   "outcome": "invalid",
+   "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 28,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p028/candidate.json",
+   "proposal": "comp01Fuse(comp02,L1)+comp3.Tile2D(L1,L2,16,16)+comp3.Parallelize(L1)",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"comp01Fuse(comp02,L1)\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 29,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p029/candidate.json",
+   "proposal": "comp01.Fuse(comp02,L0)+comp01.Interchange(L0,L1)+comp00.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 30,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p030/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp02.Tile2D(L1,L2,16,8)+comp02.Unroll(L3,16)",
+   "outcome": "invalid",
+   "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 31,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p031/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L1)+comp00.Fuse(comp02,L1)+comp00.Parallelize(L0)+comp00.Tile2D(L2,L3,16,16)",
+   "outcome": "invalid",
+   "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 32,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p032/candidate.json",
+   "proposal": "comp01Fusecomp02L2+comp01ParallelizeL0",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"comp01Fusecomp02L2\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 33,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p033/candidate.json",
+   "proposal": "comp02.Parallelize(L2)+comp01.Unroll(L1,16)",
+   "outcome": "invalid",
+   "feedback": "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 34,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p034/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 35,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p035/candidate.json",
+   "proposal": "comp00.Fuse(comp01+comp02,L1)+comp01.Tile2D(L2,L3,32,32)+comp01.Unroll(L3,16)",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"comp00.Fuse(comp01\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 36,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p036/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 37,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p037/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 38,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p038/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp03.Parallelize(L0)",
+   "outcome": "illegal",
+   "feedback": "Tiramisu rejected the dependencies or parallelization.",
+   "canonical": "P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])|P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+   "latency_ms": null
+  },
+  {
+   "p": 39,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p039/candidate.json",
+   "proposal": "comp00.Parallelize(L0)",
+   "outcome": "duplicate",
+   "feedback": "Already submitted this schedule.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 40,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p040/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L1)+comp00.Tile2D(L0,L1,16,16)+comp00.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Fuse(comp01,L1)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 41,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p041/candidate.json",
+   "proposal": "comp01.Fuse(comp02,L1)+comp03.Fuse(comp01+comp02,L0)+comp03.Tile2D(L1,L2,16,16)+comp03.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "Cannot update the loop tree for an illegal schedule prefix.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 42,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p042/candidate.json",
+   "proposal": "comp02.Fuse(comp00+comp01,L1)+comp02.TilE2D(L1,L2,16,16)+comp02.Parallelize(L1)+comp00.Unroll(L1,16)",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"comp02.Fuse(comp00\": arguments must be in parentheses. Expected: comp_ID.Fuse(other_comp_ID, L<level>).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 43,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p043/candidate.json",
+   "proposal": "comp03.Parallelize(L0)+comp01.Tile2D(L1,L2,16,16)+comp02.Fuse(comp01,L2)+comp02.Unroll(L0,8)",
+   "outcome": "invalid",
+   "feedback": "Loop level L2 does not exist for comp01 in \"comp01.Tile2D(L1,L2,16,16)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 44,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p044/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,128,128)+comp02.Unroll(L2,16)",
+   "outcome": "invalid",
+   "feedback": "Loop level L1 does not exist for comp00 in \"comp00.Tile2D(L1,L2,128,128)\": valid levels are L0 to L0 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 45,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p045/candidate.json",
+   "proposal": "comp00.Parallelize(L0)",
+   "outcome": "duplicate",
+   "feedback": "Already submitted this schedule.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 46,
+   "source": "runs/P0-cholesky-MEDIUM-s11/p046/candidate.json",
+   "proposal": "comp02.Tile2D(L2,L3,4,4)+comp02.Unroll(L3,2)",
+   "outcome": "invalid",
+   "feedback": "Loop level L3 does not exist for comp02 in \"comp02.Tile2D(L2,L3,4,4)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  }
+ ],
+ "seen_text": [
+  "comp00.fuse(comp01+comp02,l1)+comp00.tile2d(l1,l2,16,16)+comp00.parallelize(l1)+comp02.unroll(l2,16)",
+  "comp00.fuse(comp01+comp02,l1)+comp01.tile2d(l2,l3,32,32)+comp01.unroll(l3,16)",
+  "comp00.fuse(comp01,l1)+comp00.fuse(comp02,l1)+comp00.parallelize(l0)+comp00.tile2d(l2,l3,16,16)",
+  "comp00.fuse(comp01,l1)+comp00.tile2d(l0,l1,16,16)+comp00.parallelize(l0)",
+  "comp00.fuse(comp01,l1)+comp00.tile2d(l1,l2,16,16)+comp00.interchange(l0,l1)+comp00.parallelize(l0)+comp02.unroll(l2,16)",
+  "comp00.fuse(comp01,l1)+comp02.unroll(l2,16)",
+  "comp00.fuse(comp03,l1)+comp00.parallelize(l0)+comp01.parallelize(l1)+comp02.unroll(l2,2)",
+  "comp00.interchange(l1,l2)+comp01.interchange(l1,l2)+comp00.tilpleasenotethati'veupdatedtheresponseformattoincludetheproposedschedulecorrectlywithinthe<schedule>",
+  "comp00.interchange(l1,l2)+comp01fuse(comp02+,l2)+comp00.parallelize(l0)",
+  "comp00.parallelize(l0)",
+  "comp00.parallelize(l0)+comp00.tile2d(l1,l2,128,128)+comp02.unroll(l2,16)",
+  "comp00.parallelize(l0)+comp02.tile2d(l1,l2,16,8)+comp02.unroll(l3,16)",
+  "comp00.parallelize(l0)+comp03.parallelize(l0)",
+  "comp01.fuse(comp02,l0)+comp01.interchange(l0,l1)+comp00.parallelize(l0)",
+  "comp01.fuse(comp02,l1)+comp03.fuse(comp01+comp02,l0)+comp03.tile2d(l1,l2,16,16)+comp03.parallelize(l0)",
+  "comp01.parallelize(l1)+comp01.unroll(l1,16)",
+  "comp01fuse(comp02,l1)+comp01.tile2d(l1,l2,16,16)+comp00.parallelize(l0)",
+  "comp01fuse(comp02,l1)+comp3.tile2d(l1,l2,16,16)+comp3.parallelize(l1)",
+  "comp01fusecomp02l2+comp01parallelizel0",
+  "comp02.fuse(comp00+comp01,l1)+comp02.tile2d(l1,l2,16,16)+comp02.parallelize(l1)+comp00.unroll(l1,16)",
+  "comp02.fuse(comp03,l1)+comp02.tile2d(l1,l2,16,16)+comp02.parallelize(l2)+comp02.unroll(l1,2)",
+  "comp02.parallelize(l2)",
+  "comp02.parallelize(l2)+comp01.unroll(l1,16)",
+  "comp02.tile2d(l2,l1,16,16)",
+  "comp02.tile2d(l2,l3,16,16)+comp00.parallelize(l0)",
+  "comp02.tile2d(l2,l3,4,4)+comp02.unroll(l3,2)",
+  "comp03.fuse(comp00+comp01+comp02,l1)+comp03.interchange(l0,l1)+comp03.tile2d(l0,l1,64,64)+comp03.unroll(l2,16)",
+  "comp03.parallelize(l0)",
+  "comp03.parallelize(l0)+comp01.tile2d(l1,l2,16,16)+comp02.fuse(comp01,l2)+comp02.unroll(l0,8)",
+  "no_further_transformations"
+ ],
+ "seen_ast": [
+  "P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+  "P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])|P(L0,comps=['A_sub', 'A_div', 'A_diag', 'A_out'])",
+  "P(L1,comps=['A_sub', 'A_div'])|U(L1,16,comps=['A_sub', 'A_div'])"
+ ],
+ "historical_outcome": "ran",
+ "historical_proposal": "comp02.Unroll(L2,4)",
+ "historical_canonical": "U(L2,4,comps=['A_sub'])",
+ "historical_target": "runs/P0-cholesky-MEDIUM-s11/p047/candidate.json",
+ "P0_success_context": true,
+ "sources": {
+  "runs/P0-cholesky-MEDIUM-s11/program.json": "9e611b3d7ac1b02a4d2cd9ada5c5357e033b1a551c4c31e465c89c6627ead837",
+  "runs/P0-cholesky-MEDIUM-s11/q048.json": "90b44a1ed3b4eda0a46e7221884e09f23ab19a24513343611a9895cfc014899a",
+  "runs/P0-cholesky-MEDIUM-s11/p001/candidate.json": "509d31a4aa1d380f4a18cb5a3d5eb7d10c48f83ce71f5d0d61bd398996597faf",
+  "runs/P0-cholesky-MEDIUM-s11/p002/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p003/candidate.json": "8188e84d8c09d41e7bca4eaa10f1edac6dbd4c935a36366d1d5501d6b4b78086",
+  "runs/P0-cholesky-MEDIUM-s11/p004/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p005/candidate.json": "ff08ca242300e5bc357ed4838cb122d555cce87f20ebdd013ce5a932ced919a2",
+  "runs/P0-cholesky-MEDIUM-s11/p006/candidate.json": "3c22922df805975e9c49128c1fa2127cdae3f45da75176da02cee8718a7c13e3",
+  "runs/P0-cholesky-MEDIUM-s11/p007/candidate.json": "174e596fd8418a18f4c24cb3c5a583a8fde04063672db12d2dfb7da8085e5776",
+  "runs/P0-cholesky-MEDIUM-s11/p008/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p009/candidate.json": "bb990e32e0bcb8cd88072ff33aef1a7f8c9ca5a33e5314dd75085325158b0ff0",
+  "runs/P0-cholesky-MEDIUM-s11/p010/candidate.json": "3c22922df805975e9c49128c1fa2127cdae3f45da75176da02cee8718a7c13e3",
+  "runs/P0-cholesky-MEDIUM-s11/p011/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p012/candidate.json": "e2834972c1c9313e3b9d771903c993547baa007e2fa8219332b8fc0d8d8d3b0c",
+  "runs/P0-cholesky-MEDIUM-s11/p013/candidate.json": "9046330cc941738f6c9189517c4b3f59cfde0b99560babc3a4d647400ea96c32",
+  "runs/P0-cholesky-MEDIUM-s11/p014/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p015/candidate.json": "b3e3d1c22d7f0bf7034a7295bb34f71f480f5e711cb60251fb643e786eec06a4",
+  "runs/P0-cholesky-MEDIUM-s11/p016/candidate.json": "bdb15c8d8b4a434bc69ce9647878140a741bb3bb4e94073c9fdb71fac195c2c6",
+  "runs/P0-cholesky-MEDIUM-s11/p017/candidate.json": "363768f2aff9f3230f6311ae06829a4a97a6ed638056a48e9453a7349c0f980c",
+  "runs/P0-cholesky-MEDIUM-s11/p018/candidate.json": "51fd928115c47869a3b1bf19b4c521adfd1fd5f0bdadcda711d0d4bc84ba429d",
+  "runs/P0-cholesky-MEDIUM-s11/p019/candidate.json": "6178610ef8bc6d49d1c719fce648ea335dde279159f12708b0b0e349caad124c",
+  "runs/P0-cholesky-MEDIUM-s11/p020/candidate.json": "3b4eb4daae31c4870fae553857516671e82b29dabc04a7fcc0ba9db8a280e0a3",
+  "runs/P0-cholesky-MEDIUM-s11/p021/candidate.json": "2b57cab054081d2209a635baf825c7ea0c4f446c547b072d811666a5b01dd413",
+  "runs/P0-cholesky-MEDIUM-s11/p022/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p023/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p024/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p025/candidate.json": "c1994d812a2610a6849cfb5c1e3416e7017415a3fc25a86d3a3952b8450c220a",
+  "runs/P0-cholesky-MEDIUM-s11/p026/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p027/candidate.json": "ace42aae5f0c6917e35e705c7b2225b622beffd2a5200a4b581dcf3fa2e99cc9",
+  "runs/P0-cholesky-MEDIUM-s11/p028/candidate.json": "2c3af3751a7988ba401d3b61eac8b833dcdb6a4a348cd2f4d15dcf8ec21b5dc2",
+  "runs/P0-cholesky-MEDIUM-s11/p029/candidate.json": "f98afeab20ed6b02ad9bc75ae9b382aed69c9c36692d5eb6bccf1903e1ea62a3",
+  "runs/P0-cholesky-MEDIUM-s11/p030/candidate.json": "b745db81134d0898c47ab4f3f1ea9b454b5edacfb3608defd3b94feaa15bb9ce",
+  "runs/P0-cholesky-MEDIUM-s11/p031/candidate.json": "d489ada246224bba214fd24f79154312d6cdb4f97663984a97530e28acfcaf12",
+  "runs/P0-cholesky-MEDIUM-s11/p032/candidate.json": "3e8a3b06d3dc01afbeddba16d54c7b48b7985ef0bcdc3832e059654bff6b4eac",
+  "runs/P0-cholesky-MEDIUM-s11/p033/candidate.json": "61961e756a3148bbd838177f080025bb3780e8566a0a7410ce68d89b71e18bbc",
+  "runs/P0-cholesky-MEDIUM-s11/p034/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p035/candidate.json": "8ee28e776b88eb8d2d2ab9f6a50dd64d1835331491441c2a5a6f0d8435fb9214",
+  "runs/P0-cholesky-MEDIUM-s11/p036/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p037/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-cholesky-MEDIUM-s11/p038/candidate.json": "66bc64bc2a574da164828401a30f3d2666f21e029643538e88bcad6e09c1e4b0",
+  "runs/P0-cholesky-MEDIUM-s11/p039/candidate.json": "2b2a15fe14ccabfe23d9f45f86aea12d2a5f25f452d15f2f965e77c8459d7da2",
+  "runs/P0-cholesky-MEDIUM-s11/p040/candidate.json": "92c2e38e063f75e3c43ae430ffcc02c82efd0bb17a277946491768d657ed8fb1",
+  "runs/P0-cholesky-MEDIUM-s11/p041/candidate.json": "add28b3bbf52b72d11f53d57413358568433d8555efec65d9147b8f29ce1e7c4",
+  "runs/P0-cholesky-MEDIUM-s11/p042/candidate.json": "3de9b3aba49ad24c0a5aca2291c74b9635294ad57370092c47de326fac950f80",
+  "runs/P0-cholesky-MEDIUM-s11/p043/candidate.json": "262ed92fbd4898c8a33e1782ad47d215f3144dc5bfd15fa8574550231b6106c5",
+  "runs/P0-cholesky-MEDIUM-s11/p044/candidate.json": "bfecdd559043e34378c85eb854c26be70077932e704fea2ebd8f2103f52a44a0",
+  "runs/P0-cholesky-MEDIUM-s11/p045/candidate.json": "40a001ff7b365f644e9f9bb8d69b1675a1bdb6ca79582221a23d1d5a4cb37719",
+  "runs/P0-cholesky-MEDIUM-s11/p046/candidate.json": "2842bc2d4e73a7a57b7a452519702875a35b73e34bc4e9774d90de9230a2b695",
+  "runs/P0-cholesky-MEDIUM-s11/p047/candidate.json": "f61966aa953834958212e3915e43514f159e6d62ec28fbeef7d83a8fcdb966ee"
+ }
+}

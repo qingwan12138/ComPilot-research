@@ -1,0 +1,5 @@
+**Reasoning:** 
+In my previous proposals, I observed several effective transformations such asfusion, interchange, tiling, and parallelization. However, none of them seem to significantly reduce the execution time beyond the current best result. Let's consider a combination of fusion and parallelization. By fusing comp00 and comp01, we can reduce overhead associated with calling separate kernels for these two computations. Then, we can attempt parallelizing the fused kernel to take advantage of multi-core processors.
+
+**Schedule:**
+<schedule>comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,180,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)</schedule>

@@ -1,0 +1,80 @@
+{
+ "proposal": "comp00.Fuse(comp01,L0)+comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 3,
+ "key": "text:comp00.fuse(comp01,l0)+comp01.tile2d(l1,l2,32,16)+comp01.interchange(l1,l2)",
+ "canonical": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+ "bindings": [
+  {
+   "action": "F(L0,comps=['C_init', 'C_out'])",
+   "before": "-> i(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> j(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> k(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> j_0(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "after": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "bound_params": "[('C_init', 0), ('C_out', 0)]"
+  },
+  {
+   "action": "T2(L1,L2,32,16,comps=['C_out'])",
+   "before": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=240, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_out'], level=2)\n         - C_out\n",
+   "after": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=8, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=14, child_iterators=[('C_out', 3)], computations_list=[], level=2)\n         -> c7(id=('C_out', 3), lower_bound=0, upper_bound=min(31, -32 * c3 + 239), child_iterators=[('C_out', 4)], computations_list=[], level=3)\n            -> c9(id=('C_out', 4), lower_bound=0, upper_bound=min(15, -16 * c5 + 219), child_iterators=[], computations_list=['C_out'], level=4)\n               - C_out\n",
+   "bound_params": "[('C_out', 1), ('C_out', 2), 32, 16]"
+  },
+  {
+   "action": "I(L1,L2,comps=['C_out'])",
+   "before": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=8, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=14, child_iterators=[('C_out', 3)], computations_list=[], level=2)\n         -> c7(id=('C_out', 3), lower_bound=0, upper_bound=min(31, -32 * c3 + 239), child_iterators=[('C_out', 4)], computations_list=[], level=3)\n            -> c9(id=('C_out', 4), lower_bound=0, upper_bound=min(15, -16 * c5 + 219), child_iterators=[], computations_list=['C_out'], level=4)\n               - C_out\n",
+   "after": "-> c1(id=('C_init', 0), lower_bound=0, upper_bound=200, child_iterators=[('C_init', 1), ('C_out', 1)], computations_list=[], level=0)\n   -> c3(id=('C_init', 1), lower_bound=0, upper_bound=220, child_iterators=[], computations_list=['C_init'], level=1)\n      - C_init\n   -> c3_1(id=('C_out', 1), lower_bound=0, upper_bound=8, child_iterators=[('C_out', 2)], computations_list=[], level=1)\n      -> c5(id=('C_out', 2), lower_bound=0, upper_bound=14, child_iterators=[('C_out', 3)], computations_list=[], level=2)\n         -> c7(id=('C_out', 3), lower_bound=0, upper_bound=min(31, -32 * c3 + 239), child_iterators=[('C_out', 4)], computations_list=[], level=3)\n            -> c9(id=('C_out', 4), lower_bound=0, upper_bound=min(15, -16 * c5 + 219), child_iterators=[], computations_list=['C_out'], level=4)\n               - C_out\n",
+   "bound_params": "[('C_out', 1), ('C_out', 2)]"
+  }
+ ],
+ "parse_s": 0.2245762050151825,
+ "legality_ast": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+ "solver_s": 0.12660916149616241,
+ "isl_ast": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 13|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|0|c7 <= min(31, -32 * c5 + 239)|1\n4|iterator|c9|0|c9 <= min(15, -16 * c3 + 219)|1\n5|computation|C_out\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/P0-gemm-MEDIUM-s23/function_gemm_MEDIUM_rukQb_server",
+  "execution_no_check",
+  "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])"
+ ],
+ "server_wall_s": 1.9678940773010254,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.6403841972351074,
+ "latency_ms": 4.490852,
+ "raw_ms": [
+  4.506826,
+  4.490852,
+  4.499912
+ ],
+ "object": "a6fa71202a812d64ab8f642b6403ed411d99e173b439a19eebbc91b615972ef4",
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "F(L0,comps=['C_init', 'C_out'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 239|1\n2|iterator|c5|0|c5 <= 219|1\n3|computation|C_out\n",
+   "additional_info": "",
+   "wall_s": 0.0698898583650589
+  },
+  {
+   "operation": "legality",
+   "schedule": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 7|1\n2|iterator|c5|0|c5 <= 13|1\n3|iterator|c7|0|c7 <= min(31, -32 * c3 + 239)|1\n4|iterator|c9|0|c9 <= min(15, -16 * c5 + 219)|1\n5|computation|C_out\n",
+   "additional_info": "",
+   "wall_s": 0.15066049247980118
+  },
+  {
+   "operation": "legality",
+   "schedule": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,32,16,comps=['C_out'])|I(L1,L2,comps=['C_out'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 199|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|C_init\n1|iterator|c3|0|c3 <= 13|1\n2|iterator|c5|0|c5 <= 7|1\n3|iterator|c7|0|c7 <= min(31, -32 * c5 + 239)|1\n4|iterator|c9|0|c9 <= min(15, -16 * c3 + 219)|1\n5|computation|C_out\n",
+   "additional_info": "",
+   "wall_s": 0.12660392373800278
+  }
+ ],
+ "solver_total_s": 0.34715427458286285,
+ "outcome": "ran",
+ "feedback": "Verified, measured 4.49085 ms.",
+ "wall_s": 2.3199616000056267
+}

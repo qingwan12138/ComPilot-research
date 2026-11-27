@@ -1,0 +1,52 @@
+{
+ "proposal": "comp02.Unroll(L2,4)",
+ "T": 1,
+ "B": 1,
+ "E": 1,
+ "V": 1,
+ "S": 1,
+ "key": "text:comp02.unroll(l2,4)",
+ "canonical": "U(L2,4,comps=['A_sub'])",
+ "bindings": [
+  {
+   "action": "U(L2,4,comps=['A_sub'])",
+   "before": "-> i(id=('A_sub', 0), lower_bound=2, upper_bound=400, child_iterators=[('A_sub', 1), ('A_diag', 1)], computations_list=['A_out'], level=0)\n   -> j(id=('A_sub', 1), lower_bound=1, upper_bound=(i - 1)+1, child_iterators=[('A_sub', 2)], computations_list=['A_div'], level=1)\n      -> k(id=('A_sub', 2), lower_bound=0, upper_bound=(j - 1)+1, child_iterators=[], computations_list=['A_sub'], level=2)\n         - A_sub\n      - A_div\n   -> k_0(id=('A_diag', 1), lower_bound=0, upper_bound=(i - 1)+1, child_iterators=[], computations_list=['A_diag'], level=1)\n      - A_diag\n   - A_out\n",
+   "after": "-> i(id=('A_sub', 0), lower_bound=2, upper_bound=400, child_iterators=[('A_sub', 1), ('A_diag', 1)], computations_list=['A_out'], level=0)\n   -> j(id=('A_sub', 1), lower_bound=1, upper_bound=(i - 1)+1, child_iterators=[('A_sub', 2)], computations_list=['A_div'], level=1)\n      -> k(id=('A_sub', 2), lower_bound=0, upper_bound=(j - 1)+1, child_iterators=[], computations_list=['A_sub'], level=2)\n         - A_sub\n      - A_div\n   -> k_0(id=('A_diag', 1), lower_bound=0, upper_bound=(i - 1)+1, child_iterators=[], computations_list=['A_diag'], level=1)\n      - A_diag\n   - A_out\n",
+   "bound_params": "[('A_sub', 2), 4]"
+  }
+ ],
+ "parse_s": 0.0007085725665092468,
+ "legality_ast": "U(L2,4,comps=['A_sub'])",
+ "solver_s": 0.28426093608140945,
+ "isl_ast": "0|iterator|c1|0|c1 <= 399|1\n1|iterator|c3|0|c3 < c1|1\n2|iterator|c5|0|c5 < c3 / 4|1\n3|iterator|c7|0|c7 <= 3|1\n4|computation|_A_sub_update_0\n2|iterator|c5|-(c3 % 4) + c3|c5 < c3|1\n3|computation|_A_sub_update_1\n2|computation|A_div\n1|iterator|c3|0|c3 < c1|1\n2|computation|A_diag\n1|computation|A_out\n",
+ "solver_info": "",
+ "command": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/work/P0-cholesky-MEDIUM-s11/function_cholesky_MEDIUM_QABV1_server",
+  "execution_no_check",
+  "U(L2,4,comps=['A_sub'])"
+ ],
+ "server_wall_s": 2.318450450897217,
+ "rc": 0,
+ "compile_to_wrapper_s": 1.8013510704040527,
+ "latency_ms": 7.237911,
+ "raw_ms": [
+  7.237911,
+  8.991003,
+  8.949995
+ ],
+ "object": "7a7b35aabcc885034c127c2bf5ac9cafbb6725aeba99d0ab39003df2553f3542",
+ "native_calls": [
+  {
+   "operation": "legality",
+   "schedule": "U(L2,4,comps=['A_sub'])",
+   "legality": true,
+   "actual_tree": "0|iterator|c1|0|c1 <= 399|1\n1|iterator|c3|0|c3 < c1|1\n2|iterator|c5|0|c5 < c3 / 4|1\n3|iterator|c7|0|c7 <= 3|1\n4|computation|_A_sub_update_0\n2|iterator|c5|-(c3 % 4) + c3|c5 < c3|1\n3|computation|_A_sub_update_1\n2|computation|A_div\n1|iterator|c3|0|c3 < c1|1\n2|computation|A_diag\n1|computation|A_out\n",
+   "additional_info": "",
+   "wall_s": 0.2842533811926842
+  }
+ ],
+ "solver_total_s": 0.2842533811926842,
+ "outcome": "ran",
+ "feedback": "Verified, measured 7.23791 ms.",
+ "wall_s": 2.604308396577835
+}

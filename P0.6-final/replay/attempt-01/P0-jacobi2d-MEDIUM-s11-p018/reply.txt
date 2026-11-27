@@ -1,0 +1,7 @@
+Reasoning:
+Given the current results, it's evident that creating nested fusions of blocks (`comp00` and `comp01`) could lead to beneficial parallelism. Additionally, tiling might help improve cache usage and reduce false sharing. However, we must be cautious about not introducing too much parallelism which can introduce communication costs or unnecessary work. Considering that both loops operate over similar ranges, I propose a fusion followed by a tile2D transformation.
+
+New full list of transformations:
+```
+<schedule>comp00.Fuse(comp01, L0) + comp00.Tile2D(L1, L2, 32, 32)</schedule>
+```

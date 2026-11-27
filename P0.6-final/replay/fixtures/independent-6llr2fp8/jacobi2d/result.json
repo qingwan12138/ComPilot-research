@@ -1,0 +1,32 @@
+{
+ "kernel": "jacobi2d",
+ "size": "MEDIUM",
+ "seed": 11,
+ "fixture": "unscheduled compile/check only",
+ "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/candidate",
+ "empty_candidate_outputs": true,
+ "wrapper": "/usr/bin/true",
+ "final_legality_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/function_jacobi2d_MEDIUM_4cUuC_server",
+  "legality",
+  ""
+ ],
+ "native_legal": true,
+ "build_attempted": true,
+ "compile_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/function_jacobi2d_MEDIUM_4cUuC_server",
+  "execution_no_check",
+  ""
+ ],
+ "compiled": true,
+ "new_object_sha256": "ccbc344e3835e1a7ece48ab2d5361e770a16993cfaec6f861bdeb9f50975132d",
+ "new_library_sha256": "d875a5123ebe9386b8f2dc101e17ae9c8b1998fe73a970469cc6cfce905b1c42",
+ "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/candidate/function_jacobi2d_MEDIUM_4cUuC.o",
+ "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/candidate/function_jacobi2d_MEDIUM_4cUuC.o.so",
+ "verification_attempted": true,
+ "parallel": false,
+ "verify_status": "VALID",
+ "verify_rc": 0,
+ "valid": true,
+ "outcome": "VALID"
+}

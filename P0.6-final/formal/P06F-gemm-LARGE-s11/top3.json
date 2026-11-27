@@ -1,0 +1,25 @@
+{
+ "winners": [
+  {
+   "object": "06447b0849c0069dcf7365a8d836fa0b875673fae8ea775bb0938303a178e8f6",
+   "canonical": "",
+   "latency_ms": 639.090061,
+   "paired_speedup": 1.0,
+   "normalized_latency": 1.0,
+   "parallel": false,
+   "folder": "unscheduled",
+   "baseline": true
+  },
+  {
+   "object": "1cb4a6aa138dd69eb7f6ab03d5c1e67f974c83d4cc5ac32d9715bb9b967ab7d0",
+   "canonical": "I(L1,L2,comps=['C_out'])",
+   "latency_ms": 1599.973917,
+   "paired_speedup": 0.44727354202237285,
+   "normalized_latency": 2.235768285059838,
+   "parallel": false,
+   "folder": "p002",
+   "baseline": false
+  }
+ ],
+ "objects": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/formal/bd9387f2a11e7bbecea0/objects"
+}

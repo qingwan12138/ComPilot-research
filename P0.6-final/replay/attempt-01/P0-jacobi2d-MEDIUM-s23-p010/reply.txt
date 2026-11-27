@@ -1,0 +1,7 @@
+Reasoning:
+From the previous tries, it seems tiling has been effective, but paralleling the computations together failed due to dependency issues. Since the calculations for `buf_1` and `buf_0` are independent except for the boundary conditions which could be handled carefully, we should consider keeping them independent for better performance. We'll focus on further tiling to increase parallelism even more while ensuring legality. 
+
+Let's tile again with a smaller factor to reduce the chance of crashing due to illegal scheduling prefixes.
+
+Suggested Schedule:
+<schedule>comp00.Tile2D(L1,L2,32,32)+comp01.Tile2D(L1,L2,32,32)</schedule>

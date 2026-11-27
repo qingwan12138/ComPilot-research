@@ -1,0 +1,7 @@
+Reasoning:
+From the exploration log, we observed several illegal and invalid transformations primarily due to mismatched loop levels and improper ordering of transformations, particularly problematic with fusion and tiling combined. One promising direction is to continue with alternating tiling strategies for better memory access locality while considering parallelization to fully utilize multiple cores. Let's attempt a schedule that focuses on tiling with optimal dimensions and parallelizing one of the loops. Since our target architecture supports a large number of threads, parallelizing the middle loop of `comp00` could lead to more effective exploitation of parallelism for memory access.
+
+Therefore, I propose trying a schedule that tiles both `buf_0` and `buf_1` and then attempts to parallelize the middle loop.
+
+New full list of transformations:
+<schedule>comp00.Tile2D(L1,L2,128,128)+comp01.Tile2D(L1,L2,128,128)+comp00.Parallelize(L1)</schedule>

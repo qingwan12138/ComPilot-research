@@ -1,0 +1,7 @@
+### Reasoning:
+In order to potentially achieve a higher speedup, we need to consider additional parallelizations or optimizations for both computation blocks. The existing transformations have shown significant improvements but there might still be room to exploit more parallelism. We can try fusing `comp00` and `comp01` at the outermost level (`L0`) and then apply tiling on `comp01` to better utilize cache hierarchy and balance the workload across threads. Additionally, we could interchange `comp01`'s loops if they are not perfectly nested.
+
+Since `fuse(comp00, comp01, L0)` is not currently used, we should evaluate this to see if it combines computations meaningfully and opens up new opportunities for parallelization.
+
+### New full list of transformations:
+<schedule>comp00.Fuse(comp01, L0)+comp01.Tile2D(L1,L2,32,16)+comp01.Interchange(L1,L2)</schedule>

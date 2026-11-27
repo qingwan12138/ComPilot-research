@@ -1,0 +1,55 @@
+{
+  "winner": "B",
+  "arms": {
+    "B": {
+      "checks": {
+        "delta_at_least_10pp": true,
+        "paired_CI_positive": true,
+        "novel_native_delta_at_least_10pp": true,
+        "novel_native_CI_positive": true,
+        "cross_seed_unique_improves_10pp": true,
+        "cross_seed_unique_CI_positive": true,
+        "parser_and_rebuild_all_41": true,
+        "retention_reaches_R": true,
+        "no_proven_abnormal_stop": true
+      },
+      "pass_all": true,
+      "lower_ci": 12.5,
+      "effective": 12
+    },
+    "C": {
+      "checks": {
+        "delta_at_least_10pp": false,
+        "paired_CI_positive": false,
+        "novel_native_delta_at_least_10pp": false,
+        "novel_native_CI_positive": false,
+        "cross_seed_unique_improves_10pp": false,
+        "cross_seed_unique_CI_positive": false,
+        "parser_and_rebuild_all_41": true,
+        "retention_reaches_R": false,
+        "no_proven_abnormal_stop": true
+      },
+      "pass_all": false,
+      "lower_ci": 0.0,
+      "effective": 0
+    },
+    "D": {
+      "checks": {
+        "delta_at_least_10pp": true,
+        "paired_CI_positive": true,
+        "novel_native_delta_at_least_10pp": true,
+        "novel_native_CI_positive": false,
+        "cross_seed_unique_improves_10pp": true,
+        "cross_seed_unique_CI_positive": false,
+        "parser_and_rebuild_all_41": true,
+        "retention_reaches_R": true,
+        "no_proven_abnormal_stop": true
+      },
+      "pass_all": false,
+      "lower_ci": 14.583333333333334,
+      "effective": 12
+    }
+  },
+  "logical_requests": 288,
+  "policy_sha256": "637ccbbe66ddc80ff147695a853e728c3df5ba89e032017cbf6fb49cfedf155c"
+}

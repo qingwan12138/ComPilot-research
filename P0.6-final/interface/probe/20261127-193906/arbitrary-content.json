@@ -1,0 +1,74 @@
+{
+ "name": "arbitrary-content",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "unix": 1795779553.9760532,
+ "seconds": 0.7376177310943604,
+ "payload": {
+  "model": "p0-qwen",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a wire-format echo service. Reproduce the requested bytes, ending the answer immediately after the final character. Perform no scheduling analysis."
+   },
+   {
+    "role": "user",
+    "content": "For a formatting transport echo, write exactly the following three lines, including the deliberately unknown operation and signed number.\nReasoning: blue cranes consider 17!\nDecision: NEW_SKELETON\n<schedule>comp99.UnknownThing(L777,-12345)</schedule>"
+   }
+  ],
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "max_tokens": 256,
+  "seed": 11,
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "structured_outputs": {
+   "regex": "(Reasoning:([^\\n]|\\n)*\\nDecision: (NEW_SKELETON|STRUCTURAL_MUTATE|TUNE_PARAMETERS|STOP)\\n<schedule>([^\\n]|\\n)*</schedule>)"
+  }
+ },
+ "status": 200,
+ "headers": {
+  "date": "Fri, 27 Nov 2026 11:39:12 GMT",
+  "server": "uvicorn",
+  "content-length": "728",
+  "content-type": "application/json",
+  "vary": "Origin"
+ },
+ "body": {
+  "id": "chatcmpl-ifprobe-20261127-193906-arbitrary-content",
+  "object": "chat.completion",
+  "created": 1795779553,
+  "model": "p0-qwen",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "Reasoning: blue cranes consider 17!\nDecision: NEW_SKELETON\n<schedule>comp99.UnknownThing(L777,-12345)</schedule>",
+     "refusal": null,
+     "annotations": null,
+     "audio": null,
+     "function_call": null,
+     "tool_calls": [],
+     "reasoning": null,
+     "reasoning_content": null
+    },
+    "logprobs": null,
+    "finish_reason": "stop",
+    "stop_reason": null,
+    "token_ids": null
+   }
+  ],
+  "service_tier": null,
+  "system_fingerprint": null,
+  "usage": {
+   "prompt_tokens": 103,
+   "total_tokens": 144,
+   "completion_tokens": 41,
+   "prompt_tokens_details": null
+  },
+  "prompt_logprobs": null,
+  "prompt_token_ids": null,
+  "kv_transfer_params": null
+ }
+}

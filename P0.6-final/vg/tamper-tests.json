@@ -1,0 +1,9 @@
+{
+ "iterator name": "native AST/Tree mismatch at line 1: (('first', 0), 'wrong', 0, 0, 24, None, [('first', 1)], []) != (('first', 0), 'c1', 0, 0, 24, None, [('first', 1)], [])",
+ "parent": "native AST/Tree mismatch at line 1: (('first', 0), 'c1', 0, 0, 24, ('wrong', 9), [('first', 1)], []) != (('first', 0), 'c1', 0, 0, 24, None, [('first', 1)], [])",
+ "children": "native AST/Tree mismatch at line 1: (('first', 0), 'c1', 0, 0, 24, None, [], []) != (('first', 0), 'c1', 0, 0, 24, None, [('first', 1)], [])",
+ "lower": "native AST/Tree mismatch at line 1: (('first', 0), 'c1', 0, 33, 24, None, [('first', 1)], []) != (('first', 0), 'c1', 0, 0, 24, None, [('first', 1)], [])",
+ "upper": "native AST/Tree mismatch at line 1: (('first', 0), 'c1', 0, 0, 77, None, [('first', 1)], []) != (('first', 0), 'c1', 0, 0, 24, None, [('first', 1)], [])",
+ "direct owner": "native AST/Tree mismatch at line 1: (('first', 0), 'c1', 0, 0, 24, None, [('first', 1)], ['wrong']) != (('first', 0), 'c1', 0, 0, 24, None, [('first', 1)], [])",
+ "equal bounds incorrect role map": "native schedule coordinates disagree with { [x0,x1,x2] -> [x0,x1,x2] }:  ({ first[t5, t6, t7] -> [j = t6, i = t5, k = t7] : 0 <= t5 <= 23 and 0 <= t6 <= 23 and 0 <= t7 <= 23 })"
+}

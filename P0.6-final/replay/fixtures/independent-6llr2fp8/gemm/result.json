@@ -1,0 +1,32 @@
+{
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "seed": 11,
+ "fixture": "unscheduled compile/check only",
+ "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/candidate",
+ "empty_candidate_outputs": true,
+ "wrapper": "/usr/bin/true",
+ "final_legality_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/function_gemm_MEDIUM_GMB2V_server",
+  "legality",
+  ""
+ ],
+ "native_legal": true,
+ "build_attempted": true,
+ "compile_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/function_gemm_MEDIUM_GMB2V_server",
+  "execution_no_check",
+  ""
+ ],
+ "compiled": true,
+ "new_object_sha256": "53053595a431910c866af524f5f8bd4e3e7b62054ab828a7d8ffb7768386a702",
+ "new_library_sha256": "a3424e1b329e67cdb07bd5bcd6c5a9777ed6250394579601bcb432bcde527452",
+ "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/candidate/function_gemm_MEDIUM_GMB2V.o",
+ "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/candidate/function_gemm_MEDIUM_GMB2V.o.so",
+ "verification_attempted": true,
+ "parallel": false,
+ "verify_status": "VALID",
+ "verify_rc": 0,
+ "valid": true,
+ "outcome": "VALID"
+}

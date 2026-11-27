@@ -1,0 +1,66 @@
+{
+  "start": 1795779339.7581177,
+  "phase": "probe",
+  "runs": [],
+  "pid": 18654,
+  "cmd": [
+    "taskset",
+    "-c",
+    "10-15",
+    "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+    "-m",
+    "vllm.entrypoints.openai.api_server",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "17604",
+    "--model",
+    "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "--served-model-name",
+    "p0-qwen",
+    "--dtype",
+    "half",
+    "--max-model-len",
+    "8192",
+    "--max-num-seqs",
+    "8",
+    "--gpu-memory-utilization",
+    "0.87",
+    "--enforce-eager"
+  ],
+  "models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "p0-qwen",
+        "object": "model",
+        "created": 1795779403,
+        "owned_by": "vllm",
+        "root": "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-1b8fd431161149f288b2f6ea049dbdce",
+            "object": "model_permission",
+            "created": 1795779403,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "ready": 1795779403.8409142,
+  "error": "RuntimeError('probe exited 1')",
+  "end": 1795779414.5819921,
+  "service_rc": 0,
+  "port_open_after": false
+}

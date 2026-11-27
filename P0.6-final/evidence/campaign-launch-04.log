@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/root/ComPilot-research/feasibility-v1.1/P0.6-final/campaign.py", line 75, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/root/ComPilot-research/feasibility-v1.1/P0.6-final/campaign.py", line 48, in main
+    blocking([py,str(P/'paired_statistics.py')],'analysis')
+  File "/root/ComPilot-research/feasibility-v1.1/P0.6-final/campaign.py", line 31, in blocking
+    if rc:raise RuntimeError(f'{tag} exited {rc}')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: analysis exited 1

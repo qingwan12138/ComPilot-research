@@ -1,0 +1,39 @@
+{
+ "id": "P0-2mm-MEDIUM-s11-p033",
+ "kernel": "2mm",
+ "seed": 11,
+ "size": "MEDIUM",
+ "valid": true,
+ "compiled": true,
+ "primary_result": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/P0-2mm-MEDIUM-s11-p033/result.json",
+ "independent_of_strict_counts": true,
+ "translator": "/root/ComPilot-research/feasibility-v1.1/reference/src/compilot_utils.py",
+ "dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)",
+ "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+ "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+ "canonical_equal": true,
+ "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/historical_interface_controls/P0-2mm-MEDIUM-s11-p033",
+ "empty_candidate_outputs": true,
+ "wrapper": "/usr/bin/true",
+ "final_legality_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/historical_interface_controls/server-2mm/function_2mm_MEDIUM_rCeZw_server",
+  "legality",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])"
+ ],
+ "native_legal": true,
+ "build_attempted": true,
+ "compile_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/historical_interface_controls/server-2mm/function_2mm_MEDIUM_rCeZw_server",
+  "execution_no_check",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])"
+ ],
+ "new_object_sha256": "731d5cfae2138c0becf3b1b9de688e378ebfc5e560eb441efefcf9cd90dec1ff",
+ "new_library_sha256": "b044906e291a7ee334fc5c9de032a3113329e65dac4c8ae2784ca7596ba42092",
+ "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/historical_interface_controls/P0-2mm-MEDIUM-s11-p033/function_2mm_MEDIUM_rCeZw.o",
+ "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/historical_interface_controls/P0-2mm-MEDIUM-s11-p033/function_2mm_MEDIUM_rCeZw.o.so",
+ "verification_attempted": true,
+ "parallel": true,
+ "verify_status": "VALID",
+ "verify_rc": 0,
+ "outcome": "VALID"
+}

@@ -1,0 +1,5 @@
+Reasoning:
+Based on the previous exploration results, we observe that fusing and interleaving the computations within both regions significantly reduced the execution time. Let's build upon these findings by combining further tiling of loop levels and ensuring that the outermost loops are parallelized to take advantage of multi-core processors. Additionally, we will maintain unrolling of the innermost loop where applicable to maximize performance enhancement.
+
+New full list of transformations:
+<schedule>comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,100,95)+comp02.Tile2D(L0,L1,5,5)+comp00.Parallelize(L0)+comp02.Parallelize(L0)</schedule>

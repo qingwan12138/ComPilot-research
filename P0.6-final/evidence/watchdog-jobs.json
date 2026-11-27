@@ -1,0 +1,52 @@
+[
+  {
+    "kernel": "gemm",
+    "out": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-gemm-LARGE-s11",
+    "pid": 23935,
+    "start": 1795780307.606396,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-9",
+      "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/formal_driver.py",
+      "--arm",
+      "B",
+      "--kernel",
+      "gemm",
+      "--size",
+      "LARGE",
+      "--seed",
+      "11",
+      "--budget",
+      "10",
+      "--out",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-gemm-LARGE-s11"
+    ]
+  },
+  {
+    "kernel": "cholesky",
+    "out": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-cholesky-LARGE-s11",
+    "pid": 23936,
+    "start": 1795780307.6076207,
+    "cmd": [
+      "taskset",
+      "-c",
+      "4-9",
+      "/root/autodl-tmp/rc_repro/env/vllm128/bin/python",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/formal_driver.py",
+      "--arm",
+      "B",
+      "--kernel",
+      "cholesky",
+      "--size",
+      "LARGE",
+      "--seed",
+      "11",
+      "--budget",
+      "10",
+      "--out",
+      "/root/ComPilot-research/feasibility-v1.1/P0.6-final/formal/P06F-cholesky-LARGE-s11"
+    ]
+  }
+]

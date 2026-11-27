@@ -1,0 +1,7 @@
+ Reasoning:
+The current best speedup is achieved by parallelizing both comp00 and comp01 at the outermost loop (`L0`). However, there's room for improvement by potentially exploiting higher-level parallelism through loop tiling or additional fusions.
+
+Let's explore 2D loop tiling for comp01, which might better balance the workload and cache utilization on the specified hardware.
+
+New full list of transformations:
+<schedule>comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Tile2D(L1,L2,64,64)</schedule>

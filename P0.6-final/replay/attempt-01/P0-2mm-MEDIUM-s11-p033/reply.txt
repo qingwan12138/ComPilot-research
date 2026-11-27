@@ -1,0 +1,5 @@
+Reasoning:
+Based on the initial exploration, it seems that parallelizing both the innermost loops could lead to significant speedups due to the independent nature of the computations inside the nested loops. Additionally, tiling can help reduce false sharing and increase cache utilization.
+
+New full list of transformations:
+<schedule>comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)</schedule>

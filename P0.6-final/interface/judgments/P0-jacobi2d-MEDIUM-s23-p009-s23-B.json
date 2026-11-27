@@ -1,0 +1,371 @@
+{
+ "context_id": "P0-jacobi2d-MEDIUM-s23-p009",
+ "arm": "B",
+ "seed": 23,
+ "dispatch_index": 89,
+ "logical_id": "P0-jacobi2d-MEDIUM-s23-p009-s23-B",
+ "kernel": "jacobi2d",
+ "size": "MEDIUM",
+ "stratum": "after_legal",
+ "historical_outcome": "no_proposal",
+ "P0_success_context": false,
+ "http_paths": [
+  "http/P0-jacobi2d-MEDIUM-s23-p009-s23-B.attempt1.json"
+ ],
+ "http_ids": [
+  "h0177"
+ ],
+ "http_attempts": 1,
+ "finish_reason": "stop",
+ "request_id": "chatcmpl-interface-P0-jacobi2d-MEDIUM-s23-p009-s23-B-1",
+ "complete": true,
+ "action": true,
+ "wrapper_satisfied": true,
+ "parsed": true,
+ "bound": false,
+ "legal": false,
+ "strict_decision_ok": false,
+ "decision_required": true,
+ "novel_legal": false,
+ "effective": false,
+ "historical_exact": false,
+ "stop": false,
+ "stop_class": "NONE",
+ "role_mode": "L_ONLY",
+ "role_arguments": 0,
+ "L_arguments": 8,
+ "role_resolved": 0,
+ "L_resolved": 1,
+ "duplicate_text": false,
+ "duplicate_ast": false,
+ "diagnostic": "illegal at action 1 comp00.Parallelize(L0): ValueError: native legality rejected this prefix\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"B_comp\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"A_comp\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_0\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "judgment_path": "judgments/P0-jacobi2d-MEDIUM-s23-p009-s23-B.json",
+ "audit_recovered_dsl": null,
+ "audit_recovered_form": null,
+ "standalone_stop": false,
+ "raw_role_mentions": [],
+ "raw_level_mentions": [
+  "L0",
+  "L0",
+  "L1",
+  "L2",
+  "L-1",
+  "L-1",
+  "L1",
+  "L2"
+ ],
+ "declared_decision": "STRUCTURAL_MUTATE",
+ "raw_decision": "Decision: STRUCTURAL_MUTATE",
+ "dsl": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L1,L2,64,64)+comp00.Unroll(L-1,2)+comp01.Unroll(L-1,2)+comp01.Tile2D(L1,L2,64,64)",
+ "parser_form": "tag",
+ "outcome": "illegal",
+ "steps": [
+  {
+   "step": 1,
+   "action": "comp00.Parallelize(L0)",
+   "before": {
+    "comp00": {
+     "B_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i",
+        "node_id": [
+         "B_comp",
+         1
+        ],
+        "name": "c3",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 248",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "B_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "B_comp",
+         2
+        ],
+        "name": "c5",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 248",
+        "parent": [
+         "B_comp",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "B_comp"
+        ],
+        "members": [
+         "B_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "B_comp",
+        "A_comp"
+       ],
+       [
+        "B_comp"
+       ],
+       [
+        "B_comp"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "A_comp": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "B_comp",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "B_comp",
+          1
+         ],
+         [
+          "A_comp",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "B_comp",
+         "A_comp"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_0",
+        "node_id": [
+         "A_comp",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 5,
+        "ast_name": "c3",
+        "condition": "c3 <= 248",
+        "parent": [
+         "B_comp",
+         0
+        ],
+        "children": [
+         [
+          "A_comp",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "A_comp"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_0",
+        "node_id": [
+         "A_comp",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 1,
+        "upper": 249,
+        "ast_line": 6,
+        "ast_name": "c5",
+        "condition": "c5 <= 248",
+        "parent": [
+         "A_comp",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "A_comp"
+        ],
+        "members": [
+         "A_comp"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_0",
+       "j_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "B_comp",
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ],
+       [
+        "A_comp"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "B_comp",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "t",
+     "node_id": [
+      "B_comp",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 100,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 99",
+     "parent": null,
+     "children": [
+      [
+       "B_comp",
+       1
+      ],
+      [
+       "A_comp",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "B_comp",
+      "A_comp"
+     ]
+    }
+   ],
+   "error": "ValueError: native legality rejected this prefix"
+  }
+ ],
+ "prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|B_comp\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|A_comp\n",
+   "additional_info": "",
+   "seconds": 0.15431103855371475,
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 1; c3 <= 248; c3 += 1)\n    for (int c5 = 1; c5 <= 248; c5 += 1)\n      B_comp(0, c1, 0, c3, 0, c5, 0);\n  for (int c3 = 1; c3 <= 248; c3 += 1)\n    for (int c5 = 1; c5 <= 248; c5 += 1)\n      A_comp(0, c1, 10, c3, 0, c5, 0);\n}\n",
+   "source_computations": {
+    "B_comp": "B_comp",
+    "A_comp": "A_comp"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|B_comp\n1|iterator|c3|1|c3 <= 248|1\n2|iterator|c5|1|c5 <= 248|1\n3|computation|A_comp\n",
+   "native_maps": {
+    "B_comp": "{ B_comp[t7, t8, t9] -> [t = t7, i = t8, j = t9] : 0 <= t7 <= 99 and 0 < t8 <= 248 and 0 < t9 <= 248 }",
+    "A_comp": "{ A_comp[t11, t12, t13] -> [t = t11, i = t12, j = t13] : 0 <= t11 <= 99 and 0 < t12 <= 248 and 0 < t13 <= 248 }"
+   },
+   "coordinate_proofs": {
+    "B_comp": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "A_comp": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['B_comp', 'A_comp'])",
+   "legality_dsl": "P(L0,comps=['B_comp', 'A_comp'])",
+   "legality": false,
+   "isl_ast": "",
+   "additional_info": "",
+   "seconds": 0.11842640489339828
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": "P0.6-final",
+  "sampling": "24 historical contexts, 4 per-initial/8 prior legal/8 prior failure/4 multistep with changed tree, six per workload; seed 11 and 23",
+  "eligible": [
+    "B",
+    "C",
+    "D"
+  ],
+  "anchor": "A",
+  "historical_anchors": [
+    "R",
+    "Rprime"
+  ],
+  "improvement_pp_min": 10,
+  "cluster_unit": "context",
+  "cluster_bootstrap_n": 50000,
+  "resample": "stratified by workload, paired same contexts and both seeds",
+  "random_seed": 20261127,
+  "direction": "lower bound of paired two-sided percentile 95% CI for absolute effective_rate improvement > 0",
+  "mcnemar": "exact binomial two-sided over discordant paired contexts; endpoint at least one native legal among two seeds, plus each seed separately",
+  "retention": "among contexts whose original candidate succeeded, effective proposal rate >= R on the same contexts and seeds, with nonzero numerators. Exact historical schedule recurrence separately diagnostic.",
+  "stop": "zero STOPs in a context with native-legal unseen continuation evidenced; other explicit stops remain UNJUDGED unless a witness exists",
+  "regression": "41/41 strict legacy parse/bind/native, 41/41 independent rebuild+verification; all lower-level tests pass",
+  "tie_break": "highest effective proposal rate, then largest lower confidence bound, then B before C before D",
+  "qualification": "unadjusted paired contrasts / cluster CIs and exact McNemar; exploratory small-sample gate, not population-level significance claim",
+  "formal": "only qualifying winner, two new LARGE runs seed11 T10, dedicated process watchdog for health, progress, disk and descendants; no fixed total seconds limit",
+  "requested_native_novel_gate": "Both novel native rate and decision-compliant effective rate must improve >=10 pp over A, both paired 95% lower limits >0. Compare per frozen as-of history; the two paired seeds are independent replicates.",
+  "identical_seed_pair_sensitivity": "For each arm and context, identical novel native ASTs from both seeds count once in a second endpoint. Retain all 48 logical denominator; also require its B/C/D vs A difference >=10pp and positive lower limit. No cross-workload or cross-context pooling of canonical strings."
+}

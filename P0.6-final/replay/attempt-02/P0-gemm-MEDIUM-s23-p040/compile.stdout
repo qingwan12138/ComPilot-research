@@ -1,0 +1,32 @@
+
+Generated Halide IR:
+assert((uint64)reinterpret((halide_buffer_t *)b_C.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_C"))
+assert((uint64)reinterpret((halide_buffer_t *)b_B.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_B"))
+assert((uint64)reinterpret((halide_buffer_t *)b_A.buffer) != (uint64)0, halide_error_buffer_argument_is_null("b_A"))
+let b_A = (void *)_halide_buffer_get_host((halide_buffer_t *)b_A.buffer)
+let b_B = (void *)_halide_buffer_get_host((halide_buffer_t *)b_B.buffer)
+let b_C = (void *)_halide_buffer_get_host((halide_buffer_t *)b_C.buffer)
+produce  {
+ allocate _C_out_b4[float64 * 220 * 240 * 200] in Heap
+ allocate _C_init_b3[float64 * 220 * 200] in Heap
+ allocate _C_b2[float64 * 220 * 200] in Heap
+ allocate _B_b1[float64 * 220 * 240] in Heap
+ allocate _A_b0[float64 * 240 * 200] in Heap
+ for (c1, 0, 200) {
+  for (c3, 0, 220) {
+   b_C[(c1*220) + c3] = b_C[(c1*220) + c3]*1.200000
+  }
+  parallel (c3, 0, 220) {
+   for (c5, 0, 240) {
+    b_C[(c1*220) + c3] = b_C[(c1*220) + c3] + ((b_A[(c1*240) + c5]*b_B[(c5*220) + c3])*1.500000)
+   }
+  }
+ }
+}
+{"name": "function_gemm_MEDIUM_GMB2V","legality": 1,"isl_ast": "0|iterator|c1|0|c1 <= 199|1
+1|iterator|c3|0|c3 <= 219|1
+2|computation|C_init
+1|iterator|c3|0|c3 <= 219|1
+2|iterator|c5|0|c5 <= 239|1
+3|computation|C_out
+","exec_times": "","success": 1,"additional_info": ""}

@@ -1,0 +1,237 @@
+{
+ "baselines": [
+  {
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "seed": 11,
+   "fixture": "unscheduled compile/check only",
+   "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/candidate",
+   "empty_candidate_outputs": true,
+   "wrapper": "/usr/bin/true",
+   "final_legality_argv": [
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/function_gemm_MEDIUM_GMB2V_server",
+    "legality",
+    ""
+   ],
+   "native_legal": true,
+   "build_attempted": true,
+   "compile_argv": [
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/function_gemm_MEDIUM_GMB2V_server",
+    "execution_no_check",
+    ""
+   ],
+   "compiled": true,
+   "new_object_sha256": "53053595a431910c866af524f5f8bd4e3e7b62054ab828a7d8ffb7768386a702",
+   "new_library_sha256": "a3424e1b329e67cdb07bd5bcd6c5a9777ed6250394579601bcb432bcde527452",
+   "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/candidate/function_gemm_MEDIUM_GMB2V.o",
+   "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/gemm/candidate/function_gemm_MEDIUM_GMB2V.o.so",
+   "verification_attempted": true,
+   "parallel": false,
+   "verify_status": "VALID",
+   "verify_rc": 0,
+   "valid": true,
+   "outcome": "VALID"
+  },
+  {
+   "kernel": "2mm",
+   "size": "MEDIUM",
+   "seed": 11,
+   "fixture": "unscheduled compile/check only",
+   "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/2mm/candidate",
+   "empty_candidate_outputs": true,
+   "wrapper": "/usr/bin/true",
+   "final_legality_argv": [
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/2mm/function_2mm_MEDIUM_rCeZw_server",
+    "legality",
+    ""
+   ],
+   "native_legal": true,
+   "build_attempted": true,
+   "compile_argv": [
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/2mm/function_2mm_MEDIUM_rCeZw_server",
+    "execution_no_check",
+    ""
+   ],
+   "compiled": true,
+   "new_object_sha256": "3b56f8dcf0336bd7f018cb82fa6853ca553adfb4e005e6cd27534ce2c92eaa4c",
+   "new_library_sha256": "8d5eab6920bf8d141486dda214325846a18c4c639d96b9d257c64d2b050873c3",
+   "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/2mm/candidate/function_2mm_MEDIUM_rCeZw.o",
+   "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/2mm/candidate/function_2mm_MEDIUM_rCeZw.o.so",
+   "verification_attempted": true,
+   "parallel": false,
+   "verify_status": "VALID",
+   "verify_rc": 0,
+   "valid": true,
+   "outcome": "VALID"
+  },
+  {
+   "kernel": "jacobi2d",
+   "size": "MEDIUM",
+   "seed": 11,
+   "fixture": "unscheduled compile/check only",
+   "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/candidate",
+   "empty_candidate_outputs": true,
+   "wrapper": "/usr/bin/true",
+   "final_legality_argv": [
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/function_jacobi2d_MEDIUM_4cUuC_server",
+    "legality",
+    ""
+   ],
+   "native_legal": true,
+   "build_attempted": true,
+   "compile_argv": [
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/function_jacobi2d_MEDIUM_4cUuC_server",
+    "execution_no_check",
+    ""
+   ],
+   "compiled": true,
+   "new_object_sha256": "ccbc344e3835e1a7ece48ab2d5361e770a16993cfaec6f861bdeb9f50975132d",
+   "new_library_sha256": "d875a5123ebe9386b8f2dc101e17ae9c8b1998fe73a970469cc6cfce905b1c42",
+   "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/candidate/function_jacobi2d_MEDIUM_4cUuC.o",
+   "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/jacobi2d/candidate/function_jacobi2d_MEDIUM_4cUuC.o.so",
+   "verification_attempted": true,
+   "parallel": false,
+   "verify_status": "VALID",
+   "verify_rc": 0,
+   "valid": true,
+   "outcome": "VALID"
+  },
+  {
+   "kernel": "cholesky",
+   "size": "MEDIUM",
+   "seed": 11,
+   "fixture": "unscheduled compile/check only",
+   "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/candidate",
+   "empty_candidate_outputs": true,
+   "wrapper": "/usr/bin/true",
+   "final_legality_argv": [
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/function_cholesky_MEDIUM_lgjJs_server",
+    "legality",
+    ""
+   ],
+   "native_legal": true,
+   "build_attempted": true,
+   "compile_argv": [
+    "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/function_cholesky_MEDIUM_lgjJs_server",
+    "execution_no_check",
+    ""
+   ],
+   "compiled": true,
+   "new_object_sha256": "743143e512cc55162d300342c5e0fefe4d9ead857ed51171431a0790a53236b9",
+   "new_library_sha256": "835bc0cdc419c55a74925717cc4f7ffd7adcb8b96b224ffeae14a3b029dbd9ed",
+   "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/candidate/function_cholesky_MEDIUM_lgjJs.o",
+   "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/fixtures/independent-6llr2fp8/cholesky/candidate/function_cholesky_MEDIUM_lgjJs.o.so",
+   "verification_attempted": true,
+   "parallel": false,
+   "verify_status": "VALID",
+   "verify_rc": 0,
+   "valid": true,
+   "outcome": "VALID"
+  }
+ ],
+ "negative": {
+  "status": "INVALID",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.004163593053817749,
+  "library_sha256": "2476a1119006e1eab2e70ca3c0896f0ba90a5fd09ba1570ee9f43eb82edff62f",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+   "bb1dcb18a6dd81cc91eaebc691f79a67111c193b07f332fb9e5f5aff798120b9"
+  ],
+  "expected_sha256": [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+   "c0528e79852c532a7643e618ffdee57193e4ed5b18f3e1a99cfe14d15b0686bf"
+  ],
+  "output_sha256": [
+   [
+    "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+    "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+    "bb1dcb18a6dd81cc91eaebc691f79a67111c193b07f332fb9e5f5aff798120b9"
+   ],
+   [
+    "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+    "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+    "bb1dcb18a6dd81cc91eaebc691f79a67111c193b07f332fb9e5f5aff798120b9"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": false,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 8.504021976961694
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": false,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 8.504021976961694
+     }
+    }
+   }
+  ],
+  "wall_s": 0.15022893995046616,
+  "verify_s": 0.20839255303144455,
+  "verify_rc": 1
+ },
+ "formal_candidates_executed": 0
+}

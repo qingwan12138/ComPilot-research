@@ -1,0 +1,10 @@
+gemm P1 Q2 T1 ran
+gemm P2 Q3 T2 ran
+gemm P3 Q4 T3 rebind_required
+gemm P4 Q5 T4 rebind_required
+gemm P5 Q6 T5 format_invalid
+gemm P6 Q7 T6 format_invalid
+gemm P7 Q8 T7 rebind_required
+gemm P8 Q9 T8 rebind_required
+gemm P9 Q10 T9 ran
+gemm P10 Q11 T10 rebind_required

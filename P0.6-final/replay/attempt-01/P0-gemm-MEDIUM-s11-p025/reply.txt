@@ -1,0 +1,5 @@
+Reasoning:
+From our previous results, parallelizing both loop nests (comp00 and comp01) separately showed significant improvements, achieving a speedup of 1.32x. Now we need to explore combining these transformations more effectively by trying to fuse and parallelize together while still ensuring correctness and legality. We'll attempt to fuse comp00 and comp01 at their shared level and then parallelize.
+
+New full list of transformations:
+<schedule>comp00.Fuse(comp01, L0)+comp00.Parallelize(L0)</schedule>

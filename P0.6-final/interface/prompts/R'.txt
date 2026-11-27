@@ -1,0 +1,239 @@
+You are scheduling a C loop nest for Tiramisu. Minimize verified paired runtime on the actual target below.
+Analyze only if asked for initialization. For each proposal reply with one complete <schedule>...</schedule> block. STOP alone ends the run.
+Supply the full schedule from the initial loop nest each time. You control parameters. STOP when exploration should end.
+Join actions with +. Use the actual comp IDs in the supplied state. Actions use compID.Operation(arguments). Supported signatures: Fuse(other_comp,L), Interchange(L,L), Parallelize(L), Tile2D(L,L,factor,factor), Tile3D(L,L,L,factor,factor,factor), Unroll(L,factor), Skew(L,L), Reverse(L). Positive factors are integers. The compiler solves skew factors. Parallelize targets an outer L0 or L1. Unroll is last for its computation. Tile adjacent levels in order.
+Each L index refers to the current tree AFTER earlier actions in this proposal. L-1 denotes the current innermost loop. @role refers to a stable per-computation role printed in the state. Tiling creates .outer and .inner role suffixes. The state displays the initial tree and most recent valid prefix. Recover using the computation IDs and current levels shown. Never infer legality or timings.
+Effective target: Intel(R) Xeon(R) Gold 6430, 4 benchmark threads, SIMD 32 B, L1D 48 KiB/core, L2 2 MiB/core, shared L3 60 MiB. Compiler target x86-64-linux-avx-large_buffers-sse41.
+Frozen target profile:
+target_profile:
+  arch: x86_64
+  cpu_model: Intel(R) Xeon(R) Gold 6430
+  l1d_bytes_per_core: 49152
+  l2_bytes_per_core: 2097152
+  l3_bytes: 62914560
+  cache_line_bytes: 64
+  l3_sharing_topology:
+  - 0-31,64-95
+  - 32-63,96-127
+  cpu_reported_isa:
+  - fpu
+  - vme
+  - de
+  - pse
+  - tsc
+  - msr
+  - pae
+  - mce
+  - cx8
+  - apic
+  - sep
+  - mtrr
+  - pge
+  - mca
+  - cmov
+  - pat
+  - pse36
+  - clflush
+  - dts
+  - acpi
+  - mmx
+  - fxsr
+  - sse
+  - sse2
+  - ss
+  - ht
+  - tm
+  - pbe
+  - syscall
+  - nx
+  - pdpe1gb
+  - rdtscp
+  - lm
+  - constant_tsc
+  - art
+  - arch_perfmon
+  - pebs
+  - bts
+  - rep_good
+  - nopl
+  - xtopology
+  - nonstop_tsc
+  - cpuid
+  - aperfmperf
+  - tsc_known_freq
+  - pni
+  - pclmulqdq
+  - dtes64
+  - monitor
+  - ds_cpl
+  - vmx
+  - smx
+  - est
+  - tm2
+  - ssse3
+  - sdbg
+  - fma
+  - cx16
+  - xtpr
+  - pdcm
+  - pcid
+  - dca
+  - sse4_1
+  - sse4_2
+  - x2apic
+  - movbe
+  - popcnt
+  - tsc_deadline_timer
+  - aes
+  - xsave
+  - avx
+  - f16c
+  - rdrand
+  - lahf_lm
+  - abm
+  - 3dnowprefetch
+  - cpuid_fault
+  - epb
+  - cat_l3
+  - cat_l2
+  - cdp_l3
+  - invpcid_single
+  - intel_ppin
+  - cdp_l2
+  - ssbd
+  - mba
+  - ibrs
+  - ibpb
+  - stibp
+  - ibrs_enhanced
+  - tpr_shadow
+  - vnmi
+  - flexpriority
+  - ept
+  - vpid
+  - ept_ad
+  - fsgsbase
+  - tsc_adjust
+  - bmi1
+  - avx2
+  - smep
+  - bmi2
+  - erms
+  - invpcid
+  - cqm
+  - rdt_a
+  - avx512f
+  - avx512dq
+  - rdseed
+  - adx
+  - smap
+  - avx512ifma
+  - clflushopt
+  - clwb
+  - intel_pt
+  - avx512cd
+  - sha_ni
+  - avx512bw
+  - avx512vl
+  - xsaveopt
+  - xsavec
+  - xgetbv1
+  - xsaves
+  - cqm_llc
+  - cqm_occup_llc
+  - cqm_mbm_total
+  - cqm_mbm_local
+  - split_lock_detect
+  - avx_vnni
+  - avx512_bf16
+  - wbnoinvd
+  - dtherm
+  - ida
+  - arat
+  - pln
+  - pts
+  - hwp
+  - hwp_act_window
+  - hwp_epp
+  - hwp_pkg_req
+  - avx512vbmi
+  - umip
+  - pku
+  - ospke
+  - waitpkg
+  - avx512_vbmi2
+  - gfni
+  - vaes
+  - vpclmulqdq
+  - avx512_vnni
+  - avx512_bitalg
+  - tme
+  - avx512_vpopcntdq
+  - la57
+  - rdpid
+  - bus_lock_detect
+  - cldemote
+  - movdiri
+  - movdir64b
+  - enqcmd
+  - fsrm
+  - md_clear
+  - serialize
+  - tsxldtrk
+  - pconfig
+  - arch_lbr
+  - amx_bf16
+  - avx512_fp16
+  - amx_tile
+  - amx_int8
+  - flush_l1d
+  - arch_capabilities
+  compiler_target: x86-64-linux-avx-large_buffers-sse41
+  compiler_triple: x86_64--linux-gnu
+  enabled_isa:
+  - sse41
+  - avx
+  simd_width_bytes_effective: 32
+  simd_basis: maximum register width enabled in emitted kernel Target; actual instruction
+    mix is per kernel
+  perf_counters_available: false
+
+Frozen execution profile:
+execution_profile:
+  num_threads: 4
+  cpu_affinity:
+  - 23
+  - 85
+  - 89
+  - 94
+  numa_policy: socket 0, same NUMA node; pinned first touch
+  omp_num_threads: 4
+  halide_num_threads: 4
+  omp_proc_bind: close
+  omp_places: cores
+  openblas_verify_threads: 1
+  build_affinity_smoke: 4-9
+  build_affinity_toolchain: 4-15
+  model_service_affinity: 10-15
+  kernel_workers_simultaneous: 1
+  cgroup_cpu_quota: 1600000 100000
+  cgroup_memory_max: 128849018880
+  gpu: NVIDIA GeForce RTX 4090, 24564 MiB, 570.124.04
+  primary_cpu: 23
+  serial_affinity:
+  - 23
+  search_warmups: 1
+  search_repetitions: 3
+  search_score: median
+  speedup_denominator: within-run paired unscheduled baseline
+  confirmation_blocks:
+    over_1000_ms:
+    - 5
+    - 7
+    100_to_1000_ms:
+    - 7
+    - 11
+    under_100_ms:
+    - 11
+    - 24
+    near_noise_max_short: 40

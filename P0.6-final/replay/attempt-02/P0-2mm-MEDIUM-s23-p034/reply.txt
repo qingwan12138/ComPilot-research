@@ -1,0 +1,12 @@
+Reasoning:
+From the performance results, we observed that combining loop fusion, tiling, and parallelization yields significant improvements. We aim to build upon successful schedules while ensuring new patterns are novel and valid.
+
+Our strategy includes:
+1. Combining comp00 and comp01 since they operate on the same buffer within the same loop hierarchy.
+2. Combining comp02 and comp03 for similar reasons.
+3. Applying 2D tiling to further optimize data access patterns.
+4. Ensuring parallelization on the outermost loop to leverage multiple cores.
+5. Avoiding repetitions of illegal or crashing transformations.
+
+New full list of transformations:
+<schedule>comp00.Fuse(comp01,L1)+comp02.Fuse(comp03,L1)+comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp00.Tile2D(L0,L1,90,100)+comp02.Tile2D(L0,L1,180,95)+comp00.Parallelize(L0)+comp02.Parallelize(L0)</schedule>

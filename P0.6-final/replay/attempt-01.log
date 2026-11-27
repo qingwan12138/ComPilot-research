@@ -1,0 +1,73 @@
+P0-2mm-MEDIUM-s11-p001 VALID 
+P0-2mm-MEDIUM-s11-p003 VALID 
+P0-2mm-MEDIUM-s11-p007 VALID 
+P0-2mm-MEDIUM-s11-p017 VALID 
+P0-2mm-MEDIUM-s11-p023 VALID 
+P0-2mm-MEDIUM-s11-p026 VALID 
+P0-2mm-MEDIUM-s11-p033 rebind_required rebind_required at action 4 comp01.Tile2D(L1,L2,30,35): ValueError: unresolved coordinate/stride at native line 2: c7/1
+P0-2mm-MEDIUM-s11-p035 VALID 
+P0-2mm-MEDIUM-s11-p042 VALID 
+P0-2mm-MEDIUM-s23-p015 VALID 
+P0-2mm-MEDIUM-s23-p026 VALID 
+P0-2mm-MEDIUM-s23-p032 VALID 
+P0-2mm-MEDIUM-s23-p034 VALID 
+P0-2mm-MEDIUM-s23-p035 VALID 
+P0-2mm-MEDIUM-s23-p037 VALID 
+P0-2mm-MEDIUM-s23-p039 rebind_required rebind_required at action 6 comp02.Tile2D(L0,L1,90,190): ValueError: unresolved coordinate/stride at native line 9: c5/1
+P0-2mm-MEDIUM-s23-p041 VALID 
+P0-2mm-MEDIUM-s23-p044 rebind_required rebind_required at action 7 comp02.Tile2D(L0,L1,5,5): ValueError: unresolved coordinate/stride at native line 8: c5/1
+P0-2mm-MEDIUM-s23-p045 rebind_required rebind_required at action 6 comp02.Tile2D(L0,L1,90,190): ValueError: unresolved coordinate/stride at native line 9: c5/1
+P0-cholesky-MEDIUM-s11-p047 VALID 
+P0-gemm-MEDIUM-s11-p003 VALID 
+P0-gemm-MEDIUM-s11-p004 VALID 
+P0-gemm-MEDIUM-s11-p025 VALID 
+P0-gemm-MEDIUM-s23-p001 VALID 
+P0-gemm-MEDIUM-s23-p004 VALID 
+P0-gemm-MEDIUM-s23-p005 VALID 
+P0-gemm-MEDIUM-s23-p006 VALID 
+P0-gemm-MEDIUM-s23-p007 VALID 
+P0-gemm-MEDIUM-s23-p012 VALID 
+P0-gemm-MEDIUM-s23-p016 VALID 
+P0-gemm-MEDIUM-s23-p017 VALID 
+P0-gemm-MEDIUM-s23-p024 VALID 
+P0-gemm-MEDIUM-s23-p025 VALID 
+P0-gemm-MEDIUM-s23-p040 VALID 
+P0-gemm-MEDIUM-s23-p041 VALID 
+P0-gemm-MEDIUM-s23-p045 VALID 
+P0-jacobi2d-MEDIUM-s11-p018 VALID 
+P0-jacobi2d-MEDIUM-s23-p008 VALID 
+P0-jacobi2d-MEDIUM-s23-p010 VALID 
+P0-jacobi2d-MEDIUM-s23-p019 VALID 
+P0-jacobi2d-MEDIUM-s23-p029 VALID 
+{
+ "parsed": 41,
+ "dsl_equal": 41,
+ "bound": 37,
+ "canonical_equal": 37,
+ "native_legal": 37,
+ "build_attempted": 37,
+ "compiled": 37,
+ "verification_attempted": 37,
+ "valid": 37,
+ "total": 41,
+ "outcomes": {
+  "VALID": 37,
+  "rebind_required": 4
+ },
+ "per_kernel": {
+  "2mm": {
+   "VALID": 15,
+   "rebind_required": 4
+  },
+  "cholesky": {
+   "VALID": 1
+  },
+  "gemm": {
+   "VALID": 16
+  },
+  "jacobi2d": {
+   "VALID": 5
+  }
+ }
+}
+

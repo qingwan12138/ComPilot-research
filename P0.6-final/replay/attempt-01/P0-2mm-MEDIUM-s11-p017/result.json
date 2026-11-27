@@ -1,0 +1,4305 @@
+{
+ "id": "P0-2mm-MEDIUM-s11-p017",
+ "kernel": "2mm",
+ "size": "MEDIUM",
+ "seed": 11,
+ "p": "p017",
+ "q": "q018",
+ "request_id": "chatcmpl-132198fc56c9453cbbfaec8f3774d616",
+ "original_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)",
+ "original_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+ "original_object_sha256": "a72ec33908ebba538bc205a3aeaf388401f98e9641c0255e57f8d486a4097eb1",
+ "original_library_sha256": "8c6d1aa143424f00953fad95dd3b2c2567c16bcae80cba8c96e133643e7e00fd",
+ "original_verified": "VALID",
+ "reply_sha256": "47d8c4ece71eb7fdfafa692a3de292040743cddab2387e29bf1f9c96e23bce9d",
+ "paths": {
+  "candidate": "runs/P0-2mm-MEDIUM-s11/p017/candidate.json",
+  "receipt": "runs/P0-2mm-MEDIUM-s11/q018.json",
+  "measurement": "runs/P0-2mm-MEDIUM-s11/p017/measure.json",
+  "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+  "generator": "dependencies/polybench-tiramisu/linear-algebra/kernels/2mm/function_2mm_MEDIUM_generator.cpp"
+ },
+ "sha256": {
+  "candidate": "f23c6a8682dd8c955d9804be68cc6c58a5203e508948b6026031a11ac2f25422",
+  "receipt": "4426420e1f837e410e45a9fddaa7bdec8a6d2824ff1d79bfe6733558f227f1b4",
+  "measurement": "b3ab14a3692215d3cf2fa49cab87307495ef44fdd6e1f4a319828c429d0bac4a",
+  "program": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+  "generator": "9e88fa9d1cd6b2b277a8d1ab161cb9d35f84ec6ecd0eebf32a2b7e668b167243"
+ },
+ "parsed": true,
+ "bound": true,
+ "dsl_equal": true,
+ "native_legal": true,
+ "build_attempted": true,
+ "compiled": true,
+ "verification_attempted": true,
+ "valid": true,
+ "canonical_equal": true,
+ "original_decision_requirement": "not applicable",
+ "runtime_module_evidence": "/root/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/modules.json",
+ "original_finish_reason": "stop",
+ "schedule_blocks": [
+  "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)"
+ ],
+ "new_dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)",
+ "parser_form": "tag",
+ "declared_decision": null,
+ "raw_decision_tag": null,
+ "new_canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+ "steps": [
+  {
+   "step": 1,
+   "action": "comp00.Parallelize(L0)",
+   "before": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k",
+        "node_id": [
+         "tmp_prod",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 209",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "tmp_init",
+     "input": "L0",
+     "level": 0,
+     "role": "i",
+     "node_id": [
+      "tmp_init",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 180,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 179",
+     "parent": null,
+     "children": [
+      [
+       "tmp_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "tmp_init",
+      "tmp_prod"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      tmp_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 209; c5 += 1)\n        tmp_prod(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 219; c3 += 1) {\n      D_beta(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        D_prod(10, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "tmp_init": "tmp_init",
+    "tmp_prod": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "native_maps": {
+    "tmp_init": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+    "tmp_prod": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+    "D_beta": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "tmp_init": {
+     "previous": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "tmp_prod": {
+     "previous": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "D_beta": {
+     "previous": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "D_prod": {
+     "previous": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k",
+        "node_id": [
+         "tmp_prod",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 209",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    }
+   },
+   "affected_computations": [
+    "tmp_init",
+    "tmp_prod"
+   ],
+   "native_action": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+   "canonical_prefix": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+   "native_call_indices": [
+    1
+   ]
+  },
+  {
+   "step": 2,
+   "action": "comp01.Tile2D(L1,L2,15,20)",
+   "before": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k",
+        "node_id": [
+         "tmp_prod",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 209",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "tmp_prod",
+     "input": "L1",
+     "level": 1,
+     "role": "l",
+     "node_id": [
+      "tmp_init",
+      1
+     ],
+     "name": "c3",
+     "lower": 0,
+     "upper": 190,
+     "ast_line": 2,
+     "ast_name": "c3",
+     "condition": "c3 <= 189",
+     "parent": [
+      "tmp_init",
+      0
+     ],
+     "children": [
+      [
+       "tmp_prod",
+       2
+      ]
+     ],
+     "direct": [
+      "tmp_init"
+     ],
+     "members": [
+      "tmp_init",
+      "tmp_prod"
+     ]
+    },
+    {
+     "comp": "tmp_prod",
+     "input": "L2",
+     "level": 2,
+     "role": "k",
+     "node_id": [
+      "tmp_prod",
+      2
+     ],
+     "name": "c5",
+     "lower": 0,
+     "upper": 210,
+     "ast_line": 4,
+     "ast_name": "c5",
+     "condition": "c5 <= 209",
+     "parent": [
+      "tmp_init",
+      1
+     ],
+     "children": [],
+     "direct": [
+      "tmp_prod"
+     ],
+     "members": [
+      "tmp_prod"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 12; c3 += 1)\n      for (int c5 = 0; c5 <= 10; c5 += 1)\n        for (int c7 = 0; c7 <= min(14, -15 * c3 + 189); c7 += 1) {\n          if (c5 == 0)\n            tmp_init(0, c1, 0, c3, 0, 0, 0, c7, 0, 0, 0);\n          for (int c9 = 0; c9 <= min(19, -20 * c5 + 209); c9 += 1)\n            tmp_prod(0, c1, 0, c3, 0, c5, 0, c7, 10, c9, 0);\n        }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 219; c3 += 1) {\n      D_beta(10, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        D_prod(10, c1, 0, c3, 10, c5, 0, 0, 0, 0, 0);\n    }\n}\n",
+   "source_computations": {
+    "tmp_init": "tmp_init",
+    "tmp_prod": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 10|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "native_maps": {
+    "tmp_init": "{ tmp_init[t16, t17] -> [t52 = t16, t54, t47 = 0, t56] : (-t17 + t56) mod 15 = 0 and 0 <= t16 <= 179 and 0 <= t17 <= 189 and -14 + t17 <= 15t54 <= t17 and 0 <= t56 <= 14 }",
+    "tmp_prod": "{ tmp_prod[t19, t20, t21] -> [t76 = t19, t78, t71, t80, t73] : (-t20 + t80) mod 15 = 0 and (-t21 + t73) mod 20 = 0 and 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 and -14 + t20 <= 15t78 <= t20 and -19 + t21 <= 20t71 <= t21 and 0 <= t80 <= 14 and 0 <= t73 <= 19 }",
+    "D_beta": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "tmp_init": {
+     "previous": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,floor((x1)/15),floor((0)/20),(x1 mod 15)] }",
+     "verified": true
+    },
+    "tmp_prod": {
+     "previous": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1)/15),floor((x2)/20),(x1 mod 15),(x2 mod 20)] }",
+     "verified": true
+    },
+    "D_beta": {
+     "previous": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "D_prod": {
+     "previous": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "tile_guards": {
+    "tmp_init": {
+     "level": 2,
+     "iterator": "c5",
+     "value": 0
+    }
+   },
+   "after": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer.guard0",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 4,
+        "role": "k.inner",
+        "node_id": [
+         "tmp_prod",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": "min(19, -20 * c5 + 209)",
+        "ast_line": 6,
+        "ast_name": "c9",
+        "condition": "c9 <= min(19, -20 * c5 + 209)",
+        "parent": [
+         "tmp_init",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 11,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    }
+   },
+   "affected_computations": [
+    "tmp_init",
+    "tmp_prod"
+   ],
+   "native_action": "T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])",
+   "canonical_prefix": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])",
+   "native_call_indices": [
+    2
+   ]
+  },
+  {
+   "step": 3,
+   "action": "comp02.Parallelize(L0)",
+   "before": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer.guard0",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 4,
+        "role": "k.inner",
+        "node_id": [
+         "tmp_prod",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": "min(19, -20 * c5 + 209)",
+        "ast_line": 6,
+        "ast_name": "c9",
+        "condition": "c9 <= min(19, -20 * c5 + 209)",
+        "parent": [
+         "tmp_init",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 11,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "D_beta",
+     "input": "L0",
+     "level": 0,
+     "role": "i_1",
+     "node_id": [
+      "D_beta",
+      0
+     ],
+     "name": "c1_1",
+     "lower": 0,
+     "upper": 180,
+     "ast_line": 8,
+     "ast_name": "c1",
+     "condition": "c1 <= 179",
+     "parent": null,
+     "children": [
+      [
+       "D_beta",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "D_beta",
+      "D_prod"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 12; c3 += 1)\n      for (int c5 = 0; c5 <= 10; c5 += 1)\n        for (int c7 = 0; c7 <= min(14, -15 * c3 + 189); c7 += 1) {\n          if (c5 == 0)\n            tmp_init(0, c1, 0, c3, 0, 0, 0, c7, 0, 0, 0);\n          for (int c9 = 0; c9 <= min(19, -20 * c5 + 209); c9 += 1)\n            tmp_prod(0, c1, 0, c3, 0, c5, 0, c7, 10, c9, 0);\n        }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 219; c3 += 1) {\n      D_beta(10, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        D_prod(10, c1, 0, c3, 10, c5, 0, 0, 0, 0, 0);\n    }\n}\n",
+   "source_computations": {
+    "tmp_init": "tmp_init",
+    "tmp_prod": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 10|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "native_maps": {
+    "tmp_init": "{ tmp_init[t16, t17] -> [t52 = t16, t54, t47 = 0, t56] : (-t17 + t56) mod 15 = 0 and 0 <= t16 <= 179 and 0 <= t17 <= 189 and -14 + t17 <= 15t54 <= t17 and 0 <= t56 <= 14 }",
+    "tmp_prod": "{ tmp_prod[t19, t20, t21] -> [t76 = t19, t78, t71, t80, t73] : (-t20 + t80) mod 15 = 0 and (-t21 + t73) mod 20 = 0 and 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 and -14 + t20 <= 15t78 <= t20 and -19 + t21 <= 20t71 <= t21 and 0 <= t80 <= 14 and 0 <= t73 <= 19 }",
+    "D_beta": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "tmp_init": {
+     "previous": "{ tmp_init[t16, t17] -> [t52 = t16, t54, t47 = 0, t56] : (-t17 + t56) mod 15 = 0 and 0 <= t16 <= 179 and 0 <= t17 <= 189 and -14 + t17 <= 15t54 <= t17 and 0 <= t56 <= 14 }",
+     "expected_change": "{ [x0,x1,x2,x3] -> [x0,x1,x2,x3] }",
+     "verified": true
+    },
+    "tmp_prod": {
+     "previous": "{ tmp_prod[t19, t20, t21] -> [t76 = t19, t78, t71, t80, t73] : (-t20 + t80) mod 15 = 0 and (-t21 + t73) mod 20 = 0 and 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 and -14 + t20 <= 15t78 <= t20 and -19 + t21 <= 20t71 <= t21 and 0 <= t80 <= 14 and 0 <= t73 <= 19 }",
+     "expected_change": "{ [x0,x1,x2,x3,x4] -> [x0,x1,x2,x3,x4] }",
+     "verified": true
+    },
+    "D_beta": {
+     "previous": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "D_prod": {
+     "previous": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer.guard0",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 4,
+        "role": "k.inner",
+        "node_id": [
+         "tmp_prod",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": "min(19, -20 * c5 + 209)",
+        "ast_line": 6,
+        "ast_name": "c9",
+        "condition": "c9 <= min(19, -20 * c5 + 209)",
+        "parent": [
+         "tmp_init",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 11,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    }
+   },
+   "affected_computations": [
+    "D_beta",
+    "D_prod"
+   ],
+   "native_action": "P(L0,comps=['D_beta', 'D_prod'])",
+   "canonical_prefix": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+   "native_call_indices": [
+    3
+   ]
+  },
+  {
+   "step": 4,
+   "action": "comp03.Tile2D(L1,L2,15,20)",
+   "before": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer.guard0",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 4,
+        "role": "k.inner",
+        "node_id": [
+         "tmp_prod",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": "min(19, -20 * c5 + 209)",
+        "ast_line": 6,
+        "ast_name": "c9",
+        "condition": "c9 <= min(19, -20 * c5 + 209)",
+        "parent": [
+         "tmp_init",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 219",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_prod",
+          2
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1",
+        "node_id": [
+         "D_prod",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 11,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "D_prod",
+     "input": "L1",
+     "level": 1,
+     "role": "j",
+     "node_id": [
+      "D_beta",
+      1
+     ],
+     "name": "c3_1",
+     "lower": 0,
+     "upper": 220,
+     "ast_line": 9,
+     "ast_name": "c3",
+     "condition": "c3 <= 219",
+     "parent": [
+      "D_beta",
+      0
+     ],
+     "children": [
+      [
+       "D_prod",
+       2
+      ]
+     ],
+     "direct": [
+      "D_beta"
+     ],
+     "members": [
+      "D_beta",
+      "D_prod"
+     ]
+    },
+    {
+     "comp": "D_prod",
+     "input": "L2",
+     "level": 2,
+     "role": "l_1",
+     "node_id": [
+      "D_prod",
+      2
+     ],
+     "name": "c5_1",
+     "lower": 0,
+     "upper": 190,
+     "ast_line": 11,
+     "ast_name": "c5",
+     "condition": "c5 <= 189",
+     "parent": [
+      "D_beta",
+      1
+     ],
+     "children": [],
+     "direct": [
+      "D_prod"
+     ],
+     "members": [
+      "D_prod"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 12; c3 += 1)\n      for (int c5 = 0; c5 <= 10; c5 += 1)\n        for (int c7 = 0; c7 <= min(14, -15 * c3 + 189); c7 += 1) {\n          if (c5 == 0)\n            tmp_init(0, c1, 0, c3, 0, 0, 0, c7, 0, 0, 0, 0, 0, 0, 0);\n          for (int c9 = 0; c9 <= min(19, -20 * c5 + 209); c9 += 1)\n            tmp_prod(0, c1, 0, c3, 0, c5, 0, c7, 10, c9, 0, 0, 0, 0, 0);\n        }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 14; c3 += 1)\n      for (int c5 = 0; c5 <= 9; c5 += 1)\n        for (int c7 = 0; c7 <= min(14, -15 * c3 + 219); c7 += 1) {\n          if (c5 == 0)\n            D_beta(10, c1, 0, c3, 0, 0, 0, c7, 0, 0, 0, 0, 0, 0, 0);\n          for (int c9 = 0; c9 <= min(19, -20 * c5 + 189); c9 += 1)\n            D_prod(10, c1, 0, c3, 0, c5, 0, c7, 10, c9, 0, 0, 0, 0, 0);\n        }\n}\n",
+   "source_computations": {
+    "tmp_init": "tmp_init",
+    "tmp_prod": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 10|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 14|1\n2|iterator|c5|0|c5 <= 9|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 219)|1\n4|computation|D_beta\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 189)|1\n5|computation|D_prod\n",
+   "native_maps": {
+    "tmp_init": "{ tmp_init[t16, t17] -> [t52 = t16, t54, t47 = 0, t56] : (-t17 + t56) mod 15 = 0 and 0 <= t16 <= 179 and 0 <= t17 <= 189 and -14 + t17 <= 15t54 <= t17 and 0 <= t56 <= 14 }",
+    "tmp_prod": "{ tmp_prod[t19, t20, t21] -> [t76 = t19, t78, t71, t80, t73] : (-t20 + t80) mod 15 = 0 and (-t21 + t73) mod 20 = 0 and 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 and -14 + t20 <= 15t78 <= t20 and -19 + t21 <= 20t71 <= t21 and 0 <= t80 <= 14 and 0 <= t73 <= 19 }",
+    "D_beta": "{ D_beta[t23, t24] -> [t118 = t23, t120, t113 = 0, t122] : (-t24 + t122) mod 15 = 0 and 0 <= t23 <= 179 and 0 <= t24 <= 219 and -14 + t24 <= 15t120 <= t24 and 0 <= t122 <= 14 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [t150 = t26, t152, t145, t154, t147] : (-t27 + t154) mod 15 = 0 and (-t28 + t147) mod 20 = 0 and 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 and -14 + t27 <= 15t152 <= t27 and -19 + t28 <= 20t145 <= t28 and 0 <= t154 <= 14 and 0 <= t147 <= 19 }"
+   },
+   "coordinate_proofs": {
+    "tmp_init": {
+     "previous": "{ tmp_init[t16, t17] -> [t52 = t16, t54, t47 = 0, t56] : (-t17 + t56) mod 15 = 0 and 0 <= t16 <= 179 and 0 <= t17 <= 189 and -14 + t17 <= 15t54 <= t17 and 0 <= t56 <= 14 }",
+     "expected_change": "{ [x0,x1,x2,x3] -> [x0,x1,x2,x3] }",
+     "verified": true
+    },
+    "tmp_prod": {
+     "previous": "{ tmp_prod[t19, t20, t21] -> [t76 = t19, t78, t71, t80, t73] : (-t20 + t80) mod 15 = 0 and (-t21 + t73) mod 20 = 0 and 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 and -14 + t20 <= 15t78 <= t20 and -19 + t21 <= 20t71 <= t21 and 0 <= t80 <= 14 and 0 <= t73 <= 19 }",
+     "expected_change": "{ [x0,x1,x2,x3,x4] -> [x0,x1,x2,x3,x4] }",
+     "verified": true
+    },
+    "D_beta": {
+     "previous": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+     "expected_change": "{ [x0,x1] -> [x0,floor((x1)/15),floor((0)/20),(x1 mod 15)] }",
+     "verified": true
+    },
+    "D_prod": {
+     "previous": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1)/15),floor((x2)/20),(x1 mod 15),(x2 mod 20)] }",
+     "verified": true
+    }
+   },
+   "tile_guards": {
+    "D_beta": {
+     "level": 2,
+     "iterator": "c5",
+     "value": 0
+    }
+   },
+   "after": {
+    "comp00": {
+     "tmp_init": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer.guard0",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp01": {
+     "tmp_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i",
+        "node_id": [
+         "tmp_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "tmp_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "l.outer",
+        "node_id": [
+         "tmp_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "tmp_init",
+         0
+        ],
+        "children": [
+         [
+          "tmp_init",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "k.outer",
+        "node_id": [
+         "tmp_init",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 11,
+        "ast_line": 3,
+        "ast_name": "c5",
+        "condition": "c5 <= 10",
+        "parent": [
+         "tmp_init",
+         1
+        ],
+        "children": [
+         [
+          "tmp_init",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "l.inner",
+        "node_id": [
+         "tmp_init",
+         3
+        ],
+        "name": "c7",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 189)",
+        "ast_line": 4,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 189)",
+        "parent": [
+         "tmp_init",
+         2
+        ],
+        "children": [
+         [
+          "tmp_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "tmp_init"
+        ],
+        "members": [
+         "tmp_init",
+         "tmp_prod"
+        ]
+       },
+       {
+        "level": 4,
+        "role": "k.inner",
+        "node_id": [
+         "tmp_prod",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": "min(19, -20 * c5 + 209)",
+        "ast_line": 6,
+        "ast_name": "c9",
+        "condition": "c9 <= min(19, -20 * c5 + 209)",
+        "parent": [
+         "tmp_init",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "tmp_prod"
+        ],
+        "members": [
+         "tmp_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp02": {
+     "D_beta": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j.outer",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 14",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_beta",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1.outer.guard0",
+        "node_id": [
+         "D_beta",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 10,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 9",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [
+         [
+          "D_beta",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "j.inner",
+        "node_id": [
+         "D_beta",
+         3
+        ],
+        "name": "c7_1",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 219)",
+        "ast_line": 11,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 219)",
+        "parent": [
+         "D_beta",
+         2
+        ],
+        "children": [
+         [
+          "D_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    },
+    "comp03": {
+     "D_prod": {
+      "levels": [
+       {
+        "level": 0,
+        "role": "i_1",
+        "node_id": [
+         "D_beta",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 8,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "D_beta",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 1,
+        "role": "j.outer",
+        "node_id": [
+         "D_beta",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 14",
+        "parent": [
+         "D_beta",
+         0
+        ],
+        "children": [
+         [
+          "D_beta",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 2,
+        "role": "l_1.outer",
+        "node_id": [
+         "D_beta",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 10,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 9",
+        "parent": [
+         "D_beta",
+         1
+        ],
+        "children": [
+         [
+          "D_beta",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 3,
+        "role": "j.inner",
+        "node_id": [
+         "D_beta",
+         3
+        ],
+        "name": "c7_1",
+        "lower": 0,
+        "upper": "min(14, -15 * c3 + 219)",
+        "ast_line": 11,
+        "ast_name": "c7",
+        "condition": "c7 <= min(14, -15 * c3 + 219)",
+        "parent": [
+         "D_beta",
+         2
+        ],
+        "children": [
+         [
+          "D_prod",
+          4
+         ]
+        ],
+        "direct": [
+         "D_beta"
+        ],
+        "members": [
+         "D_beta",
+         "D_prod"
+        ]
+       },
+       {
+        "level": 4,
+        "role": "l_1.inner",
+        "node_id": [
+         "D_prod",
+         4
+        ],
+        "name": "c9_1",
+        "lower": 0,
+        "upper": "min(19, -20 * c5 + 189)",
+        "ast_line": 13,
+        "ast_name": "c9",
+        "condition": "c9 <= min(19, -20 * c5 + 189)",
+        "parent": [
+         "D_beta",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "D_prod"
+        ],
+        "members": [
+         "D_prod"
+        ]
+       }
+      ],
+      "uncertainty": null
+     }
+    }
+   },
+   "affected_computations": [
+    "D_beta",
+    "D_prod"
+   ],
+   "native_action": "T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+   "canonical_prefix": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+   "native_call_indices": [
+    4
+   ]
+  }
+ ],
+ "native_prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.12668447941541672,
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      tmp_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 209; c5 += 1)\n        tmp_prod(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 219; c3 += 1) {\n      D_beta(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        D_prod(10, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "tmp_init": "tmp_init",
+    "tmp_prod": "tmp_prod",
+    "D_beta": "D_beta",
+    "D_prod": "D_prod"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "native_maps": {
+    "tmp_init": "{ tmp_init[t16, t17] -> [i = t16, l = t17] : 0 <= t16 <= 179 and 0 <= t17 <= 189 }",
+    "tmp_prod": "{ tmp_prod[t19, t20, t21] -> [i = t19, l = t20, k = t21] : 0 <= t19 <= 179 and 0 <= t20 <= 189 and 0 <= t21 <= 209 }",
+    "D_beta": "{ D_beta[t23, t24] -> [i = t23, j = t24] : 0 <= t23 <= 179 and 0 <= t24 <= 219 }",
+    "D_prod": "{ D_prod[t26, t27, t28] -> [i = t26, j = t27, l = t28] : 0 <= t26 <= 179 and 0 <= t27 <= 219 and 0 <= t28 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "tmp_init": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "tmp_prod": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "D_beta": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "D_prod": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+   "legality_dsl": "P(L0,comps=['tmp_init', 'tmp_prod'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|tmp_init\n2|iterator|c5|0|c5 <= 209|1\n3|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.1324564665555954
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])",
+   "legality_dsl": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 10|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.30173414945602417
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+   "legality_dsl": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 10|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 219|1\n2|computation|D_beta\n2|iterator|c5|0|c5 <= 189|1\n3|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.30416058748960495
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+   "legality_dsl": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 10|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 14|1\n2|iterator|c5|0|c5 <= 9|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 219)|1\n4|computation|D_beta\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 189)|1\n5|computation|D_prod\n",
+   "additional_info": "",
+   "seconds": 0.5928072854876518
+  }
+ ],
+ "final_state": {
+  "comp00": {
+   "tmp_init": {
+    "levels": [
+     {
+      "level": 0,
+      "role": "i",
+      "node_id": [
+       "tmp_init",
+       0
+      ],
+      "name": "c1",
+      "lower": 0,
+      "upper": 180,
+      "ast_line": 1,
+      "ast_name": "c1",
+      "condition": "c1 <= 179",
+      "parent": null,
+      "children": [
+       [
+        "tmp_init",
+        1
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "tmp_init",
+       "tmp_prod"
+      ]
+     },
+     {
+      "level": 1,
+      "role": "l.outer",
+      "node_id": [
+       "tmp_init",
+       1
+      ],
+      "name": "c3",
+      "lower": 0,
+      "upper": 13,
+      "ast_line": 2,
+      "ast_name": "c3",
+      "condition": "c3 <= 12",
+      "parent": [
+       "tmp_init",
+       0
+      ],
+      "children": [
+       [
+        "tmp_init",
+        2
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "tmp_init",
+       "tmp_prod"
+      ]
+     },
+     {
+      "level": 2,
+      "role": "k.outer.guard0",
+      "node_id": [
+       "tmp_init",
+       2
+      ],
+      "name": "c5",
+      "lower": 0,
+      "upper": 11,
+      "ast_line": 3,
+      "ast_name": "c5",
+      "condition": "c5 <= 10",
+      "parent": [
+       "tmp_init",
+       1
+      ],
+      "children": [
+       [
+        "tmp_init",
+        3
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "tmp_init",
+       "tmp_prod"
+      ]
+     },
+     {
+      "level": 3,
+      "role": "l.inner",
+      "node_id": [
+       "tmp_init",
+       3
+      ],
+      "name": "c7",
+      "lower": 0,
+      "upper": "min(14, -15 * c3 + 189)",
+      "ast_line": 4,
+      "ast_name": "c7",
+      "condition": "c7 <= min(14, -15 * c3 + 189)",
+      "parent": [
+       "tmp_init",
+       2
+      ],
+      "children": [
+       [
+        "tmp_prod",
+        4
+       ]
+      ],
+      "direct": [
+       "tmp_init"
+      ],
+      "members": [
+       "tmp_init",
+       "tmp_prod"
+      ]
+     }
+    ],
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "tmp_prod": {
+    "levels": [
+     {
+      "level": 0,
+      "role": "i",
+      "node_id": [
+       "tmp_init",
+       0
+      ],
+      "name": "c1",
+      "lower": 0,
+      "upper": 180,
+      "ast_line": 1,
+      "ast_name": "c1",
+      "condition": "c1 <= 179",
+      "parent": null,
+      "children": [
+       [
+        "tmp_init",
+        1
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "tmp_init",
+       "tmp_prod"
+      ]
+     },
+     {
+      "level": 1,
+      "role": "l.outer",
+      "node_id": [
+       "tmp_init",
+       1
+      ],
+      "name": "c3",
+      "lower": 0,
+      "upper": 13,
+      "ast_line": 2,
+      "ast_name": "c3",
+      "condition": "c3 <= 12",
+      "parent": [
+       "tmp_init",
+       0
+      ],
+      "children": [
+       [
+        "tmp_init",
+        2
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "tmp_init",
+       "tmp_prod"
+      ]
+     },
+     {
+      "level": 2,
+      "role": "k.outer",
+      "node_id": [
+       "tmp_init",
+       2
+      ],
+      "name": "c5",
+      "lower": 0,
+      "upper": 11,
+      "ast_line": 3,
+      "ast_name": "c5",
+      "condition": "c5 <= 10",
+      "parent": [
+       "tmp_init",
+       1
+      ],
+      "children": [
+       [
+        "tmp_init",
+        3
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "tmp_init",
+       "tmp_prod"
+      ]
+     },
+     {
+      "level": 3,
+      "role": "l.inner",
+      "node_id": [
+       "tmp_init",
+       3
+      ],
+      "name": "c7",
+      "lower": 0,
+      "upper": "min(14, -15 * c3 + 189)",
+      "ast_line": 4,
+      "ast_name": "c7",
+      "condition": "c7 <= min(14, -15 * c3 + 189)",
+      "parent": [
+       "tmp_init",
+       2
+      ],
+      "children": [
+       [
+        "tmp_prod",
+        4
+       ]
+      ],
+      "direct": [
+       "tmp_init"
+      ],
+      "members": [
+       "tmp_init",
+       "tmp_prod"
+      ]
+     },
+     {
+      "level": 4,
+      "role": "k.inner",
+      "node_id": [
+       "tmp_prod",
+       4
+      ],
+      "name": "c9",
+      "lower": 0,
+      "upper": "min(19, -20 * c5 + 209)",
+      "ast_line": 6,
+      "ast_name": "c9",
+      "condition": "c9 <= min(19, -20 * c5 + 209)",
+      "parent": [
+       "tmp_init",
+       3
+      ],
+      "children": [],
+      "direct": [
+       "tmp_prod"
+      ],
+      "members": [
+       "tmp_prod"
+      ]
+     }
+    ],
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "D_beta": {
+    "levels": [
+     {
+      "level": 0,
+      "role": "i_1",
+      "node_id": [
+       "D_beta",
+       0
+      ],
+      "name": "c1_1",
+      "lower": 0,
+      "upper": 180,
+      "ast_line": 8,
+      "ast_name": "c1",
+      "condition": "c1 <= 179",
+      "parent": null,
+      "children": [
+       [
+        "D_beta",
+        1
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "D_beta",
+       "D_prod"
+      ]
+     },
+     {
+      "level": 1,
+      "role": "j.outer",
+      "node_id": [
+       "D_beta",
+       1
+      ],
+      "name": "c3_1",
+      "lower": 0,
+      "upper": 15,
+      "ast_line": 9,
+      "ast_name": "c3",
+      "condition": "c3 <= 14",
+      "parent": [
+       "D_beta",
+       0
+      ],
+      "children": [
+       [
+        "D_beta",
+        2
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "D_beta",
+       "D_prod"
+      ]
+     },
+     {
+      "level": 2,
+      "role": "l_1.outer.guard0",
+      "node_id": [
+       "D_beta",
+       2
+      ],
+      "name": "c5_1",
+      "lower": 0,
+      "upper": 10,
+      "ast_line": 10,
+      "ast_name": "c5",
+      "condition": "c5 <= 9",
+      "parent": [
+       "D_beta",
+       1
+      ],
+      "children": [
+       [
+        "D_beta",
+        3
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "D_beta",
+       "D_prod"
+      ]
+     },
+     {
+      "level": 3,
+      "role": "j.inner",
+      "node_id": [
+       "D_beta",
+       3
+      ],
+      "name": "c7_1",
+      "lower": 0,
+      "upper": "min(14, -15 * c3 + 219)",
+      "ast_line": 11,
+      "ast_name": "c7",
+      "condition": "c7 <= min(14, -15 * c3 + 219)",
+      "parent": [
+       "D_beta",
+       2
+      ],
+      "children": [
+       [
+        "D_prod",
+        4
+       ]
+      ],
+      "direct": [
+       "D_beta"
+      ],
+      "members": [
+       "D_beta",
+       "D_prod"
+      ]
+     }
+    ],
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "D_prod": {
+    "levels": [
+     {
+      "level": 0,
+      "role": "i_1",
+      "node_id": [
+       "D_beta",
+       0
+      ],
+      "name": "c1_1",
+      "lower": 0,
+      "upper": 180,
+      "ast_line": 8,
+      "ast_name": "c1",
+      "condition": "c1 <= 179",
+      "parent": null,
+      "children": [
+       [
+        "D_beta",
+        1
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "D_beta",
+       "D_prod"
+      ]
+     },
+     {
+      "level": 1,
+      "role": "j.outer",
+      "node_id": [
+       "D_beta",
+       1
+      ],
+      "name": "c3_1",
+      "lower": 0,
+      "upper": 15,
+      "ast_line": 9,
+      "ast_name": "c3",
+      "condition": "c3 <= 14",
+      "parent": [
+       "D_beta",
+       0
+      ],
+      "children": [
+       [
+        "D_beta",
+        2
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "D_beta",
+       "D_prod"
+      ]
+     },
+     {
+      "level": 2,
+      "role": "l_1.outer",
+      "node_id": [
+       "D_beta",
+       2
+      ],
+      "name": "c5_1",
+      "lower": 0,
+      "upper": 10,
+      "ast_line": 10,
+      "ast_name": "c5",
+      "condition": "c5 <= 9",
+      "parent": [
+       "D_beta",
+       1
+      ],
+      "children": [
+       [
+        "D_beta",
+        3
+       ]
+      ],
+      "direct": [],
+      "members": [
+       "D_beta",
+       "D_prod"
+      ]
+     },
+     {
+      "level": 3,
+      "role": "j.inner",
+      "node_id": [
+       "D_beta",
+       3
+      ],
+      "name": "c7_1",
+      "lower": 0,
+      "upper": "min(14, -15 * c3 + 219)",
+      "ast_line": 11,
+      "ast_name": "c7",
+      "condition": "c7 <= min(14, -15 * c3 + 219)",
+      "parent": [
+       "D_beta",
+       2
+      ],
+      "children": [
+       [
+        "D_prod",
+        4
+       ]
+      ],
+      "direct": [
+       "D_beta"
+      ],
+      "members": [
+       "D_beta",
+       "D_prod"
+      ]
+     },
+     {
+      "level": 4,
+      "role": "l_1.inner",
+      "node_id": [
+       "D_prod",
+       4
+      ],
+      "name": "c9_1",
+      "lower": 0,
+      "upper": "min(19, -20 * c5 + 189)",
+      "ast_line": 13,
+      "ast_name": "c9",
+      "condition": "c9 <= min(19, -20 * c5 + 189)",
+      "parent": [
+       "D_beta",
+       3
+      ],
+      "children": [],
+      "direct": [
+       "D_prod"
+      ],
+      "members": [
+       "D_prod"
+      ]
+     }
+    ],
+    "uncertainty": null
+   }
+  }
+ },
+ "skeleton": [
+  [
+   "comp00",
+   "Parallelize",
+   [
+    [
+     "tmp_init",
+     "i"
+    ]
+   ]
+  ],
+  [
+   "comp01",
+   "Tile2D",
+   [
+    [
+     "tmp_prod",
+     "l"
+    ],
+    [
+     "tmp_prod",
+     "k"
+    ]
+   ]
+  ],
+  [
+   "comp02",
+   "Parallelize",
+   [
+    [
+     "D_beta",
+     "i_1"
+    ]
+   ]
+  ],
+  [
+   "comp03",
+   "Tile2D",
+   [
+    [
+     "D_prod",
+     "j"
+    ],
+    [
+     "D_prod",
+     "l_1"
+    ]
+   ]
+  ]
+ ],
+ "native_cwd": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/P0-2mm-MEDIUM-s11-p017",
+ "empty_candidate_outputs": true,
+ "wrapper": "/usr/bin/true",
+ "final_legality_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/server-2mm/function_2mm_MEDIUM_rCeZw_server",
+  "legality",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])"
+ ],
+ "compile_argv": [
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/server-2mm/function_2mm_MEDIUM_rCeZw_server",
+  "execution_no_check",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])"
+ ],
+ "new_object_sha256": "a72ec33908ebba538bc205a3aeaf388401f98e9641c0255e57f8d486a4097eb1",
+ "new_library_sha256": "8c6d1aa143424f00953fad95dd3b2c2567c16bcae80cba8c96e133643e7e00fd",
+ "object_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/P0-2mm-MEDIUM-s11-p017/function_2mm_MEDIUM_rCeZw.o",
+ "library_path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/P0-2mm-MEDIUM-s11-p017/function_2mm_MEDIUM_rCeZw.o.so",
+ "parallel": true,
+ "verify_status": "VALID",
+ "verify_rc": 0,
+ "outcome": "VALID",
+ "last_certified_prefix": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+ "explicit_native_rejection": false,
+ "first_divergence": null,
+ "object_hash_equal": true,
+ "library_hash_equal": true
+}

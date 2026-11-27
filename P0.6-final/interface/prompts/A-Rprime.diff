@@ -1,0 +1,11 @@
+--- before
++++ after
+@@ -1,6 +1,6 @@
+ You are scheduling a C loop nest for Tiramisu. Minimize verified paired runtime on the actual target below.
+-Analyze only if asked for initialization. For each proposal reply with exactly one decision line and one complete <schedule>...</schedule> block. STOP alone ends the run.
+-Use NEW_SKELETON for a fresh structure, STRUCTURAL_MUTATE for a structural edit to the current skeleton, or TUNE_PARAMETERS for new numerical tile/unroll factors on the current skeleton. Supply the full schedule from the initial loop nest each time. You control parameters. STOP when exploration should end.
++Analyze only if asked for initialization. For each proposal reply with one complete <schedule>...</schedule> block. STOP alone ends the run.
++Supply the full schedule from the initial loop nest each time. You control parameters. STOP when exploration should end.
+ Join actions with +. Use the actual comp IDs in the supplied state. Actions use compID.Operation(arguments). Supported signatures: Fuse(other_comp,L), Interchange(L,L), Parallelize(L), Tile2D(L,L,factor,factor), Tile3D(L,L,L,factor,factor,factor), Unroll(L,factor), Skew(L,L), Reverse(L). Positive factors are integers. The compiler solves skew factors. Parallelize targets an outer L0 or L1. Unroll is last for its computation. Tile adjacent levels in order.
+ Each L index refers to the current tree AFTER earlier actions in this proposal. L-1 denotes the current innermost loop. @role refers to a stable per-computation role printed in the state. Tiling creates .outer and .inner role suffixes. The state displays the initial tree and most recent valid prefix. Recover using the computation IDs and current levels shown. Never infer legality or timings.
+ Effective target: Intel(R) Xeon(R) Gold 6430, 4 benchmark threads, SIMD 32 B, L1D 48 KiB/core, L2 2 MiB/core, shared L3 60 MiB. Compiler target x86-64-linux-avx-large_buffers-sse41.

@@ -1,0 +1,117 @@
+{
+ "stage": "P0.6-final",
+ "arm": "B",
+ "kernel": "cholesky",
+ "size": "LARGE",
+ "seed": 11,
+ "budget": 10,
+ "proposal_cap": 48,
+ "min_T": 10,
+ "reference_min_nb_suggestions": 30,
+ "reference_max_llm_responses": 50,
+ "continuations_sha256": "1f656ca901aca6d953a95a7b4b18731cc2471c3a8de7cb1e16c25a97d6566f65",
+ "prompt_sha256": "cc6cb67c2253ed7d720b0306957e5052d26eafce742775bca26f6a2745b836a1",
+ "endpoint": "http://127.0.0.1:17604/v1",
+ "model": "p0-qwen",
+ "P": 11,
+ "T": 10,
+ "A": 11,
+ "S": 11,
+ "B": 0,
+ "E": 0,
+ "V": 0,
+ "Q": 12,
+ "Q_init": 1,
+ "Q_opt": 11,
+ "started_unix": 1795780307.760645,
+ "seen": [
+  "text:comp00.Unroll(L0,4)",
+  "text:comp02.Interchange(L0,L1)",
+  "text:comp02.Tile2D(L0,L1,2,2)",
+  "text:comp02.Tile2D(L0,L1,2,4)",
+  "text:comp02.Tile2D(L0,L1,3,3)+comp01.Parallelize(L0)",
+  "text:comp02.Tile2D(L0,L1,4,2)+comp01.Parallelize(L0)",
+  "text:comp02.Tile2D(L0,L1,4,4)",
+  "text:comp02.Tile2D(L0,L1,4,4)+comp01.Parallelize(L0)",
+  "text:comp02.Tile2D(L0,L1,4,8)+comp01.Parallelize(L0)",
+  "text:comp02.Tile2D(L0,L1,8,4)"
+ ],
+ "history": [
+  [
+   "comp02.Tile2D(L0,L1,4,8)+comp01.Parallelize(L0)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,2,2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,4,4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,8,4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Unroll(L0,4)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,2,4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp02.Interchange(L0,L1)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,3,3)+comp01.Parallelize(L0)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,4,4)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,4,4)+comp01.Parallelize(L0)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp02.Tile2D(L0,L1,4,2)+comp01.Parallelize(L0)",
+   "rebind_required",
+   null,
+   null
+  ]
+ ],
+ "bound_history": [],
+ "stop_attempts": [],
+ "continuation": null,
+ "analysis": "Reasoning: Analyze the loop dependencies and identify potential opportunities for parallelization and tiling to minimize verified paired runtime on the specified target. Focus on reducing memory access patterns and overlapping compute with data reuse.\n\nDecision: NEW_SKELETON\n<schedule>comp02.Tile2D(L0,L1,4,4)</schedule>",
+ "current": null,
+ "current_skeleton": null,
+ "H_s": 91.95404410362244,
+ "feedback": "rebind_required at action 1 comp02.Tile2D(L0,L1,4,2): ValueError: Tile2D: A_diag does not share the requested iterator on L1\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"A_out\":{\"levels\":{\"L0\":\"@i\"},\"uncertainty\":null}},\"comp01\":{\"A_div\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp02\":{\"A_sub\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp03\":{\"A_diag\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k_0\"},\"uncertainty\":null}}}",
+ "stop": "T10",
+ "completed": true
+}

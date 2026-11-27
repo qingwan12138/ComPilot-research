@@ -1,0 +1,17 @@
+{
+ "argv": [
+  "taskset",
+  "-c",
+  "23,85,89,94",
+  "/root/miniconda3/bin/python",
+  "/root/ComPilot-research/feasibility-v1.1/P0.5/verify/verify.py",
+  "2mm",
+  "MEDIUM",
+  "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.6-final/replay/attempt-01/P0-2mm-MEDIUM-s11-p017/function_2mm_MEDIUM_rCeZw.o.so",
+  "--seed",
+  "11"
+ ],
+ "rc": 0,
+ "stdout": "{\"status\": \"VALID\", \"kernel\": \"2mm\", \"size\": \"MEDIUM\", \"seed\": 11, \"input_mode\": \"generated\", \"reference_sha256\": \"9e4d952429dfebe2130ce86de6c894f35f43fac899e8e65e94b413e79462e481\", \"reference_s\": 0.011487387120723724, \"library_sha256\": \"8c6d1aa143424f00953fad95dd3b2c2567c16bcae80cba8c96e133643e7e00fd\", \"buffer_order\": [\"A\", \"B\", \"C\", \"D\"], \"input_sha256\": [\"20cbef1c021503dc7de17cf906f2b93a3033c3f1a5c2ddd267b36f723a0025ad\", \"65288ef716172c355068b04e9848602222373a14180582eadcb3fa57d613b239\", \"9117029f7063744b3dca892677140b7ae4c9186c10ccf75a27fab2fd610e94c6\", \"3c7babe3b5cc6251e5f96340187875153823e4dddc0cf0a14cee109b2871bead\"], \"expected_sha256\": [\"20cbef1c021503dc7de17cf906f2b93a3033c3f1a5c2ddd267b36f723a0025ad\", \"65288ef716172c355068b04e9848602222373a14180582eadcb3fa57d613b239\", \"9117029f7063744b3dca892677140b7ae4c9186c10ccf75a27fab2fd610e94c6\", \"12851b6e4ae3edf000cb53decb0ce710c614fe2a914136ceba8b1aee549bd135\"], \"output_sha256\": [[\"20cbef1c021503dc7de17cf906f2b93a3033c3f1a5c2ddd267b36f723a0025ad\", \"65288ef716172c355068b04e9848602222373a14180582eadcb3fa57d613b239\", \"9117029f7063744b3dca892677140b7ae4c9186c10ccf75a27fab2fd610e94c6\", \"8a531ad1509bb61c04bb59817ac189df66beb573034c2744aab827d0248e866d\"], [\"20cbef1c021503dc7de17cf906f2b93a3033c3f1a5c2ddd267b36f723a0025ad\", \"65288ef716172c355068b04e9848602222373a14180582eadcb3fa57d613b239\", \"9117029f7063744b3dca892677140b7ae4c9186c10ccf75a27fab2fd610e94c6\", \"8a531ad1509bb61c04bb59817ac189df66beb573034c2744aab827d0248e866d\"]], \"deterministic\": true, \"atol\": 3e-10, \"rtol\": 1e-11, \"residual_relative_limit\": 2e-12, \"steps\": 0, \"last_step_max_change\": {}, \"trials\": [{\"trial\": 1, \"returncode\": 0, \"checks\": {\"A_finite\": true, \"A_unchanged\": true, \"B_finite\": true, \"B_unchanged\": true, \"C_finite\": true, \"C_unchanged\": true, \"D_finite\": true, \"D_all_values\": true, \"candidate_rc_zero\": true}, \"residuals\": {}, \"buffers\": {\"A\": {\"role\": \"immutable\", \"byte_equal\": true}, \"B\": {\"role\": \"immutable\", \"byte_equal\": true}, \"C\": {\"role\": \"immutable\", \"byte_equal\": true}, \"D\": {\"role\": \"mutable\", \"max_abs_error\": 2.1316282072803006e-14}}}, {\"trial\": 2, \"returncode\": 0, \"checks\": {\"A_finite\": true, \"A_unchanged\": true, \"B_finite\": true, \"B_unchanged\": true, \"C_finite\": true, \"C_unchanged\": true, \"D_finite\": true, \"D_all_values\": true, \"candidate_rc_zero\": true}, \"residuals\": {}, \"buffers\": {\"A\": {\"role\": \"immutable\", \"byte_equal\": true}, \"B\": {\"role\": \"immutable\", \"byte_equal\": true}, \"C\": {\"role\": \"immutable\", \"byte_equal\": true}, \"D\": {\"role\": \"mutable\", \"max_abs_error\": 2.1316282072803006e-14}}}], \"wall_s\": 0.1948263868689537}\n",
+ "stderr": ""
+}

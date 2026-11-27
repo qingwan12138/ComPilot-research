@@ -1,0 +1,258 @@
+{
+ "context_id": "P0-2mm-MEDIUM-s11-p018",
+ "kernel": "2mm",
+ "size": "MEDIUM",
+ "group": "after_legal",
+ "stage": "P0",
+ "p": 18,
+ "history_seed": 11,
+ "program": "runs/P0-2mm-MEDIUM-s11/program.json",
+ "source_receipt": "runs/P0-2mm-MEDIUM-s11/q019.json",
+ "source_request_sha256": "32a7d681d3319c09d838b6cf5a0b3a43907d32bdac0cd7c6f3710d2894d38ada",
+ "original_user": "Here is the loop structure\n\nfor(int a=0; a<180; a++){\n    for(int b=0; b<190; b++){\n        // comp_ID: comp00\n        buf_4[a][b] = 0.0;\n        for(int c=0; c<210; c++){\n            // comp_ID: comp01\n            buf_4[a][b] = 1.5*buf_0[a][c]*buf_1[c][b] + buf_4[a][b];\n        }\n    }\n}\nfor(int d=0; d<180; d++){\n    for(int e=0; e<220; e++){\n        // comp_ID: comp02\n        buf_3[d][e] = 1.2*buf_3[d][e];\n        for(int f=0; f<190; f++){\n            // comp_ID: comp03\n            buf_3[d][e] = buf_2[f][e]*buf_4[d][f] + buf_3[d][e];\n        }\n    }\n}\n\nThe initial execution time is 9.315014ms.\n\nProgram analysis:\n### **Analysis Phase**\n\n**Overview:** \nThe provided code consists of two main loops:\n1. The outermost loop runs over indices `a` from `0` to `179` and `b` from `0` to `189`, containing an inner loop over index `c`.\n2. Another set of loops run over indices `d` from `0` to `179`, `e` from `0` to `219`, and `f` from `0` to `189`.\n\n**Loop Structure:**\n- The nested loops within both primary loops perform computations and update buffer arrays.\n- Specifically, the second set of loops also contain updates to the same array `buf_3`.\n\n**Nesting Depth:**\n- In the first set of loops, we have the following levels of nesting:\n  - L0 Outermost loops over `a` and `b`.\n  - L1 Inner loop over `c` in `buf_0[a][c] * buf_1[c][b]`.\n\n- Similarly, in the second set of loops, the levels of indexing can be considered similarly:\n  - L0 Outermost loops over `d` and `e`.\n  - L1 Inner loop over `f` in `buf_2[f][e] * buf_4[d][f]`.\n\n**Key Observations:**\n1. **Sequential Dependencies**: Both loop sets involve sequential operations that depend on elements calculated earlier within the same loop.\n2. **Buffer Updates**: `buf_4` and `buf_3` are updated across different levels of indexing. This means their modifications might affect the current and next computations, especially in the first set.\n\n3. **Potential Parallelism**: \n   - The first loop set involves calculations that do not depend on each other. These are candidate candidates for parallelization. \n\n\nTop schedules so far (speedup > 1):\n  1. comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35) - 2.86x\n  2. comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0) - 2.25x\n  3. comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20) - 2.17x\n  4. comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) - 2.16x\n\nExploration log (13 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0) -> Verified, measured 4.143 ms.\n  #2 comp02.Tile2D(L0,L1,15,18)+comp03.Tile2D(L0,L1,15,18)+comp02.Parallelize(L2)+comp03.Parallelize(L2) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #3 comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) -> Verified, measured 4.31204 ms.\n  #4 comp02.Fuse(comp03,L1)+comp02.Tile2D(L2,L3,18,20)+comp02.Parallelize(L3) -> Loop level L2 does not exist for comp02 in \"comp02.Tile2D(L2,L3,18,20)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #5 comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Tile3D(L1,L2,L3,5,5,5) -> Loop level L3 does not exist for comp03 in \"comp03.Tile3D(L1,L2,L3,5,5,5)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #6 comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35) -> Verified, measured 3.25489 ms.\n  #7 comp00.Unroll(L1,30)+comp00.Tile2D(L2,L3,30,35)+comp00.Parallelize(L4)+comp02.Parallelize(L0)+comp03.Unroll(L3,18)+comp03.Tile2D(L4,L5,18,20)+comp03.Parallelize(L6) -> Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L2,L3,30,35)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #8 comp00.Skew(L0,L1)+comp01.Parallelize(L0)+comp03.Parallelize(L0) -> No valid skewing factors found for \"comp00.Skew(L0,L1)\"; try a different loop pair or drop the skewing.\n  #9 comp00FuseWithcomp01L0+comp02Tile2DL0120L1190+comp03Tile2DL0120L1190+comp02ParallelizeL1+comp03ParallelizeL1 -> Malformed command \"comp00FuseWithcomp01L0\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #10 comp00.Fuse(comp01,L0)+comp00.Finalize()+comp02.Finalize()+comp03.Finalize()+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)+comp00.Unroll(L1,30) -> Unknown transformation \"Finalize\" in \"comp00.Finalize()\". Supported: Fuse, Interchange, Parallelize, Tile2D, Tile3D, Unroll, Skew, Reverse.\n  #11 comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35)+comp00.Unroll(L1,30) -> Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,30,35)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #12 comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,30,40)+comp02.Parallelize(L0)+comp02.Tile2D(L1,L2,20,20)+comp03.Tile2D(L1,L2,20,20 -> Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,30,40)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #13 comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20) -> Verified, measured 4.30012 ms.\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.",
+ "user_delta": "--- before\n+++ after\n@@ -73,4 +73,23 @@\n   #12 comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,30,40)+comp02.Parallelize(L0)+comp02.Tile2D(L1,L2,20,20)+comp03.Tile2D(L1,L2,20,20 -> Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,30,40)\": valid levels are L0 to L1 (or L-1 for the innermost).\n   #13 comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20) -> Verified, measured 4.30012 ms.\n \n-Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.+Propose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\n+Initial loop roles per computation: {\"comp00\":{\"tmp_init\":{\"L0\":\"@i\",\"L1\":\"@l\"}},\"comp01\":{\"tmp_prod\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"}},\"comp02\":{\"D_beta\":{\"L0\":\"@i_1\",\"L1\":\"@j\"}},\"comp03\":{\"D_prod\":{\"L0\":\"@i_1\",\"L1\":\"@j\",\"L2\":\"@l_1\"}}}\n+Most recent historically verified full schedule, including its numerical parameters: comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)\n+Native iteration tree for that schedule:\n+0|iterator|c1|0|c1 <= 179|1\n+1|iterator|c3|0|c3 <= 12|1\n+2|iterator|c5|0|c5 <= 10|1\n+3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n+4|computation|tmp_init\n+4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n+5|computation|tmp_prod\n+0|iterator|c1|0|c1 <= 179|1\n+1|iterator|c3|0|c3 <= 14|1\n+2|iterator|c5|0|c5 <= 9|1\n+3|iterator|c7|0|c7 <= min(14, -15 * c3 + 219)|1\n+4|computation|D_beta\n+4|iterator|c9|0|c9 <= min(19, -20 * c5 + 189)|1\n+5|computation|D_prod\n+\n+Submit the next complete proposal from the original loop nest.",
+ "user": "Here is the loop structure\n\nfor(int a=0; a<180; a++){\n    for(int b=0; b<190; b++){\n        // comp_ID: comp00\n        buf_4[a][b] = 0.0;\n        for(int c=0; c<210; c++){\n            // comp_ID: comp01\n            buf_4[a][b] = 1.5*buf_0[a][c]*buf_1[c][b] + buf_4[a][b];\n        }\n    }\n}\nfor(int d=0; d<180; d++){\n    for(int e=0; e<220; e++){\n        // comp_ID: comp02\n        buf_3[d][e] = 1.2*buf_3[d][e];\n        for(int f=0; f<190; f++){\n            // comp_ID: comp03\n            buf_3[d][e] = buf_2[f][e]*buf_4[d][f] + buf_3[d][e];\n        }\n    }\n}\n\nThe initial execution time is 9.315014ms.\n\nProgram analysis:\n### **Analysis Phase**\n\n**Overview:** \nThe provided code consists of two main loops:\n1. The outermost loop runs over indices `a` from `0` to `179` and `b` from `0` to `189`, containing an inner loop over index `c`.\n2. Another set of loops run over indices `d` from `0` to `179`, `e` from `0` to `219`, and `f` from `0` to `189`.\n\n**Loop Structure:**\n- The nested loops within both primary loops perform computations and update buffer arrays.\n- Specifically, the second set of loops also contain updates to the same array `buf_3`.\n\n**Nesting Depth:**\n- In the first set of loops, we have the following levels of nesting:\n  - L0 Outermost loops over `a` and `b`.\n  - L1 Inner loop over `c` in `buf_0[a][c] * buf_1[c][b]`.\n\n- Similarly, in the second set of loops, the levels of indexing can be considered similarly:\n  - L0 Outermost loops over `d` and `e`.\n  - L1 Inner loop over `f` in `buf_2[f][e] * buf_4[d][f]`.\n\n**Key Observations:**\n1. **Sequential Dependencies**: Both loop sets involve sequential operations that depend on elements calculated earlier within the same loop.\n2. **Buffer Updates**: `buf_4` and `buf_3` are updated across different levels of indexing. This means their modifications might affect the current and next computations, especially in the first set.\n\n3. **Potential Parallelism**: \n   - The first loop set involves calculations that do not depend on each other. These are candidate candidates for parallelization. \n\n\nTop schedules so far (speedup > 1):\n  1. comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35) - 2.86x\n  2. comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0) - 2.25x\n  3. comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20) - 2.17x\n  4. comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) - 2.16x\n\nExploration log (13 distinct schedules tried, chronological):\n  #1 comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0) -> Verified, measured 4.143 ms.\n  #2 comp02.Tile2D(L0,L1,15,18)+comp03.Tile2D(L0,L1,15,18)+comp02.Parallelize(L2)+comp03.Parallelize(L2) -> Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).\n  #3 comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35) -> Verified, measured 4.31204 ms.\n  #4 comp02.Fuse(comp03,L1)+comp02.Tile2D(L2,L3,18,20)+comp02.Parallelize(L3) -> Loop level L2 does not exist for comp02 in \"comp02.Tile2D(L2,L3,18,20)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #5 comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Tile3D(L1,L2,L3,5,5,5) -> Loop level L3 does not exist for comp03 in \"comp03.Tile3D(L1,L2,L3,5,5,5)\": valid levels are L0 to L2 (or L-1 for the innermost).\n  #6 comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35) -> Verified, measured 3.25489 ms.\n  #7 comp00.Unroll(L1,30)+comp00.Tile2D(L2,L3,30,35)+comp00.Parallelize(L4)+comp02.Parallelize(L0)+comp03.Unroll(L3,18)+comp03.Tile2D(L4,L5,18,20)+comp03.Parallelize(L6) -> Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L2,L3,30,35)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #8 comp00.Skew(L0,L1)+comp01.Parallelize(L0)+comp03.Parallelize(L0) -> No valid skewing factors found for \"comp00.Skew(L0,L1)\"; try a different loop pair or drop the skewing.\n  #9 comp00FuseWithcomp01L0+comp02Tile2DL0120L1190+comp03Tile2DL0120L1190+comp02ParallelizeL1+comp03ParallelizeL1 -> Malformed command \"comp00FuseWithcomp01L0\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".\n  #10 comp00.Fuse(comp01,L0)+comp00.Finalize()+comp02.Finalize()+comp03.Finalize()+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)+comp00.Unroll(L1,30) -> Unknown transformation \"Finalize\" in \"comp00.Finalize()\". Supported: Fuse, Interchange, Parallelize, Tile2D, Tile3D, Unroll, Skew, Reverse.\n  #11 comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35)+comp00.Unroll(L1,30) -> Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,30,35)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #12 comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,30,40)+comp02.Parallelize(L0)+comp02.Tile2D(L1,L2,20,20)+comp03.Tile2D(L1,L2,20,20 -> Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,30,40)\": valid levels are L0 to L1 (or L-1 for the innermost).\n  #13 comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20) -> Verified, measured 4.30012 ms.\n\nPropose ONE new schedule that is NOT already in the exploration log above and that you expect to beat the current best. Build on the top schedules when promising, avoid repeating patterns that were illegal/invalid/crashed, and place any Unroll last. Give a brief reasoning, then the schedule between <schedule></schedule> tags. Reply <schedule>no_further_transformations</schedule> only if you are confident no further gain is possible.\nInitial loop roles per computation: {\"comp00\":{\"tmp_init\":{\"L0\":\"@i\",\"L1\":\"@l\"}},\"comp01\":{\"tmp_prod\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"}},\"comp02\":{\"D_beta\":{\"L0\":\"@i_1\",\"L1\":\"@j\"}},\"comp03\":{\"D_prod\":{\"L0\":\"@i_1\",\"L1\":\"@j\",\"L2\":\"@l_1\"}}}\nMost recent historically verified full schedule, including its numerical parameters: comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)\nNative iteration tree for that schedule:\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 10|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 14|1\n2|iterator|c5|0|c5 <= 9|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 219)|1\n4|computation|D_beta\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 189)|1\n5|computation|D_prod\n\nSubmit the next complete proposal from the original loop nest.",
+ "user_sha256": "82b335da5645e69579d311b3320bef2f45494aa55a720bbbf9ae6273e8ed62d1",
+ "initial_tree": "-> i(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> l(id=('tmp_init', 1), lower_bound=0, upper_bound=190, child_iterators=[('tmp_prod', 2)], computations_list=['tmp_init'], level=1)\n      - tmp_init\n      -> k(id=('tmp_prod', 2), lower_bound=0, upper_bound=210, child_iterators=[], computations_list=['tmp_prod'], level=2)\n         - tmp_prod\n-> i_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> j(id=('D_beta', 1), lower_bound=0, upper_bound=220, child_iterators=[('D_prod', 2)], computations_list=['D_beta'], level=1)\n      - D_beta\n      -> l_1(id=('D_prod', 2), lower_bound=0, upper_bound=190, child_iterators=[], computations_list=['D_prod'], level=2)\n         - D_prod\n",
+ "initial_role_map": {
+  "comp00": {
+   "tmp_init": {
+    "L0": "@i",
+    "L1": "@l"
+   }
+  },
+  "comp01": {
+   "tmp_prod": {
+    "L0": "@i",
+    "L1": "@l",
+    "L2": "@k"
+   }
+  },
+  "comp02": {
+   "D_beta": {
+    "L0": "@i_1",
+    "L1": "@j"
+   }
+  },
+  "comp03": {
+   "D_prod": {
+    "L0": "@i_1",
+    "L1": "@j",
+    "L2": "@l_1"
+   }
+  }
+ },
+ "active": {
+  "p": 17,
+  "dsl": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)",
+  "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+  "evidence": "runs/P0-2mm-MEDIUM-s11/p017/candidate.json",
+  "tree": "-> c1(id=('tmp_init', 0), lower_bound=0, upper_bound=180, child_iterators=[('tmp_init', 1)], computations_list=[], level=0)\n   -> c3(id=('tmp_init', 1), lower_bound=0, upper_bound=13, child_iterators=[('tmp_init', 2)], computations_list=[], level=1)\n      -> c5(id=('tmp_init', 2), lower_bound=0, upper_bound=11, child_iterators=[('tmp_init', 3)], computations_list=[], level=2)\n         -> c7(id=('tmp_init', 3), lower_bound=0, upper_bound=min(14, -15 * c3 + 189), child_iterators=[('tmp_prod', 4)], computations_list=['tmp_init'], level=3)\n            - tmp_init\n            -> c9(id=('tmp_prod', 4), lower_bound=0, upper_bound=min(19, -20 * c5 + 209), child_iterators=[], computations_list=['tmp_prod'], level=4)\n               - tmp_prod\n-> c1_1(id=('D_beta', 0), lower_bound=0, upper_bound=180, child_iterators=[('D_beta', 1)], computations_list=[], level=0)\n   -> c3_1(id=('D_beta', 1), lower_bound=0, upper_bound=15, child_iterators=[('D_beta', 2)], computations_list=[], level=1)\n      -> c5_1(id=('D_beta', 2), lower_bound=0, upper_bound=10, child_iterators=[('D_beta', 3)], computations_list=[], level=2)\n         -> c7_1(id=('D_beta', 3), lower_bound=0, upper_bound=min(14, -15 * c3 + 219), child_iterators=[('D_prod', 4)], computations_list=['D_beta'], level=3)\n            - D_beta\n            -> c9_1(id=('D_prod', 4), lower_bound=0, upper_bound=min(19, -20 * c5 + 189), child_iterators=[], computations_list=['D_prod'], level=4)\n               - D_prod\n",
+  "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 10|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 189)|1\n4|computation|tmp_init\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 209)|1\n5|computation|tmp_prod\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 14|1\n2|iterator|c5|0|c5 <= 9|1\n3|iterator|c7|0|c7 <= min(14, -15 * c3 + 219)|1\n4|computation|D_beta\n4|iterator|c9|0|c9 <= min(19, -20 * c5 + 189)|1\n5|computation|D_prod\n",
+  "steps": 4,
+  "tree_changed": true
+ },
+ "history": [
+  {
+   "p": 1,
+   "source": "runs/P0-2mm-MEDIUM-s11/p001/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)",
+   "outcome": "ran",
+   "feedback": "Verified, measured 4.143 ms.",
+   "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+   "latency_ms": 4.143
+  },
+  {
+   "p": 2,
+   "source": "runs/P0-2mm-MEDIUM-s11/p002/candidate.json",
+   "proposal": "comp02.Tile2D(L0,L1,15,18)+comp03.Tile2D(L0,L1,15,18)+comp02.Parallelize(L2)+comp03.Parallelize(L2)",
+   "outcome": "invalid",
+   "feedback": "Parallelization in \"comp02.Parallelize(L2)\" targets L2, but only outer loops (L0 or L1) should be parallelized (deeper loops add too much threading overhead).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 3,
+   "source": "runs/P0-2mm-MEDIUM-s11/p003/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)",
+   "outcome": "ran",
+   "feedback": "Verified, measured 4.31204 ms.",
+   "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+   "latency_ms": 4.312038
+  },
+  {
+   "p": 4,
+   "source": "runs/P0-2mm-MEDIUM-s11/p004/candidate.json",
+   "proposal": "comp02.Fuse(comp03,L1)+comp02.Tile2D(L2,L3,18,20)+comp02.Parallelize(L3)",
+   "outcome": "invalid",
+   "feedback": "Loop level L2 does not exist for comp02 in \"comp02.Tile2D(L2,L3,18,20)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 5,
+   "source": "runs/P0-2mm-MEDIUM-s11/p005/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Tile3D(L1,L2,L3,5,5,5)",
+   "outcome": "invalid",
+   "feedback": "Loop level L3 does not exist for comp03 in \"comp03.Tile3D(L1,L2,L3,5,5,5)\": valid levels are L0 to L2 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 6,
+   "source": "runs/P0-2mm-MEDIUM-s11/p006/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 7,
+   "source": "runs/P0-2mm-MEDIUM-s11/p007/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35)",
+   "outcome": "ran",
+   "feedback": "Verified, measured 3.25489 ms.",
+   "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['D_beta', 'D_prod'])",
+   "latency_ms": 3.25489
+  },
+  {
+   "p": 8,
+   "source": "runs/P0-2mm-MEDIUM-s11/p008/candidate.json",
+   "proposal": "comp00.Unroll(L1,30)+comp00.Tile2D(L2,L3,30,35)+comp00.Parallelize(L4)+comp02.Parallelize(L0)+comp03.Unroll(L3,18)+comp03.Tile2D(L4,L5,18,20)+comp03.Parallelize(L6)",
+   "outcome": "invalid",
+   "feedback": "Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L2,L3,30,35)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 9,
+   "source": "runs/P0-2mm-MEDIUM-s11/p009/candidate.json",
+   "proposal": "comp00.Skew(L0,L1)+comp01.Parallelize(L0)+comp03.Parallelize(L0)",
+   "outcome": "invalid",
+   "feedback": "No valid skewing factors found for \"comp00.Skew(L0,L1)\"; try a different loop pair or drop the skewing.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 10,
+   "source": "runs/P0-2mm-MEDIUM-s11/p010/candidate.json",
+   "proposal": "comp00FuseWithcomp01L0+comp02Tile2DL0120L1190+comp03Tile2DL0120L1190+comp02ParallelizeL1+comp03ParallelizeL1",
+   "outcome": "invalid",
+   "feedback": "Malformed command \"comp00FuseWithcomp01L0\": expected comp_ID.Transformation(args), e.g. comp00.Parallelize(L0). Combine transformations with \"+\".",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 11,
+   "source": "runs/P0-2mm-MEDIUM-s11/p011/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L0)+comp00.Finalize()+comp02.Finalize()+comp03.Finalize()+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)+comp00.Unroll(L1,30)",
+   "outcome": "invalid",
+   "feedback": "Unknown transformation \"Finalize\" in \"comp00.Finalize()\". Supported: Fuse, Interchange, Parallelize, Tile2D, Tile3D, Unroll, Skew, Reverse.",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 12,
+   "source": "runs/P0-2mm-MEDIUM-s11/p012/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 13,
+   "source": "runs/P0-2mm-MEDIUM-s11/p013/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 14,
+   "source": "runs/P0-2mm-MEDIUM-s11/p014/candidate.json",
+   "proposal": null,
+   "outcome": "no_proposal",
+   "feedback": null,
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 15,
+   "source": "runs/P0-2mm-MEDIUM-s11/p015/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,30,35)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,30,35)+comp00.Unroll(L1,30)",
+   "outcome": "invalid",
+   "feedback": "Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,30,35)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 16,
+   "source": "runs/P0-2mm-MEDIUM-s11/p016/candidate.json",
+   "proposal": "comp00.Fuse(comp01,L0)+comp00.Tile2D(L1,L2,30,40)+comp02.Parallelize(L0)+comp02.Tile2D(L1,L2,20,20)+comp03.Tile2D(L1,L2,20,20",
+   "outcome": "invalid",
+   "feedback": "Loop level L2 does not exist for comp00 in \"comp00.Tile2D(L1,L2,30,40)\": valid levels are L0 to L1 (or L-1 for the innermost).",
+   "canonical": null,
+   "latency_ms": null
+  },
+  {
+   "p": 17,
+   "source": "runs/P0-2mm-MEDIUM-s11/p017/candidate.json",
+   "proposal": "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,15,20)+comp02.Parallelize(L0)+comp03.Tile2D(L1,L2,15,20)",
+   "outcome": "ran",
+   "feedback": "Verified, measured 4.30012 ms.",
+   "canonical": "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+   "latency_ms": 4.300117
+  }
+ ],
+ "seen_text": [
+  "comp00.fuse(comp01,l0)+comp00.finalize()+comp02.finalize()+comp03.finalize()+comp00.parallelize(l0)+comp02.parallelize(l0)+comp03.parallelize(l0)+comp00.unroll(l1,30)",
+  "comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,30,35)+comp02.parallelize(l0)+comp03.tile2d(l1,l2,30,35)+comp00.unroll(l1,30)",
+  "comp00.fuse(comp01,l0)+comp00.tile2d(l1,l2,30,40)+comp02.parallelize(l0)+comp02.tile2d(l1,l2,20,20)+comp03.tile2d(l1,l2,20,20",
+  "comp00.parallelize(l0)+comp01.parallelize(l0)+comp02.parallelize(l0)+comp03.parallelize(l0)",
+  "comp00.parallelize(l0)+comp01.parallelize(l0)+comp02.parallelize(l0)+comp03.tile3d(l1,l2,l3,5,5,5)",
+  "comp00.parallelize(l0)+comp01.tile2d(l1,l2,15,20)+comp02.parallelize(l0)+comp03.tile2d(l1,l2,15,20)",
+  "comp00.parallelize(l0)+comp01.tile2d(l1,l2,30,35)+comp02.parallelize(l0)+comp03.tile2d(l1,l2,30,35)",
+  "comp00.parallelize(l0)+comp02.parallelize(l0)+comp01.tile2d(l1,l2,30,35)",
+  "comp00.skew(l0,l1)+comp01.parallelize(l0)+comp03.parallelize(l0)",
+  "comp00.unroll(l1,30)+comp00.tile2d(l2,l3,30,35)+comp00.parallelize(l4)+comp02.parallelize(l0)+comp03.unroll(l3,18)+comp03.tile2d(l4,l5,18,20)+comp03.parallelize(l6)",
+  "comp00fusewithcomp01l0+comp02tile2dl0120l1190+comp03tile2dl0120l1190+comp02parallelizel1+comp03parallelizel1",
+  "comp02.fuse(comp03,l1)+comp02.tile2d(l2,l3,18,20)+comp02.parallelize(l3)",
+  "comp02.tile2d(l0,l1,15,18)+comp03.tile2d(l0,l1,15,18)+comp02.parallelize(l2)+comp03.parallelize(l2)"
+ ],
+ "seen_ast": [
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|P(L0,comps=['D_beta', 'D_prod'])",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,15,20,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,15,20,comps=['D_beta', 'D_prod'])",
+  "P(L0,comps=['tmp_init', 'tmp_prod'])|T2(L1,L2,30,35,comps=['tmp_init', 'tmp_prod'])|P(L0,comps=['D_beta', 'D_prod'])|T2(L1,L2,30,35,comps=['D_beta', 'D_prod'])"
+ ],
+ "historical_outcome": "no_proposal",
+ "historical_proposal": null,
+ "historical_canonical": null,
+ "historical_target": "runs/P0-2mm-MEDIUM-s11/p018/candidate.json",
+ "P0_success_context": false,
+ "sources": {
+  "runs/P0-2mm-MEDIUM-s11/program.json": "e1d6626eee9f7f7717586f27094e94fc7358ace31723199ccb61cad791b0533e",
+  "runs/P0-2mm-MEDIUM-s11/q019.json": "72dbda25c07ffc6b5d0a727f7222f8b1dde4a86c89db96ffa6469017c9cffc87",
+  "runs/P0-2mm-MEDIUM-s11/p001/candidate.json": "a75b99ca4ceb38acf68a6038eb9817ba4158b237ff5d272051a1ae64489ef1e7",
+  "runs/P0-2mm-MEDIUM-s11/p002/candidate.json": "829d03860f6bc016789d677738ff798412a5f6651fec576cdbb924eb427f0cd8",
+  "runs/P0-2mm-MEDIUM-s11/p003/candidate.json": "0ea0830bad7cebe7ff75a160a8c683e334f93b5d6d82e10f27acef0fbfe37626",
+  "runs/P0-2mm-MEDIUM-s11/p004/candidate.json": "9c1d4b4e50ef6ba160ee4cf31e970f8464decccd37e1a48ff71434029006dbfd",
+  "runs/P0-2mm-MEDIUM-s11/p005/candidate.json": "b08d66d09a6bef91739af17cb15731c52b1d5c4027bcf50efc680e26097ccd36",
+  "runs/P0-2mm-MEDIUM-s11/p006/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-2mm-MEDIUM-s11/p007/candidate.json": "f4240c1ab076055a5521d9f18e69172bbde5051ce33eab3cfe1f653b5206046b",
+  "runs/P0-2mm-MEDIUM-s11/p008/candidate.json": "74a1e494498906caef6a09b3d6c28602a81e359dfb8e932334147acc5b1dcb68",
+  "runs/P0-2mm-MEDIUM-s11/p009/candidate.json": "89093d7b5bde1e191db1a2529b65313cfb14273ebfa57218f43a5a22582e874a",
+  "runs/P0-2mm-MEDIUM-s11/p010/candidate.json": "ec56db19da85d7295a2f9c3da798cc79b68292ab658f3bde2c795bbe4046ccb6",
+  "runs/P0-2mm-MEDIUM-s11/p011/candidate.json": "509b121ab72ef0920b5e1e375afeda5066ad3ace559c426cd540c211e44369d1",
+  "runs/P0-2mm-MEDIUM-s11/p012/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-2mm-MEDIUM-s11/p013/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-2mm-MEDIUM-s11/p014/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f",
+  "runs/P0-2mm-MEDIUM-s11/p015/candidate.json": "4369eb3b259a60693e81002d4db63bbafd912ee6f534d3fc805ea458f31c0e57",
+  "runs/P0-2mm-MEDIUM-s11/p016/candidate.json": "d1ccfb6313bc47ebe1211a3e2cb9d047de8fe6bb344a7a68c0fd2ba268b64c43",
+  "runs/P0-2mm-MEDIUM-s11/p017/candidate.json": "f23c6a8682dd8c955d9804be68cc6c58a5203e508948b6026031a11ac2f25422",
+  "runs/P0-2mm-MEDIUM-s11/p018/candidate.json": "515e3a43f2bcd3213845c9d3b8d71f40555a8e0ac1c5b03d26f9beadb224ad8f"
+ }
+}

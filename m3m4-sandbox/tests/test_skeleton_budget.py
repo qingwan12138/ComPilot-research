@@ -11,20 +11,20 @@ from test_m3_0 import Hooks, engine
 def test_shared_skeleton_plateau_resumes_and_skips_siblings(tmp_path):
     ctl = engine(max_expand=1, max_skeleton_no_improve=1)
     hooks = Hooks()
-    for size in (2, 4, 8):
+    for size in (2, 4):
         hooks.schedule = [f"C.Unroll(L0,{size})"]
         hooks.key = replace(hooks.key, execution_profile=str(size))
         attempt = ctl.step(hooks)
         assert attempt.status == "CONFIRMED"
     child = ctl.tree.nodes[attempt.child_id]
     stats = ctl.tree.skeleton_stats[child.skeleton_key]
-    assert (stats.expansions, stats.valid_evals, stats.consecutive_no_improve) == (2, 2, 1)
+    assert (stats.expansions, stats.valid_evals, stats.consecutive_no_improve) == (1, 1, 1)
     assert stats.best_reward == child.reward
     ctl.save(tmp_path)
     resumed = Controller.load(tmp_path, clock=lambda: 0)
     assert asdict(resumed.tree) == asdict(ctl.tree)
     assert resumed.step(hooks) is None
-    assert resumed.ledger["T"] == 3
+    assert resumed.ledger["T"] == 2
 
 
 def test_expansion_cap_counts_failed_proposals_without_reward():
@@ -85,3 +85,57 @@ def test_custom_minimum_and_recovery_of_legacy_scores(tmp_path):
     assert resumed.memo.lookup(hooks.key) is None
     assert resumed.tree.skeleton_stats["unscheduled"].expansions == 1
     assert resumed.tree.skeleton_stats["unscheduled"].valid_evals == 0
+
+
+def test_missing_measurement_identity_never_scores_including_legacy_restore(tmp_path):
+    ctl, hooks = engine(), Hooks()
+    hooks.key = None
+    attempt = ctl.step(hooks)
+    child = ctl.tree.nodes[attempt.child_id]
+    assert attempt.status == attempt.stages["REWARD"] == "MISSING_MEASUREMENT_KEY"
+    assert attempt.stages["RESULT"]["measurement_status"] == "CONFIRMED"
+    assert child.paired_blocks and child.reward is None
+    assert ctl.ledger["E"] == ctl.ledger["V"] == 1
+    assert not ctl.memo.to_dict()["verified"]
+    ctl.save(tmp_path)
+    old = recover(tmp_path)
+    old["tree"]["attempts"][0]["status"] = "CONFIRMED"
+    del old["tree"]["attempts"][0]["stages"]["REWARD"]
+    old["tree"]["nodes"][child.node_id]["reward"] = 1.0
+    checkpoint(tmp_path, old)
+    restored = Controller.load(tmp_path, clock=lambda: 0)
+    assert asdict(restored.tree) == asdict(ctl.tree)
+    assert not ctl.tree.nodes["root"].Q_stats and ctl.tree.global_best is None
+    stats = ctl.tree.skeleton_stats["unscheduled"]
+    assert (stats.expansions, stats.valid_evals, stats.consecutive_no_improve) == (1, 0, 0)
+    assert stats.best_reward is None
+
+
+def test_cross_skeleton_macro_seeds_incumbent_and_charges_only_origin(tmp_path):
+    from m3_search.controller import Config
+    from test_m3_0 import root
+
+    hooks = Hooks()
+    baseline = root()
+    baseline.artifact_key = hooks.key.artifact.digest
+    baseline.measurement_key = hooks.key.digest
+    for field, value in {**hooks.measure({}), **hooks.validate({})}.items():
+        setattr(baseline, field, value)
+    ctl = Controller(baseline, Config(max_expand=1), clock=lambda: 0)
+    hooks.schedule = ["C.Reverse(L0)", "C.Unroll(L0,2)"]
+    hooks.key = replace(hooks.key, execution_profile="macro")
+    attempt = ctl.step(hooks)
+    assert ctl.tree.edges[-1].edge_kind == "MACRO_STEP"
+    child = ctl.tree.nodes[attempt.child_id]
+    source = ctl.tree.skeleton_stats[baseline.skeleton_key]
+    dest = ctl.tree.skeleton_stats[child.skeleton_key]
+    assert dest is not source
+    assert (source.expansions, source.valid_evals, source.consecutive_no_improve) == (1, 1, 1)
+    assert (dest.expansions, dest.valid_evals, dest.consecutive_no_improve) == (0, 0, 0)
+    assert source.best_reward == dest.best_reward == child.reward
+    hooks.schedule[-1] = "C.Unroll(L0,4)"
+    hooks.key = replace(hooks.key, execution_profile="changed")
+    assert ctl.step(hooks).status == "CONFIRMED"
+    assert (dest.expansions, dest.valid_evals, dest.consecutive_no_improve) == (1, 1, 1)
+    ctl.save(tmp_path)
+    assert asdict(Controller.load(tmp_path, clock=lambda: 0).tree) == asdict(ctl.tree)

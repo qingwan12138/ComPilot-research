@@ -10,9 +10,9 @@ from .cache import ArtifactMemo
 from .keys import ArtifactCacheKey, MeasurementCacheKey, BoundAction, make_skeleton
 from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter
 from m4_static.formatter import append_feedback
-from .diff_step import macro_diff, action_parts, PARAMS
+from .diff_step import edit_witnesses, macro_diff, action_parts, PARAMS
 from .distiller import current_feedback, distill, format_m4, scope_identity
-from .selector import (backpropagate, choose, paired_reward, record_expansion,
+from .selector import (backpropagate, best_snapshot, choose, paired_reward, record_expansion, record_incumbent,
                        DEFAULT_MIN_PAIRED_BLOCKS, DEFAULT_MAX_SKELETON_EXPANSIONS,
                        DEFAULT_MAX_SKELETON_NO_IMPROVE)
 from .state import ExpansionAttempt, SearchEdge, SearchNode, Tree, canonical, checkpoint, fingerprint, recover
@@ -80,7 +80,10 @@ def derive_skeleton(parent, bound, proposal):
         action = BoundAction(row["op"], sequence(row, "computations"), sequence(row, "iterators"),
                              row["scope"], sequence(row, "params"), sequence(row, "structure"))
         expected = targets.get(target, [target])
-        if action.op != op or not isinstance(expected, list) or set(action.computations) != set(expected):
+        if op == "Fuse":
+            partner = targets.get(args[0], [args[0]])
+            expected = expected + partner
+        if action.op != op or not isinstance(expected, list) or action.computations != tuple(expected):
             raise ValueError("bound action transform or computation target mismatch")
         if not set(action.iterators).issubset(lineage):
             raise ValueError("bound action iterator missing from stable lineage")
@@ -97,31 +100,6 @@ def derive_skeleton(parent, bound, proposal):
     bound["canonical_skeleton"] = family
 
 
-def edit_witnesses(parent, rows, edits):
-    """Associate each edited side with its original or final native binding."""
-    original = list(range(len(parent.active_schedule)))
-    witnesses = []
-    for edit in edits:
-        i = edit.index
-        old = None
-        if edit.before is not None:
-            source = original[i]
-            if source is not None and source < len(parent.bound_actions):
-                old = parent.bound_actions[source]
-            else:
-                # Older checkpoints may retain only raw DSL for the source action.
-                old = {"dsl_target": action_parts(edit.before)[0], "binding": "UNAVAILABLE"}
-        new = rows[i] if edit.after is not None else None
-        witnesses.append({"before": copy.deepcopy(old), "after": copy.deepcopy(new)})
-        if edit.kind == "DELETE":
-            original.pop(i)
-        elif edit.kind == "ADD":
-            original.insert(i, None)
-        else:
-            original[i] = None
-    return witnesses
-
-
 class Controller:
     def __init__(self, root, config=None, clock=time.monotonic):
         self.config = config or Config()
@@ -130,7 +108,8 @@ class Controller:
         baseline = self.tree.nodes[root.node_id]
         baseline.reward = paired_reward(asdict(baseline), self.config.min_paired_blocks)
         if baseline.reward is not None and baseline.artifact_key and baseline.measurement_key:
-            self.tree.global_best = asdict(baseline)
+            self.tree.global_best = best_snapshot(baseline)
+            record_incumbent(self.tree, baseline)
         else:
             baseline.reward = None
         self.memo = ArtifactMemo(self.config.min_paired_blocks)
@@ -170,13 +149,18 @@ class Controller:
             if node.parent_id is None and node.artifact_key and node.measurement_key:
                 node.reward = paired_reward(asdict(node), obj.config.min_paired_blocks)
                 if node.reward is not None:
-                    tree.global_best = asdict(node)
+                    tree.global_best = best_snapshot(node)
+                    record_incumbent(tree, node)
         for attempt in tree.attempts:
             child = tree.nodes.get(attempt.child_id)
             if child is not None:
                 receipt = attempt.stages.get("RESULT", {})
                 child.noise_flagged = receipt.get("noise_flagged")
-                child.reward = paired_reward(receipt, obj.config.min_paired_blocks)
+                if child.measurement_key and child.artifact_key:
+                    child.reward = paired_reward(receipt, obj.config.min_paired_blocks)
+                else:
+                    attempt.stages["REWARD"] = "MISSING_MEASUREMENT_KEY"
+                    attempt.status = "MISSING_MEASUREMENT_KEY"
                 backpropagate(tree, child)
             record_expansion(tree, attempt)
         obj.prefix_memory = IllegalPrefixMemory.from_rows(snapshot.get("illegal_prefixes", []))
@@ -338,14 +322,15 @@ class Controller:
                                             "reason": macro.reason}
             if not macro.edits:
                 return finish(macro.kind)
-            bind_edit = macro.edits[0] if len(script) == 1 else macro
-            bound = run("BIND", None, hooks.bind, parent, proposal, bind_edit)
+            bound = run("BIND", None, hooks.bind, parent, proposal)
             bound = json.loads(canonical(bound))
             attempt.stages["BIND"] = bound
             if not bound.get("ok"):
                 record_frontend_failure(bound.get("planner_receipt"), VGScopeConflictAdapter)
                 return finish("BIND_FAILED")
             derive_skeleton(parent, bound, proposal)
+            witnesses = edit_witnesses(parent, bound, macro.edits)
+            attempt.stages["MACRO_DIFF"]["edit_witnesses"] = witnesses
             legality = run("LEGALITY", "S", hooks.legal, bound)
             attempt.stages["LEGALITY"] = copy.deepcopy(legality)
             if not legality["ok"]:
@@ -402,25 +387,22 @@ class Controller:
             attempt.stages["RESULT"] = copy.deepcopy(result)
             if result.get("measurement_status") not in {"CONFIRMED", "UNCONFIRMED"}:
                 return finish("MEASUREMENT_FAILED")
-            reward = paired_reward(result, cfg.min_paired_blocks)
+            reward = paired_reward(result, cfg.min_paired_blocks) if key else None
+            if key is None:
+                attempt.stages["REWARD"] = "MISSING_MEASUREMENT_KEY"
             stage = "STATE"
             nid = f"n{len(tree.nodes):06d}"
             bound_state = {name: copy.deepcopy(bound[name]) for name in (
                 "active_schedule", "iterator_lineage", "computation_scope", "parameter_instance",
                 "preconditions", "skeleton_key")}
             witness_rows = bound["skeleton_witness"]["actions"]
-            witnesses = edit_witnesses(parent, witness_rows, macro.edits)
-            if len(script) == 1:
-                action = copy.deepcopy(bound["action"])
-            else:
-                sides = [side for pair in witnesses for side in pair.values() if side]
-                action = {"transform": "MACRO", "edit_count": len(script),
-                          "target_computations": sorted({c for side in sides
-                                                         for c in side.get("computations", [])}),
-                          "stable_iterators": sorted({i for side in sides
-                                                      for i in side.get("iterators", [])}),
-                          "parameter_change": {"before": copy.deepcopy(parent.parameter_instance),
-                                               "after": copy.deepcopy(bound["parameter_instance"])}}
+            sides = [side for pair in witnesses for side in pair.values() if side]
+            transform = action_parts(macro.edits[0].after or macro.edits[0].before)[1] if len(script) == 1 else "MACRO"
+            action = {"transform": transform, "edit_count": len(script),
+                      "target_computations": list(dict.fromkeys(c for side in sides for c in side.get("computations", []))),
+                      "stable_iterators": list(dict.fromkeys(i for side in sides for i in side.get("iterators", []))),
+                      "parameter_change": {"before": copy.deepcopy(parent.parameter_instance),
+                                           "after": copy.deepcopy(bound["parameter_instance"])}}
             child = SearchNode(nid, parent.node_id, parent.depth + 1, parent.workload_key,
                                copy.deepcopy(proposal), **bound_state,
                                bound_actions=copy.deepcopy(witness_rows),
@@ -445,6 +427,8 @@ class Controller:
             parent.children.append(nid)
             attempt.child_id = nid
             backpropagate(tree, child)
+            if key is None:
+                return finish("MISSING_MEASUREMENT_KEY")
             return finish("CONFIRMED" if reward is not None else "UNCONFIRMED")
         except Exception as exc:
             if attempt is None:

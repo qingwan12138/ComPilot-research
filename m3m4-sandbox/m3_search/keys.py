@@ -68,7 +68,7 @@ class BoundAction:
         if self.op == "Skew" and len(self.params) < 2:
             raise ValueError("Skew requires the native solved factors")
         slots = self.params if arity is None else tuple(f"{self.op}:slot{i}" for i in range(arity))
-        return self.op, tuple(sorted(set(self.computations))), self.iterators, self.scope, self.structure, slots
+        return self.op, self.computations, self.iterators, self.scope, self.structure, slots
 
 
 @dataclass(frozen=True)
@@ -98,7 +98,7 @@ def make_skeleton(workload: str, source: str, shape: tuple[int, ...], computatio
         if action.op == "Parallelize" and canonical and item == canonical[-1]:
             continue
         canonical.append(item)
-    return SkeletonKey(workload, source, shape, tuple(sorted(set(computations))), lineage, tuple(canonical))
+    return SkeletonKey(workload, source, shape, computations, lineage, tuple(canonical))
 
 
 @dataclass(frozen=True)

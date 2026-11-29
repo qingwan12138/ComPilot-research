@@ -1,6 +1,7 @@
-"""Single atomic edit over complete, already-parsed B′ action sequences."""
+"""Minimum edits over complete B′ schedules and their post-binding identity witnesses."""
 from __future__ import annotations
 
+import copy
 import re
 from dataclasses import dataclass
 from typing import Sequence
@@ -126,3 +127,79 @@ def replay(parent, edits):
         else:
             actions[i] = edit.after
     return actions
+
+
+def edit_witnesses(parent, bound, edits):
+    """Audit native identities for the selected minimum script across optimal alignments."""
+    left = list(map(action_parts, parent.active_schedule))
+    right = list(map(action_parts, bound["active_schedule"]))
+    rows = bound["skeleton_witness"]["actions"]
+    n, m = len(left), len(right)
+    old_rows = parent.bound_actions if len(parent.bound_actions) == n else [None] * n
+
+    def identity(row):
+        if row and row.get("computations") and row.get("iterators"):
+            return tuple(row["computations"]), tuple(row["iterators"])
+
+    def transitions(i, j):
+        if i < n and j < m:
+            yield i + 1, j + 1, int(left[i] != right[j])
+        if i < n:
+            yield i + 1, j, 1
+        if j < m:
+            yield i, j + 1, 1
+
+    # Among equally short scripts, prefer matches corroborated by both bindings.
+    def score(i, j, x, y, cost):
+        steps, evidence = distance[x][y]
+        same = not cost and identity(old_rows[i]) is not None and identity(old_rows[i]) == identity(rows[j])
+        return steps + cost, evidence - int(same)
+
+    distance = [[(0, 0)] * (m + 1) for _ in range(n + 1)]
+    for i in range(n, -1, -1):
+        for j in range(m, -1, -1):
+            if (i, j) != (n, m):
+                distance[i][j] = min(score(i, j, x, y, cost) for x, y, cost in transitions(i, j))
+    reachable = {(0, 0)}
+    candidates = [[set(), set()] for _ in edits]
+    for i in range(n + 1):
+        for j in range(m + 1):
+            if (i, j) not in reachable:
+                continue
+            for x, y, cost in transitions(i, j):
+                if distance[i][j] != score(i, j, x, y, cost):
+                    continue
+                reachable.add((x, y))
+                if cost:
+                    ordinal = len(edits) - distance[i][j][0]
+                    edit = edits[ordinal]
+                    if x > i and edit.before and left[i] == action_parts(edit.before):
+                        candidates[ordinal][0].add(identity(old_rows[i]))
+                    if y > j and edit.after and right[j] == action_parts(edit.after):
+                        candidates[ordinal][1].add(identity(rows[j]))
+
+    original = list(range(n))
+    witnesses = []
+    for edit, alternatives in zip(edits, candidates):
+        i = edit.index
+        old_index = original[i] if edit.before is not None else None
+        sides = [(edit.before, old_rows[old_index] if old_index is not None else None),
+                 (edit.after, rows[i] if edit.after is not None else None)]
+        pair = {}
+        for name, (dsl, row), choices, schedule in zip(("before", "after"), sides, alternatives, (left, right)):
+            if dsl is None:
+                pair[name] = None
+            elif schedule.count(action_parts(dsl)) > 1 and choices != {identity(row)}:
+                pair[name] = {"binding": "WITNESS_AMBIGUOUS", "dsl": dsl}
+            elif identity(row) is None or row.get("op") != action_parts(dsl)[1]:
+                pair[name] = {"binding": "UNAVAILABLE", "dsl": dsl}
+            else:
+                pair[name] = copy.deepcopy(row)
+        witnesses.append(pair)
+        if edit.kind == "DELETE":
+            original.pop(i)
+        elif edit.kind == "ADD":
+            original.insert(i, None)
+        else:
+            original[i] = None
+    return witnesses

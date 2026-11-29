@@ -1,0 +1,41 @@
+"""Cross-check the captured real VG run, including explicitly unresolved sides."""
+import hashlib
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+from m3_search.controller import derive_skeleton
+from m3_search.diff_step import edit_witnesses, macro_diff, replay
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_frozen_full_schedule_native_results():
+    data = json.loads((ROOT/'reports/real-vg-macro-edge-verify.json').read_text())
+    assert data['E'] == data['model_requests'] == 0
+    assert hashlib.sha256(Path(data['source']).read_bytes()).hexdigest() == data['vg_sha256']
+    cases = {r['label']: r for r in data['cases']}
+    assert {r['edit_count'] for r in cases.values() if r['origin']=='historical'} >= {2,3,6,12}
+    assert {r['edit_count'] for r in cases.values() if r['witness_verified']} >= {2,3,6,12}
+    assert cases['native-illegal']['proposal_binding']['status'] == 'illegal'
+    assert False in cases['native-illegal']['proposal_binding']['native_results']
+    assert cases['ambiguous-repeated']['ambiguous_sides'] > 0
+    assert cases['combined-solved']['witness_verified']
+    for r in cases.values():
+        old,new = r['parent_binding'],r['proposal_binding']
+        left = r['parent'].split('+') if r['parent'] else []
+        right = r['proposal'].split('+') if r['proposal'] else []
+        assert replay(left,r['edits']) == right
+        if r['witness_verified']:
+            parent = SimpleNamespace(active_schedule=left,bound_actions=old['skeleton_witness']['actions'],
+                                     workload_key=new['skeleton_witness']['workload'])
+            derive_skeleton(parent,new,right)
+            assert edit_witnesses(parent,new,macro_diff(left,right).edits) == r['edit_witnesses']
+            for bound,schedule in [(old,left),(new,right)]:
+                assert bound['status'] == 'accepted'
+                assert [a['dsl'] for a in bound['skeleton_witness']['actions']] == schedule
+                assert bound['native_results'] and all(bound['native_results'])
+        else:
+            assert not (old['ok'] and new['ok'])
+    kinds = {e['kind'] for r in cases.values() if r['witness_verified'] for e in r['edits']}
+    assert kinds == {'ADD','DELETE','REPLACE','PARAMETERS'}

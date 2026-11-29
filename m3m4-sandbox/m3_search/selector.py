@@ -37,14 +37,26 @@ def paired_reward(result, min_paired_blocks=DEFAULT_MIN_PAIRED_BLOCKS):
     return median(logs)
 
 
+def record_incumbent(tree, node):
+    if node.reward is None or not node.measurement_key:
+        return
+    stats = tree.skeleton_stats.setdefault(node.skeleton_key, SkeletonStats())
+    if stats.best_reward is None or node.reward > stats.best_reward:
+        stats.best_reward = node.reward
+
+
 def record_expansion(tree, attempt):
     parent = tree.nodes[attempt.parent_id]
     stats = tree.skeleton_stats.setdefault(parent.skeleton_key, SkeletonStats())
     stats.expansions += 1
     child = tree.nodes.get(attempt.child_id)
-    if child is None or child.reward is None or attempt.cache_source:
+    if child is None or child.reward is None or not child.measurement_key:
         return
-    identity = child.measurement_key or ("attempt:" + attempt.attempt_id)
+    if child.skeleton_key != parent.skeleton_key:
+        record_incumbent(tree, child)
+    if attempt.cache_source:
+        return
+    identity = child.measurement_key
     if identity in stats.measurements:
         return
     stats.measurements.append(identity)
@@ -74,16 +86,18 @@ def choose(tree, exploration, max_expand, seed,
                 and n.N_expand < max_expand and available(n)), key=rank, default=None)
 
 
+def best_snapshot(node):
+    snapshot = asdict(node)
+    return {name: snapshot[name] for name in (
+        "node_id", "reward", "raw_schedule", "active_schedule", "artifact_key",
+        "measurement_key", "validation_ref", "measurement_ref", "paired_blocks", "noise_flagged")}
+
+
 def backpropagate(tree, child):
     reward = child.reward
-    if reward is None:
+    if reward is None or not child.measurement_key:
         return
-    if child.measurement_key:
-        for node in tree.ancestors(tree.nodes[child.parent_id]):
-            node.Q_stats.setdefault(child.measurement_key, reward)
+    for node in tree.ancestors(tree.nodes[child.parent_id]):
+        node.Q_stats.setdefault(child.measurement_key, reward)
     if tree.global_best is None or reward > tree.global_best["reward"]:
-        snapshot = asdict(child)
-        tree.global_best = {k: snapshot[k] for k in (
-            "node_id", "reward", "raw_schedule", "active_schedule", "artifact_key",
-            "measurement_key", "validation_ref", "measurement_ref", "paired_blocks", "noise_flagged")}
-
+        tree.global_best = best_snapshot(child)

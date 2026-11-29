@@ -77,7 +77,45 @@ def test_macro_witnesses_include_removed_and_added_targets_only():
     hooks.schedule = [keep, "E.Unroll(L0,4)"]
     assert ctl.step(hooks).child_id
     edge = ctl.tree.edges[-1]
-    assert edge.target_computations == ["D", "E", "F"]
+    assert edge.target_computations == ["D", "F", "E"]
     assert [op["kind"] for op in edge.edit_ops] == ["DELETE", "REPLACE"]
     assert edge.edit_witnesses[0]["before"]["computations"] == ["D"]
     assert edge.edit_witnesses[1]["after"]["params"] == [4]
+
+@pytest.mark.parametrize("survivor,ambiguous", [("C/rebound", True), ("C/i", False)])
+def test_duplicate_text_with_different_native_bindings(survivor, ambiguous):
+    ctl, hooks = engine(max_expand=1), Hooks()
+    bind = hooks.bind
+    def stage_sensitive(parent, proposal):
+        result = bind(parent, proposal)
+        witness = result["skeleton_witness"]
+        witness["lineage"].extend(["C/inner", "C/rebound"])
+        if len(proposal) == 2:
+            witness["actions"][1]["iterators"] = ["C/inner"]
+        else:
+            witness["actions"][0]["iterators"] = [survivor]
+        return result
+    hooks.bind = stage_sensitive
+    hooks.schedule = [A, A]
+    assert ctl.step(hooks).child_id
+    hooks.schedule = [A]
+    assert ctl.step(hooks).child_id
+    edge = ctl.tree.edges[-1]
+    if ambiguous:
+        assert edge.edit_witnesses == [{"before": {"binding": "WITNESS_AMBIGUOUS", "dsl": A}, "after": None}]
+        assert edge.stable_iterators == []
+    else:
+        assert edge.edit_witnesses[0]["before"]["iterators"] == edge.stable_iterators == ["C/inner"]
+
+
+def test_ordered_fuse_rejects_reversed_native_operands():
+    ctl, hooks = engine(), Hooks()
+    hooks.schedule = ["C.Fuse(D,L0)"]
+    bind = hooks.bind
+    def reversed_bind(parent, proposal):
+        result = bind(parent, proposal)
+        result["skeleton_witness"]["actions"][0]["computations"].reverse()
+        return result
+    hooks.bind = reversed_bind
+    attempt = ctl.step(hooks)
+    assert attempt.status == "BIND_FAILED" and ctl.ledger["B"] == 0

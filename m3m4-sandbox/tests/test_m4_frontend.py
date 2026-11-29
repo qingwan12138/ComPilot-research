@@ -88,3 +88,21 @@ def test_exact_reference_localizer_return_forms():
     assert "Each action was legal in isolation." in append_feedback("",all_legal)
     assert LegalityAdapter.from_localizer("") is None
     assert LegalityAdapter.from_localizer(hint + " extra") is None
+
+
+@pytest.mark.parametrize("identity", ["SO_IDENTICAL_TO_BASELINE", "KERNEL_IDENTICAL_TO_BASELINE",
+                                      "IDENTICAL_TO_PRIOR_CANDIDATE"])
+def test_duplicate_feedback_uses_unscheduled_reference(identity):
+    event = CodegenEvent.from_record(dict(
+        IDENTITY_STATUS=identity, COMPARABILITY="COMPARABLE",
+        XMM_DELTA=7, YMM_DELTA=45, ZMM_DELTA=0,
+        STACK_FRAME_BYTES_DELTA=80, STACK_MEMORY_OP_COUNT_DELTA=39,
+        PARALLEL_CODEGEN="PARALLEL_REGION_GENERATED"))
+    feedback = append_feedback("", event)
+    assert len(feedback.encode()) <= 120
+    if identity == "IDENTICAL_TO_PRIOR_CANDIDATE":
+        assert all(s in feedback for s in ("prior", "XMM +7", "YMM +45",
+                                           "frame B +80", "stack ops +39", "Parallel"))
+    else:
+        assert "baseline" in feedback
+        assert all(s not in feedback for s in ("XMM", "frame", "Parallel"))

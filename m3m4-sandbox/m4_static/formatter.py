@@ -24,6 +24,16 @@ class CodegenEvent:
                    record.get("PARALLEL_CODEGEN"), remark)
 
 
+def _remark_fact(event: CodegenEvent) -> Iterator[str]:
+    if event.remark and event.remark.get("scope") in {"KERNEL", "COMPUTATION", "LOOP"}:
+        r = event.remark
+        if r.get("kind") in {"PASSED", "MISSED", "ANALYSIS"}:
+            subject = r.get("loop") or r.get("computation") or ""
+            reason = " ".join(str(r.get("reason") or "").split())
+            base = f"LLVM vectorization {r['kind'].lower()} ({r['scope'].lower()} {subject}".rstrip() + ")"
+            yield base + (": " + reason if reason else ".")
+
+
 def _facts(event: ScopeConflict | LegalityFailure | CodegenEvent | None) -> Iterator[str]:
     if isinstance(event, ScopeConflict):
         if event.nonshared:
@@ -50,23 +60,31 @@ def _facts(event: ScopeConflict | LegalityFailure | CodegenEvent | None) -> Iter
                   "KERNEL_IDENTICAL_TO_BASELINE": "Kernel code identical to baseline.",
                   "IDENTICAL_TO_PRIOR_CANDIDATE": "Code identical to a prior candidate.",
                   "KERNEL_CODE_CHANGED": "Kernel code differs from baseline."}
-        if event.identity in labels and event.identity != "KERNEL_CODE_CHANGED":
+        if event.identity in {"SO_IDENTICAL_TO_BASELINE", "KERNEL_IDENTICAL_TO_BASELINE"}:
             yield labels[event.identity]
             return
-        if event.remark and event.remark.get("scope") in {"KERNEL", "COMPUTATION", "LOOP"}:
-            r = event.remark
-            if r.get("kind") in {"PASSED", "MISSED", "ANALYSIS"}:
-                subject = r.get("loop") or r.get("computation") or ""
-                reason = " ".join(str(r.get("reason") or "").split())
-                base = f"LLVM vectorization {r['kind'].lower()} ({r['scope'].lower()} {subject}".rstrip() + ")"
-                yield base + (": " + reason if reason else ".")
+        prior = event.identity == "IDENTICAL_TO_PRIOR_CANDIDATE"
+        if prior:
+            # Keep the baseline-relative metrics and codegen fact within the same feedback slot.
+            label = "Same as prior; Δ vs base."
+            if event.parallel == "PARALLEL_REGION_GENERATED":
+                label += " Parallel."
+            elif event.parallel == "PARALLEL_REGION_NOT_FOUND":
+                label += " Parallel not found."
+            yield label
+        if not prior:
+            yield from _remark_fact(event)
         if event.simd:
-            yield "Static SIMD delta: " + ", ".join(f"{k} {v:+d}" for k,v in event.simd) + "."
+            yield ("" if prior else "Static SIMD delta: ") + ", ".join(f"{k} {v:+d}" for k,v in event.simd) + "."
         if event.stack:
             labels_stack = dict(STACK_FRAME_BYTES="frame bytes", STACK_MEMORY_OP_COUNT="memory ops")
-            yield "Static stack delta: " + ", ".join(f"{labels_stack[k]} {v:+d}" for k,v in event.stack) + "."
-        if event.parallel == "PARALLEL_REGION_GENERATED":
+            if prior:
+                labels_stack = dict(STACK_FRAME_BYTES="frame B", STACK_MEMORY_OP_COUNT="stack ops")
+            yield ("" if prior else "Static stack delta: ") + ", ".join(f"{labels_stack[k]} {v:+d}" for k,v in event.stack) + "."
+        if not prior and event.parallel == "PARALLEL_REGION_GENERATED":
             yield "Parallel region generated."
+        if prior:
+            yield from _remark_fact(event)
         if event.identity == "KERNEL_CODE_CHANGED":
             yield labels[event.identity]
 

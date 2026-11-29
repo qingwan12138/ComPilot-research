@@ -92,6 +92,7 @@ class ExpansionAttempt:
 
 @dataclass
 class SkeletonStats:
+    """Count outgoing attempts and unique fresh evaluations. Include incoming incumbents in best_reward."""
     expansions: int = 0
     valid_evals: int = 0
     best_reward: float | None = None

@@ -47,27 +47,25 @@ class Hooks:
     def parse(self, raw):
         return {"decision":"STOP"} if raw["stop"] else {"schedule": raw["full"]}
 
-    def bind(self, parent, proposal, edit):
+    def bind(self, parent, proposal):
         from m3_search.diff_step import action_parts, PARAMS
         actions = []
         computations = {"C"}
         for text in proposal:
             target, op, args = action_parts(text)
-            computations.add(target)
+            operands = [target, args[0]] if op == "Fuse" else [target]
+            computations.update(operands)
             arity = PARAMS.get(op, 0)
             params = [int(v) for v in args[-arity:]] if arity else []
             if op == "Skew":
                 params = list(self.skew)
-            actions.append(dict(op=op, computations=[target], iterators=["C/i"], scope="loop",
+            actions.append(dict(op=op, computations=operands, iterators=["C/i"], scope="loop",
                                 params=params, structure=[]))
         witness = dict(workload=parent.workload_key, source="fixture-source", shape=[4],
                        computations=sorted(computations), lineage=["C/i"], actions=actions)
-        representative = edit.edits[-1] if hasattr(edit, "edits") else edit
-        target, op, _ = action_parts(representative.after or representative.before)
         return dict(ok=True, active_schedule=proposal, iterator_lineage={"C/i":"source/i"},
                     computation_scope={c:["C/i"] for c in computations}, parameter_instance={"k":4},
-                    preconditions={}, skeleton_witness=witness, action=dict(transform=op,
-                    target_computations=[target], stable_iterators=["C/i"], parameter_change={"k":4}))
+                    preconditions={}, skeleton_witness=witness)
 
     def legal(self, bound):
         if not self.illegal:
@@ -285,7 +283,7 @@ def test_incomplete_identity_runs_every_unique_ve_and_suppresses_q(with_artifact
     h.build = build
     for i in range(2):
         a = ctl.step(h)
-        assert a.status == "CONFIRMED" and a.cache_source is None and not a.stages.get("ERROR")
+        assert a.status == "MISSING_MEASUREMENT_KEY" and a.cache_source is None and not a.stages.get("ERROR")
         n = ctl.tree.nodes[a.child_id]
         assert n.artifact_key == (h.key.artifact.digest if with_artifact else None)
         assert n.measurement_key is None and not ctl.tree.nodes[a.parent_id].Q_stats

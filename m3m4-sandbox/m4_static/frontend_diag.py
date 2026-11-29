@@ -16,6 +16,64 @@ def error_receipt(error: BindingFailure) -> dict[str, Any]:
                 prefix_calls=error.calls, feedback=str(error))
 
 
+def binding_result_receipt(result, proposal, rendered):
+    """Normalize a frozen VG BindingError captured at the bind boundary."""
+    outcome = result.get("outcome")
+    if outcome not in ("illegal", "rebind_required") or result.get("status") != outcome:
+        return None
+    if (result.get("proposal") != "+".join(proposal)
+            or not isinstance(result.get("state"), dict) or not result.get("reason")):
+        return None
+    steps, calls = result.get("steps"), result.get("calls")
+    if (not isinstance(steps, list) or not steps or len(steps) > len(proposal)
+            or not isinstance(calls, list) or not all(isinstance(c, dict) for c in calls)):
+        return None
+    for n, step in enumerate(steps, 1):
+        if (not isinstance(step, dict) or type(step.get("step")) is not int
+                or step["step"] != n or step.get("action") != rendered[n - 1]):
+            return None
+    if (type(result.get("failed_action")) is not int or result["failed_action"] != len(steps)
+            or result.get("completed_prefix") != rendered[:len(steps)-1]
+            or not isinstance(result.get("native_results"), list)
+            or len(result["native_results"]) != len(calls)
+            or any(a is not c.get("legality") for a, c in zip(result["native_results"], calls))
+            or not steps[-1].get("error") or "after" in steps[-1]):
+        return None
+    if outcome == "illegal":
+        # VG issues one empty baseline, followed by disjoint per-action calls.
+        if (not calls or calls[0].get("operation") != "legality"
+                or calls[0].get("schedule") != "" or calls[0].get("legality") is not True):
+            return None
+        offset = 1
+        for step in steps[:-1]:
+            indices = step.get("native_call_indices")
+            if (not isinstance(indices, list) or not indices
+                    or any(type(i) is not int for i in indices)
+                    or indices != list(range(offset, offset + len(indices)))
+                    or indices[-1] >= len(calls) or not step.get("canonical_prefix")
+                    or "after" not in step or "error" in step):
+                return None
+            prior = calls[offset:indices[-1] + 1]
+            if (any(c.get("legality") is False for c in prior)
+                    or not any(c.get("schedule") == step["canonical_prefix"]
+                               and c.get("legality") is True for c in prior)):
+                return None
+            offset += len(indices)
+        tail = calls[offset:]
+        if not tail:
+            return None
+        negative = tail[-1]
+        prefix = negative.get("schedule")
+        if (negative.get("legality") is not False or not isinstance(prefix, str)
+                or not prefix.strip() or negative.get("operation") not in
+                ("legality", "materialized_parallel_legality")
+                or any(c.get("legality") is False for c in tail[:-1])
+                or any(c.get("schedule") == prefix for c in calls[:offset])):
+            return None
+    return dict(record=dict(outcome=outcome, proposal=result["proposal"]),
+                bindings=steps, prefix_calls=calls, feedback=result["reason"])
+
+
 @dataclass(frozen=True)
 class ScopeConflict:
     step: int | None = None

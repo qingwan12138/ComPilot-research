@@ -98,7 +98,9 @@ def bind_full(program,ids,source,shape,workload,text,*,controller_state=False):
     try:
         sched,state,steps,calls,_ = bind(program,ids,proposal)
     except BindingError as e:
-        return dict(ok=False,status=e.outcome,reason=str(e).splitlines()[0],
+        return dict(ok=False,status=e.outcome,outcome=e.outcome,reason=str(e),
+                    state=e.state,steps=e.steps,calls=e.calls,
+                    proposal=text,source=source,workload=workload,
                     failed_action=len(e.steps),native_results=[c.get('legality') for c in e.calls],
                     completed_prefix=[s['action'] for s in e.steps if 'after' in s])
     rows=[]
@@ -164,11 +166,20 @@ def cases():
 
 def main():
     setup()
+    import coordinates
     results=[]
+    diagnostics = {}
     items=list(cases())
     for kernel,size in sorted({(c['kernel'],c['size']) for c in items}):
         program,ids,source,shape=load(kernel,size)
         workload=kernel+'-'+size
+        server = Path.cwd() / (program.temp_files_identifier + '_server')
+        witness = coordinates.executable(program)
+        diagnostics[workload] = {}
+        for kind, binary, cpp in [('Native Server', server, server.with_suffix('.cpp')),
+                                  ('Coordinate Witness', witness, witness.parent/'source.cpp')]:
+            diagnostics[workload][kind] = dict(executable=str(binary), executable_sha256=sha(binary),
+                                               source=str(cpp), source_sha256=sha(cpp))
         cache={}
         for c in items:
             if (c['kernel'],c['size'])!=(kernel,size):
@@ -197,7 +208,7 @@ def main():
                 c['witness_verified']=False
             print(c['label'],c['edit_count'],old['status'],new['status'],flush=True)
             results.append(c)
-    data=dict(E=0,model_requests=0,source=str(VG/'binding.py'),vg_sha256=sha(VG/'binding.py'),cases=results)
+    data=dict(E=0,model_requests=0,source=str(VG/'binding.py'),vg_sha256=sha(VG/'binding.py'),diagnostics=diagnostics,cases=results)
     write_reports(data)
 
 
@@ -236,11 +247,17 @@ def write_reports(data):
             b = r[label]
             if not b['ok']:
                 lines.append(f"- {r['label']} ({label}): {b['reason']}")
+    lines += ['', '## Prebuilt diagnostic provenance', '',
+              '| Workload | Diagnostic | Executable SHA-256 | C++ source SHA-256 |',
+              '|---|---|---|---|']
+    for workload, entries in data['diagnostics'].items():
+        for kind, entry in entries.items():
+            lines.append(f"| {workload} | {kind} | `{entry['executable_sha256']}` | `{entry['source_sha256']}` |")
     lines += ['', '## Reproduction', '', '```bash',
         'cd /root/ComPilot-research/m3m4-sandbox',
         'source ../feasibility-v1.1/observed/p0env.sh',
         'TMPDIR=/tmp/m3m4-vg-verify "$P0_PY" -B scripts/verify_real_vg_macro_edge.py', '```','',
-        'The frozen environment supplies the native compiler dependencies and interpreter. Temporary server files, configuration, coordinate-witness compilation, and caches use /tmp/m3m4-vg-verify. JSON includes generator digests, historical receipt digests, full DSL, positional native rows, solved parameters, per-call legality and aligned edit evidence.']
+        'The frozen environment supplies the native compiler dependencies and interpreter. Prebuilt diagnostic binaries and their matching sources were read from /tmp/m3m4-vg-verify. No compiler fallback is enabled. JSON includes generator digests, historical receipt digests, full DSL, positional native rows, solved parameters, per-call legality and aligned edit evidence.']
     base.with_suffix('.md').write_text('\n'.join(lines)+'\n')
 
 

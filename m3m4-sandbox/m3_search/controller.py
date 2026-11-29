@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from .cache import ArtifactMemo
 from .keys import ArtifactCacheKey, MeasurementCacheKey, BoundAction, SkeletonKey, make_skeleton
-from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter
+from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter, binding_result_receipt
 from m4_static.formatter import append_feedback
 from .diff_step import edit_witnesses, macro_diff, action_parts, PARAMS
 from .distiller import current_feedback, distill, format_m4, scope_identity
@@ -274,7 +274,7 @@ class Controller:
             except Exception as exc:
                 attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
 
-        def record_frontend_failure(receipt, adapter):
+        def record_frontend_failure(receipt, adapter, *, source_matches=True):
             event = frontend_failure(receipt, adapter)
             if event is None:
                 return
@@ -282,7 +282,7 @@ class Controller:
                 scope = scope_identity(parent)
                 if adapter is LegalityAdapter and event.canonical_prefix:
                     context = PrefixContext(cfg.run_id, parent.workload_key,
-                                            cfg.source if cfg.source == bound["skeleton_witness"]["source"] else "",
+                                            cfg.source if source_matches else "",
                                             cfg.compiler, cfg.target, scope)
                     event = self.prefix_memory.observe(context, event, attempt.attempt_id)
                     if event.first_occurrence:
@@ -371,7 +371,31 @@ class Controller:
             bound = json.loads(canonical(bound))
             attempt.stages["BIND"] = bound
             if not bound.get("ok"):
-                record_frontend_failure(bound.get("planner_receipt"), VGScopeConflictAdapter)
+                adapters = {"illegal": LegalityAdapter, "rebind_required": VGScopeConflictAdapter}
+                raw_failure = bound
+                legacy = bound.get("planner_receipt") or {}
+                if "outcome" not in bound and legacy:
+                    record = legacy.get("record", {})
+                    raw_failure = dict(bound, outcome=record.get("outcome"), status=record.get("outcome"),
+                                       proposal=record.get("proposal"), steps=legacy.get("bindings"),
+                                       calls=legacy.get("prefix_calls"),
+                                       parent_id=legacy.get("parent_id", bound.get("parent_id", parent.node_id)))
+                adapter = adapters.get(raw_failure.get("outcome"))
+                if raw_failure is not bound and adapter is VGScopeConflictAdapter:
+                    record_frontend_failure(legacy, adapter)
+                elif adapter:
+                    identity = (cfg.run_id, cfg.source, cfg.compiler, cfg.target, parent.workload_key)
+                    complete = all(isinstance(v, str) and v.strip() and v.strip().upper() not in
+                                   {"UNKNOWN", "UNAVAILABLE", "NONE"} for v in identity)
+                    if (raw_failure.get("parent_id", parent.node_id) == parent.node_id
+                            and bound.get("source") and (not cfg.source or bound["source"] == cfg.source)
+                            and bound.get("workload") == parent.workload_key
+                            and (adapter is VGScopeConflictAdapter or complete)):
+                        rendered = [f"{target}.{op}({','.join(args)})"
+                                    for target, op, args in map(action_parts, proposal)]
+                        record_frontend_failure(binding_result_receipt(raw_failure, proposal, rendered), adapter)
+                if adapter is LegalityAdapter:
+                    return finish("NATIVE_ILLEGAL")
                 return finish("BIND_FAILED")
             derive_skeleton(parent, bound, proposal)
             witnesses = edit_witnesses(parent, bound, macro.edits)
@@ -379,7 +403,8 @@ class Controller:
             legality = run("LEGALITY", "S", hooks.legal, bound)
             attempt.stages["LEGALITY"] = copy.deepcopy(legality)
             if not legality["ok"]:
-                record_frontend_failure(legality.get("planner_receipt"), LegalityAdapter)
+                record_frontend_failure(legality.get("planner_receipt"), LegalityAdapter,
+                                        source_matches=bound.get("skeleton_witness", {}).get("source") == cfg.source)
                 return finish("NATIVE_ILLEGAL")
             built = run("COMPILE", "B", hooks.build, bound)
             attempt.stages["COMPILE"] = {"ok": built["ok"], "ref": built.get("ref")}

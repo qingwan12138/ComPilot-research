@@ -21,7 +21,7 @@ def check_native_controller():
     from dataclasses import replace
     from m3_search.distiller import distill
     from m3_search.diff_step import replay
-    from m3_search.state import SearchNode
+    from m3_search.state import SearchNode, canonical
     from m3_search.keys import ArtifactCacheKey, KernelCodeKey, MeasurementCacheKey
 
     vg.setup()
@@ -124,13 +124,70 @@ def check_native_controller():
             assert attempt.child_id is None and len(ctl.tree.nodes)==1 and not ctl.tree.edges
             assert all(attempt.ledger_delta[k]==0 for k in ('B','V','E'))
             assert all(s.valid_evals == 0 for s in ctl.tree.skeleton_stats.values())
+            scope_event = attempt.stages['M4_FRONTEND']['event']
+            assert scope_event['step'] == 6 and scope_event['comp_id'] == 'comp01'
             hooks.stop = True
             following = ctl.step(hooks)
             assert following.status == 'STOP' and following.parent_id == parent.node_id
-            assert actual['reason'] in hooks.context and 'BIND_FAILED' in hooks.context
+            assert canonical(actual['reason']) in hooks.context and 'BIND_FAILED' in hooks.context
+            assert len(hooks.context.encode()) <= ctl.config.context_cap
             assert attempt.blacklist is None
             other_scope = replace(parent, preconditions={'different_scope':True})
-            assert actual['reason'] not in distill(ctl.tree, other_scope, 16384)
+            assert canonical(actual['reason']) not in distill(ctl.tree, other_scope, 16384)
+
+
+    case, = [c for c in vg.cases() if c['label'] == 'native-illegal']
+    program = vg.load(case['kernel'], case['size'])
+    workload = case['kernel'] + '-' + case['size']
+    root_bound = bind_live(None, [])
+    assert root_bound['ok']
+    parent = SearchNode('gemm-root', None, 0, workload, [], [],
+                        root_bound['iterator_lineage'], root_bound['computation_scope'],
+                        root_bound['parameter_instance'], '')
+    derive_skeleton(parent, root_bound, [])
+    parent.skeleton_key = root_bound['skeleton_key']
+    parent.canonical_skeleton = root_bound['canonical_skeleton']
+    cfg = Config(context_cap=16384, source=program[2],
+                 compiler=vg.sha(vg.FROZEN/'compiler_flags_report.md'),
+                 target=vg.sha(vg.FROZEN/'target_profile.yaml'))
+    ctl = Controller(parent, cfg, clock=lambda: 0)
+    hooks = NativeHooks()
+    hooks.schedule = case['proposal'].split('+')
+    connections = []
+
+    def forbid_model_network(event, args):
+        if event == 'socket.connect':
+            connections.append(event)
+            raise AssertionError('offline fixture attempted a network connection')
+
+    sys.addaudithook(forbid_model_network)
+    for repeat in (False, True):
+        attempt = ctl.step(hooks)
+        assert attempt.status == 'NATIVE_ILLEGAL', attempt.stages
+        assert attempt.parent_id == parent.node_id and attempt.proposal == hooks.schedule
+        bound = attempt.stages['BIND']
+        assert bound['outcome'] == 'illegal' and bound['source'] == cfg.source
+        assert bound['steps'][-1]['error'] and 'planner_receipt' not in bound
+        negative, = [c for c in bound['calls'] if c.get('legality') is False]
+        prefix = negative['schedule']
+        event = attempt.stages['M4_FRONTEND']['event']
+        assert event['canonical_prefix'] == attempt.blacklist['prefix'] == prefix
+        if not repeat:
+            first = attempt.attempt_id
+        else:
+            assert prefix in hooks.context and first in hooks.context
+        assert event['first_occurrence'] == attempt.blacklist['first_occurrence'] == first
+        assert event['repeat'] is attempt.blacklist['repeat'] is repeat
+        memory, = ctl.prefix_memory.to_rows()
+        assert memory['first'] == first and memory['prefix'] == prefix
+        assert attempt.child_id is None and list(ctl.tree.nodes) == [parent.node_id]
+        assert not ctl.tree.edges and all(attempt.ledger_delta[k] == 0 for k in 'BVE')
+
+    hooks.stop = True
+    assert ctl.step(hooks).status == 'STOP'
+    assert prefix in hooks.context and first in hooks.context
+    assert 'REPEAT_ILLEGAL_PREFIX' in hooks.context
+    assert all(ctl.ledger[k] == 0 for k in 'BVE') and not connections
 
 
 if __name__=='__main__':

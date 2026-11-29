@@ -155,3 +155,75 @@ def test_fsync_failure_does_not_publish_delivery(tmp_path, monkeypatch):
     assert len(Controller.load(tmp_path).tree.attempts) == 1
     ctl.save(tmp_path)
     assert attempt.m4_evidence_delivered
+
+
+@pytest.mark.parametrize("defect", ["", "workload", "source", "proposal", "action",
+                                     "baseline", "negative", "status", "identity",
+                                     "failed_action", "native_results", "completed_prefix", "parent_id"])
+def test_raw_binding_error_is_scoped_and_proven(defect):
+    ctl, hooks = setup()
+    receipt = dict(ok=False, outcome="illegal", status="illegal", reason="raw native rejection",
+                   failed_action=1, native_results=[True, False], completed_prefix=[],
+                   source=ctl.config.source, workload=ctl.tree.nodes["root"].workload_key,
+                   proposal=OP, state={}, steps=[dict(step=1, action=OP, error="native rejected")],
+                   calls=[dict(operation="legality", schedule="", legality=True),
+                          dict(operation="legality", schedule="native(P)", legality=False)])
+    if defect in {"workload", "source", "proposal", "status", "failed_action", "native_results", "completed_prefix", "parent_id"}:
+        receipt[defect] = "different"
+    elif defect == "action":
+        receipt["steps"][0]["action"] = "different"
+    elif defect == "baseline":
+        receipt["calls"].pop(0)
+    elif defect == "negative":
+        receipt["calls"][-1]["legality"] = None
+    elif defect == "identity":
+        ctl.config = replace(ctl.config, compiler="UNKNOWN")
+    hooks.bind = lambda parent, proposal: receipt
+    attempt = ctl.step(hooks)
+    assert attempt.stages["BIND"] == receipt
+    assert bool(attempt.blacklist) == (not defect)
+    assert ("M4_FRONTEND" in attempt.stages) == (not defect)
+    assert bool(ctl.prefix_memory.to_rows()) == (not defect)
+    assert all(ctl.ledger[k] == 0 for k in "SBVE")
+
+
+def test_raw_rebind_whitespace_and_incomplete_prefix_namespace():
+    ctl, hooks = setup()
+    ctl.config = replace(ctl.config, source="", compiler="")
+    hooks.schedule = ["C.Unroll(L0, 4)"]
+    def bind(parent, proposal):
+        return dict(ok=False, outcome="rebind_required", status="rebind_required",
+                    reason="unbound", source="fixture-source", workload=parent.workload_key,
+                    state={}, proposal="+".join(proposal), failed_action=1, completed_prefix=[],
+                    steps=[dict(step=1, action=OP, error="ValueError: C/foo cannot bind L0 unambiguously")],
+                    calls=[], native_results=[])
+    hooks.bind = bind
+    attempt = ctl.step(hooks)
+    assert attempt.status == "BIND_FAILED"
+    assert attempt.stages["M4_FRONTEND"]["event"]["requested"] == "L0"
+    assert ctl.prefix_memory.to_rows() == []
+
+
+@pytest.mark.parametrize("defect", ["", "indices", "prior_schedule", "stale_negative"])
+def test_raw_multistep_failure_owns_negative_call(defect):
+    ctl, hooks = setup()
+    hooks.schedule = [OP, "C.Reverse(L0)"]
+    def bind(parent, proposal):
+        steps = [dict(step=1, action=OP, after={}, canonical_prefix="native(P)", native_call_indices=[1]),
+                 dict(step=2, action=proposal[1], error="native rejected")]
+        calls = [dict(operation="legality", schedule=text, legality=value) for text, value in
+                 [("", True), ("native(P)", True), ("native(P,R)", False)]]
+        if defect == "indices":
+            steps[0]["native_call_indices"] = [-1]
+        elif defect == "prior_schedule":
+            steps[0]["canonical_prefix"] = "stale"
+        elif defect == "stale_negative":
+            calls[-1]["schedule"] = "native(P)"
+        return dict(ok=False, outcome="illegal", status="illegal", reason="native rejected",
+                    state={}, source=ctl.config.source, workload=parent.workload_key,
+                    proposal="+".join(proposal), failed_action=2, completed_prefix=[OP],
+                    steps=steps, calls=calls, native_results=[True, True, False])
+    hooks.bind = bind
+    attempt = ctl.step(hooks)
+    assert ("M4_FRONTEND" in attempt.stages) == (not defect)
+    assert bool(ctl.prefix_memory.to_rows()) == (not defect)

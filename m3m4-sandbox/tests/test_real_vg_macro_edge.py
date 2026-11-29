@@ -52,3 +52,40 @@ def test_invalid_parent_repair_excluded_from_macro_edge_denominator():
     assert data['valid_parent_pairs'] == len(cases) - 1
     assert data['valid_parent_pairs_verified'] == sum(
         r['witness_verified'] for r in cases.values() if r['parent_binding']['ok'])
+
+
+def test_report_identifies_prebuilt_binaries_and_sources():
+    data = json.loads((ROOT/'reports/real-vg-macro-edge-verify.json').read_text())
+    markdown = (ROOT/'reports/real-vg-macro-edge-verify.md').read_text()
+    workloads = {f"{row['kernel']}-{row['size']}" for row in data['cases']}
+    assert set(data['diagnostics']) == workloads
+    for workload, entries in data['diagnostics'].items():
+        assert set(entries) == {'Native Server', 'Coordinate Witness'}
+        for kind, entry in entries.items():
+            binary = Path(entry['executable'])
+            cpp = Path(entry['source'])
+            assert binary.read_bytes()[:4] == b'\x7fELF'
+            assert cpp.suffix == '.cpp'
+            binary_hash = hashlib.sha256(binary.read_bytes()).hexdigest()
+            cpp_hash = hashlib.sha256(cpp.read_bytes()).hexdigest()
+            assert (binary_hash, cpp_hash) == (entry['executable_sha256'], entry['source_sha256'])
+            assert f'| {workload} | {kind} | `{binary_hash}` | `{cpp_hash}` |' in markdown
+
+
+def test_report_preserves_frozen_binding_error_receipts():
+    cases = json.loads((ROOT/'reports/real-vg-macro-edge-verify.json').read_text())['cases']
+    outcomes = set()
+    for case in cases:
+        for side in ('parent', 'proposal'):
+            receipt = case[side + '_binding']
+            if receipt['ok']:
+                continue
+            outcomes.add(receipt['outcome'])
+            assert receipt['outcome'] == receipt['status']
+            assert receipt['proposal'] == case[side]
+            assert receipt['state'] and receipt['reason']
+            assert receipt['failed_action'] == len(receipt['steps'])
+            assert receipt['native_results'] == [c.get('legality') for c in receipt['calls']]
+            assert receipt['completed_prefix'] == [
+                s['action'] for s in receipt['steps'] if 'after' in s]
+    assert outcomes == {'illegal', 'rebind_required'}

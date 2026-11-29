@@ -142,7 +142,7 @@ def audit(run, marker, index):
                 if rec["so_sha256"]!=sha:
                     raise ValueError(f"retained artifact SHA mismatch: {path}")
                 if not rec["error"] and rec.get("scope_sha256"):
-                    key=KernelCodeKey(symbol,rec["machine_sha256"],rec["normalized_sha256"],rec["scope_sha256"]).digest
+                    key=KernelCodeKey(**rec["KernelCodeKey"]).digest
             index[lookup]=key
         return index[lookup]
     sos={baseline}
@@ -315,9 +315,9 @@ def main():
         raise ValueError("output must be outside the frozen evidence tree")
     index={}
     for row in (read(args.a1)["rows"] if args.a1 else []):
-        if row.get("error") or not row.get("scope_sha256"):
+        if row.get("error") or not row.get("scope_sha256") or not row.get("KernelCodeKey",{}).get("abi"):
             continue
-        key=KernelCodeKey(row["symbol"],row["machine_sha256"],row["normalized_sha256"],row["scope_sha256"]).digest
+        key=KernelCodeKey(**row["KernelCodeKey"]).digest
         if index.setdefault((row["so_sha256"],row["symbol"]),key)!=key:
             raise ValueError("one artifact has conflicting selected kernel identities")
     paths=sorted((root/"evidence/completed").glob("*.json"))

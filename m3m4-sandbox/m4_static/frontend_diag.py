@@ -1,5 +1,5 @@
 """Read only the existing V-G/native receipts. No schedule or compiler imports."""
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 import re
 from typing import Any, Mapping, Protocol, Sequence
 
@@ -133,9 +133,23 @@ class IllegalPrefixMemory:
     def __init__(self) -> None:
         self._first: dict[tuple[PrefixContext, str, str], str] = {}
 
+    def to_rows(self):
+        return [dict(context=asdict(context), prefix=prefix, category=category, first=first)
+                for (context, prefix, category), first in self._first.items()]
+
+    @classmethod
+    def from_rows(cls, rows):
+        obj = cls()
+        for row in rows:
+            key = (PrefixContext(**row["context"]), row["prefix"], row["category"])
+            obj._first[key] = row["first"]
+        return obj
+
     def observe(self, context: PrefixContext, failure: LegalityFailure,
                 occurrence: str, category: str = "native_illegal") -> LegalityFailure:
-        if not failure.canonical_prefix or not all(vars(context).values()) or not occurrence or not category:
+        complete = all(isinstance(v, str) and v.strip() and v.upper() not in {"UNKNOWN", "UNAVAILABLE", "NONE"}
+                       for v in vars(context).values())
+        if not failure.canonical_prefix or not complete or not occurrence or not category:
             return failure
         key = (context, failure.canonical_prefix, category)
         first = self._first.setdefault(key, occurrence)

@@ -1,7 +1,10 @@
 """Real ELF fixtures are only assembled/linked and disassembled, never loaded."""
-import os
+import base64
+import gzip
+import hashlib
+import json
 from pathlib import Path
-import subprocess
+
 
 
 from m4_static.binary_e1 import analyze, compare
@@ -56,8 +59,12 @@ example_metadata:
 .section .note.GNU-stack,"",@progbits
 """)
     path = root / "kernel.so"
-    subprocess.run(["cc", "-shared", "-nostdlib", "-o", str(path), str(source)],
-                   check=True, cwd=root, env={**os.environ, "TMPDIR": str(root)})
+    # Replay the exact source-matched ELF built in the original M4-A1 unit test.
+    fixtures = json.loads((Path(__file__).parent / "fixtures/m4-elf-v1.json").read_text())
+    row = fixtures[hashlib.sha256(source.read_bytes()).hexdigest()]
+    data = gzip.decompress(base64.b64decode(row["gzip_b64"]))
+    assert hashlib.sha256(data).hexdigest() == row["sha256"]
+    path.write_bytes(data)
     return path
 
 

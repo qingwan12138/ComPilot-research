@@ -107,9 +107,13 @@ class KernelCodeKey(Identity):
     machine_sha256: str
     normalized_sha256: str
     scope_sha256: str
+    architecture: str
+    abi: str
 
     def __post_init__(self) -> None:
         require_identity(self.symbol)
+        require_identity(self.architecture)
+        require_identity(self.abi)
         for value in (self.machine_sha256, self.normalized_sha256, self.scope_sha256):
             sha256_id(value)
 

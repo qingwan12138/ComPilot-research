@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import copy
-import math
+from .selector import paired_reward, DEFAULT_MIN_PAIRED_BLOCKS
 from dataclasses import asdict, dataclass
 from typing import Any
 
@@ -17,7 +17,10 @@ class CacheHit:
 
 
 class ArtifactMemo:
-    def __init__(self) -> None:
+    def __init__(self, min_paired_blocks=DEFAULT_MIN_PAIRED_BLOCKS) -> None:
+        if type(min_paired_blocks) is not int or min_paired_blocks < 1:
+            raise ValueError("min_paired_blocks must be a positive integer")
+        self.min_paired_blocks = min_paired_blocks
         self._static: dict[KernelCodeKey, dict[str, Any]] = {}
         self._verified: dict[MeasurementCacheKey, CacheHit] = {}
 
@@ -48,7 +51,10 @@ class ArtifactMemo:
     def lookup(self, key: MeasurementCacheKey) -> CacheHit | None:
         if not isinstance(key, MeasurementCacheKey):
             return None
-        return copy.deepcopy(self._verified.get(key))
+        hit = self._verified.get(key)
+        if hit and paired_reward(hit.result, self.min_paired_blocks) is not None:
+            return copy.deepcopy(hit)
+        return None
 
     def remember(self, key: MeasurementCacheKey, source: str, result: dict[str, Any]) -> None:
         if not isinstance(key, MeasurementCacheKey):
@@ -58,29 +64,31 @@ class ArtifactMemo:
             raise ValueError("V/E reuse requires valid independent verification and confirmed measurement")
         for field in ("measurement_ref", "validation_ref"):
             require_identity(result.get(field))
-        blocks = result.get("paired_blocks")
-        if not isinstance(blocks, (tuple, list)) or not blocks or not all(
-                isinstance(block, (tuple, list)) and len(block) == 2 and all(
-                    type(v) in (int, float) and math.isfinite(v) and v > 0 for v in block)
-                for block in blocks):
-            raise ValueError("Exact reuse requires finite positive paired blocks")
+        if paired_reward(result, self.min_paired_blocks) is None:
+            raise ValueError("Exact reuse requires qualified noise-free paired measurements")
         canonical_json(result)
         self._verified.setdefault(key, CacheHit(source, copy.deepcopy(result)))
 
     def to_dict(self) -> dict[str, Any]:
-        return {"version": 1,
+        return {"version": 1, "min_paired_blocks": self.min_paired_blocks,
                 "static": [{"key": asdict(k), "evidence": copy.deepcopy(v)} for k, v in
                            sorted(self._static.items(), key=lambda item: item[0].digest)],
                 "verified": [{"key": asdict(k), "source": v.source, "result": copy.deepcopy(v.result)}
                              for k, v in sorted(self._verified.items(), key=lambda item: item[0].digest)]}
 
     @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> ArtifactMemo:
+    def from_dict(cls, data: dict[str, Any], min_paired_blocks=None) -> ArtifactMemo:
         if data.get("version") != 1:
             raise ValueError("Unsupported memoization checkpoint")
-        memo = cls()
+        memo = cls(data.get("min_paired_blocks", DEFAULT_MIN_PAIRED_BLOCKS) if min_paired_blocks is None else min_paired_blocks)
         for row in data["static"]:
+            if not all(row["key"].get(k) for k in ("architecture", "abi")):
+                continue  # No cross-architecture identity proof in a v0.9 checkpoint.
             memo.static_put(KernelCodeKey(**row["key"]), row["evidence"])
         for row in data["verified"]:
+            if not all(row["key"]["kernel"].get(k) for k in ("architecture", "abi")):
+                continue
+            if paired_reward(row["result"], memo.min_paired_blocks) is None:
+                continue
             memo.remember(MeasurementCacheKey.from_dict(row["key"]), row["source"], row["result"])
         return memo

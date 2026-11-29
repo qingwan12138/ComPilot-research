@@ -5,13 +5,26 @@ from statistics import median, fmean
 from dataclasses import asdict
 
 
-def paired_reward(result):
+from .keys import require_identity
+from .state import SkeletonStats
+
+DEFAULT_MIN_PAIRED_BLOCKS = 3
+DEFAULT_MAX_SKELETON_EXPANSIONS = 12
+DEFAULT_MAX_SKELETON_NO_IMPROVE = 3
+
+
+def paired_reward(result, min_paired_blocks=DEFAULT_MIN_PAIRED_BLOCKS):
     if result.get("validation_status") != "VALID" or result.get("measurement_status") != "CONFIRMED":
         return None
-    if not result.get("validation_ref") or not result.get("measurement_ref"):
+    if result.get("noise_flagged") is not False:
+        return None
+    try:
+        require_identity(result.get("validation_ref"))
+        require_identity(result.get("measurement_ref"))
+    except ValueError:
         return None
     blocks = result.get("paired_blocks")
-    if not isinstance(blocks, (tuple, list)) or not blocks:
+    if not isinstance(blocks, (tuple, list)) or len(blocks) < min_paired_blocks:
         return None
     logs = []
     for block in blocks:
@@ -24,7 +37,33 @@ def paired_reward(result):
     return median(logs)
 
 
-def choose(tree, exploration, max_expand, seed):
+def record_expansion(tree, attempt):
+    parent = tree.nodes[attempt.parent_id]
+    stats = tree.skeleton_stats.setdefault(parent.skeleton_key, SkeletonStats())
+    stats.expansions += 1
+    child = tree.nodes.get(attempt.child_id)
+    if child is None or child.reward is None or attempt.cache_source:
+        return
+    identity = child.measurement_key or ("attempt:" + attempt.attempt_id)
+    if identity in stats.measurements:
+        return
+    stats.measurements.append(identity)
+    stats.valid_evals += 1
+    if stats.best_reward is None or child.reward > stats.best_reward:
+        stats.best_reward = child.reward
+        stats.consecutive_no_improve = 0
+    else:
+        stats.consecutive_no_improve += 1
+
+
+def choose(tree, exploration, max_expand, seed,
+           max_skeleton_expansions=DEFAULT_MAX_SKELETON_EXPANSIONS,
+           max_skeleton_no_improve=DEFAULT_MAX_SKELETON_NO_IMPROVE):
+    def available(node):
+        stats = tree.skeleton_stats.get(node.skeleton_key)
+        return stats is None or (stats.expansions < max_skeleton_expansions and
+                                 stats.consecutive_no_improve < max_skeleton_no_improve)
+
     total = len(tree.attempts)
     def rank(node):
         mean = fmean(node.Q_stats.values()) if node.Q_stats else 0.0
@@ -32,7 +71,7 @@ def choose(tree, exploration, max_expand, seed):
         tie = hashlib.sha256(f"{seed}/{node.node_id}".encode()).digest()
         return (score, tie, node.node_id)
     return max((n for n in tree.nodes.values() if n.status == "EXPANDABLE"
-                and n.N_expand < max_expand), key=rank, default=None)
+                and n.N_expand < max_expand and available(n)), key=rank, default=None)
 
 
 def backpropagate(tree, child):
@@ -46,5 +85,5 @@ def backpropagate(tree, child):
         snapshot = asdict(child)
         tree.global_best = {k: snapshot[k] for k in (
             "node_id", "reward", "raw_schedule", "active_schedule", "artifact_key",
-            "measurement_key", "validation_ref", "measurement_ref", "paired_blocks")}
+            "measurement_key", "validation_ref", "measurement_ref", "paired_blocks", "noise_flagged")}
 

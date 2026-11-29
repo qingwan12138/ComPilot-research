@@ -19,6 +19,15 @@ def scope_identity(node):
                         node.computation_scope, node.preconditions, node.active_schedule])
 
 
+def current_feedback(node, environment):
+    evidence = node.m4_evidence or {}
+    if evidence.get("scope", scope_identity(node)) != scope_identity(node):
+        return ""
+    if evidence.get("environment", environment) != environment:
+        return ""
+    return node.m4_feedback
+
+
 def top_two(tree):
     winners = {}
     for node in sorted(tree.nodes.values(), key=lambda n: n.node_id):
@@ -39,6 +48,7 @@ def distill(tree, node, cap, token_count=None, required_input=""):
         ["Global Top-2 skeletons", []],
         ["Scoped failed prefixes", []],
         ["Latest M4 evidence", []],
+        ["Recent attempts at this parent", []],
     ]
     def render():
         return "\n".join(([required_input] if required_input else []) +
@@ -53,16 +63,46 @@ def distill(tree, node, cap, token_count=None, required_input=""):
     for winner in winners:
         sections[2][1].append(canonical({"id": winner.node_id, "skeleton": winner.skeleton_key,
                                         "reward": winner.reward}))
-    if node.m4_feedback and not node.m4_delivered:
-        sections[4][1].append(node.m4_feedback)
+    feedback = current_feedback(node, tree.prefix_environment)
+    if feedback:
+        sections[4][1].append(feedback)
     matches = [a.blacklist for a in reversed(tree.attempts) if a.blacklist
-               and a.blacklist["scope"] == scope_identity(node)]
+               and a.blacklist["scope"] == scope_identity(node)
+               and a.blacklist.get("environment") == tree.prefix_environment
+               and a.blacklist.get("first_occurrence")]
     if matches:
-        sections[3][1].append(canonical({"workload": node.workload_key,
-                                         "prerequisites": node.preconditions,
-                                         "prefix": matches[0]["prefix"]}))
+        latest = matches[0]
+        fact = {"workload": node.workload_key, "prerequisites": node.preconditions,
+                "prefix": latest["prefix"]}
+        if latest.get("first_occurrence"):
+            fact.update(first_occurrence=latest["first_occurrence"], repeat=latest["repeat"])
+        sections[3][1].append(canonical(fact))
     if count(render()) > cap:
         raise ContextOverflow("mandatory schedule, lineage, scope and current evidence exceed token cap")
+    for attempt in reversed(tree.attempts):
+        if (attempt.parent_id != node.node_id or
+                attempt.stages.get("PARENT_SCOPE", scope_identity(node)) != scope_identity(node)):
+            continue
+        row = {"id": attempt.attempt_id, "outcome": attempt.status}
+        diff = attempt.stages.get("MACRO_DIFF")
+        if diff:
+            row["edit_count"] = diff["edit_count"]
+            if diff["reason"]:
+                row["reason"] = diff["reason"]
+        if "ERROR" in attempt.stages:
+            row["reason"] = attempt.stages["ERROR"]["message"]
+        if not row.get("reason"):
+            for stage in ("BIND", "LEGALITY", "COMPILE", "VALIDATION", "RESULT"):
+                evidence = attempt.stages.get(stage, {})
+                if isinstance(evidence, dict) and evidence.get("reason"):
+                    row["reason"] = evidence["reason"]
+                    break
+        offer(5, canonical(row))
+        if len(sections[5][1]) == 0:
+            offer(5, canonical({"id": attempt.attempt_id, "outcome": attempt.status}))
+        if diff and sections[5][1]:
+            offer(5, canonical({"edits": diff["edit_ops"]}))
+        break
     for item in matches[1:]:
         offer(3, canonical(item["prefix"]))
     for winner in winners:

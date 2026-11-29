@@ -1,4 +1,4 @@
-# M3 v0.9 · 离线模块与验真入口
+# M3 v1.0 · 离线模块与验真入口
 
 设计原文见 [设计稿](reports/design-m3-v0.9.md)，SHA-256 为 `c837580203c452741ecb2297e7109810c65fea4eec375e10cd0bdb1cde60635d`。本目录实现沙盒状态机。用于正式实验的探索参数、在线预算和模型调用尚未登记。
 
@@ -11,6 +11,16 @@
 | m3_search/cache.py | KernelCodeKey 缓存固有静态证据。完整 MeasurementCacheKey 才能返回带来源的 V/E 回执。独立验对信息、配对原始块或有效性证明缺失时拒绝缓存。 |
 | m3_search/distiller.py | 完整活动调度、带稳定身份的祖先路径、不同骨架的全局 Top-2、作用域化失败、最新 M4 事实。超过上限先省略较早细节，必需内容仍放不下时返回 ContextOverflow。 |
 | m3_search/controller.py | 配置、单轮编排、每轮及累计 T/A/S/B/V/E/H。所有外部阶段均通过显式 hook 注入；单元测试使用回执夹具。 |
+
+### v0.9 到 v1.0 的扩展契约
+
+B′ 继续返回完整 Schedule。每轮保留原始响应，按父调度生成有序 edit_ops。成功扩展只建一条边与一个实际子节点，depth 增一。一个编辑为 SINGLE_STEP，多个为 MACRO_STEP。零编辑 NO_OP 写入父节点失败尝试。蒸馏保留完整 Active Schedule，并在预算内展示父节点近期尝试、失败原因和相关静态证据。
+
+合法性适配器只记录原生回执证实的前缀。重复前缀的键隔离 run、程序、计算块和迭代器作用域、前提、编译器与 Target。节点证据可多次渲染。尝试级 m4_evidence_delivered 仅在有效原始响应和实际送达的反馈随检查点持久化后成立，异常与截断保留 False。
+
+离线配置默认 max_skeleton_expansions=12、max_skeleton_no_improve=3、min_paired_blocks=3。按被选父节点的 SkeletonKey 累计扩展次数，包括失败；连续无改善按新取得的唯一合格测量计数。独立验对有效、CONFIRMED、显式 noise_flagged=False、正且有限的配对块数达到门槛后，才能以块内对数比中位数计奖。相同测量在同一祖先只计一次。旧状态恢复时重新审查测量资格。KernelCodeKey 同时包含 ELF 架构和 ABI；缺少这两项的旧静态缓存不复用。
+
+[本轮复核](reports/M3-v1-review.md) · [逐提案 M4 关联表](reports/m4-p1-correlation.md)
 
 ### 使用与恢复
 

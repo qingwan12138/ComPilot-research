@@ -10,7 +10,8 @@ import sys
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
-from m3_search.diff_step import diff_step
+from dataclasses import asdict
+from m3_search.diff_step import action_parts, diff_step, macro_diff, replay
 
 SINGLES = ('ADD', 'DELETE', 'REPLACE', 'PARAMETERS')
 COMPARABLE = (*SINGLES, 'NON_SINGLE_STEP_PROPOSAL', 'NO_CHANGE')
@@ -127,9 +128,18 @@ def audit_run(run, sealed, parser, commands, ProposalError):
                     row['class']='UNKNOWN_PARENT'
                 else:
                     parent = [a.render() for a in commands(active)] if active else []
-                    row['class']=diff_step(parent,[a.render() for a in proposal.actions]).kind
+                    actions = [a.render() for a in proposal.actions]
+                    row['class'] = diff_step(parent, actions).kind
+                    macro = macro_diff(parent, actions)
+                    script = [asdict(edit) for edit in macro.edits]
+                    reconstructed = replay(parent, script)
+                    assert list(map(action_parts, reconstructed)) == list(map(action_parts, actions))
+                    row['macro'] = dict(kind=macro.kind, reason=macro.reason, edit_count=len(script),
+                                        edit_ops=script, replay_verified=True)
             except (ProposalError,parser.DecisionError) as exc:
                 row.update({'class':'PARSE_FAILURE','reason':str(exc)})
+        if 'macro' not in row:
+            row['macro'] = dict(kind='NOT_COMPARABLE', reason=row['class'], replay_verified=False)
         rows.append(row)
         if txn and txn.get('active_dsl'):
             active,skeleton=txn['active_dsl'],txn['skeleton_id']
@@ -172,7 +182,7 @@ def main():
     if output != HERE/'reports':
         raise ValueError('reports must stay inside sandbox reports/')
     output.mkdir(exist_ok=True)
-    (output/'bprime-single-step.json').write_text(json.dumps(data,indent=2)+'\n')
+
     lines=['# Frozen Bprime single-step compatibility','',
            'Each optimization logical ID with a raw HTTP receipt counts once, including uncommitted responses. Initialization, length retries and unresolved intent-only calls have separate counts. Comparable means two recoverable parsed DSL states. Rates measure syntax, independent of binding and verification.','',
            '| Cohort | Logical | Comparable | Single | Single / logical | Single / comparable | Multi | No change | STOP | Parse failure | Unknown parent | Truncated | Unusable |',
@@ -191,8 +201,42 @@ def main():
     lines += ['', '## Interface decision', '',
               f"{c['classes']['NON_SINGLE_STEP_PROPOSAL']}/{c['comparable']} comparable proposals have multiple edits. Under design v0.9 section 5.3, pause formal M3 sampling and reevaluate the frozen interface. This assessment describes historical Bprime prompts; it does not measure a prospective M3 policy.",
               '', 'HTTP accounting: '+json.dumps(data['http_counts'])+'. A pending length-limited receipt whose retry has only an intent is classified by its observed truncation. It is not a completed two-attempt failure.']
-    (output/'bprime-single-step.md').write_text('\n'.join(lines)+'\n')
-    print(json.dumps(totals))
+    historical_lines = lines
+    macro_rows = [r['macro'] for r in rows]
+    comparable = [r for r in macro_rows if r['replay_verified']]
+    histogram = Counter(r['edit_count'] for r in comparable)
+    outcomes = Counter(r['kind'] for r in macro_rows)
+    excluded = Counter(r['reason'] for r in macro_rows if not r['replay_verified'])
+    summary = dict(all=len(rows), comparable=len(comparable), outcomes=dict(outcomes),
+                   exclusions=dict(excluded), edit_counts=dict(sorted(histogram.items())),
+                   reconstructed=len(comparable), compatible_over_comparable=len(comparable)/c['comparable'],
+                   compatible_over_all=len(comparable)/len(rows))
+    changed = sum(r['edit_count'] > 0 for r in comparable)
+    accepted = outcomes['SINGLE_STEP'] + outcomes['MACRO_STEP']
+    summary.update(changing=changed, accepted=accepted, accepted_over_comparable=accepted/len(comparable),
+                   accepted_over_all=accepted/len(rows), accepted_over_changing=accepted/changed)
+    data['macro_summary'] = summary
+    (output/'bprime-single-step.json').write_text(json.dumps(data,indent=2)+'\n')
+    (output/'bprime-macro-compatibility.json').write_text(json.dumps(
+        dict(summary=summary, proposals=rows), indent=2)+'\n')
+    lines = ['# Frozen Bprime macro compatibility', '',
+             f"Replay verified {len(comparable)}/{c['comparable']} comparable proposals "
+             f"({summary['compatible_over_comparable']:.1%}) and {len(comparable)}/{len(rows)} "
+             f"receipted optimization rounds ({summary['compatible_over_all']:.1%}).",
+             f"Accepted by the syntax gate: {accepted}/{len(comparable)} comparable "
+             f"({accepted/len(comparable):.1%}), {accepted}/{len(rows)} all "
+             f"({accepted/len(rows):.1%}), {accepted}/{changed} changing ({accepted/changed:.1%}).",
+             f"Single steps: {outcomes['SINGLE_STEP']}. Macro steps: {outcomes['MACRO_STEP']}. "
+             f"Rejected unchanged proposals: {outcomes['NO_OP']}. " 
+             "Only changed proposals are candidates for an edge after downstream gates.", '',
+             'Excluded outcomes: '+json.dumps(dict(sorted(excluded.items())))+'.', '',
+             '| Ordered edits | Proposals |', '|---:|---:|',
+             *[f'| {k} | {v} |' for k,v in sorted(histogram.items())], '',
+             'The accompanying JSON includes each logical ID, source receipt digest, original '
+             'parent/proposal DSL, ordered edits and replay verification. This is syntactic compatibility.']
+    (output/'bprime-macro-compatibility.md').write_text('\n'.join(lines)+'\n')
+    (output/'bprime-single-step.md').write_text('\n'.join(historical_lines + ['', *lines])+'\n')
+    print(json.dumps(summary))
 
 if __name__=='__main__':
     main()

@@ -18,7 +18,7 @@ def root():
 
 
 def contract():
-    return MeasurementCacheKey(ArtifactCacheKey("a"*64), KernelCodeKey("kernel", "b"*64, "c"*64, "d"*64),
+    return MeasurementCacheKey(ArtifactCacheKey("a"*64), KernelCodeKey("kernel", "b"*64, "c"*64, "d"*64, "EM_X86_64", "sysv"),
                                "toy", "src", (4,), "fp32", "cc", "llvm", "halide", "tira", ("-O2",),
                                "cpu", "exec", 1, (0,), "paired", "baseline", "independent")
 
@@ -62,14 +62,20 @@ class Hooks:
                                 params=params, structure=[]))
         witness = dict(workload=parent.workload_key, source="fixture-source", shape=[4],
                        computations=sorted(computations), lineage=["C/i"], actions=actions)
-        target, op, _ = action_parts(edit.after or edit.before)
+        representative = edit.edits[-1] if hasattr(edit, "edits") else edit
+        target, op, _ = action_parts(representative.after or representative.before)
         return dict(ok=True, active_schedule=proposal, iterator_lineage={"C/i":"source/i"},
                     computation_scope={c:["C/i"] for c in computations}, parameter_instance={"k":4},
                     preconditions={}, skeleton_witness=witness, action=dict(transform=op,
                     target_computations=[target], stable_iterators=["C/i"], parameter_change={"k":4}))
 
     def legal(self, bound):
-        return {"ok": not self.illegal, "proven_prefix": [OP] if self.illegal else None}
+        if not self.illegal:
+            return {"ok": True}
+        return {"ok": False, "planner_receipt": {
+            "record": {"outcome": "illegal", "proposal": "+".join(bound["active_schedule"])},
+            "bindings": [{"step": 1, "error": "native legality rejected"}],
+            "prefix_calls": [{"operation": "legality", "legality": False, "schedule": OP}]}}
 
     def build(self, bound):
         return {"ok": True, "ref": "build", "measurement_key": self.key}
@@ -86,7 +92,7 @@ class Hooks:
 
     def measure(self, built):
         return {"measurement_status":"CONFIRMED" if self.confirmed else "UNCONFIRMED",
-                "measurement_ref":"fixture-timing", "paired_blocks":[[4,1],[100,100],[2,1]]}
+                "noise_flagged":False, "measurement_ref":"fixture-timing", "paired_blocks":[[4,1],[100,100],[2,1]]}
 
 
 def engine(**kwargs):
@@ -125,7 +131,7 @@ def test_run_resume_cache_branching_and_reward(tmp_path):
 @pytest.mark.parametrize("kind,status,children,V,E", [
     ("bind","BIND_FAILED",0,0,0),("build","COMPILE_FAILED",0,0,0),
     ("invalid","VALIDATION_FAILED",0,1,0),("unconfirmed","UNCONFIRMED",1,1,1),
-    ("parse","PARSE_FAILED",0,0,0),("multi","NON_SINGLE_STEP_PROPOSAL",0,0,0),
+    ("parse","PARSE_FAILED",0,0,0),("noop","NO_OP",0,0,0),
     ("illegal","NATIVE_ILLEGAL",0,0,0),("stop","STOP",0,0,0)])
 def test_failure_stop_unconfirmed(kind,status,children,V,E):
     ctl, h = engine(), Hooks()
@@ -135,8 +141,8 @@ def test_failure_stop_unconfirmed(kind,status,children,V,E):
         def fail(raw):
             raise ValueError("fixture malformed")
         h.parse = fail
-    elif kind == "multi":
-        h.schedule.append("C.Parallelize(L0)")
+    elif kind == "noop":
+        h.schedule = []
     elif kind == "unconfirmed":
         h.confirmed = False
     else:
@@ -152,7 +158,7 @@ def test_failure_stop_unconfirmed(kind,status,children,V,E):
 
 
 def test_context_scope_lineage_top2_and_overflow():
-    ctl, h = engine(), Hooks()
+    ctl, h = engine(source="fixture-source", compiler="cc", target="cpu"), Hooks()
     h.illegal = True
     attempt = ctl.step(h)
     r = ctl.tree.nodes["root"]
@@ -167,13 +173,13 @@ def test_context_scope_lineage_top2_and_overflow():
         n = replace(r, node_id=str(i), skeleton_key=sk, reward=score)
         ctl.tree.nodes[n.node_id] = n
     assert [n.reward for n in top_two(ctl.tree)] == [3,2]
-    n = replace(r,active_schedule=[OP],m4_feedback="event detail")
+    n = replace(r,active_schedule=[OP],m4_feedback="event detail",m4_evidence={"YMM_DELTA": 1})
     required = "Required B-prime input"
     view = distill(ctl.tree,n,4096,required_input=required)
     for value in [required,OP,"source/i","Global Top-2 skeletons","event detail"]:
         assert value in view
     n.m4_delivered = True
-    assert "event detail" not in distill(ctl.tree,n,4096)
+    assert "event detail" in distill(ctl.tree,n,4096)
 
 
 def test_selector_rewards_and_budgets():
@@ -201,7 +207,7 @@ def test_selector_rewards_and_budgets():
     r.Q_stats = {"real": 10}
     assert choose(ctl.tree,1,10,42).node_id == "root"
     valid = dict(validation_status="VALID",measurement_status="CONFIRMED",
-                 validation_ref="v", measurement_ref="e")
+                 validation_ref="v", measurement_ref="e", noise_flagged=False)
     for bad in ([],[[0,1]],[[1,float("nan")]],[[1]],None):
         assert paired_reward(dict(valid,paired_blocks=bad)) is None
 
@@ -222,7 +228,8 @@ def test_confirmed_baseline_fallback_and_actual_native_checks():
     baseline.validation_ref = "baseline-validation"
     baseline.artifact_key = "base-artifact"
     baseline.measurement_key = "base-key"
-    baseline.paired_blocks = [[10,10]]
+    baseline.noise_flagged = False
+    baseline.paired_blocks = [[10,10]]*3
     ctl = Controller(baseline,clock=lambda:0)
     assert ctl.tree.global_best["node_id"] == "root"
     h = Hooks()
@@ -230,7 +237,7 @@ def test_confirmed_baseline_fallback_and_actual_native_checks():
     h.bind = lambda *args: dict(bind(*args), native_checks=2)
     h.legal = lambda bound: {"ok":True,"native_checks":3}
     h.measure = lambda built: dict(measurement_status="CONFIRMED",measurement_ref="slow",
-                                   paired_blocks=[[1,2]])
+                                   noise_flagged=False, paired_blocks=[[1,2]]*3)
     child = ctl.tree.nodes[ctl.step(h).child_id]
     assert child.reward < 0 and ctl.tree.global_best["node_id"] == "root"
     assert child.canonical_skeleton[0][-1] == ["Unroll:slot0"]

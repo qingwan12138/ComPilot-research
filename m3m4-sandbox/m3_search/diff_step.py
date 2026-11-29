@@ -54,3 +54,75 @@ def diff_step(parent: Sequence[str], proposal: Sequence[str]) -> Edit:
                        and all(x.isdecimal() for x in (*a[2][-k:], *b[2][-k:])))
         return Edit("PARAMETERS" if only_params else "REPLACE", n, parent[n], proposal[n])
     return Edit("NON_SINGLE_STEP_PROPOSAL")
+
+
+@dataclass(frozen=True)
+class MacroDiff:
+    kind: str
+    edits: tuple[Edit, ...]
+    reason: str | None = None
+
+
+def macro_diff(parent, proposal):
+    """Minimum unit-cost edits at evolving indices; ties prefer replace, delete, add."""
+    if parent is None:
+        return MacroDiff("NON_COMPOSABLE", (), "UNKNOWN_PARENT")
+    if (not isinstance(parent, (list, tuple)) or not isinstance(proposal, (list, tuple))
+            or not all(isinstance(x, str) for seq in (parent, proposal) for x in seq)):
+        return MacroDiff("NON_COMPOSABLE", (), "INVALID_SEQUENCE")
+    try:
+        left, right = tuple(map(action_parts, parent)), tuple(map(action_parts, proposal))
+    except ValueError:
+        return MacroDiff("NON_COMPOSABLE", (), "INVALID_ACTION")
+    n, m = len(left), len(right)
+    costs = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n, -1, -1):
+        for j in range(m, -1, -1):
+            if i == n or j == m:
+                costs[i][j] = n - i + m - j
+            elif left[i] == right[j]:
+                costs[i][j] = costs[i + 1][j + 1]
+            else:
+                costs[i][j] = 1 + min(costs[i + 1][j + 1], costs[i + 1][j], costs[i][j + 1])
+    edits = []
+    i = j = 0
+    while i < n or j < m:
+        if i < n and j < m and left[i] == right[j]:
+            i += 1
+            j += 1
+        elif i < n and j < m and costs[i][j] == 1 + costs[i + 1][j + 1]:
+            kind = diff_step([parent[i]], [proposal[j]]).kind
+            edits.append(Edit(kind, j, parent[i], proposal[j]))
+            i += 1
+            j += 1
+        elif i < n and costs[i][j] == 1 + costs[i + 1][j]:
+            edits.append(Edit("DELETE", j, before=parent[i]))
+            i += 1
+        else:
+            edits.append(Edit("ADD", j, after=proposal[j]))
+            j += 1
+    if not edits:
+        return MacroDiff("NO_OP", (), "UNCHANGED_PARSED_SCHEDULE")
+    return MacroDiff("SINGLE_STEP" if len(edits) == 1 else "MACRO_STEP", tuple(edits))
+
+
+def replay(parent, edits):
+    """Apply each edit after checking its original action against the current schedule."""
+    actions = list(parent)
+    for item in edits:
+        edit = Edit(**item) if isinstance(item, dict) else item
+        i = edit.index
+        if not edit.single or type(i) is not int or not 0 <= i <= len(actions):
+            raise ValueError("invalid edit or index")
+        if edit.kind != "ADD":
+            if i == len(actions) or action_parts(actions[i]) != action_parts(edit.before):
+                raise ValueError("edit precondition mismatch")
+        if edit.kind != "DELETE":
+            action_parts(edit.after)
+        if edit.kind == "ADD":
+            actions.insert(i, edit.after)
+        elif edit.kind == "DELETE":
+            actions.pop(i)
+        else:
+            actions[i] = edit.after
+    return actions

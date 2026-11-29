@@ -27,4 +27,4 @@
 栈帧为目标范围内单个函数最大显式栈深，含保存寄存器；不累加各线程栈、调用者返回地址或 ABI red zone。栈引用仅计显式寻址，排除 lea、nop 和隐式 push/pop。SPILL_STATUS 全部 UNKNOWN。向量宽度按指令最宽寄存器计一次。动作类向量加载/存储与算术分栏，带内存操作数的算术只计算术。
 每个 run 的基线来自其 confirmation/times.jsonl。3mm 的基线已从 Top-3 淘汰，以冻结验证目录中与该 run 原始 SHA-256 完全一致的 ELF 字节补足；其余基线均来自封存对象库。未保留的历史候选仅登记 SHA，不推断代码内容。
 a1.json 为完整机器结果，含每项 SHA、KernelCodeKey、逐函数证据、相对基线的差值及比率、编译契约与原始反汇编路径。零分母倍率为 UNAVAILABLE。a1-independent-decode.json 和 a1-review.json 为独立解码证据。
-本轮重复提取和封存核验 H=1.065 s。该数不含另外的人工审查和独立解码。
+本轮重复提取和封存核验 H=2.401 s。该数不含另外的人工审查和独立解码。

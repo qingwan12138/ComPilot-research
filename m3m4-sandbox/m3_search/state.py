@@ -39,6 +39,7 @@ class SearchNode:
     validation_ref: str | None = None
     measurement_status: str | None = None
     paired_blocks: list = field(default_factory=list)
+    noise_flagged: bool | None = None
     reward: float | None = None
     children: list = field(default_factory=list)
     N_expand: int = 0
@@ -47,6 +48,7 @@ class SearchNode:
     preconditions: dict = field(default_factory=dict)
     m4_feedback: str = ""
     m4_delivered: bool = False
+    bound_actions: list = field(default_factory=list)
 
 
 @dataclass
@@ -63,6 +65,10 @@ class SearchEdge:
     legality_status: str
     request_ref: str
     response_ref: str
+    edit_ops: list = field(default_factory=list)
+    edge_kind: str = "SINGLE_STEP"
+    edit_count: int | None = None
+    edit_witnesses: list = field(default_factory=list)
 
 
 @dataclass
@@ -81,6 +87,16 @@ class ExpansionAttempt:
     ledger_after: dict = field(default_factory=dict)
     cache_source: str | None = None
     child_id: str | None = None
+    m4_evidence_delivered: bool = False
+
+
+@dataclass
+class SkeletonStats:
+    expansions: int = 0
+    valid_evals: int = 0
+    best_reward: float | None = None
+    consecutive_no_improve: int = 0
+    measurements: list = field(default_factory=list)
 
 
 @dataclass
@@ -89,6 +105,8 @@ class Tree:
     edges: list = field(default_factory=list)
     attempts: list = field(default_factory=list)
     global_best: dict | None = None
+    prefix_environment: dict = field(default_factory=dict)
+    skeleton_stats: dict = field(default_factory=dict)
 
     @classmethod
     def rooted(cls, root):
@@ -100,7 +118,8 @@ class Tree:
     def from_dict(cls, data):
         return cls({k: SearchNode(**v) for k, v in data["nodes"].items()},
                    [SearchEdge(**v) for v in data["edges"]],
-                   [ExpansionAttempt(**v) for v in data["attempts"]], data["global_best"])
+                   [ExpansionAttempt(**v) for v in data["attempts"]], data["global_best"],
+                   data.get("prefix_environment", {}))
 
     def ancestors(self, node):
         while node is not None:
@@ -121,15 +140,28 @@ def checkpoint(directory, snapshot):
         if lines and not lines[-1].endswith(b"\n"):
             out.truncate(sum(map(len, lines[:-1])))
         out.seek(0, 2)
-        out.write(row)
-        out.flush()
-        os.fsync(out.fileno())
+        start = out.tell()
+        try:
+            out.write(row)
+            out.flush()
+            os.fsync(out.fileno())
+        except OSError:
+            out.seek(start)
+            out.truncate()
+            out.flush()
+            raise
     tmp = directory / "state.json.tmp"
     with tmp.open("w", encoding="utf-8") as out:
         out.write(payload + "\n")
         out.flush()
         os.fsync(out.fileno())
     os.replace(tmp, directory / "state.json")
+    if hasattr(os, "O_DIRECTORY"):
+        fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
 
 
 def recover(directory):

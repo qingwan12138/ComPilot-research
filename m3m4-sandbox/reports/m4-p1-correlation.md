@@ -1,0 +1,275 @@
+# M4 × P1 · 逐提案静态证据关联
+
+6 条封存轨迹，262 条提案和 6 个未调度基线。每条终验只归给实际选中的文件夹。
+缺失静态证据和缺失独立噪声标记均保留为未知。简表缩短调度，JSON 保留提案文本、请求索引、完整 SHA 和全部向量分类。
+
+|run / 提案|调度摘要|Kernel 身份 / 架构|Δ X/Y/Z|Δ 帧 B / 栈访问|并行|搜索 ×|终验 ×|噪声|
+|---|---|---|---|---|---|---:|---:|---|
+| 3mm-MEDIUM-s11/unscheduled | unscheduled | EM_X86_64 44ce00c844 | 0/0/0 | 0/0 | PARALLEL_REGION_NOT_FOUND | 1.0001 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p001 | comp01.Tile2D(L1,L2,16,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.0243 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p002 | comp01.Transpose(L3) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p003 | comp01.Interchange(L1,L2)+comp01.Skew(L1,L2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p004 | comp01.Tile2D(L1,L2,16,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p005 | comp01.Skew(L1,L2)+comp01.Reverse(L1)+comp01.Tile2D(L1,L2,8,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p006 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p007 | comp01.Tile2D(L1,L2,32,32) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.2726 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p008 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p009 | comp01.Tile2D(L1,L2,64,64) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.1711 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p010 | comp01.Tile2D(L1,L2,64,64)+comp01.Reverse(L3) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.0586 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p011 | comp01Tile2D(L1,L2,64,64)+comp01Reverse(L3) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p012 | comp01.Tile2D(L1,L2,128,128)+comp01.Reverse(L3) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.0272 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p013 | comp01.Tile2D(L1,L2,64,64)+comp01.Reverse(L3) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p014 | comp00.Parallelize(L0) + comp01.Parallelize(L0) + comp02.Parallelize(L0) + comp03.Paral… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p015 | comp01.Reverse(L3)+comp01.Interchange(L2,L3)+comp01.Tile2D(L2,L3,64,64) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p016 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p017 | comp01.Tile2D(L1,L2,64,64)+comp01.Reverse(L3)+comp00.Parallelize(L0)+comp01.Parallelize… | EM_X86_64 cf785b22b0 | 7/45/0 | 80/39 | PARALLEL_REGION_GENERATED | 3.0314 | 2.7058 | True |
+| 3mm-MEDIUM-s11/p018 | comp01.Tile2D(L1,L2,64,64)+comp01.Interchange(L2,L3)+comp01.Tile2D(L1,L2,128,128) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p019 | comp01.Tile2D(L1,L2,64,64) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p020 | comp01.Tile2D(L1,L2,64,64)+comp01.Reverse(L3)+comp00.Parallelize(L0)+comp01.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p021 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p022 | comp01.Tile2D(L1,L2,64,64) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p023 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p024 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p025 | comp01.Tile2D(L1,L2,64,64)+comp01.Reverse(L3)+comp00.Parallelize(L0)+comp01.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p026 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 0.9524 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p027 | comp00.Fuse(comp01,L0)+comp02.Fuse(comp03,L0)+comp04.Fuse(comp05,L0) | EM_X86_64 44ce00c844 | 0/0/0 | 0/0 | PARALLEL_REGION_NOT_FOUND | 1.0031 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p028 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p029 | comp01.Tile2D(L1,L2,32,32) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p030 | comp00.Tile2D(L0,L1,2,1)+comp01.Tile2D(L0,L1,1,2)+comp02.Tile3D(L0,L1,L2,2,1,2)+comp03.… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p031 | comp00.Tile2D(L0,L2,2,1)+comp02.Tile3D(L0,L2,2,1,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p032 | comp01.Tile2D(L1,L2,32,32) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p033 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | EM_X86_64 a3e3156d39 | -3/0/0 | 80/30 | PARALLEL_REGION_GENERATED | 2.1762 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p034 | comp00.Tile2D(L0,L1,16,16)+comp01.Tile2D(L0,L1,16,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.0140 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p035 | comp00.Tile2D(L0,L1,16,16)+comp01.Tile2D(L0,L1,16,16)+comp02.Tile2D(L0,L1,16,16)+comp03… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.0144 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p036 | comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)+comp02.Tile2D(L0,L1,16,16)+comp03.Til… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.3712 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p037 | comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)+comp02.Tile2D(L0,L1,16,16)+comp03.Til… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p038 | comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)+comp02.Tile2D(L0,L1,16,16)+comp03.Til… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p039 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp00.Tile2D(L0,L… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p040 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | EM_X86_64 e4f9682035 | -3/0/0 | 80/9 | PARALLEL_REGION_GENERATED | 2.7328 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p041 | comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)+comp02.Tile3D(L0,L1,L2,16,16,8)+comp0… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p042 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p043 | comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)+comp02.Tile2D(L0,L1,16,16)+comp03.Til… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 0.9350 | — | UNAVAILABLE |
+| 3mm-MEDIUM-s11/p044 | comp00.Tile2D(L0,L1,16,16)+comp01.Tile2D(L0,L1,16,16)+comp02.Tile2D(L0,L1,32,32)+comp03… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | 1.0816 | — | UNAVAILABLE |
+| cholesky-LARGE-s11/unscheduled | unscheduled | EM_X86_64 2fc0bff543 | 0/0/0 | 0/0 | PARALLEL_REGION_NOT_FOUND | 1.0008 | 1.0065 | UNAVAILABLE |
+| cholesky-LARGE-s11/p001 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p002 | comp01.Interchange(L1,L2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p003 | comp01.Tile2D(L1,L2,4,8)+comp01.Interchange(L1,L2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p004 | comp00.Parallelize(L0)+comp02.Unroll(L2,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p005 | comp01.Tile2D(L1,L2,4,8)+comp02.Unroll(L2,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p006 | comp02.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p007 | comp02.Tile2D(L1,L2,4,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p008 | comp01.Tile2D(L1,L2,8,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p009 | comp01.Tile2D(L1,L2,8,8)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p010 | comp02.Tile2D(L1,L2,2,4)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p011 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p012 | comp01.Interchange(L1,L2)+comp01.Unroll(L2,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p013 | comp01.Tile2D(L1,L2,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p014 | comp01.Tile2D(L0,L1,16,8)+comp02.Tile2D(L0,L1,16,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p015 | comp01.Tile2D(L0,L1,8,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p016 | comp02.Tile2D(L1,L2,2,8)+comp01.Tile2D(L1,L2,8,2)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p017 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p018 | comp01.Tile2D(L1,L2,4,8)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p019 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p020 | comp01.Interchange(L1,L2)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p021 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p022 | comp01.Tile2D(L1,L2,4,8)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p023 | comp00.Tile2D(L0,L1,16,8)+comp01.Tile2D(L0,L1,8,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p024 | comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,8,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p025 | comp01.Tile2D(L0,L1,8,1) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p026 | comp01.ReviseTile2D(L1,L2,8,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p027 | comp01.Parallelize(L1)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p028 | comp01.Tile2D(L1,L2,8,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p029 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p030 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p031 | comp00.Tile2D(L0,L1,16,8)+comp01.Tile2D(L0,L1,8,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p032 | comp00.Parallelize(L1) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p033 | comp02.Tile2D(L2,L1,2,4)+comp01.Tile2D(L0,L1,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p034 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p035 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p036 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p037 | comp01.Interchange(L0,L1)+comp01.Tile2D(L0,L1,4,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p038 | comp01.Interchange(L0,L1) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p039 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p040 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p041 | comp02.Skew(L1,L0)+comp02.Skew(L2,L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p042 | comp03.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p043 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| cholesky-LARGE-s11/p044 | comp00.Parallelize(L0)+comp01.Reverse(L1) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/unscheduled | unscheduled | EM_X86_64 7bcd75ba9a | 0/0/0 | 0/0 | PARALLEL_REGION_NOT_FOUND | 0.9963 | 0.9847 | True |
+| durbin-LARGE-s23/p001 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p002 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p003 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p004 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p005 | comp00.Parallelize(L0)+comp01.Tile2D(L0,L1,50,10) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p006 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p007 | comp00.Tile2D(L0,L1,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p008 | comp00.Interchange(L0,L1)+comp01.Tile2D(L0,L1,4,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p009 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p010 | comp00.Fuse(comp01,L0)+comp00.Fuse(comp02,L0)+comp00.Fuse(comp03,L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p011 | comp00.Tile2D(L0,L1,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p012 | comp00.Fuse(comp01,L0)+comp00.Fuse(comp02,L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p013 | comp00.Tile2D(L0,L1,4,8)+comp00.Unroll(L-1,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p014 | comp00Parallelize(L0) + comp01Tile2D(L0,L1,50,10) + comp00Unroll(L-1,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p015 | comp00.Interchange(L0,L1)+comp01.Tile2D(L0,L1,50,10) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p016 | comp00.Tile2D(L0,L1,8,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p017 | comp01.Tile2D(L0,L1,4,4)+comp02.Tile2D(L0,L1,4,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p018 | comp00.Tile2D(L0,L1,32,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p019 | comp00.Tile2D(L0,L1,4,8)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p020 | comp01.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p021 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p022 | comp00.Fuse(comp01,L0)+comp00.Fuse(comp03,L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p023 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p024 | comp00.Tile3D(L0,L1,L2,8,16,8)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p025 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p026 | comp00.Interchange(L0,k[beta_1,L0])+comp00.Tile2D(k[beta_1,L0],i[sum_2,L1],16,8)+comp02… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p027 | comp00.Tile2D(L0,L1,32,16)+comp00.Unroll(L-1,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p028 | comp01.Fuse(comp02,L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p029 | comp00.Tile2D(L0,L1,8,16)+comp00.Fuse(comp01,L0)+comp00.Fuse(comp02,L0)+comp00.Fuse(com… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p030 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p031 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p032 | comp00.Parallelize(L0)+comp00.Reverse(L1)+comp00.Reverse(L-1) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p033 | comp00.Tile3D(L0,L1,L2,4,8,4)+comp00.Reverse(L1)+comp00.Reverse(L-1) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p034 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p035 | comp00.Interchange(L0,i[L1])+ | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p036 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p037 | comp00.Tile2D(L0,L1,64,32)+comp00.Reverse(L1) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p038 | comp00.Tile2D(L2,L1,4,8)+comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p039 | comp00.Fuse(comp01,L0)+comp00.Fuse(comp02,L0)+comp00.Fuse(comp03,L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p040 | comp00.Tile3D(L0,L1,L2,8,16,8)+comp00.Reverse(L1)+comp00.Reverse(L-1)+comp00.Paralleliz… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p041 | comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,16,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p042 | comp00.Tile2D(L0,L1,64,32) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p043 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p044 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p045 | comp00.Parallelize(L0)+comp00.Interchange(L0,i[L1]) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| durbin-LARGE-s23/p046 | comp00.Interchange(L0,i[L1])+comp00.Interchange(L0,i_0[L1])+comp00.Interchange(L0,i_1[L… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/unscheduled | unscheduled | EM_X86_64 74d245d7fd | 0/0/0 | 0/0 | PARALLEL_REGION_NOT_FOUND | 1.0113 | 1.0070 | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p001 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p002 | comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p003 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p004 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p005 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p006 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p007 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p008 | comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p009 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p010 | comp00tile.L0+comp01.Parallelize(L0)+comp02tile.L0+comp03tile.L0 | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p011 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p012 | comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p013 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p014 | comp00Parallelize(L0) + comp01Parallelize(L0) + comp02Parallelize(L0) + comp03Paralleli… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p015 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p016 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p017 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p018 | comp00.Fuse(comp01,L0)+comp02.Fuse(comp03,L0)+comp00.Fuse(comp02,L0)+comp00.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p019 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp00.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p020 | comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,8,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p021 | comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p022 | comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p023 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p024 | comp01.Fuse(comp02,L0)+comp01.Tile2D(L1,L2,4,8)+comp01.Tile2D(L0,L1,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p025 | comp01.Parallelize(L0)+comp03.Parallelize(L0)+comp01.Tile2D(L1,L2,4,8)+comp03.Tile2D(L1… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p026 | comp00.Parallelize(L0)+comp02.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p027 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p028 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p029 | comp00.Tile2D(L1,L2,8,16)+comp01.Tile2D(L1,L2,8,16)+comp02.Tile2D(L1,L2,8,16)+comp03.Ti… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p030 | comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p031 | comp00.Tile2D(L1,L2,4,4)+comp01.Tile2D(L1,L2,4,4)+comp02.Tile2D(L1,L2,4,4)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p032 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p033 | comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,8,16)+comp02.Tile2D(L0,L1,6,12)+comp03.Til… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p034 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p035 | comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp02.Tile2D(L0,L1,4,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p036 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p037 | comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| fdtd-2d-MEDIUM-s23/p038 | comp01.Tile2D(L1,L2,4,8)+comp03.Tile2D(L1,L2,4,8) | EM_X86_64 e31975aa87 | -2/-2/0 | 0/37 | PARALLEL_REGION_NOT_FOUND | 0.8557 | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/unscheduled | unscheduled | EM_X86_64 86f6cdb4c9 | 0/0/0 | 0/0 | PARALLEL_REGION_NOT_FOUND | 0.9649 | 1.0067 | UNAVAILABLE |
+| ludcmp-LARGE-s11/p001 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p002 | comp01.Tile2D(L2.L2,4,8)+comp03.Tile2D(L2.L2,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p003 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p004 | comp01.Tile2D(L2,L2,8,16)+comp03.Tile2D(L2,L2,8,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p005 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p006 | comp01.Tile2D(L2,L2,4,8)+comp03.Tile2D(L2,L2,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p007 | comp02.Tile3D(L0,L1,L2,8,16,32)+comp04.Tile3D(L0,L1,L2,8,16,32)+comp06.Tile3D(L0,L1,L2,… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p008 | comp01.Tile2D(L1,L2,4,8)+comp03.Tile2D(L1,L2,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p009 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p010 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p011 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p012 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p013 | comp01.Tile2D(L1,L2,8,16)+comp03.Tile2D(L1,L2,8,16)+comp01.Unroll(L-1,2)+comp03.Unroll(… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p014 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p015 | comp01.Reverse(L2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p016 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p017 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p018 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp06.Parallelize(L0)+comp08.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p019 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p020 | comp00.Fuse(comp02,L0)+comp04.Fuse(comp06,L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p021 | comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,4,8)+comp03.Tile2D(L1,L2,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p022 | comp01.Tile2D(L1,L2,4,8)+comp03.Tile2D(L1,L2,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p023 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p024 | comp00.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)+comp04.Tilte2D(L1,L2,4,8)+comp06.Tile… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p025 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p026 | comp00Parallelize(L0) + comp02Parallelize(L0) + comp04Parallelize(L0) + comp06Paralleli… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p027 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p028 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p029 | comp01.Inter interchange(L1,L2)+comp02.Interchange(L1,L2)+comp01.Tile2D(L1,L2,8,8)+comp… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p030 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p031 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p032 | comp00.Tile2D(L1,L2,8,8)+comp01.Tile2D(L1,L2,8,8)+comp02.Tile2D(L1,L2,8,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p033 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p034 |      <!-- Parallize outermost loops -->     comp04.Parallelize(L0) + comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p035 | comp04.Parallelize(L0)+comp06.Parallelize(L0)+comp00.Tile2D(L1,L2,8,8)+comp01.Tile2D(L1… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p036 | comp00.Parallelize(L0)+comp01.Parallelize(L1) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p037 | comp00.Tile2D(L1,L2,8,8)+comp01.Tile2D(L1,L2,8,8)+comp02.Tile2D(L1,L2,8,8)+comp03.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p038 | comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)+comp03.Tile2D(… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p039 | comp04.Parallelize(L0)+comp06.Parallelize(L0)+comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p040 | comp04.Parallelize(L0)+comp06.Parallelize(L0)+comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p041 | comp01.Tile2D(L1,L2,8,8)+comp03.Tile2D(L1,L2,8,8)+comp07.Tile2D(L1,L2,8,8)+comp05.Tile2… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-LARGE-s11/p042 | comp00.Interchange(L0,L1)+comp01.Interchange(L0,L2)+comp02.Interchange(L0,L1)+comp03.In… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/unscheduled | unscheduled | EM_X86_64 ca52425f26 | 0/0/0 | 0/0 | PARALLEL_REGION_NOT_FOUND | 1.0008 | 0.9941 | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p001 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p002 | comp00.Tile2D(L1,L2,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p003 | comp00.Tile2D(L1,L2,4,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p004 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p005 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p006 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p007 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p008 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p009 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p010 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p011 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p012 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p013 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p014 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p015 | comp00.Parallelize(L0)+comp00.Interchange(L1,L2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p016 | comp00.Parallelize(L0)+comp01.Interchange(L1,L2)+comp03.Interchange(L1,L2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p017 | comp00.Parallelize(L0)+comp00.Tile2D(L1,L2,4,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p018 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p019 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p020 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p021 | comp00.Interchange(L0,L1)+comp00.Tile2D(L1,L2,4,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p022 | comp00.Tile2D(L1,L2,2,2)+comp01.Tile2D(L0,L1,2,2) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p023 | comp00.Parallelize(L0)+comp04.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p024 | comp00.Tile2D(L1,L2,4,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p025 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p026 |  comp00.Parallelize(L0) comp02.Parallelize(L0) comp04.Parallelize(L0)  | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p027 | comp01.Tile2D(L2,L1,4,4) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p028 | comp00.Parallelize(L0)+comp02.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p029 | comp00.Tile2D(L0,L1,8,16)+comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L0,L2,8,16)+comp03.Til… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p030 | comp00.Tile2D(L0,L1,8,4)+comp01.Tile2D(L0,L2,16,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p031 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p032 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p033 | comp00.Tile2D(L1,L2,16,8) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p034 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p035 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p036 | UNAVAILABLE | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p037 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p038 | comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L0,L2,8,16)+comp03.Tile2D(L0,L2,8,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p039 | comp00.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p040 | comp00.Interchange(L1,L2)+comp02.Interchange(L1,L2)+comp00.Tile2D(L1,L2,8,4)+comp02.Til… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p041 | comp00.Tile2D(L0,L1,8,16) comp01.Tile2D(L0,L2,32,8) comp03.Tile2D(L0,L2,32,8) comp00.In… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p042 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p043 | comp00.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p044 | comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,8,16)+comp03.Tile2D(L0,L2,8,16)+comp05.Til… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p045 | comp00.Parallelize(L0) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p046 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p047 | comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp06.Parallelize… | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |
+| ludcmp-MEDIUM-s23/p048 | comp00.Parallelize(L0)+comp01.Tile2D(L0,L2,8,16)+comp03.Tile2D(L0,L2,8,16) | UNAVAILABLE | ?/?/? | ?/? | PARALLEL_CODEGEN_UNKNOWN | — | — | UNAVAILABLE |

@@ -2,7 +2,7 @@
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = "m4.static/1.0"
+SCHEMA_VERSION = "m4.static/1.1"
 SIMD_FIELDS = ("xmm", "ymm", "zmm", "load", "store", "arithmetic", "scalar", "unclassified")
 STACK_FIELDS = ("frame_bytes", "memory_ops")
 METRICS = dict(xmm="XMM", ymm="YMM", zmm="ZMM", load="STATIC_VECTOR_LOAD_COUNT",
@@ -14,7 +14,7 @@ Record = dict[str, Any]
 
 def empty_record(path: Path, symbol: str, target: str | None, config: str | None) -> Record:
     return dict(schema_version=SCHEMA_VERSION, path=str(path), symbol=symbol, target=target,
-                config=config, architecture=None, so_sha256=None, machine_sha256=None,
+                config=config, architecture=None, abi=None, so_sha256=None, machine_sha256=None,
                 normalized_sha256=None, scope_sha256=None, scope_symbols=[], bodies={},
                 raw_disassembly=None, parallel_sites=None, simd=dict.fromkeys(SIMD_FIELDS),
                 stack=dict.fromkeys(STACK_FIELDS), error=None)
@@ -30,9 +30,10 @@ def serialize(record: Record) -> Record:
     parallel = ("PARALLEL_CODEGEN_UNKNOWN" if sites is None else
                 "PARALLEL_REGION_GENERATED" if sites else "PARALLEL_REGION_NOT_FOUND")
     output = dict(SCHEMA_VERSION=SCHEMA_VERSION, ARCHITECTURE=available(record["architecture"]),
-                  TARGET=available(record["target"]), COMPILE_CONFIG=available(record["config"]),
+                  ABI=available(record.get("abi")), TARGET=available(record["target"]), COMPILE_CONFIG=available(record["config"]),
                   SO_SHA256=available(record["so_sha256"]), KERNEL_SYMBOL=record["symbol"],
-                  KernelCodeKey=dict(machine_sha256=available(record["machine_sha256"]),
+                  KernelCodeKey=dict(symbol=record["symbol"], architecture=available(record["architecture"]),
+                                     abi=available(record.get("abi")), machine_sha256=available(record["machine_sha256"]),
                                      normalized_sha256=available(record["normalized_sha256"]),
                                      scope_sha256=available(record["scope_sha256"])),
                   SCOPE_SYMBOLS=record["scope_symbols"], SPILL_STATUS="UNKNOWN",

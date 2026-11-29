@@ -103,6 +103,11 @@ def analyze(path: str | Path, symbol: str | None = None, *, target: str | None =
         record["so_sha256"] = sha(blob)
         elf = ELFFile(io.BytesIO(blob))
         record["architecture"] = elf["e_machine"]
+        ident = elf.header["e_ident"]
+        # Preserve all ABI-discriminating ELF header bits (including RISC-V float ABI).
+        order = "LE" if elf.little_endian else "BE"
+        record["abi"] = (f"ELF{elf.elfclass}-{order}:{ident['EI_OSABI']}:"
+                         f"v{ident['EI_ABIVERSION']}:flags=0x{elf['e_flags']:x}")
         backend = BACKENDS.get(elf["e_machine"])
         if backend is None or elf["e_type"] not in {"ET_DYN", "ET_EXEC"}:
             raise ValueError("unsupported architecture or unlinked artifact")
@@ -169,6 +174,8 @@ def analyze(path: str | Path, symbol: str | None = None, *, target: str | None =
 
 
 def identity(a: Record, b: Record) -> str:
+    if any(not a.get(k) or a[k] != b.get(k) for k in ("architecture", "abi")):
+        return "KERNEL_IDENTITY_UNKNOWN"
     if a.get("so_sha256") and a["so_sha256"] == b.get("so_sha256") and a["symbol"] == b["symbol"]:
         return "SO_IDENTICAL_TO_BASELINE"
     if not a.get("scope_sha256") or not b.get("scope_sha256") or a["symbol"] != b["symbol"]:
@@ -184,7 +191,7 @@ def compare(candidate: Record, baseline: Record, prior: Iterable[Record] = ()) -
     source = next((p.get("candidate_id") or p["path"] for p in prior
                    if identity(candidate, p) in {"SO_IDENTICAL_TO_BASELINE", "KERNEL_IDENTICAL_TO_BASELINE"}), None)
     comparable = all(candidate.get(k) and candidate[k] == baseline.get(k)
-                     for k in ("architecture", "target", "config", "symbol", "schema_version"))
+                     for k in ("architecture", "abi", "target", "config", "symbol", "schema_version"))
     comparable = bool(comparable and candidate.get("scope_sha256") and baseline.get("scope_sha256"))
     deltas, ratios = {}, {}
     for group, keys in (("simd", SIMD_FIELDS), ("stack", STACK_FIELDS)):

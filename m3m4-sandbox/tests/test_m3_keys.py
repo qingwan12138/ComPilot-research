@@ -9,7 +9,7 @@ from m3_search.keys import ArtifactCacheKey, BoundAction, KernelCodeKey, Measure
 
 
 def contract() -> MeasurementCacheKey:
-    return MeasurementCacheKey(ArtifactCacheKey("1"*64), KernelCodeKey("main", "2"*64, "3"*64, "4"*64),
+    return MeasurementCacheKey(ArtifactCacheKey("1"*64), KernelCodeKey("main", "2"*64, "3"*64, "4"*64, "EM_X86_64", "sysv"),
                                "program", "source", (8, 9), "io", "compiler", "llvm", "halide", "tiralib",
                                ("-O3",), "target", "execution", 2, (3, 5), "protocol", "baseline", "verification")
 
@@ -24,7 +24,7 @@ def contract() -> MeasurementCacheKey:
 def test_every_contract_field_blocks_reuse(field: str, changed: object) -> None:
     key = contract()
     data = dict(validation_status="VALID",measurement_status="CONFIRMED",validation_ref="v",
-                measurement_ref="m",paired_blocks=[[9,8]])
+                measurement_ref="m",noise_flagged=False,paired_blocks=[[9,8]]*3)
     memo = ArtifactMemo()
     memo.remember(key, "result-7", data)
     memo = ArtifactMemo.from_dict(memo.to_dict())
@@ -37,7 +37,7 @@ def test_unconfirmed_missing_or_invalid_receipts_do_not_cache() -> None:
     key = contract()
     assert MeasurementCacheKey.from_dict(asdict(key)) == key
     data = dict(validation_status="VALID",measurement_status="CONFIRMED",validation_ref="v",
-                measurement_ref="m",paired_blocks=[[2,1]])
+                measurement_ref="m",noise_flagged=False,paired_blocks=[[2,1]]*3)
     for patch in ({"measurement_status":"UNCONFIRMED"},{"validation_ref":""},{"paired_blocks":[[0,1]]}):
         with pytest.raises(ValueError):
             memo.remember(key,"a",dict(data, **patch))

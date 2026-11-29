@@ -3,28 +3,47 @@ import copy
 import math
 import json
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
+from uuid import uuid4
 
 from .cache import ArtifactMemo
 from .keys import ArtifactCacheKey, MeasurementCacheKey, BoundAction, make_skeleton
-from m4_static.frontend_diag import LegalityAdapter, VGScopeConflictAdapter
+from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter
 from m4_static.formatter import append_feedback
-from .diff_step import diff_step, action_parts, PARAMS
-from .distiller import distill, format_m4, scope_identity
-from .selector import backpropagate, choose, paired_reward
+from .diff_step import macro_diff, action_parts, PARAMS
+from .distiller import current_feedback, distill, format_m4, scope_identity
+from .selector import (backpropagate, choose, paired_reward, record_expansion,
+                       DEFAULT_MIN_PAIRED_BLOCKS, DEFAULT_MAX_SKELETON_EXPANSIONS,
+                       DEFAULT_MAX_SKELETON_NO_IMPROVE)
 from .state import ExpansionAttempt, SearchEdge, SearchNode, Tree, canonical, checkpoint, fingerprint, recover
 
 
 @dataclass(frozen=True)
 class Config:
+    """run_id is unique by default and checkpointed. Source, compiler and target
+    identify the execution contract. Absent or unknown identity quarantines
+    illegal prefixes from repeat memory and the scoped blacklist. The source
+    must match the source in the bound skeleton witness.
+    """
     budget_axis: str = "T"
     budget_limit: float = 30
     max_expand: int = 4
     exploration: float = 1.
     seed: int = 0
     context_cap: int = 4096
+    run_id: str = field(default_factory=lambda: uuid4().hex)
+    source: str = ""
+    compiler: str = ""
+    target: str = ""
+
+    min_paired_blocks: int = DEFAULT_MIN_PAIRED_BLOCKS
+    max_skeleton_expansions: int = DEFAULT_MAX_SKELETON_EXPANSIONS
+    max_skeleton_no_improve: int = DEFAULT_MAX_SKELETON_NO_IMPROVE
 
     def __post_init__(self):
+        if any(type(v) is not int or v < 1 for v in (self.min_paired_blocks,
+                self.max_skeleton_expansions, self.max_skeleton_no_improve)):
+            raise ValueError("skeleton limits and min_paired_blocks must be positive integers")
         if (self.budget_axis not in {"T", "E", "H"} or not math.isfinite(self.budget_limit)
                 or self.budget_limit <= 0 or self.max_expand < 1 or self.exploration < 0
                 or not math.isfinite(self.exploration) or self.context_cap <= 0):
@@ -78,24 +97,60 @@ def derive_skeleton(parent, bound, proposal):
     bound["canonical_skeleton"] = family
 
 
+def edit_witnesses(parent, rows, edits):
+    """Associate each edited side with its original or final native binding."""
+    original = list(range(len(parent.active_schedule)))
+    witnesses = []
+    for edit in edits:
+        i = edit.index
+        old = None
+        if edit.before is not None:
+            source = original[i]
+            if source is not None and source < len(parent.bound_actions):
+                old = parent.bound_actions[source]
+            else:
+                # Older checkpoints may retain only raw DSL for the source action.
+                old = {"dsl_target": action_parts(edit.before)[0], "binding": "UNAVAILABLE"}
+        new = rows[i] if edit.after is not None else None
+        witnesses.append({"before": copy.deepcopy(old), "after": copy.deepcopy(new)})
+        if edit.kind == "DELETE":
+            original.pop(i)
+        elif edit.kind == "ADD":
+            original.insert(i, None)
+        else:
+            original[i] = None
+    return witnesses
+
+
 class Controller:
     def __init__(self, root, config=None, clock=time.monotonic):
         self.config = config or Config()
         self.tree = Tree.rooted(root)
         self.tree.global_best = None
         baseline = self.tree.nodes[root.node_id]
-        baseline.reward = paired_reward(asdict(baseline))
+        baseline.reward = paired_reward(asdict(baseline), self.config.min_paired_blocks)
         if baseline.reward is not None and baseline.artifact_key and baseline.measurement_key:
             self.tree.global_best = asdict(baseline)
         else:
             baseline.reward = None
-        self.memo = ArtifactMemo()
+        self.memo = ArtifactMemo(self.config.min_paired_blocks)
+        self.prefix_memory = IllegalPrefixMemory()
         self.ledger = {k: 0 for k in "TASBVEH"}
         self.clock = clock
 
     def save(self, directory):
+        tree = asdict(self.tree)
+        for row in tree["attempts"]:
+            receipt = row["stages"].get("M4_DELIVERY_RECEIPT")
+            row["m4_evidence_delivered"] = bool(receipt and receipt["exchange_sha256"] ==
+                fingerprint([row["request_ref"], row["raw_request"], row["response_ref"],
+                             row["raw_response"], receipt["parsed"], receipt["feedback"]]))
         checkpoint(directory, {"version": 1, "config": asdict(self.config), "ledger": self.ledger,
-                               "tree": asdict(self.tree), "cache": self.memo.to_dict()})
+                               "tree": tree, "cache": self.memo.to_dict(),
+                               "illegal_prefixes": self.prefix_memory.to_rows()})
+        # Publish delivery only after the raw exchange and decision are committed.
+        for attempt, row in zip(self.tree.attempts, tree["attempts"]):
+            attempt.m4_evidence_delivered = row["m4_evidence_delivered"]
 
     @classmethod
     def load(cls, directory, clock=time.monotonic):
@@ -106,7 +161,25 @@ class Controller:
         obj = cls(next(n for n in tree.nodes.values() if n.parent_id is None),
                   Config(**snapshot["config"]), clock)
         obj.tree, obj.ledger = tree, snapshot["ledger"]
-        obj.memo = ArtifactMemo.from_dict(snapshot["cache"])
+        obj.memo = ArtifactMemo.from_dict(snapshot["cache"], obj.config.min_paired_blocks)
+        # Rebuild every derived score from qualified receipts, including legacy snapshots.
+        tree.global_best = None
+        for node in tree.nodes.values():
+            node.Q_stats.clear()
+            node.reward = None
+            if node.parent_id is None and node.artifact_key and node.measurement_key:
+                node.reward = paired_reward(asdict(node), obj.config.min_paired_blocks)
+                if node.reward is not None:
+                    tree.global_best = asdict(node)
+        for attempt in tree.attempts:
+            child = tree.nodes.get(attempt.child_id)
+            if child is not None:
+                receipt = attempt.stages.get("RESULT", {})
+                child.noise_flagged = receipt.get("noise_flagged")
+                child.reward = paired_reward(receipt, obj.config.min_paired_blocks)
+                backpropagate(tree, child)
+            record_expansion(tree, attempt)
+        obj.prefix_memory = IllegalPrefixMemory.from_rows(snapshot.get("illegal_prefixes", []))
         return obj
 
     def step(self, hooks, *, required_input="", token_count=None):
@@ -122,7 +195,10 @@ class Controller:
         if exhausted():
             return None
         tree = self.tree
-        parent = choose(tree, cfg.exploration, cfg.max_expand, cfg.seed)
+        tree.prefix_environment = {"run": cfg.run_id, "source": cfg.source,
+                                   "compiler": cfg.compiler, "target": cfg.target}
+        parent = choose(tree, cfg.exploration, cfg.max_expand, cfg.seed,
+                        cfg.max_skeleton_expansions, cfg.max_skeleton_no_improve)
         if parent is None:
             return None
         attempt = None
@@ -165,13 +241,34 @@ class Controller:
                 event = adapter.from_receipt(receipt)
                 if event is None:
                     raise ValueError("receipt outcome differs from failed stage")
+                return event
+            except Exception as exc:
+                attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
+
+        def record_frontend_failure(receipt, adapter):
+            event = frontend_failure(receipt, adapter)
+            if event is None:
+                return
+            try:
+                scope = scope_identity(parent)
+                if adapter is LegalityAdapter and event.canonical_prefix:
+                    context = PrefixContext(cfg.run_id, parent.workload_key,
+                                            cfg.source if cfg.source == bound["skeleton_witness"]["source"] else "",
+                                            cfg.compiler, cfg.target, scope)
+                    event = self.prefix_memory.observe(context, event, attempt.attempt_id)
+                    if event.first_occurrence:
+                        attempt.blacklist = {"scope": scope, "prefix": event.canonical_prefix,
+                                             "environment": tree.prefix_environment.copy(),
+                                             "first_occurrence": event.first_occurrence,
+                                             "repeat": event.repeat}
                 feedback = append_feedback("", event, token_count=token_count).strip()
                 evidence = {"attempt_id": attempt.attempt_id, "stage": stage,
-                            "proposal": attempt.proposal, "event": asdict(event)}
+                            "proposal": attempt.proposal, "scope": scope, "event": asdict(event),
+                            "environment": tree.prefix_environment.copy()}
                 canonical(evidence)
                 attempt.stages["M4_FRONTEND"] = evidence
                 parent.m4_evidence = copy.deepcopy(evidence)
-                parent.m4_feedback, parent.m4_delivered = feedback, False
+                parent.m4_feedback = feedback
             except Exception as exc:
                 attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
 
@@ -185,46 +282,74 @@ class Controller:
             aid = f"a{len(tree.attempts)+1:06d}"
             attempt = ExpansionAttempt(aid, parent.node_id, request_ref=req_ref,
                                        raw_request=copy.deepcopy(request))
+            attempt.stages["PARENT_SCOPE"] = scope_identity(parent)
             tree.attempts.append(attempt)
             parent.N_expand += 1
             if parent.N_expand >= cfg.max_expand:
                 parent.status = "EXPANSION_LIMIT"
-            if parent.m4_feedback and parent.m4_feedback in context:
-                parent.m4_delivered = True
+            feedback_sent = current_feedback(parent, tree.prefix_environment)
+            def contains_feedback(value):
+                if isinstance(value, str):
+                    return feedback_sent in value
+                if isinstance(value, dict):
+                    return any(contains_feedback(part) for part in value.values())
+                if isinstance(value, (list, tuple)):
+                    return any(contains_feedback(part) for part in value)
+                return False
+            offered = bool(feedback_sent and contains_feedback(request))
             stage = "REQUEST"
             self.ledger["T"] += 1
             raw, ref = hooks.propose(request)
             attempt.response_ref, attempt.raw_response = ref, copy.deepcopy(raw)
             if not ref:
                 raise ValueError("raw response reference required")
+            if isinstance(raw, dict):
+                choices = raw.get("choices") or []
+                if (raw.get("truncated") or raw.get("finish_reason") in {"length", "max_tokens"}
+                        or any(isinstance(c, dict) and c.get("finish_reason") in {"length", "max_tokens"}
+                               for c in choices)):
+                    raise ValueError("truncated model response")
+            stage = "PARSE"
+            if raw is None or raw == "" or raw == {} or raw == []:
+                raise ValueError("empty model response")
             parsed = run("PARSE", None, hooks.parse, raw)
+            def stage_delivery():
+                if offered:
+                    receipt = {"parsed": copy.deepcopy(parsed), "feedback": feedback_sent}
+                    receipt["exchange_sha256"] = fingerprint([
+                        req_ref, attempt.raw_request, ref, attempt.raw_response, parsed, feedback_sent])
+                    attempt.stages["M4_DELIVERY_RECEIPT"] = receipt
+
             if parsed.get("decision") == "STOP":
+                stage_delivery()
                 parent.status = "TERMINAL"
                 return finish("STOP")
             self.ledger["A"] += 1
             proposal = parsed["schedule"]
             if not isinstance(proposal, list) or not all(isinstance(v, str) for v in proposal):
                 raise ValueError("expected complete schedule action list")
+            stage_delivery()
             attempt.proposal = copy.deepcopy(proposal)
             parent.tried_actions.append(copy.deepcopy(proposal))
-            edit = diff_step(parent.active_schedule, proposal)
-            attempt.stages["DIFF"] = edit.kind
-            if not edit.single:
-                return finish(edit.kind)
-            bound = run("BIND", None, hooks.bind, parent, proposal, edit)
+            macro = macro_diff(parent.active_schedule, proposal)
+            attempt.stages["DIFF"] = macro.kind
+            script = [asdict(edit) for edit in macro.edits]
+            attempt.stages["MACRO_DIFF"] = {"edit_ops": script, "edge_kind": macro.kind, "edit_count": len(script),
+                                            "reason": macro.reason}
+            if not macro.edits:
+                return finish(macro.kind)
+            bind_edit = macro.edits[0] if len(script) == 1 else macro
+            bound = run("BIND", None, hooks.bind, parent, proposal, bind_edit)
             bound = json.loads(canonical(bound))
             attempt.stages["BIND"] = bound
             if not bound.get("ok"):
-                frontend_failure(bound.get("planner_receipt"), VGScopeConflictAdapter)
+                record_frontend_failure(bound.get("planner_receipt"), VGScopeConflictAdapter)
                 return finish("BIND_FAILED")
             derive_skeleton(parent, bound, proposal)
             legality = run("LEGALITY", "S", hooks.legal, bound)
             attempt.stages["LEGALITY"] = copy.deepcopy(legality)
             if not legality["ok"]:
-                frontend_failure(legality.get("planner_receipt"), LegalityAdapter)
-                if legality.get("proven_prefix"):
-                    attempt.blacklist = {"scope": scope_identity(parent),
-                                         "prefix": legality["proven_prefix"]}
+                record_frontend_failure(legality.get("planner_receipt"), LegalityAdapter)
                 return finish("NATIVE_ILLEGAL")
             built = run("COMPILE", "B", hooks.build, bound)
             attempt.stages["COMPILE"] = {"ok": built["ok"], "ref": built.get("ref")}
@@ -270,36 +395,51 @@ class Controller:
                 if validation.get("validation_status") != "VALID" or not validation.get("validation_ref"):
                     return finish("VALIDATION_FAILED")
                 timing = run("MEASUREMENT", "E", hooks.measure, built)
-                result = {**timing, **validation}
-                if key and paired_reward(result) is not None:
+                result = {**timing, "validation_status": validation["validation_status"],
+                          "validation_ref": validation["validation_ref"]}
+                if key and paired_reward(result, cfg.min_paired_blocks) is not None:
                     self.memo.remember(key, aid, result)
             attempt.stages["RESULT"] = copy.deepcopy(result)
             if result.get("measurement_status") not in {"CONFIRMED", "UNCONFIRMED"}:
                 return finish("MEASUREMENT_FAILED")
-            reward = paired_reward(result)
+            reward = paired_reward(result, cfg.min_paired_blocks)
             stage = "STATE"
             nid = f"n{len(tree.nodes):06d}"
             bound_state = {name: copy.deepcopy(bound[name]) for name in (
                 "active_schedule", "iterator_lineage", "computation_scope", "parameter_instance",
                 "preconditions", "skeleton_key")}
-            action = copy.deepcopy(bound["action"])
+            witness_rows = bound["skeleton_witness"]["actions"]
+            witnesses = edit_witnesses(parent, witness_rows, macro.edits)
+            if len(script) == 1:
+                action = copy.deepcopy(bound["action"])
+            else:
+                sides = [side for pair in witnesses for side in pair.values() if side]
+                action = {"transform": "MACRO", "edit_count": len(script),
+                          "target_computations": sorted({c for side in sides
+                                                         for c in side.get("computations", [])}),
+                          "stable_iterators": sorted({i for side in sides
+                                                      for i in side.get("iterators", [])}),
+                          "parameter_change": {"before": copy.deepcopy(parent.parameter_instance),
+                                               "after": copy.deepcopy(bound["parameter_instance"])}}
             child = SearchNode(nid, parent.node_id, parent.depth + 1, parent.workload_key,
                                copy.deepcopy(proposal), **bound_state,
+                               bound_actions=copy.deepcopy(witness_rows),
                                canonical_skeleton=copy.deepcopy(bound["canonical_skeleton"]),
                                m4_evidence=copy.deepcopy(m4_record),
                                action_history=copy.deepcopy(parent.action_history) + [action],
                                artifact_key=artifact_digest, measurement_key=key.digest if key else None,
                                legality_status="LEGAL", validation_status=result["validation_status"],
                                validation_ref=result["validation_ref"], measurement_ref=result.get("measurement_ref"),
-                               measurement_status=result.get("measurement_status"),
+                               measurement_status=result.get("measurement_status"), noise_flagged=result.get("noise_flagged"),
                                paired_blocks=copy.deepcopy(result.get("paired_blocks", [])), reward=reward,
                                m4_feedback=feedback)
             def scope_hash(n):
                 return fingerprint([n.computation_scope, n.iterator_lineage])
-            edge = SearchEdge(parent.node_id, nid, edit.kind, action["transform"],
+            edge = SearchEdge(parent.node_id, nid, macro.edits[0].kind if len(script) == 1 else "MACRO", action["transform"],
                               action["target_computations"], action["stable_iterators"],
                               action["parameter_change"], scope_hash(parent), scope_hash(child),
-                              "LEGAL", req_ref, ref)
+                              "LEGAL", req_ref, ref, edge_kind=macro.kind, edit_ops=copy.deepcopy(script),
+                              edit_count=len(script), edit_witnesses=witnesses)
             tree.edges.append(edge)
             tree.nodes[nid] = child
             parent.children.append(nid)
@@ -314,6 +454,7 @@ class Controller:
         finally:
             self.ledger["H"] += self.clock() - start
             if attempt is not None:
+                record_expansion(tree, attempt)
                 attempt.ledger_after = self.ledger.copy()
                 attempt.ledger_delta = {k: v - ledger_before[k] for k, v in self.ledger.items()}
 

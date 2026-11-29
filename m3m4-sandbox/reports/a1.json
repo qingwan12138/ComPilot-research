@@ -1,12 +1,13 @@
 {
   "rows": [
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/bin/function_3mm_MEDIUM.so",
       "symbol": "function_3mm_MEDIUM",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"3mm\", \"MEDIUM\", \"0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b\", \"58090614f7a97313db619c06ddc2e3905218d110f474f6c6d368d66e10f6b3b1\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "393d1032c39b2988f8775881f53fa63e7a59e9c36445e9da9965db6bc32a9dd6",
       "machine_sha256": "d7677465b5f722a065cfeb279b5b0ff755a3beeefc50151190f65b27bbbf6a40",
       "normalized_sha256": "66677a6c3556ca25ca7c10d6f7a81f1ad45c859bd90311aec5bc1ace2a750a54",
@@ -48,13 +49,17 @@
         "memory_ops": 2
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"3mm\", \"MEDIUM\", \"0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b\", \"58090614f7a97313db619c06ddc2e3905218d110f474f6c6d368d66e10f6b3b1\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "393d1032c39b2988f8775881f53fa63e7a59e9c36445e9da9965db6bc32a9dd6",
       "KERNEL_SYMBOL": "function_3mm_MEDIUM",
       "KernelCodeKey": {
+        "symbol": "function_3mm_MEDIUM",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "d7677465b5f722a065cfeb279b5b0ff755a3beeefc50151190f65b27bbbf6a40",
         "normalized_sha256": "66677a6c3556ca25ca7c10d6f7a81f1ad45c859bd90311aec5bc1ace2a750a54",
         "scope_sha256": "44ce00c844288b6953925306d9b9a482d96f6a91ccbfd31a86bf82c7f8e877c1"
@@ -122,12 +127,13 @@
       "disassembly_sha256": "faf01649f3b85afbcff06b02c0086fdb6044166bd1d3c443e1c36f4d113e791e"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/25e001a5097e1e4fe6f3/objects/36833ccea1da27dc6c45448f0033ec063ed48bcccbb1b0bdbe20486a239953cb",
       "symbol": "function_3mm_MEDIUM",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"3mm\", \"MEDIUM\", \"0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b\", \"58090614f7a97313db619c06ddc2e3905218d110f474f6c6d368d66e10f6b3b1\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "36833ccea1da27dc6c45448f0033ec063ed48bcccbb1b0bdbe20486a239953cb",
       "machine_sha256": "560de3cc8745d8b205cb978469c9e67eb32f0007d5d004bae5ad86c272ab9e87",
       "normalized_sha256": "52a47e8d07cc548132b671a200b68444b6de27a177b15fd143fde0560386a886",
@@ -236,13 +242,17 @@
         "memory_ops": 41
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"3mm\", \"MEDIUM\", \"0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b\", \"58090614f7a97313db619c06ddc2e3905218d110f474f6c6d368d66e10f6b3b1\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "36833ccea1da27dc6c45448f0033ec063ed48bcccbb1b0bdbe20486a239953cb",
       "KERNEL_SYMBOL": "function_3mm_MEDIUM",
       "KernelCodeKey": {
+        "symbol": "function_3mm_MEDIUM",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "560de3cc8745d8b205cb978469c9e67eb32f0007d5d004bae5ad86c272ab9e87",
         "normalized_sha256": "52a47e8d07cc548132b671a200b68444b6de27a177b15fd143fde0560386a886",
         "scope_sha256": "cf785b22b0aabb7fa4c0a98577de9a19adc6f9d832c1bb6f14f87aef9a91fe6d"
@@ -329,12 +339,13 @@
       "disassembly_sha256": "895b8fe50de17d1bd77971d7949789a7d19f49f80e04751a1120916dc3ed056b"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/25e001a5097e1e4fe6f3/objects/5a3b7383eb9d01553e7fc1553b698850032b10cb79467373efb4d9a8bb0be3af",
       "symbol": "function_3mm_MEDIUM",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"3mm\", \"MEDIUM\", \"0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b\", \"58090614f7a97313db619c06ddc2e3905218d110f474f6c6d368d66e10f6b3b1\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "5a3b7383eb9d01553e7fc1553b698850032b10cb79467373efb4d9a8bb0be3af",
       "machine_sha256": "26fd17655cc583070b16ed8c9b166ca7579a11b2e56b0d68a4bbe6d8aedb9da6",
       "normalized_sha256": "d7bc301371c1eb668787ea2445a8f5971be5a82971b0586bcdc639673999cb3e",
@@ -443,13 +454,17 @@
         "memory_ops": 32
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"3mm\", \"MEDIUM\", \"0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b\", \"58090614f7a97313db619c06ddc2e3905218d110f474f6c6d368d66e10f6b3b1\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "5a3b7383eb9d01553e7fc1553b698850032b10cb79467373efb4d9a8bb0be3af",
       "KERNEL_SYMBOL": "function_3mm_MEDIUM",
       "KernelCodeKey": {
+        "symbol": "function_3mm_MEDIUM",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "26fd17655cc583070b16ed8c9b166ca7579a11b2e56b0d68a4bbe6d8aedb9da6",
         "normalized_sha256": "d7bc301371c1eb668787ea2445a8f5971be5a82971b0586bcdc639673999cb3e",
         "scope_sha256": "a3e3156d399801268060c6d45434910d2acc8d5e667d6946ffbfc0bce4da3a78"
@@ -536,12 +551,13 @@
       "disassembly_sha256": "bffc6379e0b3463c71976a905fe9850cdff892b8c9a4d1512d66015fa1fa9ffe"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/25e001a5097e1e4fe6f3/objects/62f3767da162a9696dd6ae5ff7947ee7298b28e5ca3cfc22bdd0fdc2c0642ff1",
       "symbol": "function_3mm_MEDIUM",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"3mm\", \"MEDIUM\", \"0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b\", \"58090614f7a97313db619c06ddc2e3905218d110f474f6c6d368d66e10f6b3b1\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "62f3767da162a9696dd6ae5ff7947ee7298b28e5ca3cfc22bdd0fdc2c0642ff1",
       "machine_sha256": "79d6269e63f1dfffc9cb59c14f730ce96afcef904da059e9677dd7f4cc84b3a4",
       "normalized_sha256": "010826e27d42c06ed523a8e4d567af3325074b87fc7343ff889a7472b7acfaca",
@@ -650,13 +666,17 @@
         "memory_ops": 11
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"3mm\", \"MEDIUM\", \"0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b\", \"58090614f7a97313db619c06ddc2e3905218d110f474f6c6d368d66e10f6b3b1\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "62f3767da162a9696dd6ae5ff7947ee7298b28e5ca3cfc22bdd0fdc2c0642ff1",
       "KERNEL_SYMBOL": "function_3mm_MEDIUM",
       "KernelCodeKey": {
+        "symbol": "function_3mm_MEDIUM",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "79d6269e63f1dfffc9cb59c14f730ce96afcef904da059e9677dd7f4cc84b3a4",
         "normalized_sha256": "010826e27d42c06ed523a8e4d567af3325074b87fc7343ff889a7472b7acfaca",
         "scope_sha256": "e4f9682035d6ad774f1ebc94a086db5318d18cffc71276bff007cfddf175b818"
@@ -743,12 +763,13 @@
       "disassembly_sha256": "f2ed379047ee7cb76f2569b248ecc1e880972f7b0487c39d5026ecf2b9a47b02"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/64c378c30e42376e314d/objects/4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
       "symbol": "function_cholesky_LARGE",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"cholesky\", \"LARGE\", \"bd36384efb14ad95b8bd253fdba8597f750294e390f301796d8a28c061a368a4\", \"4bef06a704b43922e549d5bf1bd7cf9fb31f1895ba60cf2b2539ce80c83ed55d\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
       "machine_sha256": "1d81e2e4a9544d59a4da7883a0a700029ba35e75232e5dba7f7864b005a0025e",
       "normalized_sha256": "dfd5f49ee4d6439f8a41ca0db37a7b798bb69c592ddf355acd54fa507768bd40",
@@ -790,13 +811,17 @@
         "memory_ops": 0
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"cholesky\", \"LARGE\", \"bd36384efb14ad95b8bd253fdba8597f750294e390f301796d8a28c061a368a4\", \"4bef06a704b43922e549d5bf1bd7cf9fb31f1895ba60cf2b2539ce80c83ed55d\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "4289df3406b9ba23b80c4a5be0577ca1c6fc4bfe6c5b459132da8244214d8693",
       "KERNEL_SYMBOL": "function_cholesky_LARGE",
       "KernelCodeKey": {
+        "symbol": "function_cholesky_LARGE",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "1d81e2e4a9544d59a4da7883a0a700029ba35e75232e5dba7f7864b005a0025e",
         "normalized_sha256": "dfd5f49ee4d6439f8a41ca0db37a7b798bb69c592ddf355acd54fa507768bd40",
         "scope_sha256": "2fc0bff5439cc42ed286fbbfd79cf2e9b33c0bfda8f206d3a7c3678f9defc70b"
@@ -864,12 +889,13 @@
       "disassembly_sha256": "7a78eda4821e7d82f6e046276db19dcd1259ded2c926e386720ac49bdec45b7e"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/c6a06736680e56a888a2/objects/94b6b194625a7f0c4288ae28d5d70be0bf4db2b5db3ae76bc3aa3bffcfeea2dc",
       "symbol": "function_durbin_LARGE",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"durbin\", \"LARGE\", \"1aa6fd5475f496d041a061a999175687d41c2321a8366e17f10fcfd850447bcf\", \"5e3cce679add47562dba657f465b9ccd3a9e308a22ec63409115f8033f8ff3f8\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "94b6b194625a7f0c4288ae28d5d70be0bf4db2b5db3ae76bc3aa3bffcfeea2dc",
       "machine_sha256": "1bcfc7205e4c7c2d9dc38b58e708d0370bb54fc6e7f40072e597999e1a6c6861",
       "normalized_sha256": "87fd5bc791e6c7c0cd881e9ac2ba5cc039cab6c024dc7f4328e9025f787c3210",
@@ -911,13 +937,17 @@
         "memory_ops": 21
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"durbin\", \"LARGE\", \"1aa6fd5475f496d041a061a999175687d41c2321a8366e17f10fcfd850447bcf\", \"5e3cce679add47562dba657f465b9ccd3a9e308a22ec63409115f8033f8ff3f8\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "94b6b194625a7f0c4288ae28d5d70be0bf4db2b5db3ae76bc3aa3bffcfeea2dc",
       "KERNEL_SYMBOL": "function_durbin_LARGE",
       "KernelCodeKey": {
+        "symbol": "function_durbin_LARGE",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "1bcfc7205e4c7c2d9dc38b58e708d0370bb54fc6e7f40072e597999e1a6c6861",
         "normalized_sha256": "87fd5bc791e6c7c0cd881e9ac2ba5cc039cab6c024dc7f4328e9025f787c3210",
         "scope_sha256": "7bcd75ba9aa02543487ffff15345c8e2023457f07cbdb785437da6212f747744"
@@ -985,12 +1015,13 @@
       "disassembly_sha256": "aeee88bfb87b27d99fd6ad60346174372bcd4da731ff80f302645ca09c767ed3"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/b8e30199470b083ced8b/objects/1b644a9a28a2162972815ddc6d59bb2a8b1cc812b01de1e1779a443dc5f3b58b",
       "symbol": "function_fdtd_2d_MEDIUM",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"fdtd-2d\", \"MEDIUM\", \"502af8b2c1c606e98e18e2245a812e6823fa7bfd734c2cc9fcfc67727389f184\", \"91b825a534f2835a99b9fe7b4f743e97f4d1c4b6c547ed1bba8ed4317146a989\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "1b644a9a28a2162972815ddc6d59bb2a8b1cc812b01de1e1779a443dc5f3b58b",
       "machine_sha256": "60db5004fea7fe12bd9f40401dbd6fbf09610cce0e27a61a9475a82db58c4fdc",
       "normalized_sha256": "f4deed28424c073af0626f08e91f228b285141aad6727f27489a718487da25cc",
@@ -1032,13 +1063,17 @@
         "memory_ops": 2
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"fdtd-2d\", \"MEDIUM\", \"502af8b2c1c606e98e18e2245a812e6823fa7bfd734c2cc9fcfc67727389f184\", \"91b825a534f2835a99b9fe7b4f743e97f4d1c4b6c547ed1bba8ed4317146a989\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "1b644a9a28a2162972815ddc6d59bb2a8b1cc812b01de1e1779a443dc5f3b58b",
       "KERNEL_SYMBOL": "function_fdtd_2d_MEDIUM",
       "KernelCodeKey": {
+        "symbol": "function_fdtd_2d_MEDIUM",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "60db5004fea7fe12bd9f40401dbd6fbf09610cce0e27a61a9475a82db58c4fdc",
         "normalized_sha256": "f4deed28424c073af0626f08e91f228b285141aad6727f27489a718487da25cc",
         "scope_sha256": "74d245d7fdbd2f4d6063287e13cfd771063ee6698938e80e4da1a7bc61104035"
@@ -1106,12 +1141,13 @@
       "disassembly_sha256": "2d3506570a25555a33e7ad9228a9d083424a1c3e92924396b182cc6ce8d1df86"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/b8e30199470b083ced8b/objects/5b978301c401d848f191bfbf5496e35cb9ba7c65243d61900315ea2cd070c72d",
       "symbol": "function_fdtd_2d_MEDIUM",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"fdtd-2d\", \"MEDIUM\", \"502af8b2c1c606e98e18e2245a812e6823fa7bfd734c2cc9fcfc67727389f184\", \"91b825a534f2835a99b9fe7b4f743e97f4d1c4b6c547ed1bba8ed4317146a989\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "5b978301c401d848f191bfbf5496e35cb9ba7c65243d61900315ea2cd070c72d",
       "machine_sha256": "478e2a6000e4dec59bdac88a04b1db84c8789140efdcad4bd1df16ebd401424c",
       "normalized_sha256": "20249b7aa13fbd2ea79d30620c30a6a35cf28fce70dfd05bc233dc72bfbcdc5f",
@@ -1153,13 +1189,17 @@
         "memory_ops": 39
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"fdtd-2d\", \"MEDIUM\", \"502af8b2c1c606e98e18e2245a812e6823fa7bfd734c2cc9fcfc67727389f184\", \"91b825a534f2835a99b9fe7b4f743e97f4d1c4b6c547ed1bba8ed4317146a989\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "5b978301c401d848f191bfbf5496e35cb9ba7c65243d61900315ea2cd070c72d",
       "KERNEL_SYMBOL": "function_fdtd_2d_MEDIUM",
       "KernelCodeKey": {
+        "symbol": "function_fdtd_2d_MEDIUM",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "478e2a6000e4dec59bdac88a04b1db84c8789140efdcad4bd1df16ebd401424c",
         "normalized_sha256": "20249b7aa13fbd2ea79d30620c30a6a35cf28fce70dfd05bc233dc72bfbcdc5f",
         "scope_sha256": "e31975aa875fa3c92df936dc5e873db15e39739d4c845d5a77010d48fe8440b4"
@@ -1227,12 +1267,13 @@
       "disassembly_sha256": "c077b299fdaec5841be66d0b469c8ef7727a31e2b5f8b1171ef74e62f73d3987"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/08caae1ecfa3c6c5352b/objects/5801e30c883c4787f364792e9ac20a31b39f3414c2f0b6c0aa0061d5d19de6ff",
       "symbol": "function_ludcmp_LARGE",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"ludcmp\", \"LARGE\", \"2bdfa8e5261a5912b94751a9468f59a764ac512d0b4687bb2ad49babfb11a1f2\", \"8f65a141cbc805d03532b82911b8a52bf6182664bfc826a05af555854510b319\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "5801e30c883c4787f364792e9ac20a31b39f3414c2f0b6c0aa0061d5d19de6ff",
       "machine_sha256": "b570cde46fb149c8d8b068fd3930d13bb31e9e53108ff330ce2638f75fda46af",
       "normalized_sha256": "2b562279ba8ed6ff3cfe6025b85b5a3b536b52345ee308a32bf4c9ac7075c5ce",
@@ -1274,13 +1315,17 @@
         "memory_ops": 4
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"ludcmp\", \"LARGE\", \"2bdfa8e5261a5912b94751a9468f59a764ac512d0b4687bb2ad49babfb11a1f2\", \"8f65a141cbc805d03532b82911b8a52bf6182664bfc826a05af555854510b319\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "5801e30c883c4787f364792e9ac20a31b39f3414c2f0b6c0aa0061d5d19de6ff",
       "KERNEL_SYMBOL": "function_ludcmp_LARGE",
       "KernelCodeKey": {
+        "symbol": "function_ludcmp_LARGE",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "b570cde46fb149c8d8b068fd3930d13bb31e9e53108ff330ce2638f75fda46af",
         "normalized_sha256": "2b562279ba8ed6ff3cfe6025b85b5a3b536b52345ee308a32bf4c9ac7075c5ce",
         "scope_sha256": "86f6cdb4c9ed285f3f983852404ecec6bc764b416dfe30fa8388be19fc7f822f"
@@ -1348,12 +1393,13 @@
       "disassembly_sha256": "5672a9a70f7918709588eea8f1b12b81eb163bd26ff1d9aff0fa7b8e42271f3d"
     },
     {
-      "schema_version": "m4.static/1.0",
+      "schema_version": "m4.static/1.1",
       "path": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P1-Batch1/evaluator/48fe4fbc194fde3df0bc/objects/a7534a41988f7e82cc58e0cc0b3601e98346a47bf0925afe68af6e3d02b33771",
       "symbol": "function_ludcmp_MEDIUM",
       "target": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "config": "[\"ludcmp\", \"MEDIUM\", \"c37b34bd901b0f62d5706bb540691ee3ea1b05749c3502876d9faaa817a742b4\", \"cd6726dc7a8e9f9551ebe426b5a558e9073056457bde0cd5d7933fe9379a2b49\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "architecture": "EM_X86_64",
+      "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "so_sha256": "a7534a41988f7e82cc58e0cc0b3601e98346a47bf0925afe68af6e3d02b33771",
       "machine_sha256": "cbeb2c6ac634e9e549f0c9ba2564fb4ed0659138a89cf9ea2c55ab9be6109843",
       "normalized_sha256": "79b22535af10be806292a782f82c62b7519283304ad2d4c302b2741e427af499",
@@ -1395,13 +1441,17 @@
         "memory_ops": 4
       },
       "error": null,
-      "SCHEMA_VERSION": "m4.static/1.0",
+      "SCHEMA_VERSION": "m4.static/1.1",
       "ARCHITECTURE": "EM_X86_64",
+      "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
       "TARGET": "b631ce68f6587ee2dc7fcc1a4e9a407909901488b4f4b5b3d985ae41847b8919",
       "COMPILE_CONFIG": "[\"ludcmp\", \"MEDIUM\", \"c37b34bd901b0f62d5706bb540691ee3ea1b05749c3502876d9faaa817a742b4\", \"cd6726dc7a8e9f9551ebe426b5a558e9073056457bde0cd5d7933fe9379a2b49\", \"563f0fb3c2ad97f1e089c77b8517d5c3f2c0e2e84fa2514abe6f20e034137fcc\", \"958671af162d9cfd276c5215dbd17b4323449f8988d0af6e0c189b9a8c3a36eb\"]",
       "SO_SHA256": "a7534a41988f7e82cc58e0cc0b3601e98346a47bf0925afe68af6e3d02b33771",
       "KERNEL_SYMBOL": "function_ludcmp_MEDIUM",
       "KernelCodeKey": {
+        "symbol": "function_ludcmp_MEDIUM",
+        "architecture": "EM_X86_64",
+        "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
         "machine_sha256": "cbeb2c6ac634e9e549f0c9ba2564fb4ed0659138a89cf9ea2c55ab9be6109843",
         "normalized_sha256": "79b22535af10be806292a782f82c62b7519283304ad2d4c302b2741e427af499",
         "scope_sha256": "ca52425f26bdc799805c54bd51ea0e76c3a7f9f565c0b17d311987810b063d7b"
@@ -1556,5 +1606,5 @@
   "S": 0,
   "V": 0,
   "E": 0,
-  "H_seconds": 1.0653574094176292
+  "H_seconds": 2.4013706669211388
 }

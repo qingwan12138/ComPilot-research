@@ -2,7 +2,7 @@
 from dataclasses import asdict, dataclass, replace
 import json
 import re
-from typing import Any, Mapping, Protocol, Sequence
+from typing import Any, Literal, Mapping, Protocol, Sequence
 
 
 class BindingFailure(Protocol):
@@ -20,7 +20,7 @@ def error_receipt(error: BindingFailure) -> dict[str, Any]:
 def consistent_rebind_state(state, steps, native_results):
     """A rebind failure leaves the last accepted tree intact."""
     if (not isinstance(state, dict) or not isinstance(steps, list)
-            or not isinstance(native_results, list) or any(value is False for value in native_results)):
+            or not isinstance(native_results, list) or any(value is not True for value in native_results)):
         return False
     if not steps:
         return True
@@ -110,18 +110,24 @@ class ScopeConflict:
     nonshared: bool = False
 
 
+ScopeDiagnosis = ScopeConflict | Literal["UNKNOWN_BINDING_FAILURE", "RECEIPT_REJECTED"] | None
+
+
 class VGScopeConflictAdapter:
     @staticmethod
-    def from_error(error: BindingFailure) -> ScopeConflict | None:
+    def from_error(error: BindingFailure) -> ScopeDiagnosis:
         return VGScopeConflictAdapter.from_receipt(error_receipt(error))
 
     @staticmethod
-    def from_receipt(row: Mapping[str, Any]) -> ScopeConflict | None:
+    def from_receipt(row: Mapping[str, Any]) -> ScopeDiagnosis:
         if row.get("record", row).get("outcome") != "rebind_required":
             return None
+        calls = row.get("prefix_calls")
+        if not isinstance(calls, list) or any(not isinstance(c, Mapping) or c.get("legality") is not True for c in calls):
+            return "RECEIPT_REJECTED"
         steps = row.get("bindings") or []
         if not steps:
-            return ScopeConflict()
+            return "UNKNOWN_BINDING_FAILURE"
         last = steps[-1]
         step = last.get("step")
         error = last.get("error", "")
@@ -136,8 +142,24 @@ class VGScopeConflictAdapter:
         match = re.fullmatch(r"ValueError: computations in (\w+) no longer share the requested iterator", error)
         if match:
             return ScopeConflict(step, match[1], nonshared=True)
-        match = re.match(r"(\w+)\.", last.get("action", ""))
-        return ScopeConflict(step, match[1] if match else None)
+        match = re.fullmatch(
+            r"ValueError: (\w+)/(\w+): (L-?\d+|@[\w.]+) resolves to materialized L(\d+) "
+            r"\((\w+), native schedule L(\d+)\); the current TiraLib action would address a different coordinate",
+            error,
+        )
+        if match:
+            cid, name, requested, physical, axis, native = match.groups()
+            levels = last.get("before", {}).get(cid, {}).get(name, {}).get("levels", [])
+            index = int(physical)
+            if index < len(levels):
+                node = levels[index]
+                refs = {f"L{index}", "@" + node.get("role", "")}
+                if index == len(levels) - 1:
+                    refs.add("L-1")
+                if (requested in refs and index != int(native) and node.get("level") == index
+                        and node.get("schedule_level") == int(native) and node.get("ast_name") == axis):
+                    return ScopeConflict(step, cid, name, requested)
+        return "UNKNOWN_BINDING_FAILURE"
 
 
 @dataclass(frozen=True)

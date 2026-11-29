@@ -276,6 +276,8 @@ class Controller:
 
         def record_frontend_failure(receipt, adapter, *, source_matches=True):
             event = frontend_failure(receipt, adapter)
+            if isinstance(event, str):  # A classification only; no scope fact to deliver.
+                return event
             if event is None:
                 return
             try:
@@ -385,14 +387,16 @@ class Controller:
                     # Historical planner receipts store the final snapshot in the
                     # failed step's before field, not in a separate state field.
                     steps = raw_failure.get("steps") or []
-                    calls = raw_failure.get("calls") or []
+                    calls = raw_failure.get("calls")
                     last = steps[-1] if steps and isinstance(steps[-1], dict) else {}
                     if (not isinstance(calls, list)
-                            or any(not isinstance(c, dict) or c.get("legality") is False for c in calls)
+                            or any(not isinstance(c, dict) or c.get("legality") is not True for c in calls)
                             or not consistent_rebind_state(bound.get("state", last.get("before")), steps,
                                                            bound.get("native_results", []))):
                         return finish("RECEIPT_REJECTED")
-                    record_frontend_failure(legacy, adapter)
+                    status = record_frontend_failure(legacy, adapter)
+                    if status:
+                        return finish(status)
                 elif adapter:
                     rendered = [f"{target}.{op}({','.join(args)})"
                                 for target, op, args in map(action_parts, proposal)]
@@ -401,7 +405,7 @@ class Controller:
                         if receipt is None:
                             return finish("RECEIPT_REJECTED")
                         if not receipt["bindings"]:  # VG setup failed before the first action.
-                            return finish("BIND_FAILED")
+                            return finish("UNKNOWN_BINDING_FAILURE")
                     identity = (cfg.run_id, cfg.source, cfg.compiler, cfg.target, parent.workload_key)
                     complete = all(isinstance(v, str) and v.strip() and v.strip().upper() not in
                                    {"UNKNOWN", "UNAVAILABLE", "NONE"} for v in identity)
@@ -409,7 +413,9 @@ class Controller:
                             and bound.get("source") and (not cfg.source or bound["source"] == cfg.source)
                             and bound.get("workload") == parent.workload_key
                             and (adapter is VGScopeConflictAdapter or complete)):
-                        record_frontend_failure(receipt, adapter)
+                        status = record_frontend_failure(receipt, adapter)
+                        if status:
+                            return finish(status)
                 if adapter is LegalityAdapter:
                     return finish("NATIVE_ILLEGAL")
                 return finish("BIND_FAILED")

@@ -132,3 +132,33 @@ def test_rebind_receipt_consistency(damage):
     actions = result["proposal"].split("+")
     normalized = binding_result_receipt(result, actions, actions)
     assert (normalized is not None) == (damage == "none")
+
+
+@pytest.mark.parametrize("error", [
+    "ValueError: unknown computation ID comp99",
+    "ValueError: unsupported transform parameter",
+    "ValueError: reference structural precondition rejected action",
+    "ValueError: native skew solver did not return usable factors",
+])
+def test_unlisted_rebind_failure_has_no_scope_diagnosis(error):
+    row = receipt("p021")
+    row["bindings"][-1]["error"] = error
+    assert VGScopeConflictAdapter.from_receipt(row) == "UNKNOWN_BINDING_FAILURE"
+
+
+@pytest.mark.parametrize("call", [{"legality": None}, {}, {"legality": 1}, {"legality": "true"}])
+def test_scope_diagnosis_requires_explicit_native_success(call):
+    row = receipt("p021")
+    row["prefix_calls"] = [call]
+    assert VGScopeConflictAdapter.from_receipt(row) == "RECEIPT_REJECTED"
+
+
+def test_materialized_coordinate_conflict_matches_recorded_tree():
+    report = json.loads((Path(__file__).resolve().parents[1] /
+                         "reports/real-vg-macro-edge-verify.json").read_text())
+    raw = next(c["proposal_binding"] for c in report["cases"] if c["label"].endswith("/opt/20"))
+    row = dict(record=raw, bindings=raw["steps"], prefix_calls=raw["calls"])
+    event = VGScopeConflictAdapter.from_receipt(row)
+    assert (event.comp_id, event.computation, event.requested) == ("comp01", "AB", "L3")
+    row["bindings"][-1]["error"] = row["bindings"][-1]["error"].replace("native schedule L5", "native schedule L3")
+    assert VGScopeConflictAdapter.from_receipt(row) == "UNKNOWN_BINDING_FAILURE"

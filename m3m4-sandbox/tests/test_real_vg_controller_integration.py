@@ -128,6 +128,7 @@ def check_native_controller():
             assert all(s.valid_evals == 0 for s in ctl.tree.skeleton_stats.values())
             scope_event = attempt.stages['M4_FRONTEND']['event']
             assert scope_event['step'] == 6 and scope_event['comp_id'] == 'comp01'
+            assert (scope_event['computation'], scope_event['requested']) == ('AB', 'L3')
             hooks.stop = True
             following = ctl.step(hooks)
             assert following.status == 'STOP' and following.parent_id == parent.node_id
@@ -139,19 +140,35 @@ def check_native_controller():
 
             # Mutate independent copies of the actual opt/20 receipt. Keep both copies
             # of the native result in agreement to exercise the outcome check itself.
-            for damage in ("native_false", "wrong_state"):
+            for damage in ("native_false", "wrong_state", "native_none", "legacy_none",
+                           "missing_legality", "legacy_missing", "unknown_comp", "unsupported"):
                 corrupt = deepcopy(actual)
-                if damage == "native_false":
-                    corrupt["calls"][-1]["legality"] = corrupt["native_results"][-1] = False
-                else:
+                expected = "RECEIPT_REJECTED"
+                if damage == "wrong_state":
                     corrupt["state"] = {}
+                elif damage in ("unknown_comp", "unsupported"):
+                    error = ("ValueError: unknown computation ID comp99" if damage == "unknown_comp"
+                             else "ValueError: unsupported transform parameter")
+                    corrupt["reason"] = corrupt["steps"][-1]["error"] = error
+                    expected = "UNKNOWN_BINDING_FAILURE"
+                else:
+                    value = False if damage == "native_false" else None
+                    corrupt["calls"][-1]["legality"] = corrupt["native_results"][-1] = value
+                    if damage in ("missing_legality", "legacy_missing"):
+                        del corrupt["calls"][-1]["legality"]
+                reason = corrupt["reason"]
+                if damage.startswith("legacy_"):
+                    corrupt = {"ok": False, "planner_receipt": {
+                        "record": {"outcome": "rebind_required", "proposal": corrupt["proposal"]},
+                        "bindings": corrupt["steps"], "prefix_calls": corrupt["calls"], "feedback": reason}}
                 rejected = Controller(deepcopy(initial_parent), Config(context_cap=16384), clock=lambda: 0)
                 bad_hooks = NativeHooks()
                 bad_hooks.schedule = case["proposal"].split("+")
                 bad_hooks.bind = lambda *_: corrupt
                 attempt = rejected.step(bad_hooks)
-                assert attempt.status == "RECEIPT_REJECTED"
-                assert attempt.stages["BIND"]["reason"] == actual["reason"]
+                assert attempt.status == expected
+                raw = attempt.stages["BIND"]
+                assert (raw["reason"] if "reason" in raw else raw["planner_receipt"]["feedback"]) == reason
                 assert "M4_FRONTEND" not in attempt.stages and attempt.blacklist is None
                 assert attempt.child_id is None and len(rejected.tree.nodes) == 1 and not rejected.tree.edges
                 assert not rejected.prefix_memory.to_rows()

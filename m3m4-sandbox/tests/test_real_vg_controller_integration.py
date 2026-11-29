@@ -141,11 +141,19 @@ def check_native_controller():
             # Mutate independent copies of the actual opt/20 receipt. Keep both copies
             # of the native result in agreement to exercise the outcome check itself.
             for damage in ("native_false", "wrong_state", "native_none", "legacy_none",
-                           "missing_legality", "legacy_missing", "unknown_comp", "unsupported"):
+                           "missing_legality", "legacy_missing", "unknown_comp", "unsupported",
+                           "empty_calls", "legacy_empty_calls", "setup", "legacy_setup"):
                 corrupt = deepcopy(actual)
                 expected = "RECEIPT_REJECTED"
                 if damage == "wrong_state":
                     corrupt["state"] = {}
+                elif damage in ("empty_calls", "legacy_empty_calls", "setup", "legacy_setup"):
+                    corrupt["calls"] = []
+                    corrupt["native_results"] = []
+                    if damage in ("setup", "legacy_setup"):
+                        corrupt.update(steps=[], completed_prefix=[], failed_action=0,
+                                       reason="VG initialization failed before action 1")
+                        expected = "UNKNOWN_BINDING_FAILURE"
                 elif damage in ("unknown_comp", "unsupported"):
                     error = ("ValueError: unknown computation ID comp99" if damage == "unknown_comp"
                              else "ValueError: unsupported transform parameter")

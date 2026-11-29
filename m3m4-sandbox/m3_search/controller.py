@@ -389,9 +389,10 @@ class Controller:
                     steps = raw_failure.get("steps") or []
                     calls = raw_failure.get("calls")
                     last = steps[-1] if steps and isinstance(steps[-1], dict) else {}
+                    snapshot = bound.get("state", {} if raw_failure.get("steps") == [] else last.get("before"))
                     if (not isinstance(calls, list)
                             or any(not isinstance(c, dict) or c.get("legality") is not True for c in calls)
-                            or not consistent_rebind_state(bound.get("state", last.get("before")), steps,
+                            or not consistent_rebind_state(snapshot, steps,
                                                            bound.get("native_results", []))):
                         return finish("RECEIPT_REJECTED")
                     status = record_frontend_failure(legacy, adapter)

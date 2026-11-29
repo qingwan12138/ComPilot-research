@@ -63,7 +63,8 @@ def binding_result_receipt(result, proposal, rendered):
             or any(a is not c.get("legality") for a, c in zip(result["native_results"], calls))
             or (steps and (not steps[-1].get("error") or "after" in steps[-1]))):
         return None
-    if outcome == "rebind_required" and not consistent_rebind_state(result["state"], steps, result["native_results"]):
+    if outcome == "rebind_required" and ((steps and not calls)
+            or not consistent_rebind_state(result["state"], steps, result["native_results"])):
         return None
     if outcome == "illegal":
         # VG issues one empty baseline, followed by disjoint per-action calls.
@@ -128,6 +129,8 @@ class VGScopeConflictAdapter:
         steps = row.get("bindings") or []
         if not steps:
             return "UNKNOWN_BINDING_FAILURE"
+        if not calls:
+            return "RECEIPT_REJECTED"
         last = steps[-1]
         step = last.get("step")
         error = last.get("error", "")

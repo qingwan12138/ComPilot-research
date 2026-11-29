@@ -162,3 +162,13 @@ def test_materialized_coordinate_conflict_matches_recorded_tree():
     assert (event.comp_id, event.computation, event.requested) == ("comp01", "AB", "L3")
     row["bindings"][-1]["error"] = row["bindings"][-1]["error"].replace("native schedule L5", "native schedule L3")
     assert VGScopeConflictAdapter.from_receipt(row) == "UNKNOWN_BINDING_FAILURE"
+
+
+@pytest.mark.parametrize("with_steps,expected", [(True, "RECEIPT_REJECTED"),
+                                                (False, "UNKNOWN_BINDING_FAILURE")])
+def test_empty_prefix_calls(with_steps, expected):
+    row = receipt("p021")
+    row["prefix_calls"] = []
+    if not with_steps:
+        row["bindings"] = []
+    assert VGScopeConflictAdapter.from_receipt(row) == expected

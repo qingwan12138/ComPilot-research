@@ -1,0 +1,90 @@
+from dataclasses import replace
+from types import SimpleNamespace
+import json
+from pathlib import Path
+import pytest
+from m4_static.frontend_diag import (PrefixContext, IllegalPrefixMemory, LegalityAdapter,
+                                     VGScopeConflictAdapter)
+from m4_static.formatter import append_feedback, CodegenEvent
+
+RUN = Path("/root/ComPilot-research/feasibility-v1.1/P1-Batch1/runs/fdtd-2d-MEDIUM-s23")
+
+
+def receipt(n):
+    return json.loads((RUN / n / "planner.json").read_text())
+
+
+def test_frozen_binding_receipt_and_error():
+    row = receipt("p021")
+    event = VGScopeConflictAdapter.from_receipt(row)
+    assert (event.comp_id, event.computation, event.requested, event.valid_levels) == ("comp00","ey_slice","L2",(0,1))
+    err = SimpleNamespace(steps=row["bindings"], calls=row["prefix_calls"], outcome="rebind_required",
+                          state=row["bindings"][-1]["before"])
+    assert VGScopeConflictAdapter.from_error(err) == event
+    assert LegalityAdapter.from_receipt(row) is None
+    full = append_feedback(row["feedback"],event)
+    assert full.startswith(row["feedback"] + "\n")
+    assert "Visible levels: L0, L1." in full[len(row["feedback"]):]
+
+
+def test_frozen_negative_receipt_and_memory():
+    row = receipt("p026")
+    event = LegalityAdapter.from_receipt(row)
+    assert event.step == 1 and event.canonical_prefix == row["prefix_calls"][-1]["schedule"]
+    assert event.extra_s == 0 and event.extra_h == 0
+    assert VGScopeConflictAdapter.from_receipt(row) is None
+    ctx = PrefixContext("r", "w", "s", "cc", "t", "scope")
+    memo = IllegalPrefixMemory()
+    assert not memo.observe(ctx, event, "p026").repeat
+    repeat = memo.observe(ctx,event,"p027")
+    assert repeat.repeat and repeat.first_occurrence == "p026"
+    assert "REPEAT_ILLEGAL_PREFIX" in append_feedback("",repeat)
+    for field in vars(ctx):
+        assert not memo.observe(replace(ctx, **{field:"different"}), event, "p027").repeat
+    assert not memo.observe(ctx,event,"p027","other").repeat
+
+
+def test_insufficient_receipt_does_not_invent_prefix():
+    row = receipt("p026")
+    row["prefix_calls"][-1]["legality"] = None
+    assert LegalityAdapter.from_receipt(row).step is None
+    assert LegalityAdapter.from_receipt(row["record"]).step is None
+
+
+def test_event_filter_length_unknown_and_original_feedback():
+    record = dict(COMPARABILITY="COMPARABLE", YMM_DELTA=24, STACK_FRAME_BYTES_DELTA=960,
+                  IDENTITY_STATUS="KERNEL_CODE_CHANGED")
+    original = "Verified, speedup 0.924x; noisy.  \n"
+    event = CodegenEvent.from_record(record, dict(kind="MISSED",scope="UNKNOWN",reason="unassigned detail"))
+    full = append_feedback(original,event)
+    suffix = full[len(original):]
+    assert full.startswith(original) and len(suffix.encode()) <= 120
+    assert "YMM +24" in suffix and "frame bytes +960" in suffix and "unassigned" not in suffix
+    assert append_feedback(original,None) == original
+    mapped = dict(kind="MISSED",scope="KERNEL",reason="strided memory access")
+    assert "strided memory access" in append_feedback("",CodegenEvent.from_record(record,mapped))
+    assert "delta" not in append_feedback("",CodegenEvent.from_record(dict(record,COMPARABILITY="NOT_COMPARABLE")))
+    assert full.count("Compiler observation:") == 1
+
+
+def test_extra_checks_have_separate_budget():
+    from m4_static.frontend_diag import DiagnosticCheck, LegalityFailure
+    base = LegalityFailure()
+    counted = LegalityAdapter.with_extra_receipts(base, [DiagnosticCheck(.25), DiagnosticCheck(.5)])
+    assert (counted.extra_s, counted.extra_h, counted.step) == (2,.75,None)
+    with pytest.raises(ValueError):
+        DiagnosticCheck(float("nan"))
+
+
+def test_exact_reference_localizer_return_forms():
+    hint = ' Illegal on their own: "comp00.Tile2D(L0,L1,4,8)", "comp01.Parallelize(L0)".'
+    failure = LegalityAdapter.from_localizer(hint)
+    assert failure.illegal_in_isolation == ("comp00.Tile2D(L0,L1,4,8)", "comp01.Parallelize(L0)")
+    assert failure.step is None and failure.canonical_prefix is None
+    added = append_feedback("",failure)
+    assert "Illegal in isolation" in added and "PREFIX" not in added and "cause" not in added
+    all_legal = LegalityAdapter.from_localizer(" Each transformation is legal alone; the combination is the problem.")
+    assert all_legal.all_legal_in_isolation and all_legal.step is None
+    assert "Each action was legal in isolation." in append_feedback("",all_legal)
+    assert LegalityAdapter.from_localizer("") is None
+    assert LegalityAdapter.from_localizer(hint + " extra") is None

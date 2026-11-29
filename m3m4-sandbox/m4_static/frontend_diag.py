@@ -1,0 +1,142 @@
+"""Read only the existing V-G/native receipts. No schedule or compiler imports."""
+from dataclasses import dataclass, replace
+import re
+from typing import Any, Mapping, Protocol, Sequence
+
+
+class BindingFailure(Protocol):
+    outcome: str
+    state: Mapping[str, Any]
+    steps: Sequence[Mapping[str, Any]]
+    calls: Sequence[Mapping[str, Any]]
+
+
+def error_receipt(error: BindingFailure) -> dict[str, Any]:
+    return dict(record=dict(outcome=error.outcome), bindings=error.steps,
+                prefix_calls=error.calls, feedback=str(error))
+
+
+@dataclass(frozen=True)
+class ScopeConflict:
+    step: int | None = None
+    comp_id: str | None = None
+    computation: str | None = None
+    requested: str | None = None
+    valid_levels: tuple[int, ...] | None = None
+    nonshared: bool = False
+
+
+class VGScopeConflictAdapter:
+    @staticmethod
+    def from_error(error: BindingFailure) -> ScopeConflict | None:
+        return VGScopeConflictAdapter.from_receipt(error_receipt(error))
+
+    @staticmethod
+    def from_receipt(row: Mapping[str, Any]) -> ScopeConflict | None:
+        if row.get("record", row).get("outcome") != "rebind_required":
+            return None
+        steps = row.get("bindings") or []
+        if not steps:
+            return ScopeConflict()
+        last = steps[-1]
+        step = last.get("step")
+        error = last.get("error", "")
+        match = re.fullmatch(r"ValueError: (\w+)/(\w+) cannot bind (L-?\d+|@[\w.]+) unambiguously", error)
+        if match:
+            cid, name, ref = match.groups()
+            spec = last.get("before", {}).get(cid, {}).get(name, {})
+            levels = spec.get("levels")
+            known = isinstance(levels, list) and not spec.get("uncertainty")
+            return ScopeConflict(step, cid, name, ref,
+                                 tuple(n["level"] for n in levels) if known else None)
+        match = re.fullmatch(r"ValueError: computations in (\w+) no longer share the requested iterator", error)
+        if match:
+            return ScopeConflict(step, match[1], nonshared=True)
+        match = re.match(r"(\w+)\.", last.get("action", ""))
+        return ScopeConflict(step, match[1] if match else None)
+
+
+@dataclass(frozen=True)
+class LegalityFailure:
+    step: int | None = None
+    canonical_prefix: str | None = None
+    repeat: bool = False
+    first_occurrence: str | None = None
+    extra_s: int = 0
+    extra_h: float = 0.0
+    illegal_in_isolation: tuple[str, ...] = ()
+    all_legal_in_isolation: bool = False
+
+
+@dataclass(frozen=True)
+class DiagnosticCheck:
+    """An independently accounted extra native invocation, including failed calls."""
+    seconds: float
+
+    def __post_init__(self) -> None:
+        from math import isfinite
+        if not isfinite(self.seconds) or self.seconds < 0:
+            raise ValueError("expected finite nonnegative wall seconds")
+
+
+class LegalityAdapter:
+    @staticmethod
+    def from_localizer(hint: str) -> LegalityFailure | None:
+        """Decode the frozen helper's complete return string for an illegal schedule."""
+        if hint == " Each transformation is legal alone; the combination is the problem.":
+            return LegalityFailure(all_legal_in_isolation=True)
+        match = re.fullmatch(r' Illegal on their own: ("[^"\r\n]+"(?:, "[^"\r\n]+")*)\.', hint)
+        if match:
+            return LegalityFailure(illegal_in_isolation=tuple(re.findall(r'"([^"]+)"', match[1])))
+        return None
+
+    @staticmethod
+    def with_extra_receipts(failure: LegalityFailure, checks: Sequence[DiagnosticCheck]) -> LegalityFailure:
+        """Consume existing receipts from an optional offline diagnostic, never run checks."""
+        return replace(failure, extra_s=len(checks), extra_h=sum(check.seconds for check in checks))
+
+    @staticmethod
+    def from_error(error: BindingFailure) -> LegalityFailure | None:
+        return LegalityAdapter.from_receipt(error_receipt(error))
+
+    @staticmethod
+    def from_receipt(row: Mapping[str, Any]) -> LegalityFailure | None:
+        if row.get("record", row).get("outcome") != "illegal":
+            return None
+        steps = row.get("bindings", [])
+        calls = row.get("prefix_calls", [])
+        if not steps or not calls or not steps[-1].get("error"):
+            return LegalityFailure()
+        if [t.get("step") for t in steps] != list(range(1, len(steps) + 1)):
+            return LegalityFailure()
+        if not all(t.get("canonical_prefix") and t.get("native_call_indices") for t in steps[:-1]):
+            return LegalityFailure()
+        end = max((i for t in steps[:-1] for i in t["native_call_indices"]), default=-1)
+        for call in calls[end + 1:]:
+            if call.get("legality") is False and call.get("schedule") and call.get("operation") in (
+                    "legality", "materialized_parallel_legality"):
+                return LegalityFailure(steps[-1]["step"], call["schedule"])
+        return LegalityFailure()
+
+
+@dataclass(frozen=True)
+class PrefixContext:
+    run: str
+    workload: str
+    source: str
+    compiler: str
+    target: str
+    scope: str
+
+
+class IllegalPrefixMemory:
+    def __init__(self) -> None:
+        self._first: dict[tuple[PrefixContext, str, str], str] = {}
+
+    def observe(self, context: PrefixContext, failure: LegalityFailure,
+                occurrence: str, category: str = "native_illegal") -> LegalityFailure:
+        if not failure.canonical_prefix or not all(vars(context).values()) or not occurrence or not category:
+            return failure
+        key = (context, failure.canonical_prefix, category)
+        first = self._first.setdefault(key, occurrence)
+        return replace(failure, first_occurrence=first, repeat=first != occurrence)

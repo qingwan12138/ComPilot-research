@@ -1,0 +1,74 @@
+"""Five-section view assembled from the recoverable tree, with complete mandatory input."""
+from .state import canonical, fingerprint
+from m4_static.formatter import append_feedback, CodegenEvent
+
+
+class ContextOverflow(ValueError):
+    pass
+
+
+def format_m4(record, token_count=None):
+    if not record:
+        return ""
+    return append_feedback("", CodegenEvent.from_record(record, record.get("remark")),
+                           token_count=token_count).strip()
+
+
+def scope_identity(node):
+    return fingerprint([node.node_id, node.workload_key, node.iterator_lineage,
+                        node.computation_scope, node.preconditions, node.active_schedule])
+
+
+def top_two(tree):
+    winners = {}
+    for node in sorted(tree.nodes.values(), key=lambda n: n.node_id):
+        if node.reward is None:
+            continue
+        prev = winners.get(node.skeleton_key)
+        if prev is None or node.reward > prev.reward:
+            winners[node.skeleton_key] = node
+    return sorted(winners.values(), key=lambda n: (-n.reward, n.node_id))[:2]
+
+
+def distill(tree, node, cap, token_count=None, required_input=""):
+    count = token_count or (lambda x: len(x.encode("utf-8")))
+    sections = [
+        ["Active Schedule", [canonical(node.active_schedule)]],
+        ["Ancestor path", [canonical({"lineage": node.iterator_lineage,
+                                      "scope": node.computation_scope})]],
+        ["Global Top-2 skeletons", []],
+        ["Scoped failed prefixes", []],
+        ["Latest M4 evidence", []],
+    ]
+    def render():
+        return "\n".join(([required_input] if required_input else []) +
+                         [heading + "\n" + "\n".join(rows) for heading, rows in sections])
+    def offer(i, value, prepend=False):
+        rows = sections[i][1]
+        index = 1 if prepend else len(rows)
+        rows.insert(index, value)
+        if count(render()) > cap:
+            rows.pop(index)
+    winners = top_two(tree)
+    for winner in winners:
+        sections[2][1].append(canonical({"id": winner.node_id, "skeleton": winner.skeleton_key,
+                                        "reward": winner.reward}))
+    if node.m4_feedback and not node.m4_delivered:
+        sections[4][1].append(node.m4_feedback)
+    matches = [a.blacklist for a in reversed(tree.attempts) if a.blacklist
+               and a.blacklist["scope"] == scope_identity(node)]
+    if matches:
+        sections[3][1].append(canonical({"workload": node.workload_key,
+                                         "prerequisites": node.preconditions,
+                                         "prefix": matches[0]["prefix"]}))
+    if count(render()) > cap:
+        raise ContextOverflow("mandatory schedule, lineage, scope and current evidence exceed token cap")
+    for item in matches[1:]:
+        offer(3, canonical(item["prefix"]))
+    for winner in winners:
+        offer(2, canonical([winner.node_id, winner.active_schedule]))
+    for current in tree.ancestors(node):
+        if current.action_history:
+            offer(1, canonical(current.action_history[-1]), prepend=True)
+    return render()
+

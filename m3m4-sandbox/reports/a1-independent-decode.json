@@ -1,0 +1,880 @@
+[
+  {
+    "run_id": "3mm-MEDIUM-s11",
+    "label": "base",
+    "bodies": [
+      {
+        "symbol": "function_3mm_MEDIUM",
+        "sha256": "d7677465b5f722a065cfeb279b5b0ff755a3beeefc50151190f65b27bbbf6a40",
+        "decoded_bytes": 776,
+        "simd_operands": {
+          "vaddsd/xmm": 6,
+          "vmovsd/xmm": 9,
+          "vmulsd/xmm": 6,
+          "vxorpd/xmm": 3
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 3,
+          "vmovsd/memory-operand-1": 6,
+          "vmulsd/memory-operand-2": 6
+        },
+        "explicit_rsp_accesses": [
+          "12d8f mov qword ptr [rsp], rax",
+          "12dd5 mov r10, qword ptr [rsp]"
+        ],
+        "stack_updates": [
+          "12d20 push rbp",
+          "12d21 push r15",
+          "12d23 push r14",
+          "12d25 push r13",
+          "12d27 push r12",
+          "12d29 push rbx",
+          "12d2a push rax",
+          "12f94 add rsp, 8",
+          "12f98 pop rbx",
+          "12f99 pop r12",
+          "12f9b pop r13",
+          "12f9d pop r14",
+          "12f9f pop r15",
+          "12fa1 pop rbp",
+          "12fbe add rsp, 8",
+          "12fc2 pop rbx",
+          "12fc3 pop r12",
+          "12fc5 pop r13",
+          "12fc7 pop r14",
+          "12fc9 pop r15",
+          "12fcb pop rbp",
+          "13015 add rsp, 8",
+          "13019 pop rbx",
+          "1301a pop r12",
+          "1301c pop r13",
+          "1301e pop r14",
+          "13020 pop r15",
+          "13022 pop rbp"
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "3mm-MEDIUM-s11",
+    "label": "p017",
+    "bodies": [
+      {
+        "symbol": "function_3mm_MEDIUM",
+        "sha256": "560de3cc8745d8b205cb978469c9e67eb32f0007d5d004bae5ad86c272ab9e87",
+        "decoded_bytes": 503,
+        "simd_operands": {},
+        "memory_operands": {},
+        "explicit_rsp_accesses": [
+          "1348e mov qword ptr [rsp + 8], rax",
+          "134c3 mov qword ptr [rsp + 0x10], r12",
+          "134c8 mov qword ptr [rsp + 0x18], rax",
+          "134cd mov qword ptr [rsp + 0x20], rbx",
+          "134f4 mov qword ptr [rsp + 0x28], rbp",
+          "134f9 mov qword ptr [rsp + 0x30], r14",
+          "134fe mov qword ptr [rsp + 0x38], r13",
+          "13521 mov qword ptr [rsp + 0x40], r15",
+          "13526 mov qword ptr [rsp + 0x48], r14",
+          "1352b mov rax, qword ptr [rsp + 8]",
+          "13530 mov qword ptr [rsp + 0x50], rax"
+        ],
+        "stack_updates": [
+          "13410 push rbp",
+          "13411 push r15",
+          "13413 push r14",
+          "13415 push r13",
+          "13417 push r12",
+          "13419 push rbx",
+          "1341a sub rsp, 0x58",
+          "13586 add rsp, 0x58",
+          "1358a pop rbx",
+          "1358b pop r12",
+          "1358d pop r13",
+          "1358f pop r14",
+          "13591 pop r15",
+          "13593 pop rbp",
+          "135f4 add rsp, 0x58",
+          "135f8 pop rbx",
+          "135f9 pop r12",
+          "135fb pop r13",
+          "135fd pop r14",
+          "135ff pop r15",
+          "13601 pop rbp"
+        ]
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1__2",
+        "sha256": "f77230861f2e86d6bbe8e891161dfb219e9b82673fb955f871aba910a69a8290",
+        "decoded_bytes": 155,
+        "simd_operands": {
+          "vaddsd/xmm": 2,
+          "vmovsd/xmm": 4,
+          "vmulsd/xmm": 2
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 1,
+          "vmovsd/memory-operand-1": 3,
+          "vmulsd/memory-operand-2": 2
+        },
+        "explicit_rsp_accesses": [],
+        "stack_updates": []
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1__1",
+        "sha256": "e823cc1a82ab45668c3936e84b19f58f2b42711848ea51151cc8bb8c1da87e48",
+        "decoded_bytes": 155,
+        "simd_operands": {
+          "vaddsd/xmm": 2,
+          "vmovsd/xmm": 4,
+          "vmulsd/xmm": 2
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 1,
+          "vmovsd/memory-operand-1": 3,
+          "vmulsd/memory-operand-2": 2
+        },
+        "explicit_rsp_accesses": [],
+        "stack_updates": []
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1",
+        "sha256": "d575790f3071a8e23ed7ec1b8c4c9d17a6530542cf22025e2ee40b192405db6e",
+        "decoded_bytes": 1436,
+        "simd_operands": {
+          "vaddpd/ymm": 8,
+          "vaddsd/xmm": 14,
+          "vbroadcastsd/ymm": 8,
+          "vextractf128/ymm": 1,
+          "vinsertf128/ymm": 9,
+          "vmovsd/xmm": 13,
+          "vmovupd/xmm": 1,
+          "vmovups/xmm": 9,
+          "vmulpd/ymm": 8,
+          "vmulsd/xmm": 14,
+          "vperm2f128/ymm": 1,
+          "vpermilpd/ymm": 10
+        },
+        "memory_operands": {
+          "vaddsd/memory-operand-2": 1,
+          "vbroadcastsd/memory-operand-1": 8,
+          "vextractf128/memory-operand-0": 1,
+          "vinsertf128/memory-operand-2": 9,
+          "vmovsd/memory-operand-0": 4,
+          "vmovsd/memory-operand-1": 9,
+          "vmovupd/memory-operand-0": 1,
+          "vmovups/memory-operand-1": 9,
+          "vmulsd/memory-operand-2": 14
+        },
+        "explicit_rsp_accesses": [
+          "12d4f mov qword ptr [rsp - 0x30], rsi",
+          "12d5a mov qword ptr [rsp - 0x38], rsi",
+          "12dbd mov qword ptr [rsp - 0x40], rsi",
+          "12dce mov qword ptr [rsp - 0x48], rcx",
+          "12dda mov qword ptr [rsp - 0x50], rcx",
+          "12de6 mov qword ptr [rsp - 0x58], rcx",
+          "12df2 mov qword ptr [rsp - 0x60], rdi",
+          "12e23 mov qword ptr [rsp - 0x68], r9",
+          "12e33 mov qword ptr [rsp - 0x18], rcx",
+          "12e38 mov rcx, qword ptr [rsp - 0x58]",
+          "12e41 mov r12, qword ptr [rsp - 0x38]",
+          "12e61 mov rsi, qword ptr [rsp - 0x50]",
+          "12e6a mov rsi, qword ptr [rsp - 0x48]",
+          "12e73 mov qword ptr [rsp - 0x70], r10",
+          "12e8c mov rdi, qword ptr [rsp - 0x40]",
+          "12e91 mov qword ptr [rsp - 0x10], rbx",
+          "12eaa mov qword ptr [rsp - 0x28], rbx",
+          "12eb1 mov qword ptr [rsp - 8], rsi",
+          "12eb9 mov qword ptr [rsp - 0x20], rsi",
+          "12ed7 add rbp, qword ptr [rsp - 0x30]",
+          "1303c mov rdi, qword ptr [rsp - 8]",
+          "1304c mov r9, qword ptr [rsp - 0x68]",
+          "13051 mov r10, qword ptr [rsp - 0x70]",
+          "13059 sub rdi, qword ptr [rsp - 0x18]",
+          "1305e mov rbx, qword ptr [rsp - 0x10]",
+          "13066 mov rsi, qword ptr [rsp - 0x60]",
+          "13113 mov rbp, qword ptr [rsp - 0x20]",
+          "1312c mov r9, qword ptr [rsp - 0x68]",
+          "13131 mov r10, qword ptr [rsp - 0x70]",
+          "1313c mov r11, qword ptr [rsp - 0x28]"
+        ],
+        "stack_updates": [
+          "12d30 push rbp",
+          "12d31 push r15",
+          "12d33 push r14",
+          "12d35 push r13",
+          "12d37 push r12",
+          "12d39 push rbx",
+          "132be pop rbx",
+          "132bf pop r12",
+          "132c1 pop r13",
+          "132c3 pop r14",
+          "132c5 pop r15",
+          "132c7 pop rbp"
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "3mm-MEDIUM-s11",
+    "label": "p033",
+    "bodies": [
+      {
+        "symbol": "function_3mm_MEDIUM",
+        "sha256": "26fd17655cc583070b16ed8c9b166ca7579a11b2e56b0d68a4bbe6d8aedb9da6",
+        "decoded_bytes": 503,
+        "simd_operands": {},
+        "memory_operands": {},
+        "explicit_rsp_accesses": [
+          "1311e mov qword ptr [rsp + 8], rax",
+          "13153 mov qword ptr [rsp + 0x10], r12",
+          "13158 mov qword ptr [rsp + 0x18], rax",
+          "1315d mov qword ptr [rsp + 0x20], rbx",
+          "13184 mov qword ptr [rsp + 0x28], rbp",
+          "13189 mov qword ptr [rsp + 0x30], r14",
+          "1318e mov qword ptr [rsp + 0x38], r13",
+          "131b1 mov qword ptr [rsp + 0x40], r15",
+          "131b6 mov qword ptr [rsp + 0x48], r14",
+          "131bb mov rax, qword ptr [rsp + 8]",
+          "131c0 mov qword ptr [rsp + 0x50], rax"
+        ],
+        "stack_updates": [
+          "130a0 push rbp",
+          "130a1 push r15",
+          "130a3 push r14",
+          "130a5 push r13",
+          "130a7 push r12",
+          "130a9 push rbx",
+          "130aa sub rsp, 0x58",
+          "13216 add rsp, 0x58",
+          "1321a pop rbx",
+          "1321b pop r12",
+          "1321d pop r13",
+          "1321f pop r14",
+          "13221 pop r15",
+          "13223 pop rbp",
+          "13284 add rsp, 0x58",
+          "13288 pop rbx",
+          "13289 pop r12",
+          "1328b pop r13",
+          "1328d pop r14",
+          "1328f pop r15",
+          "13291 pop rbp"
+        ]
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1__2",
+        "sha256": "f77230861f2e86d6bbe8e891161dfb219e9b82673fb955f871aba910a69a8290",
+        "decoded_bytes": 155,
+        "simd_operands": {
+          "vaddsd/xmm": 2,
+          "vmovsd/xmm": 4,
+          "vmulsd/xmm": 2
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 1,
+          "vmovsd/memory-operand-1": 3,
+          "vmulsd/memory-operand-2": 2
+        },
+        "explicit_rsp_accesses": [],
+        "stack_updates": []
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1__1",
+        "sha256": "e823cc1a82ab45668c3936e84b19f58f2b42711848ea51151cc8bb8c1da87e48",
+        "decoded_bytes": 155,
+        "simd_operands": {
+          "vaddsd/xmm": 2,
+          "vmovsd/xmm": 4,
+          "vmulsd/xmm": 2
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 1,
+          "vmovsd/memory-operand-1": 3,
+          "vmulsd/memory-operand-2": 2
+        },
+        "explicit_rsp_accesses": [],
+        "stack_updates": []
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1",
+        "sha256": "0f297565b3a19d66954f26f7d4c538a99a77bec483b10d76ceaa293d6893e6f0",
+        "decoded_bytes": 558,
+        "simd_operands": {
+          "vaddsd/xmm": 2,
+          "vmovsd/xmm": 4,
+          "vmulsd/xmm": 2
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 1,
+          "vmovsd/memory-operand-1": 3,
+          "vmulsd/memory-operand-2": 2
+        },
+        "explicit_rsp_accesses": [
+          "12d6f mov qword ptr [rsp + 0x38], rax",
+          "12d80 mov r13, qword ptr [rsp + 0x10]",
+          "12d96 mov qword ptr [rsp + 0x10], r13",
+          "12dd0 mov rax, qword ptr [rsp + 0x10]",
+          "12ddf mov qword ptr [rsp + 0x28], rax",
+          "12dee mov qword ptr [rsp + 0x30], rcx",
+          "12df7 mov qword ptr [rsp + 0x50], rax",
+          "12e08 mov rbp, qword ptr [rsp + 0x38]",
+          "12e2e mov qword ptr [rsp + 0x48], rcx",
+          "12e56 mov qword ptr [rsp + 0x40], rsi",
+          "12e75 mov rsi, qword ptr [rsp + 0x50]",
+          "12ee9 mov rsi, qword ptr [rsp + 0x40]",
+          "12ef9 mov rcx, qword ptr [rsp + 0x48]",
+          "12f16 mov rdi, qword ptr [rsp + 0x28]",
+          "12f1d mov rdx, qword ptr [rsp + 0x30]",
+          "12f22 mov qword ptr [rsp + 0x20], r8",
+          "12f2a mov dword ptr [rsp + 0xc], r10d",
+          "12f2f mov qword ptr [rsp + 0x18], r11",
+          "12f39 mov r11, qword ptr [rsp + 0x18]",
+          "12f3e mov r10d, dword ptr [rsp + 0xc]",
+          "12f46 mov r8, qword ptr [rsp + 0x20]"
+        ],
+        "stack_updates": [
+          "12d30 push rbp",
+          "12d31 push r15",
+          "12d33 push r14",
+          "12d35 push r13",
+          "12d37 push r12",
+          "12d39 push rbx",
+          "12d3a sub rsp, 0x58",
+          "12f4f add rsp, 0x58",
+          "12f53 pop rbx",
+          "12f54 pop r12",
+          "12f56 pop r13",
+          "12f58 pop r14",
+          "12f5a pop r15",
+          "12f5c pop rbp"
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "3mm-MEDIUM-s11",
+    "label": "p040",
+    "bodies": [
+      {
+        "symbol": "function_3mm_MEDIUM",
+        "sha256": "79d6269e63f1dfffc9cb59c14f730ce96afcef904da059e9677dd7f4cc84b3a4",
+        "decoded_bytes": 503,
+        "simd_operands": {},
+        "memory_operands": {},
+        "explicit_rsp_accesses": [
+          "12f8e mov qword ptr [rsp + 8], rax",
+          "12fc3 mov qword ptr [rsp + 0x10], r12",
+          "12fc8 mov qword ptr [rsp + 0x18], rax",
+          "12fcd mov qword ptr [rsp + 0x20], rbx",
+          "12ff4 mov qword ptr [rsp + 0x28], rbp",
+          "12ff9 mov qword ptr [rsp + 0x30], r14",
+          "12ffe mov qword ptr [rsp + 0x38], r13",
+          "13021 mov qword ptr [rsp + 0x40], r15",
+          "13026 mov qword ptr [rsp + 0x48], r14",
+          "1302b mov rax, qword ptr [rsp + 8]",
+          "13030 mov qword ptr [rsp + 0x50], rax"
+        ],
+        "stack_updates": [
+          "12f10 push rbp",
+          "12f11 push r15",
+          "12f13 push r14",
+          "12f15 push r13",
+          "12f17 push r12",
+          "12f19 push rbx",
+          "12f1a sub rsp, 0x58",
+          "13086 add rsp, 0x58",
+          "1308a pop rbx",
+          "1308b pop r12",
+          "1308d pop r13",
+          "1308f pop r14",
+          "13091 pop r15",
+          "13093 pop rbp",
+          "130f4 add rsp, 0x58",
+          "130f8 pop rbx",
+          "130f9 pop r12",
+          "130fb pop r13",
+          "130fd pop r14",
+          "130ff pop r15",
+          "13101 pop rbp"
+        ]
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1__2",
+        "sha256": "f77230861f2e86d6bbe8e891161dfb219e9b82673fb955f871aba910a69a8290",
+        "decoded_bytes": 155,
+        "simd_operands": {
+          "vaddsd/xmm": 2,
+          "vmovsd/xmm": 4,
+          "vmulsd/xmm": 2
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 1,
+          "vmovsd/memory-operand-1": 3,
+          "vmulsd/memory-operand-2": 2
+        },
+        "explicit_rsp_accesses": [],
+        "stack_updates": []
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1__1",
+        "sha256": "e823cc1a82ab45668c3936e84b19f58f2b42711848ea51151cc8bb8c1da87e48",
+        "decoded_bytes": 155,
+        "simd_operands": {
+          "vaddsd/xmm": 2,
+          "vmovsd/xmm": 4,
+          "vmulsd/xmm": 2
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 1,
+          "vmovsd/memory-operand-1": 3,
+          "vmulsd/memory-operand-2": 2
+        },
+        "explicit_rsp_accesses": [],
+        "stack_updates": []
+      },
+      {
+        "symbol": "function_3mm_MEDIUM_par_for_c1",
+        "sha256": "31d317bc0db52aec2ed1fdddd4aa55b19e23822d555c90ec50c66c5cd9cee807",
+        "decoded_bytes": 155,
+        "simd_operands": {
+          "vaddsd/xmm": 2,
+          "vmovsd/xmm": 4,
+          "vmulsd/xmm": 2
+        },
+        "memory_operands": {
+          "vmovsd/memory-operand-0": 1,
+          "vmovsd/memory-operand-1": 3,
+          "vmulsd/memory-operand-2": 2
+        },
+        "explicit_rsp_accesses": [],
+        "stack_updates": []
+      }
+    ]
+  },
+  {
+    "run_id": "cholesky-LARGE-s11",
+    "label": "base",
+    "bodies": [
+      {
+        "symbol": "function_cholesky_LARGE",
+        "sha256": "1d81e2e4a9544d59a4da7883a0a700029ba35e75232e5dba7f7864b005a0025e",
+        "decoded_bytes": 457,
+        "simd_operands": {
+          "vdivsd/xmm": 1,
+          "vmovsd/xmm": 18,
+          "vmulsd/xmm": 6,
+          "vsqrtsd/xmm": 1,
+          "vsubsd/xmm": 6
+        },
+        "memory_operands": {
+          "vdivsd/memory-operand-2": 1,
+          "vmovsd/memory-operand-0": 8,
+          "vmovsd/memory-operand-1": 10,
+          "vmulsd/memory-operand-2": 3
+        },
+        "explicit_rsp_accesses": [],
+        "stack_updates": [
+          "12d19 push r15",
+          "12d1b push r14",
+          "12d1d push rbx",
+          "12ec5 pop rbx",
+          "12ec6 pop r14",
+          "12ec8 pop r15"
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "durbin-LARGE-s23",
+    "label": "base",
+    "bodies": [
+      {
+        "symbol": "function_durbin_LARGE",
+        "sha256": "1bcfc7205e4c7c2d9dc38b58e708d0370bb54fc6e7f40072e597999e1a6c6861",
+        "decoded_bytes": 1897,
+        "simd_operands": {
+          "vaddpd/xmm": 1,
+          "vaddpd/ymm": 11,
+          "vaddsd/xmm": 4,
+          "vdivsd/xmm": 1,
+          "vextractf128/ymm": 5,
+          "vinsertf128/ymm": 17,
+          "vmovapd/xmm": 10,
+          "vmovddup/xmm": 1,
+          "vmovlpd/xmm": 2,
+          "vmovsd/xmm": 10,
+          "vmovupd/xmm": 39,
+          "vmovups/xmm": 29,
+          "vmulpd/ymm": 8,
+          "vmulsd/xmm": 4,
+          "vpermilpd/xmm": 1,
+          "vpermilpd/ymm": 8,
+          "vsubsd/xmm": 1,
+          "vxorpd/xmm": 7
+        },
+        "memory_operands": {
+          "vaddsd/memory-operand-2": 2,
+          "vextractf128/memory-operand-0": 4,
+          "vinsertf128/memory-operand-2": 16,
+          "vmovapd/memory-operand-1": 1,
+          "vmovlpd/memory-operand-0": 2,
+          "vmovsd/memory-operand-0": 6,
+          "vmovsd/memory-operand-1": 4,
+          "vmovupd/memory-operand-0": 20,
+          "vmovupd/memory-operand-1": 19,
+          "vmovups/memory-operand-0": 8,
+          "vmovups/memory-operand-1": 21,
+          "vmulsd/memory-operand-2": 2,
+          "vxorpd/memory-operand-2": 1
+        },
+        "explicit_rsp_accesses": [
+          "12d44 mov qword ptr [rsp + 0x10], rax",
+          "12d71 mov qword ptr [rsp + 8], rax",
+          "12daf mov r8, qword ptr [rsp + 0x10]",
+          "12dd0 mov qword ptr [rsp + 0x30], r14",
+          "12dd8 mov qword ptr [rsp + 0x28], rax",
+          "12e4d mov qword ptr [rsp + 0x18], r9",
+          "12e5d mov qword ptr [rsp + 0x40], rax",
+          "12e6d mov qword ptr [rsp + 0x20], rdi",
+          "12e72 mov qword ptr [rsp + 0x38], rax",
+          "12f9a mov r8, qword ptr [rsp + 0x10]",
+          "13001 mov r9, qword ptr [rsp + 0x18]",
+          "13120 mov r9, qword ptr [rsp + 0x18]",
+          "1315f mov r12, qword ptr [rsp + 0x40]",
+          "13168 mov rdi, qword ptr [rsp + 0x20]",
+          "13193 cmp qword ptr [rsp + 0x38], 0x10",
+          "13199 mov rdi, qword ptr [rsp + 0x20]",
+          "13378 mov r15, qword ptr [rsp + 0x28]",
+          "13382 mov r14, qword ptr [rsp + 0x30]",
+          "1338c mov rbp, qword ptr [rsp + 8]",
+          "1344f mov rbp, qword ptr [rsp + 8]",
+          "13476 mov rbp, qword ptr [rsp + 8]"
+        ],
+        "stack_updates": [
+          "12d20 push rbp",
+          "12d21 push r15",
+          "12d23 push r14",
+          "12d25 push r13",
+          "12d27 push r12",
+          "12d29 push rbx",
+          "12d2a sub rsp, 0x48",
+          "133ff add rsp, 0x48",
+          "13403 pop rbx",
+          "13404 pop r12",
+          "13406 pop r13",
+          "13408 pop r14",
+          "1340a pop r15",
+          "1340c pop rbp"
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "fdtd-2d-MEDIUM-s23",
+    "label": "base",
+    "bodies": [
+      {
+        "symbol": "function_fdtd_2d_MEDIUM",
+        "sha256": "60db5004fea7fe12bd9f40401dbd6fbf09610cce0e27a61a9475a82db58c4fdc",
+        "decoded_bytes": 3129,
+        "simd_operands": {
+          "vaddpd/ymm": 14,
+          "vaddsd/xmm": 24,
+          "vextractf128/ymm": 10,
+          "vinsertf128/ymm": 34,
+          "vmovapd/ymm": 2,
+          "vmovddup/xmm": 1,
+          "vmovsd/xmm": 41,
+          "vmovupd/xmm": 10,
+          "vmovups/xmm": 154,
+          "vmulpd/ymm": 10,
+          "vmulsd/xmm": 18,
+          "vsubpd/ymm": 10,
+          "vsubsd/xmm": 18
+        },
+        "memory_operands": {
+          "vaddsd/memory-operand-2": 24,
+          "vextractf128/memory-operand-0": 10,
+          "vinsertf128/memory-operand-2": 34,
+          "vmovapd/memory-operand-1": 2,
+          "vmovddup/memory-operand-1": 1,
+          "vmovsd/memory-operand-0": 18,
+          "vmovsd/memory-operand-1": 23,
+          "vmovupd/memory-operand-0": 10,
+          "vmovups/memory-operand-0": 120,
+          "vmovups/memory-operand-1": 34,
+          "vsubsd/memory-operand-2": 15
+        },
+        "explicit_rsp_accesses": [
+          "12d6d mov qword ptr [rsp - 8], rax",
+          "12dcd mov rax, qword ptr [rsp - 8]"
+        ],
+        "stack_updates": [
+          "12d10 push rbp",
+          "12d11 push r15",
+          "12d13 push r14",
+          "12d15 push r13",
+          "12d17 push r12",
+          "12d19 push rbx",
+          "1391c pop rbx",
+          "1391d pop r12",
+          "1391f pop r13",
+          "13921 pop r14",
+          "13923 pop r15",
+          "13925 pop rbp",
+          "1393a pop rbx",
+          "1393b pop r12",
+          "1393d pop r13",
+          "1393f pop r14",
+          "13941 pop r15",
+          "13943 pop rbp"
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "fdtd-2d-MEDIUM-s23",
+    "label": "p038",
+    "bodies": [
+      {
+        "symbol": "function_fdtd_2d_MEDIUM",
+        "sha256": "478e2a6000e4dec59bdac88a04b1db84c8789140efdcad4bd1df16ebd401424c",
+        "decoded_bytes": 3400,
+        "simd_operands": {
+          "vaddpd/ymm": 15,
+          "vaddsd/xmm": 18,
+          "vextractf128/ymm": 9,
+          "vinsertf128/ymm": 33,
+          "vmovapd/ymm": 3,
+          "vmovddup/xmm": 1,
+          "vmovsd/xmm": 35,
+          "vmovupd/xmm": 129,
+          "vmovups/xmm": 33,
+          "vmulpd/ymm": 9,
+          "vmulsd/xmm": 16,
+          "vsubpd/ymm": 9,
+          "vsubsd/xmm": 16
+        },
+        "memory_operands": {
+          "vaddsd/memory-operand-2": 18,
+          "vextractf128/memory-operand-0": 9,
+          "vinsertf128/memory-operand-2": 33,
+          "vmovapd/memory-operand-1": 3,
+          "vmovddup/memory-operand-1": 1,
+          "vmovsd/memory-operand-0": 16,
+          "vmovsd/memory-operand-1": 19,
+          "vmovupd/memory-operand-0": 129,
+          "vmovups/memory-operand-1": 33,
+          "vsubsd/memory-operand-2": 15
+        },
+        "explicit_rsp_accesses": [
+          "12d6d mov qword ptr [rsp - 0x40], rax",
+          "12db0 mov rcx, qword ptr [rsp - 0x38]",
+          "12dce mov rax, qword ptr [rsp - 0x40]",
+          "12dd3 mov qword ptr [rsp - 0x38], rcx",
+          "13668 mov dword ptr [rsp - 0x64], 4",
+          "13670 mov dword ptr [rsp - 0x68], 0",
+          "13680 mov rax, qword ptr [rsp - 0x50]",
+          "13687 add dword ptr [rsp - 0x64], 0x3c0",
+          "1368f add dword ptr [rsp - 0x68], 0x3c0",
+          "136a0 mov qword ptr [rsp - 0x50], rax",
+          "136af mov qword ptr [rsp - 0x28], rcx",
+          "136cc imul eax, dword ptr [rsp - 0x50], 0x3c0",
+          "136d4 mov qword ptr [rsp - 0x30], rax",
+          "136e1 mov ebp, dword ptr [rsp - 0x68]",
+          "136e5 mov dword ptr [rsp - 0x5c], ebp",
+          "136e9 mov ebp, dword ptr [rsp - 0x64]",
+          "136ed mov dword ptr [rsp - 0x60], ebp",
+          "13700 mov rbp, qword ptr [rsp - 0x48]",
+          "13707 add dword ptr [rsp - 0x60], 8",
+          "1370c mov eax, dword ptr [rsp - 0x58]",
+          "13713 add dword ptr [rsp - 0x5c], 8",
+          "1372c mov dword ptr [rsp - 0x58], eax",
+          "13734 mov qword ptr [rsp - 0x48], rbp",
+          "13740 mov dword ptr [rsp - 0x54], eax",
+          "13783 mov qword ptr [rsp - 0x20], rax",
+          "13793 mov qword ptr [rsp - 8], r15",
+          "137a9 mov qword ptr [rsp - 0x10], rax",
+          "137b5 mov qword ptr [rsp - 0x18], rax",
+          "137ba mov rax, qword ptr [rsp - 0x30]",
+          "137bf mov rbp, qword ptr [rsp - 0x48]",
+          "137cb mov r9d, dword ptr [rsp - 0x5c]",
+          "137d0 mov r14d, dword ptr [rsp - 0x60]",
+          "13820 cmp qword ptr [rsp - 0x10], 0",
+          "13832 mov r10, qword ptr [rsp - 0x20]",
+          "13936 test byte ptr [rsp - 0x18], 1",
+          "13941 mov rax, qword ptr [rsp - 0x28]",
+          "1394f add eax, dword ptr [rsp - 0x54]",
+          "139c9 cmp qword ptr [rsp - 8], r15",
+          "13a1c test byte ptr [rsp - 0x18], 1"
+        ],
+        "stack_updates": [
+          "12d10 push rbp",
+          "12d11 push r15",
+          "12d13 push r14",
+          "12d15 push r13",
+          "12d17 push r12",
+          "12d19 push rbx",
+          "13a2b pop rbx",
+          "13a2c pop r12",
+          "13a2e pop r13",
+          "13a30 pop r14",
+          "13a32 pop r15",
+          "13a34 pop rbp",
+          "13a49 pop rbx",
+          "13a4a pop r12",
+          "13a4c pop r13",
+          "13a4e pop r14",
+          "13a50 pop r15",
+          "13a52 pop rbp"
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "ludcmp-LARGE-s11",
+    "label": "base",
+    "bodies": [
+      {
+        "symbol": "function_ludcmp_LARGE",
+        "sha256": "b570cde46fb149c8d8b068fd3930d13bb31e9e53108ff330ce2638f75fda46af",
+        "decoded_bytes": 1499,
+        "simd_operands": {
+          "vaddpd/xmm": 2,
+          "vaddpd/ymm": 6,
+          "vaddsd/xmm": 4,
+          "vdivsd/xmm": 2,
+          "vextractf128/ymm": 2,
+          "vinsertf128/ymm": 16,
+          "vmovq/xmm": 4,
+          "vmovsd/xmm": 18,
+          "vmovups/xmm": 16,
+          "vmulpd/ymm": 8,
+          "vmulsd/xmm": 8,
+          "vpermilpd/xmm": 2,
+          "vsubpd/ymm": 8,
+          "vsubsd/xmm": 6,
+          "vxorpd/xmm": 6
+        },
+        "memory_operands": {
+          "vdivsd/memory-operand-2": 2,
+          "vinsertf128/memory-operand-2": 16,
+          "vmovq/memory-operand-1": 2,
+          "vmovsd/memory-operand-0": 7,
+          "vmovsd/memory-operand-1": 11,
+          "vmovups/memory-operand-1": 16,
+          "vmulsd/memory-operand-2": 8
+        },
+        "explicit_rsp_accesses": [
+          "12d86 mov qword ptr [rsp + 8], rax",
+          "12d8f mov qword ptr [rsp + 0x10], rax",
+          "12fa0 mov r15, qword ptr [rsp + 0x10]",
+          "12fa5 mov r8, qword ptr [rsp + 8]"
+        ],
+        "stack_updates": [
+          "12d20 push rbp",
+          "12d21 push r15",
+          "12d23 push r14",
+          "12d25 push r13",
+          "12d27 push r12",
+          "12d29 push rbx",
+          "12d2a sub rsp, 0x18",
+          "13290 add rsp, 0x18",
+          "13294 pop rbx",
+          "13295 pop r12",
+          "13297 pop r13",
+          "13299 pop r14",
+          "1329b pop r15",
+          "1329d pop rbp",
+          "132ba add rsp, 0x18",
+          "132be pop rbx",
+          "132bf pop r12",
+          "132c1 pop r13",
+          "132c3 pop r14",
+          "132c5 pop r15",
+          "132c7 pop rbp",
+          "132e8 add rsp, 0x18",
+          "132ec pop rbx",
+          "132ed pop r12",
+          "132ef pop r13",
+          "132f1 pop r14",
+          "132f3 pop r15",
+          "132f5 pop rbp"
+        ]
+      }
+    ]
+  },
+  {
+    "run_id": "ludcmp-MEDIUM-s23",
+    "label": "base",
+    "bodies": [
+      {
+        "symbol": "function_ludcmp_MEDIUM",
+        "sha256": "cbeb2c6ac634e9e549f0c9ba2564fb4ed0659138a89cf9ea2c55ab9be6109843",
+        "decoded_bytes": 1499,
+        "simd_operands": {
+          "vaddpd/xmm": 2,
+          "vaddpd/ymm": 6,
+          "vaddsd/xmm": 4,
+          "vdivsd/xmm": 2,
+          "vextractf128/ymm": 2,
+          "vinsertf128/ymm": 16,
+          "vmovq/xmm": 4,
+          "vmovsd/xmm": 18,
+          "vmovups/xmm": 16,
+          "vmulpd/ymm": 8,
+          "vmulsd/xmm": 8,
+          "vpermilpd/xmm": 2,
+          "vsubpd/ymm": 8,
+          "vsubsd/xmm": 6,
+          "vxorpd/xmm": 6
+        },
+        "memory_operands": {
+          "vdivsd/memory-operand-2": 2,
+          "vinsertf128/memory-operand-2": 16,
+          "vmovq/memory-operand-1": 2,
+          "vmovsd/memory-operand-0": 7,
+          "vmovsd/memory-operand-1": 11,
+          "vmovups/memory-operand-1": 16,
+          "vmulsd/memory-operand-2": 8
+        },
+        "explicit_rsp_accesses": [
+          "12d86 mov qword ptr [rsp + 8], rax",
+          "12d8f mov qword ptr [rsp + 0x10], rax",
+          "12fa0 mov r15, qword ptr [rsp + 0x10]",
+          "12fa5 mov r8, qword ptr [rsp + 8]"
+        ],
+        "stack_updates": [
+          "12d20 push rbp",
+          "12d21 push r15",
+          "12d23 push r14",
+          "12d25 push r13",
+          "12d27 push r12",
+          "12d29 push rbx",
+          "12d2a sub rsp, 0x18",
+          "13290 add rsp, 0x18",
+          "13294 pop rbx",
+          "13295 pop r12",
+          "13297 pop r13",
+          "13299 pop r14",
+          "1329b pop r15",
+          "1329d pop rbp",
+          "132ba add rsp, 0x18",
+          "132be pop rbx",
+          "132bf pop r12",
+          "132c1 pop r13",
+          "132c3 pop r14",
+          "132c5 pop r15",
+          "132c7 pop rbp",
+          "132e8 add rsp, 0x18",
+          "132ec pop rbx",
+          "132ed pop r12",
+          "132ef pop r13",
+          "132f1 pop r14",
+          "132f3 pop r15",
+          "132f5 pop rbp"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "source_environment": "/root/ComPilot-research/feasibility-v1.1/observed/current_env.sh",
+  "HL_LLVM_ARGS": "-pass-remarks=vector -pass-remarks-missed=vector -pass-remarks-analysis=vector",
+  "compile_only": true,
+  "B_attempts": 3,
+  "B_objects": 2,
+  "H_compile_seconds": 2.911837488412857,
+  "E": 0,
+  "yaml_probe": {
+    "program": "gemm",
+    "generator": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/gemm/gen",
+    "generator_sha256": "8a0a5e02620817a2e745575c6aa1d6042e720f54cc8322bee9199398d6ec61b9",
+    "generator_source": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/gemm/function_gemm_MEDIUM_generator.cpp",
+    "kernel": "function_gemm_MEDIUM",
+    "exit_code": 1,
+    "B_attempts": 1,
+    "B_objects": 0,
+    "H_compile_seconds": 0.04838932305574417,
+    "E": 0,
+    "flags": "-pass-remarks=vector -pass-remarks-missed=vector -pass-remarks-analysis=vector -pass-remarks-output=/tmp/m4-work/gate-a2-yk8e8o9v/gemm-yaml/opt.yaml",
+    "yaml_emitted": false,
+    "object_sha256": null,
+    "archive_reference_sha256": "53053595a431910c866af524f5f8bd4e3e7b62054ab828a7d8ffb7768386a702",
+    "target": "x86-64-linux-avx-large_buffers-sse41",
+    "raw_log": "a2-yaml-option.stderr",
+    "raw_log_sha256": "1eb9bb5fa59f3906d3644cfd25d35276fd5edcacc8624dd39aa6366696bef9ff",
+    "total_vector_remarks": 0,
+    "raw_remark_lines": 0,
+    "levels": {},
+    "source_locations": {},
+    "LLVM_REMARKS": "UNAVAILABLE",
+    "unassigned_count": 0
+  },
+  "programs": [
+    {
+      "program": "gemm",
+      "generator": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/gemm/gen",
+      "generator_sha256": "8a0a5e02620817a2e745575c6aa1d6042e720f54cc8322bee9199398d6ec61b9",
+      "generator_source": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/gemm/function_gemm_MEDIUM_generator.cpp",
+      "kernel": "function_gemm_MEDIUM",
+      "exit_code": 0,
+      "B_attempts": 1,
+      "B_objects": 1,
+      "H_compile_seconds": 1.5083612352609634,
+      "E": 0,
+      "flags": "-pass-remarks=vector -pass-remarks-missed=vector -pass-remarks-analysis=vector",
+      "yaml_emitted": false,
+      "object_sha256": "53053595a431910c866af524f5f8bd4e3e7b62054ab828a7d8ffb7768386a702",
+      "archive_reference_sha256": "53053595a431910c866af524f5f8bd4e3e7b62054ab828a7d8ffb7768386a702",
+      "target": "x86-64-linux-avx-large_buffers-sse41",
+      "raw_log": "gemm-a2-vector-remarks.log",
+      "raw_log_sha256": "c2f0222853256d2b0802d21ad4347fb6a5c2afb649bbaa99081e828aa4e7fd10",
+      "total_vector_remarks": 643,
+      "raw_remark_lines": 643,
+      "levels": {
+        "UNKNOWN": 643
+      },
+      "source_locations": {
+        "{'File': '<unknown>', 'Line': 0, 'Column': 0}": 643
+      },
+      "LLVM_REMARKS": "UNAVAILABLE",
+      "unassigned_count": 643
+    },
+    {
+      "program": "jacobi2d",
+      "generator": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/jacobi2d/gen",
+      "generator_sha256": "b5873559a48b4a81fa97e286a5b47e2faa6dbccee887b49732051c2426faf4a8",
+      "generator_source": "/root/ComPilot-research/feasibility-v1.1/analyses/P0/native-current/jacobi2d/function_jacobi2d_MEDIUM_generator.cpp",
+      "kernel": "function_jacobi2d_MEDIUM",
+      "exit_code": 0,
+      "B_attempts": 1,
+      "B_objects": 1,
+      "H_compile_seconds": 1.3550869300961494,
+      "E": 0,
+      "flags": "-pass-remarks=vector -pass-remarks-missed=vector -pass-remarks-analysis=vector",
+      "yaml_emitted": false,
+      "object_sha256": "ccbc344e3835e1a7ece48ab2d5361e770a16993cfaec6f861bdeb9f50975132d",
+      "archive_reference_sha256": "ccbc344e3835e1a7ece48ab2d5361e770a16993cfaec6f861bdeb9f50975132d",
+      "target": "x86-64-linux-avx-large_buffers-sse41",
+      "raw_log": "jacobi2d-a2-vector-remarks.log",
+      "raw_log_sha256": "749340dcf2fadf52531be00132a580c8664057eb003440f0001abe95b7f22cda",
+      "total_vector_remarks": 644,
+      "raw_remark_lines": 644,
+      "levels": {
+        "UNKNOWN": 644
+      },
+      "source_locations": {
+        "{'File': '<unknown>', 'Line': 0, 'Column': 0}": 644
+      },
+      "LLVM_REMARKS": "UNAVAILABLE",
+      "unassigned_count": 644
+    }
+  ],
+  "gate_m4_a2": "DISABLED",
+  "LLVM_REMARKS": "UNAVAILABLE",
+  "fallback": "E1-E3",
+  "ordinary_builds_verified": true
+}

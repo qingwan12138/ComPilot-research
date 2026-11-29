@@ -1,0 +1,35 @@
+# M3 v0.9 · 离线模块与验真入口
+
+设计原文见 [设计稿](reports/design-m3-v0.9.md)，SHA-256 为 `c837580203c452741ecb2297e7109810c65fea4eec375e10cd0bdb1cde60635d`。本目录实现沙盒状态机。用于正式实验的探索参数、在线预算和模型调用尚未登记。
+
+| 模块 | 职责 |
+|---|---|
+| m3_search/keys.py | 四层身份。按完整有序绑定动作、稳定迭代器、作用域及源程序/形状形成骨架。Tile 和 Unroll 的数值改为带类型的槽位；Skew 必须提供原生系数。只有完全相邻且绑定一致的重复 Parallelize 可折叠。 |
+| m3_search/state.py | 具体节点、父子边、失败尝试、原始请求/响应、独立全局最佳与 JSON/JSONL 检查点。允许同骨架上不同节点共存。 |
+| m3_search/diff_step.py | 对已解析的完整动作列表做精确有序比较：ADD、DELETE、REPLACE、PARAMETERS；全同和多编辑分别记账，不拆动作。 |
+| m3_search/selector.py | 可扩展前沿上的 UCB；Q 只读去重的有效配对性能样本。独立数值验对通过后，从同场正耗时块计算 median(log baseline − log candidate)。 |
+| m3_search/cache.py | KernelCodeKey 缓存固有静态证据。完整 MeasurementCacheKey 才能返回带来源的 V/E 回执。独立验对信息、配对原始块或有效性证明缺失时拒绝缓存。 |
+| m3_search/distiller.py | 完整活动调度、带稳定身份的祖先路径、不同骨架的全局 Top-2、作用域化失败、最新 M4 事实。超过上限先省略较早细节，必需内容仍放不下时返回 ContextOverflow。 |
+| m3_search/controller.py | 配置、单轮编排、每轮及累计 T/A/S/B/V/E/H。所有外部阶段均通过显式 hook 注入；单元测试使用回执夹具。 |
+
+### 使用与恢复
+
+`Controller(root, Config(...)).step(hooks)` 执行一次扩展，最多发起一次提案调用。具体回执接口和成功、失败、STOP、缺失身份、UNCONFIRMED 的可执行例子见 [M3.0 测试](tests/test_m3_0.py)。默认参数用于工程验真。UCB 平局按 seed 与稳定节点 ID 的哈希裁决。调用方可以传冻结 tokenizer 的计数函数；缺省采用保守的 UTF-8 字节上界。
+
+`controller.save(directory)` 写入带完整快照和校验的 `history.jsonl` 与最新 `state.json`。在已完成轮次之间调用 `Controller.load(directory)` 可恢复树、缓存、账本与配置。轮中外部调用还没有事务级恢复协议。Same-H 按活动控制器墙钟时间判断阶段准入；已获准的同步 hook 返回前可能超过截止点。测试中的 B、V、E 计数代表夹具阶段调用；本次实际编译、模型请求和性能评测均为零。
+
+### 离线复核
+
+在服务器沙盒下执行。搜索行为脚本只读取封存回执指定的 run。B′ 兼容性脚本另行读取中断 run 的持久化响应并复原父调度。两份 Markdown 和 JSON 的逐项证据与分母独立保存。
+
+```bash
+cd /root/ComPilot-research/m3m4-sandbox
+export PYTHONDONTWRITEBYTECODE=1 TMPDIR=/tmp/m4-work
+export PYTHONPATH=/tmp/m4-work/dependencies:$PWD
+PY=/root/miniconda3/bin/python
+"$PY" -B -m pytest -q -p no:cacheprovider --basetemp=/tmp/m4-work/m3-review
+"$PY" -B scripts/audit_bprime_single_step.py --frozen ../feasibility-v1.1 --output reports
+"$PY" -B scripts/audit_p1_search_behavior.py --batch ../feasibility-v1.1/P1-Batch1 --a1 reports/a1.json --out reports
+```
+
+[兼容性逐 run 报告](reports/bprime-single-step.md) · [封存轨迹行为审计](reports/p1-search-behavior.md) · [状态机验真与立项判断](reports/M3.0-复验简报.md)

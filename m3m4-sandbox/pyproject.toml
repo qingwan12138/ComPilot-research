@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m4-static"
+version = "1.0.0"
+description = "Offline static compiler evidence for ComPilot"
+requires-python = ">=3.11"
+dependencies = ["pyelftools>=0.30", "PyYAML>=6"]
+
+[project.optional-dependencies]
+audit = ["capstone>=5,<6", "pytest>=8"]
+
+[tool.setuptools]
+packages = ["m4_static"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

@@ -1,0 +1,356 @@
+"""M3.0 deterministic controller fixtures; all receipts and durations are synthetic."""
+import json
+import math
+from copy import deepcopy
+from dataclasses import asdict, replace
+
+import pytest
+from m3_search.controller import Config, Controller
+from m3_search.distiller import ContextOverflow, distill, scope_identity, top_two
+from m3_search.keys import ArtifactCacheKey, KernelCodeKey, MeasurementCacheKey
+from m3_search.selector import choose, paired_reward
+from m3_search.state import SearchNode
+
+
+def root():
+    return SearchNode("root", None, 0, "toy", [], [], {"C/i": "source/i"},
+                      {"C": ["C/i"]}, {}, "unscheduled")
+
+
+def contract():
+    return MeasurementCacheKey(ArtifactCacheKey("a"*64), KernelCodeKey("kernel", "b"*64, "c"*64, "d"*64),
+                               "toy", "src", (4,), "fp32", "cc", "llvm", "halide", "tira", ("-O2",),
+                               "cpu", "exec", 1, (0,), "paired", "baseline", "independent")
+
+
+OP = "C.Unroll(L0,4)"
+
+
+class Hooks:
+    def __init__(self):
+        self.schedule = [OP]
+        self.key = contract()
+        self.invalid = False
+        self.confirmed = True
+        self.stop = False
+        self.illegal = False
+        self.context = None
+        self.nstatic = 0
+
+    def request(self, context):
+        self.context = context
+        return {"content": context}, "request.json"
+
+    def propose(self, request):
+        return {"stop": self.stop, "full": list(self.schedule)}, "response.json"
+
+    def parse(self, raw):
+        return {"decision":"STOP"} if raw["stop"] else {"schedule": raw["full"]}
+
+    def bind(self, parent, proposal, edit):
+        from m3_search.diff_step import action_parts, PARAMS
+        actions = []
+        computations = {"C"}
+        for text in proposal:
+            target, op, args = action_parts(text)
+            computations.add(target)
+            arity = PARAMS.get(op, 0)
+            params = [int(v) for v in args[-arity:]] if arity else []
+            if op == "Skew":
+                params = list(self.skew)
+            actions.append(dict(op=op, computations=[target], iterators=["C/i"], scope="loop",
+                                params=params, structure=[]))
+        witness = dict(workload=parent.workload_key, source="fixture-source", shape=[4],
+                       computations=sorted(computations), lineage=["C/i"], actions=actions)
+        target, op, _ = action_parts(edit.after or edit.before)
+        return dict(ok=True, active_schedule=proposal, iterator_lineage={"C/i":"source/i"},
+                    computation_scope={c:["C/i"] for c in computations}, parameter_instance={"k":4},
+                    preconditions={}, skeleton_witness=witness, action=dict(transform=op,
+                    target_computations=[target], stable_iterators=["C/i"], parameter_change={"k":4}))
+
+    def legal(self, bound):
+        return {"ok": not self.illegal, "proven_prefix": [OP] if self.illegal else None}
+
+    def build(self, bound):
+        return {"ok": True, "ref": "build", "measurement_key": self.key}
+
+    def static(self, built):
+        self.nstatic += 1
+        return {"instructions": 2}
+
+    def m4_event(self, parent, built, intrinsic):
+        return {"IDENTITY_STATUS": "KERNEL_CODE_CHANGED", "COMPARABILITY":"COMPARABLE", "YMM_DELTA":1}
+
+    def validate(self, built):
+        return {"validation_status":"INVALID" if self.invalid else "VALID", "validation_ref":"fixture-check"}
+
+    def measure(self, built):
+        return {"measurement_status":"CONFIRMED" if self.confirmed else "UNCONFIRMED",
+                "measurement_ref":"fixture-timing", "paired_blocks":[[4,1],[100,100],[2,1]]}
+
+
+def engine(**kwargs):
+    return Controller(root(), Config(**kwargs), clock=lambda: 0)
+
+
+def test_run_resume_cache_branching_and_reward(tmp_path):
+    ctl, hooks = engine(max_expand=1), Hooks()
+    a = ctl.step(hooks)
+    assert a.status == "CONFIRMED" and a.raw_response["full"] == [OP]
+    assert ctl.tree.global_best["reward"] == pytest.approx(math.log(2))
+    assert ctl.tree.global_best["active_schedule"] == [OP]
+    assert ctl.tree.edges[0].stable_iterators == ["C/i"]
+    ctl.save(tmp_path)
+    recovered = Controller.load(tmp_path, clock=lambda: 0)
+    hooks.schedule += ["C.Parallelize(L0)"]
+    second = recovered.step(hooks)
+    assert second.cache_source == a.attempt_id and second.parent_id == a.child_id
+    assert hooks.nstatic == 1 and "Static SIMD delta" in hooks.context
+    assert recovered.ledger == dict(T=2,A=2,S=2,B=2,V=1,E=1,H=0)
+    for ancestor in ("root", a.child_id):
+        assert len(recovered.tree.nodes[ancestor].Q_stats) == 1
+    assert len(recovered.tree.nodes) == 3
+    assert recovered.tree.global_best["node_id"] == a.child_id
+    assert asdict(second) == asdict(ctl.step(hooks))
+    recovered.save(tmp_path)
+    (tmp_path/"state.json").write_text("{}")
+    with (tmp_path/"history.jsonl").open("ab") as out:
+        out.write(b'{"torn"')
+    again = Controller.load(tmp_path, clock=lambda: 0)
+    assert asdict(again.tree) == asdict(recovered.tree)
+    again.save(tmp_path)
+    assert len([json.loads(line) for line in (tmp_path/"history.jsonl").read_text().splitlines()]) == 3
+
+
+@pytest.mark.parametrize("kind,status,children,V,E", [
+    ("bind","BIND_FAILED",0,0,0),("build","COMPILE_FAILED",0,0,0),
+    ("invalid","VALIDATION_FAILED",0,1,0),("unconfirmed","UNCONFIRMED",1,1,1),
+    ("parse","PARSE_FAILED",0,0,0),("multi","NON_SINGLE_STEP_PROPOSAL",0,0,0),
+    ("illegal","NATIVE_ILLEGAL",0,0,0),("stop","STOP",0,0,0)])
+def test_failure_stop_unconfirmed(kind,status,children,V,E):
+    ctl, h = engine(), Hooks()
+    if kind in {"bind","build"}:
+        setattr(h, kind, lambda *args: {"ok": False})
+    elif kind == "parse":
+        def fail(raw):
+            raise ValueError("fixture malformed")
+        h.parse = fail
+    elif kind == "multi":
+        h.schedule.append("C.Parallelize(L0)")
+    elif kind == "unconfirmed":
+        h.confirmed = False
+    else:
+        setattr(h, kind, True)
+    a = ctl.step(h)
+    assert a.status == status and a.response_ref and a.request_ref
+    assert (ctl.ledger["V"], ctl.ledger["E"]) == (V,E)
+    assert len(ctl.tree.nodes) == 1 + children and len(ctl.tree.edges) == children
+    assert ctl.tree.global_best is None and not ctl.memo.lookup(h.key)
+    assert not ctl.tree.nodes["root"].Q_stats and ctl.tree.nodes["root"].N_expand == 1
+    if kind == "stop":
+        assert ctl.ledger["A"] == 0 and ctl.step(h) is None
+
+
+def test_context_scope_lineage_top2_and_overflow():
+    ctl, h = engine(), Hooks()
+    h.illegal = True
+    attempt = ctl.step(h)
+    r = ctl.tree.nodes["root"]
+    view = distill(ctl.tree,r,4096)
+    assert OP in view and attempt.blacklist["scope"] == scope_identity(r)
+    for field, value in [("node_id","other"),("workload_key","other"),("preconditions",{"bound":5}),
+                         ("iterator_lineage",{"j":"i"}),("computation_scope",{"C":["j"]})]:
+        assert OP not in distill(ctl.tree, replace(r, **{field:value}), 4096)
+    with pytest.raises(ContextOverflow):
+        distill(ctl.tree,r,10,required_input="mandatory")
+    for i,(sk,score) in enumerate([("x",1),("x",3),("y",2),("z",0)]):
+        n = replace(r, node_id=str(i), skeleton_key=sk, reward=score)
+        ctl.tree.nodes[n.node_id] = n
+    assert [n.reward for n in top_two(ctl.tree)] == [3,2]
+    n = replace(r,active_schedule=[OP],m4_feedback="event detail")
+    required = "Required B-prime input"
+    view = distill(ctl.tree,n,4096,required_input=required)
+    for value in [required,OP,"source/i","Global Top-2 skeletons","event detail"]:
+        assert value in view
+    n.m4_delivered = True
+    assert "event detail" not in distill(ctl.tree,n,4096)
+
+
+def test_selector_rewards_and_budgets():
+    ctl, h = engine(budget_axis="T", budget_limit=1), Hooks()
+    ctl.step(h)
+    assert ctl.step(h) is None
+    ctl = engine(budget_axis="E",budget_limit=1)
+    h.illegal = True
+    ctl.step(h)
+    h.illegal = False
+    ctl.step(h)
+    assert ctl.step(h) is None and ctl.ledger["T"] == 2
+    ctl = engine(budget_axis="H",budget_limit=1)
+    now = [0]
+    ctl.clock = lambda: now[0]
+    def propose(request):
+        now[0] = 2
+        return {}, "raw"
+    h.propose = propose
+    assert ctl.step(h).status == "PARSE_FAILED" and ctl.ledger["H"] == 2
+    assert ctl.step(h) is None
+    r = ctl.tree.nodes["root"]
+    ctl.tree.nodes["alt"] = replace(r,node_id="alt",N_expand=0)
+    assert choose(ctl.tree,1,10,42).node_id == "alt"
+    r.Q_stats = {"real": 10}
+    assert choose(ctl.tree,1,10,42).node_id == "root"
+    valid = dict(validation_status="VALID",measurement_status="CONFIRMED",
+                 validation_ref="v", measurement_ref="e")
+    for bad in ([],[[0,1]],[[1,float("nan")]],[[1]],None):
+        assert paired_reward(dict(valid,paired_blocks=bad)) is None
+
+
+def test_static_hit_only_preserves_full_ve():
+    ctl, h = engine(max_expand=1), Hooks()
+    ctl.step(h)
+    h.schedule.append("C.Parallelize(L0)")
+    h.key = replace(h.key,execution_profile="other")
+    assert ctl.step(h).cache_source is None
+    assert h.nstatic == 1 and ctl.ledger["V"] == ctl.ledger["E"] == 2
+
+def test_confirmed_baseline_fallback_and_actual_native_checks():
+    baseline = root()
+    baseline.validation_status = "VALID"
+    baseline.measurement_status = "CONFIRMED"
+    baseline.measurement_ref = "baseline-time"
+    baseline.validation_ref = "baseline-validation"
+    baseline.artifact_key = "base-artifact"
+    baseline.measurement_key = "base-key"
+    baseline.paired_blocks = [[10,10]]
+    ctl = Controller(baseline,clock=lambda:0)
+    assert ctl.tree.global_best["node_id"] == "root"
+    h = Hooks()
+    bind = h.bind
+    h.bind = lambda *args: dict(bind(*args), native_checks=2)
+    h.legal = lambda bound: {"ok":True,"native_checks":3}
+    h.measure = lambda built: dict(measurement_status="CONFIRMED",measurement_ref="slow",
+                                   paired_blocks=[[1,2]])
+    child = ctl.tree.nodes[ctl.step(h).child_id]
+    assert child.reward < 0 and ctl.tree.global_best["node_id"] == "root"
+    assert child.canonical_skeleton[0][-1] == ["Unroll:slot0"]
+    assert child.m4_evidence["YMM_DELTA"] == 1 and ctl.ledger["S"] == 5
+
+
+def test_distinct_top_two_and_m4_survive_compaction():
+    ctl = engine()
+    r = ctl.tree.nodes["root"]
+    for i in range(2):
+        n = replace(r,node_id=str(i),skeleton_key=f"sk-{i}",active_schedule=["x"*400],reward=i)
+        ctl.tree.nodes[n.node_id] = n
+    r.m4_feedback = "Current event"
+    view = distill(ctl.tree,r,350)
+    assert len(view.encode()) <= 350 and "Current event" in view
+    assert all(f"sk-{i}" in view for i in range(2))
+    with pytest.raises(ContextOverflow):
+        distill(ctl.tree,r,50)
+
+def test_static_diagnostics_do_not_gate_independent_checks():
+    ctl, hooks = engine(), Hooks()
+    def fail(_):
+        raise OSError("missing optional disassembly")
+    hooks.static = fail
+    a = ctl.step(hooks)
+    assert a.status == "CONFIRMED" and a.stages["STATIC_DIAGNOSTIC"]["stage"] == "STATIC"
+    assert a.ledger_delta == ctl.ledger and a.ledger_after["E"] == a.ledger_after["V"] == 1
+
+
+def test_failed_timing_has_no_child():
+    ctl, hooks = engine(), Hooks()
+    hooks.measure = lambda built: {"measurement_status":"FAILED","measurement_ref":"timeout"}
+    a = ctl.step(hooks)
+    assert a.status == "MEASUREMENT_FAILED" and not a.child_id and not ctl.tree.edges
+    assert a.ledger_delta["E"] == 1 and ctl.tree.global_best is None
+
+@pytest.mark.parametrize("with_artifact",[False,True])
+def test_incomplete_identity_runs_every_unique_ve_and_suppresses_q(with_artifact):
+    ctl, h = engine(max_expand=1), Hooks()
+    def build(bound):
+        result = {"ok":True,"ref":"compiled"}
+        if with_artifact:
+            result["artifact_key"] = h.key.artifact
+        return result
+    h.build = build
+    for i in range(2):
+        a = ctl.step(h)
+        assert a.status == "CONFIRMED" and a.cache_source is None and not a.stages.get("ERROR")
+        n = ctl.tree.nodes[a.child_id]
+        assert n.artifact_key == (h.key.artifact.digest if with_artifact else None)
+        assert n.measurement_key is None and not ctl.tree.nodes[a.parent_id].Q_stats
+        h.schedule.append("C.Parallelize(L0)")
+    assert h.nstatic == 2 and ctl.ledger["V"] == ctl.ledger["E"] == 2
+
+
+@pytest.mark.parametrize("directory,method,expected", [
+    ("p021","bind","Visible levels"),("p026","legal","FIRST_OBSERVED_ILLEGAL_PREFIX")])
+def test_archived_frontend_failure(directory,method,expected):
+    from pathlib import Path
+    archive = Path("/root/ComPilot-research/feasibility-v1.1/P1-Batch1/runs/fdtd-2d-MEDIUM-s23")
+    row = json.loads((archive/directory/"planner.json").read_text())
+    h = Hooks()
+    h.schedule = row["record"]["proposal"].split("+")
+    # Synthetic parent differs by one edit. Only the frozen receipt itself is archival.
+    r = root()
+    r.active_schedule = h.schedule[:-1]
+    ctl = Controller(r,clock=lambda:0)
+    setattr(h,method,lambda *args: {"ok":False, "planner_receipt":row,"native_checks":0})
+    a = ctl.step(h)
+    parent = ctl.tree.nodes["root"]
+    assert a.child_id is None and len(ctl.tree.nodes) == 1
+    assert expected in parent.m4_feedback
+    assert a.stages["M4_FRONTEND"]["attempt_id"] == a.attempt_id
+    assert parent.m4_feedback in distill(ctl.tree,parent,4096)
+    assert ctl.ledger["S"] == ctl.ledger["B"] == ctl.ledger["V"] == ctl.ledger["E"] == 0
+    row["record"]["proposal"] = "wrong"
+    before = deepcopy(parent.m4_evidence)
+    bad = ctl.step(h)
+    assert "STATIC_DIAGNOSTIC" in bad.stages and parent.m4_evidence == before
+
+
+def test_mismatched_codegen_still_runs_ve():
+    h, ctl = Hooks(),engine()
+    h.m4_event = lambda *args: {"parent_id":"another","IDENTITY_STATUS":"KERNEL_CODE_CHANGED"}
+    a = ctl.step(h)
+    assert a.status == "CONFIRMED" and "STATIC_DIAGNOSTIC" in a.stages
+    assert not ctl.tree.nodes[a.child_id].m4_evidence
+
+@pytest.mark.parametrize("corruption",["missing","digest","target","opaque","skew"])
+def test_reject_bad_witness_before_native_or_compilation(tmp_path,corruption):
+    h, ctl = Hooks(),engine()
+    bind = h.bind
+    if corruption == "skew":
+        h.schedule = ["C.Skew(L0,L1)"]
+        h.skew = []
+    def bad(*args):
+        row = bind(*args)
+        if corruption == "missing":
+            del row["skeleton_witness"]
+        elif corruption == "digest":
+            row["skeleton_key"] = "invented"
+        elif corruption == "target":
+            row["skeleton_witness"]["actions"][0]["computations"] = ["wrong"]
+        elif corruption == "opaque":
+            row["foreign"] = object()
+        return row
+    h.bind = bad
+    a = ctl.step(h)
+    assert a.status == "BIND_FAILED" and ctl.ledger["S"] == ctl.ledger["B"] == ctl.ledger["V"] == 0
+    assert len(ctl.tree.nodes) == 1
+    ctl.save(tmp_path)
+
+
+def test_derived_skeleton_uses_native_skew_and_parameter_slots():
+    def sk(text,factors):
+        h,ctl = Hooks(),engine()
+        h.skew, h.schedule = factors,[text]
+        a = ctl.step(h)
+        assert a.status == "CONFIRMED"
+        return ctl.tree.nodes[a.child_id].skeleton_key
+    assert sk("C.Skew(L0,L1)",[1,2]) != sk("C.Skew(L0,L1)",[2,1])
+    assert sk("C.Unroll(L0,4)",[]) == sk("C.Unroll(L0,8)",[])
+

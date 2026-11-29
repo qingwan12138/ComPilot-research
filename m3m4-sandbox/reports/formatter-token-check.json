@@ -1,0 +1,44 @@
+{
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "samples": [
+    {
+      "id": "3mm-MEDIUM-s11/p017",
+      "append": "\nCompiler observation:\nStatic SIMD delta: XMM +7, YMM +45, ZMM +0.\nStatic stack delta: frame bytes +80, memory ops +39.\nParallel region generated.",
+      "tokens": 44,
+      "H_seconds": 0.0009264647960662842
+    },
+    {
+      "id": "3mm-MEDIUM-s11/p033",
+      "append": "\nCompiler observation:\nStatic SIMD delta: XMM -3, YMM +0, ZMM +0.\nStatic stack delta: frame bytes +80, memory ops +30.\nParallel region generated.",
+      "tokens": 43,
+      "H_seconds": 0.000508435070514679
+    },
+    {
+      "id": "3mm-MEDIUM-s11/p040",
+      "append": "\nCompiler observation:\nStatic SIMD delta: XMM -3, YMM +0, ZMM +0.\nStatic stack delta: frame bytes +80, memory ops +9.\nParallel region generated.",
+      "tokens": 42,
+      "H_seconds": 0.0005118474364280701
+    },
+    {
+      "id": "fdtd-2d-MEDIUM-s23/p038",
+      "append": "\nCompiler observation:\nStatic SIMD delta: XMM -2, YMM -2, ZMM +0.\nStatic stack delta: frame bytes +0, memory ops +37.\nKernel code differs from baseline.",
+      "tokens": 44,
+      "H_seconds": 0.0005153939127922058
+    },
+    {
+      "id": "p021",
+      "append": "\nCompiler observation:\ncomp00/ey_slice could not bind L2.\nVisible levels: L0, L1.",
+      "tokens": 25,
+      "H_seconds": 0.0002968907356262207
+    },
+    {
+      "id": "p026",
+      "append": "\nCompiler observation:\nFIRST_OBSERVED_ILLEGAL_PREFIX: step 1.",
+      "tokens": 15,
+      "H_seconds": 0.00017473846673965454
+    }
+  ],
+  "E": 0,
+  "model_requests": 0
+}

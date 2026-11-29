@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "m3-search"
+version = "0.9.0"
+requires-python = ">=3.11"
+description = "ComPilot offline UCB-guided skeleton tree search controller"
+dependencies = ["m4-static==1.0.0"]
+
+[tool.setuptools]
+packages = ["m3_search"]
+
+[tool.setuptools.package-dir]
+m3_search = "."

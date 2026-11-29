@@ -1,4 +1,6 @@
 """Identity and editing invariants across every measurement-contract field."""
+import hashlib
+import json
 from dataclasses import asdict, replace
 
 import pytest
@@ -12,6 +14,16 @@ def contract() -> MeasurementCacheKey:
     return MeasurementCacheKey(ArtifactCacheKey("1"*64), KernelCodeKey("main", "2"*64, "3"*64, "4"*64, "EM_X86_64", "sysv"),
                                "program", "source", (8, 9), "io", "compiler", "llvm", "halide", "tiralib",
                                ("-O3",), "target", "execution", 2, (3, 5), "protocol", "baseline", "verification")
+
+
+def test_wire_schema_versions():
+    measurement = contract()
+    skeleton = make_skeleton("w", "src", (1,), ("C",), ("i",), ())
+    for key, version in [(skeleton, "v1.0"), (measurement.kernel, "v0.9"),
+                         (measurement.artifact, "v0.9"), (measurement, "v0.9")]:
+        wire = json.dumps([type(key).__name__, version, asdict(key)],
+                          sort_keys=True, separators=(",", ":")).encode()
+        assert key.digest == hashlib.sha256(wire).hexdigest()
 
 
 @pytest.mark.parametrize("field,changed", [

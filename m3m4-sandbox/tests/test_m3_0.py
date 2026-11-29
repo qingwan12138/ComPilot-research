@@ -9,7 +9,7 @@ from m3_search.controller import Config, Controller
 from m3_search.distiller import ContextOverflow, distill, scope_identity, top_two
 from m3_search.keys import ArtifactCacheKey, KernelCodeKey, MeasurementCacheKey
 from m3_search.selector import choose, paired_reward
-from m3_search.state import SearchNode
+from m3_search.state import SearchNode, checkpoint, recover
 
 
 def root():
@@ -51,7 +51,7 @@ class Hooks:
         from m3_search.diff_step import action_parts, PARAMS
         actions = []
         computations = {"C"}
-        for text in proposal:
+        for index, text in enumerate(proposal):
             target, op, args = action_parts(text)
             operands = [target, args[0]] if op == "Fuse" else [target]
             computations.update(operands)
@@ -59,10 +59,19 @@ class Hooks:
             params = [int(v) for v in args[-arity:]] if arity else []
             if op == "Skew":
                 params = list(self.skew)
-            actions.append(dict(op=op, computations=operands, iterators=["C/i"], scope="loop",
+            iterators = [name + "/i" for name in operands]
+            extra = {}
+            scope = "loop"
+            if op == "Fuse":
+                scope = json.dumps(sorted(operands), separators=(",", ":"))
+                extra = dict(affected_computations=operands,
+                             operand_bindings=[dict(target=name, computation=name, iterator=it, scope=[name])
+                                               for name, it in zip(operands, iterators)])
+            actions.append(dict(op=op, computations=operands, iterators=iterators, scope=scope,
+                                index=index, dsl=f"{target}.{op}({','.join(args)})", **extra,
                                 params=params, structure=[]))
         witness = dict(workload=parent.workload_key, source="fixture-source", shape=[4],
-                       computations=sorted(computations), lineage=["C/i"], actions=actions)
+                       computations=sorted(computations), lineage=sorted(c+"/i" for c in computations), actions=actions)
         return dict(ok=True, active_schedule=proposal, iterator_lineage={"C/i":"source/i"},
                     computation_scope={c:["C/i"] for c in computations}, parameter_instance={"k":4},
                     preconditions={}, skeleton_witness=witness)
@@ -95,6 +104,18 @@ class Hooks:
 
 def engine(**kwargs):
     return Controller(root(), Config(**kwargs), clock=lambda: 0)
+
+
+@pytest.mark.parametrize("legacy_schema", [None, "v0.9"])
+def test_checkpoint_rejects_incompatible_skeleton_schema(tmp_path, legacy_schema):
+    engine().save(tmp_path)
+    snapshot = recover(tmp_path)
+    assert snapshot.pop("skeleton_key_schema_version") == "v1.0"
+    if legacy_schema is not None:
+        snapshot["skeleton_key_schema_version"] = legacy_schema
+    checkpoint(tmp_path, snapshot)
+    with pytest.raises(ValueError, match="incompatible skeleton_key_schema_version"):
+        Controller.load(tmp_path)
 
 
 def test_run_resume_cache_branching_and_reward(tmp_path):

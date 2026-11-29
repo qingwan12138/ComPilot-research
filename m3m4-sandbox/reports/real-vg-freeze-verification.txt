@@ -1,10 +1,12 @@
-........................................................................ [ 59%]
-..................................................                       [100%]
-122 passed in 2.40s
-bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/m3m4-vg-verify/status.before
-bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/m3m4-vg-verify/status.after
-b27b60e36a673e0ff1b25a6dece4d628e5ca66b713d8fd07063d9c4d21fbe108  /tmp/m3m4-vg-verify/seals.before
-b27b60e36a673e0ff1b25a6dece4d628e5ca66b713d8fd07063d9c4d21fbe108  /tmp/m3m4-vg-verify/seals.after
+........................................................................ [ 50%]
+......................................................................   [100%]
+142 passed in 45.10s
+bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/m3m4-vg-verify/close.before
+bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/m3m4-vg-verify/close.after
+b27b60e36a673e0ff1b25a6dece4d628e5ca66b713d8fd07063d9c4d21fbe108  /tmp/m3m4-vg-verify/close-seals.before
+b27b60e36a673e0ff1b25a6dece4d628e5ca66b713d8fd07063d9c4d21fbe108  /tmp/m3m4-vg-verify/close-seals.after
+067e45a30047484923336b4a9e6a69f58d23d086152515f758adbd22a19a27b5  /tmp/m3m4-vg-verify/close-m4.before
+067e45a30047484923336b4a9e6a69f58d23d086152515f758adbd22a19a27b5  /tmp/m3m4-vg-verify/close-m4.after
 3mm-MEDIUM-s11.json 12ca987f4b9d32a3acf1364191e348c9a797fed65f5d39732a651dc4cd914b3a
 cholesky-LARGE-s11.json 9fb7ca2bc2d6c267c8cf6879299af176650b177f1d62cc1bc65cfd80789a7dc1
 durbin-LARGE-s23.json 126852e0c62ab36076e7986c8a840b5dbe7d1e9d8f95ff0f73656c88cfe26a5c

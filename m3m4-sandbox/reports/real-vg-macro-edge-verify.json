@@ -96,7 +96,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "f3c09c04f925cfdf754d13faa38c34140fd6c0b10b3afcf6dc430c23bdfbd3f5",
+        "skeleton_key": "866ee1179ed9cf9dd2d84cceff4cec1bcf66cc38f43cf4f7e2f8d5e327a96618",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -170,7 +170,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"tmp_init\",\"tmp_prod\"]",
               "index": 0,
               "dsl": "comp00.Parallelize(L0)",
               "affected_computations": [
@@ -180,7 +180,13 @@
               "operand_bindings": [
                 {
                   "target": "comp00",
-                  "computation": "tmp_init"
+                  "computation": "tmp_init",
+                  "iterator": "tmp_init/i",
+                  "level": 0,
+                  "scope": [
+                    "tmp_init",
+                    "tmp_prod"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['tmp_init', 'tmp_prod'])",
@@ -198,7 +204,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"D_beta\",\"D_prod\"]",
               "index": 1,
               "dsl": "comp02.Parallelize(L0)",
               "affected_computations": [
@@ -208,7 +214,13 @@
               "operand_bindings": [
                 {
                   "target": "comp02",
-                  "computation": "D_beta"
+                  "computation": "D_beta",
+                  "iterator": "D_beta/i_1",
+                  "level": 0,
+                  "scope": [
+                    "D_beta",
+                    "D_prod"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['D_beta', 'D_prod'])",
@@ -218,7 +230,7 @@
             }
           ]
         },
-        "skeleton_key": "c84625f1b8419f79b1dc99c6fedbc4fcb94c250449a39f233684bbec2dcf11a3",
+        "skeleton_key": "a675eeb460f03185875a0507b7d69e1b6b364ebe457cc1f7c16008d1f33a46f6",
         "canonical_skeleton": [
           [
             "Parallelize",
@@ -228,7 +240,7 @@
             [
               "tmp_init/i"
             ],
-            "loop",
+            "[\"tmp_init\",\"tmp_prod\"]",
             [],
             []
           ],
@@ -240,7 +252,7 @@
             [
               "D_beta/i_1"
             ],
-            "loop",
+            "[\"D_beta\",\"D_prod\"]",
             [],
             []
           ]
@@ -259,7 +271,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"tmp_init\",\"tmp_prod\"]",
             "index": 0,
             "dsl": "comp00.Parallelize(L0)",
             "affected_computations": [
@@ -269,7 +281,13 @@
             "operand_bindings": [
               {
                 "target": "comp00",
-                "computation": "tmp_init"
+                "computation": "tmp_init",
+                "iterator": "tmp_init/i",
+                "level": 0,
+                "scope": [
+                  "tmp_init",
+                  "tmp_prod"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['tmp_init', 'tmp_prod'])",
@@ -290,7 +308,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"D_beta\",\"D_prod\"]",
             "index": 1,
             "dsl": "comp02.Parallelize(L0)",
             "affected_computations": [
@@ -300,7 +318,13 @@
             "operand_bindings": [
               {
                 "target": "comp02",
-                "computation": "D_beta"
+                "computation": "D_beta",
+                "iterator": "D_beta/i_1",
+                "level": 0,
+                "scope": [
+                  "D_beta",
+                  "D_prod"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['D_beta', 'D_prod'])",
@@ -312,7 +336,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "combined",
@@ -401,7 +426,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "f3c09c04f925cfdf754d13faa38c34140fd6c0b10b3afcf6dc430c23bdfbd3f5",
+        "skeleton_key": "866ee1179ed9cf9dd2d84cceff4cec1bcf66cc38f43cf4f7e2f8d5e327a96618",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -419,7 +444,8 @@
       },
       "witness_verified": false,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "fuse",
@@ -496,7 +522,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "f3c09c04f925cfdf754d13faa38c34140fd6c0b10b3afcf6dc430c23bdfbd3f5",
+        "skeleton_key": "866ee1179ed9cf9dd2d84cceff4cec1bcf66cc38f43cf4f7e2f8d5e327a96618",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -570,7 +596,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"tmp_init\",\"tmp_prod\"]",
               "index": 0,
               "dsl": "comp01.Fuse(comp00,L0)",
               "affected_computations": [
@@ -582,11 +608,23 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "tmp_prod"
+                  "computation": "tmp_prod",
+                  "iterator": "tmp_prod/i",
+                  "level": 0,
+                  "scope": [
+                    "tmp_init",
+                    "tmp_prod"
+                  ]
                 },
                 {
                   "target": "comp00",
-                  "computation": "tmp_init"
+                  "computation": "tmp_init",
+                  "iterator": "tmp_init/i",
+                  "level": 0,
+                  "scope": [
+                    "tmp_init",
+                    "tmp_prod"
+                  ]
                 }
               ],
               "native_action": "F(L0,comps=['tmp_prod', 'tmp_init'])",
@@ -596,7 +634,7 @@
             }
           ]
         },
-        "skeleton_key": "55a9e4c3bd676c11990c6e9f45b07c7ceaa1b4421b9e213e481f50fc8a6c4b64",
+        "skeleton_key": "b814adb051b85bc8034cd7e696ed96048ca7a3ad0e68882b7fcaaa6ac0e02c7c",
         "canonical_skeleton": [
           [
             "Fuse",
@@ -608,7 +646,7 @@
               "tmp_prod/i",
               "tmp_init/i"
             ],
-            "loop",
+            "[\"tmp_init\",\"tmp_prod\"]",
             [],
             []
           ]
@@ -629,7 +667,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"tmp_init\",\"tmp_prod\"]",
             "index": 0,
             "dsl": "comp01.Fuse(comp00,L0)",
             "affected_computations": [
@@ -641,11 +679,23 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "tmp_prod"
+                "computation": "tmp_prod",
+                "iterator": "tmp_prod/i",
+                "level": 0,
+                "scope": [
+                  "tmp_init",
+                  "tmp_prod"
+                ]
               },
               {
                 "target": "comp00",
-                "computation": "tmp_init"
+                "computation": "tmp_init",
+                "iterator": "tmp_init/i",
+                "level": 0,
+                "scope": [
+                  "tmp_init",
+                  "tmp_prod"
+                ]
               }
             ],
             "native_action": "F(L0,comps=['tmp_prod', 'tmp_init'])",
@@ -657,7 +707,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "3mm-MEDIUM-s11/3mm/opt/27",
@@ -786,7 +837,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 0,
               "dsl": "comp00.Parallelize(L0)",
               "affected_computations": [
@@ -796,7 +847,13 @@
               "operand_bindings": [
                 {
                   "target": "comp00",
-                  "computation": "AB_init"
+                  "computation": "AB_init",
+                  "iterator": "AB_init/i",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['AB_init', 'AB'])",
@@ -806,7 +863,7 @@
             }
           ]
         },
-        "skeleton_key": "6c665b20a67ff160468c1209e5c9443acd27d9d8e78afd479ef2f7c0c73efeea",
+        "skeleton_key": "4c87088c297c79f1ad2e92627d9907fab76f59a154cbfd674516ee15ad3922a8",
         "canonical_skeleton": [
           [
             "Parallelize",
@@ -816,7 +873,7 @@
             [
               "AB_init/i"
             ],
-            "loop",
+            "[\"AB\",\"AB_init\"]",
             [],
             []
           ]
@@ -914,7 +971,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 0,
               "dsl": "comp00.Fuse(comp01,L0)",
               "affected_computations": [
@@ -926,11 +983,23 @@
               "operand_bindings": [
                 {
                   "target": "comp00",
-                  "computation": "AB_init"
+                  "computation": "AB_init",
+                  "iterator": "AB_init/i",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 },
                 {
                   "target": "comp01",
-                  "computation": "AB"
+                  "computation": "AB",
+                  "iterator": "AB/i",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "F(L0,comps=['AB_init', 'AB'])",
@@ -950,7 +1019,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 1,
               "dsl": "comp02.Fuse(comp03,L0)",
               "affected_computations": [
@@ -962,11 +1031,23 @@
               "operand_bindings": [
                 {
                   "target": "comp02",
-                  "computation": "CD_init"
+                  "computation": "CD_init",
+                  "iterator": "CD_init/l_1",
+                  "level": 0,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 },
                 {
                   "target": "comp03",
-                  "computation": "CD"
+                  "computation": "CD",
+                  "iterator": "CD/l_1",
+                  "level": 0,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "F(L0,comps=['CD_init', 'CD'])",
@@ -986,7 +1067,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 2,
               "dsl": "comp04.Fuse(comp05,L0)",
               "affected_computations": [
@@ -998,11 +1079,23 @@
               "operand_bindings": [
                 {
                   "target": "comp04",
-                  "computation": "E_init"
+                  "computation": "E_init",
+                  "iterator": "E_init/i_1",
+                  "level": 0,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 },
                 {
                   "target": "comp05",
-                  "computation": "E"
+                  "computation": "E",
+                  "iterator": "E/i_1",
+                  "level": 0,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "F(L0,comps=['E_init', 'E'])",
@@ -1012,7 +1105,7 @@
             }
           ]
         },
-        "skeleton_key": "a70b6a041408d1fa5ec940fdab5ff2892244339f8b11433c1c23d7f736e32836",
+        "skeleton_key": "433af074cfe9c20e21a443e52a44c0fdcd6ce6ee639dd1c80aa80cbabfe4d99b",
         "canonical_skeleton": [
           [
             "Fuse",
@@ -1024,7 +1117,7 @@
               "AB_init/i",
               "AB/i"
             ],
-            "loop",
+            "[\"AB\",\"AB_init\"]",
             [],
             []
           ],
@@ -1038,7 +1131,7 @@
               "CD_init/l_1",
               "CD/l_1"
             ],
-            "loop",
+            "[\"CD\",\"CD_init\"]",
             [],
             []
           ],
@@ -1052,7 +1145,7 @@
               "E_init/i_1",
               "E/i_1"
             ],
-            "loop",
+            "[\"E\",\"E_init\"]",
             [],
             []
           ]
@@ -1070,7 +1163,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"AB\",\"AB_init\"]",
             "index": 0,
             "dsl": "comp00.Parallelize(L0)",
             "affected_computations": [
@@ -1080,7 +1173,13 @@
             "operand_bindings": [
               {
                 "target": "comp00",
-                "computation": "AB_init"
+                "computation": "AB_init",
+                "iterator": "AB_init/i",
+                "level": 0,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['AB_init', 'AB'])",
@@ -1100,7 +1199,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"AB\",\"AB_init\"]",
             "index": 0,
             "dsl": "comp00.Fuse(comp01,L0)",
             "affected_computations": [
@@ -1112,11 +1211,23 @@
             "operand_bindings": [
               {
                 "target": "comp00",
-                "computation": "AB_init"
+                "computation": "AB_init",
+                "iterator": "AB_init/i",
+                "level": 0,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               },
               {
                 "target": "comp01",
-                "computation": "AB"
+                "computation": "AB",
+                "iterator": "AB/i",
+                "level": 0,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               }
             ],
             "native_action": "F(L0,comps=['AB_init', 'AB'])",
@@ -1139,7 +1250,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"CD\",\"CD_init\"]",
             "index": 1,
             "dsl": "comp02.Fuse(comp03,L0)",
             "affected_computations": [
@@ -1151,11 +1262,23 @@
             "operand_bindings": [
               {
                 "target": "comp02",
-                "computation": "CD_init"
+                "computation": "CD_init",
+                "iterator": "CD_init/l_1",
+                "level": 0,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
               },
               {
                 "target": "comp03",
-                "computation": "CD"
+                "computation": "CD",
+                "iterator": "CD/l_1",
+                "level": 0,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
               }
             ],
             "native_action": "F(L0,comps=['CD_init', 'CD'])",
@@ -1178,7 +1301,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"E\",\"E_init\"]",
             "index": 2,
             "dsl": "comp04.Fuse(comp05,L0)",
             "affected_computations": [
@@ -1190,11 +1313,23 @@
             "operand_bindings": [
               {
                 "target": "comp04",
-                "computation": "E_init"
+                "computation": "E_init",
+                "iterator": "E_init/i_1",
+                "level": 0,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
               },
               {
                 "target": "comp05",
-                "computation": "E"
+                "computation": "E",
+                "iterator": "E/i_1",
+                "level": 0,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
               }
             ],
             "native_action": "F(L0,comps=['E_init', 'E'])",
@@ -1206,7 +1341,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "3mm-MEDIUM-s11/3mm/opt/20",
@@ -1377,7 +1513,7 @@
                 64
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 0,
               "dsl": "comp01.Tile2D(L1,L2,64,64)",
               "affected_computations": [
@@ -1387,7 +1523,22 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "AB"
+                  "computation": "AB",
+                  "iterator": "AB/l",
+                  "level": 1,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "AB",
+                  "iterator": "AB/k",
+                  "level": 2,
+                  "scope": [
+                    "AB"
+                  ]
                 }
               ],
               "native_action": "T2(L1,L2,64,64,comps=['AB_init', 'AB'])",
@@ -1405,7 +1556,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 1,
               "dsl": "comp01.Reverse(L3)",
               "affected_computations": [
@@ -1415,7 +1566,13 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "AB"
+                  "computation": "AB",
+                  "iterator": "AB/l.inner",
+                  "level": 3,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "R(L3,comps=['AB_init', 'AB'])",
@@ -1433,7 +1590,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 2,
               "dsl": "comp00.Parallelize(L0)",
               "affected_computations": [
@@ -1443,7 +1600,13 @@
               "operand_bindings": [
                 {
                   "target": "comp00",
-                  "computation": "AB_init"
+                  "computation": "AB_init",
+                  "iterator": "AB_init/i",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['AB_init', 'AB'])",
@@ -1461,7 +1624,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 3,
               "dsl": "comp01.Parallelize(L0)",
               "affected_computations": [
@@ -1471,7 +1634,13 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "AB"
+                  "computation": "AB",
+                  "iterator": "AB/i",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['AB_init', 'AB'])",
@@ -1489,7 +1658,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 4,
               "dsl": "comp02.Parallelize(L0)",
               "affected_computations": [
@@ -1499,7 +1668,13 @@
               "operand_bindings": [
                 {
                   "target": "comp02",
-                  "computation": "CD_init"
+                  "computation": "CD_init",
+                  "iterator": "CD_init/l_1",
+                  "level": 0,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['CD_init', 'CD'])",
@@ -1517,7 +1692,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 5,
               "dsl": "comp03.Parallelize(L0)",
               "affected_computations": [
@@ -1527,7 +1702,13 @@
               "operand_bindings": [
                 {
                   "target": "comp03",
-                  "computation": "CD"
+                  "computation": "CD",
+                  "iterator": "CD/l_1",
+                  "level": 0,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['CD_init', 'CD'])",
@@ -1545,7 +1726,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 6,
               "dsl": "comp04.Parallelize(L0)",
               "affected_computations": [
@@ -1555,7 +1736,13 @@
               "operand_bindings": [
                 {
                   "target": "comp04",
-                  "computation": "E_init"
+                  "computation": "E_init",
+                  "iterator": "E_init/i_1",
+                  "level": 0,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['E_init', 'E'])",
@@ -1573,7 +1760,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 7,
               "dsl": "comp05.Parallelize(L0)",
               "affected_computations": [
@@ -1583,7 +1770,13 @@
               "operand_bindings": [
                 {
                   "target": "comp05",
-                  "computation": "E"
+                  "computation": "E",
+                  "iterator": "E/i_1",
+                  "level": 0,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['E_init', 'E'])",
@@ -1617,7 +1810,8 @@
       },
       "witness_verified": false,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "3mm-MEDIUM-s11/3mm/opt/40",
@@ -1862,7 +2056,7 @@
                 8
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 0,
               "dsl": "comp00.Tile2D(L0,L1,8,8)",
               "affected_computations": [
@@ -1872,7 +2066,23 @@
               "operand_bindings": [
                 {
                   "target": "comp00",
-                  "computation": "AB_init"
+                  "computation": "AB_init",
+                  "iterator": "AB_init/i",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
+                },
+                {
+                  "target": "comp00",
+                  "computation": "AB_init",
+                  "iterator": "AB_init/l",
+                  "level": 1,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "T2(L0,L1,8,8,comps=['AB_init', 'AB'])",
@@ -1894,7 +2104,7 @@
                 8
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 1,
               "dsl": "comp01.Tile2D(L0,L1,8,8)",
               "affected_computations": [
@@ -1904,7 +2114,23 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "AB"
+                  "computation": "AB",
+                  "iterator": "AB/i.outer",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "AB",
+                  "iterator": "AB/l.outer",
+                  "level": 1,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "T2(L0,L1,8,8,comps=['AB_init', 'AB'])",
@@ -1926,7 +2152,7 @@
                 16
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 2,
               "dsl": "comp02.Tile2D(L0,L1,16,16)",
               "affected_computations": [
@@ -1936,7 +2162,23 @@
               "operand_bindings": [
                 {
                   "target": "comp02",
-                  "computation": "CD_init"
+                  "computation": "CD_init",
+                  "iterator": "CD_init/l_1",
+                  "level": 0,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
+                },
+                {
+                  "target": "comp02",
+                  "computation": "CD_init",
+                  "iterator": "CD_init/m",
+                  "level": 1,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "T2(L0,L1,16,16,comps=['CD_init', 'CD'])",
@@ -1958,7 +2200,7 @@
                 16
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 3,
               "dsl": "comp03.Tile2D(L0,L1,16,16)",
               "affected_computations": [
@@ -1968,7 +2210,23 @@
               "operand_bindings": [
                 {
                   "target": "comp03",
-                  "computation": "CD"
+                  "computation": "CD",
+                  "iterator": "CD/l_1.outer",
+                  "level": 0,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
+                },
+                {
+                  "target": "comp03",
+                  "computation": "CD",
+                  "iterator": "CD/m.outer",
+                  "level": 1,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "T2(L0,L1,16,16,comps=['CD_init', 'CD'])",
@@ -1990,7 +2248,7 @@
                 8
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 4,
               "dsl": "comp04.Tile2D(L0,L1,8,8)",
               "affected_computations": [
@@ -2000,7 +2258,23 @@
               "operand_bindings": [
                 {
                   "target": "comp04",
-                  "computation": "E_init"
+                  "computation": "E_init",
+                  "iterator": "E_init/i_1",
+                  "level": 0,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
+                },
+                {
+                  "target": "comp04",
+                  "computation": "E_init",
+                  "iterator": "E_init/m_1",
+                  "level": 1,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "T2(L0,L1,8,8,comps=['E_init', 'E'])",
@@ -2022,7 +2296,7 @@
                 16
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 5,
               "dsl": "comp05.Tile2D(L0,L1,8,16)",
               "affected_computations": [
@@ -2032,7 +2306,23 @@
               "operand_bindings": [
                 {
                   "target": "comp05",
-                  "computation": "E"
+                  "computation": "E",
+                  "iterator": "E/i_1.outer",
+                  "level": 0,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
+                },
+                {
+                  "target": "comp05",
+                  "computation": "E",
+                  "iterator": "E/m_1.outer",
+                  "level": 1,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "T2(L0,L1,8,16,comps=['E_init', 'E'])",
@@ -2050,7 +2340,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 6,
               "dsl": "comp00.Parallelize(L1)",
               "affected_computations": [
@@ -2060,7 +2350,13 @@
               "operand_bindings": [
                 {
                   "target": "comp00",
-                  "computation": "AB_init"
+                  "computation": "AB_init",
+                  "iterator": "AB_init/l.outer.outer",
+                  "level": 1,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "P(L1,comps=['AB_init', 'AB'])",
@@ -2078,7 +2374,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 7,
               "dsl": "comp01.Parallelize(L1)",
               "affected_computations": [
@@ -2088,7 +2384,13 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "AB"
+                  "computation": "AB",
+                  "iterator": "AB/l.outer.outer",
+                  "level": 1,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "P(L1,comps=['AB_init', 'AB'])",
@@ -2106,7 +2408,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 8,
               "dsl": "comp02.Parallelize(L1)",
               "affected_computations": [
@@ -2116,7 +2418,13 @@
               "operand_bindings": [
                 {
                   "target": "comp02",
-                  "computation": "CD_init"
+                  "computation": "CD_init",
+                  "iterator": "CD_init/m.outer.inner",
+                  "level": 1,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "P(L1,comps=['CD_init', 'CD'])",
@@ -2135,7 +2443,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 9,
               "dsl": "comp03.Parallelize(L1)",
               "affected_computations": [
@@ -2145,7 +2453,13 @@
               "operand_bindings": [
                 {
                   "target": "comp03",
-                  "computation": "CD"
+                  "computation": "CD",
+                  "iterator": "CD/m.outer.inner",
+                  "level": 1,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "P(L1,comps=['CD_init', 'CD'])",
@@ -2164,7 +2478,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 10,
               "dsl": "comp04.Parallelize(L1)",
               "affected_computations": [
@@ -2174,7 +2488,13 @@
               "operand_bindings": [
                 {
                   "target": "comp04",
-                  "computation": "E_init"
+                  "computation": "E_init",
+                  "iterator": "E_init/m_1.outer.outer",
+                  "level": 1,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "P(L1,comps=['E_init', 'E'])",
@@ -2193,7 +2513,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 11,
               "dsl": "comp05.Parallelize(L1)",
               "affected_computations": [
@@ -2203,7 +2523,13 @@
               "operand_bindings": [
                 {
                   "target": "comp05",
-                  "computation": "E"
+                  "computation": "E",
+                  "iterator": "E/m_1.outer.outer",
+                  "level": 1,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "P(L1,comps=['E_init', 'E'])",
@@ -2214,7 +2540,7 @@
             }
           ]
         },
-        "skeleton_key": "82c86dc5aeb86d89f0fda12d3b2bf093649b12d38ee1c8fb1f91049b92a82fb6",
+        "skeleton_key": "63526b87a0a5914da5303dc5e1cbd709e9cd63476c7ed2b8272d9e9637e0f1b9",
         "canonical_skeleton": [
           [
             "Tile2D",
@@ -2225,7 +2551,7 @@
               "AB_init/i",
               "AB_init/l"
             ],
-            "loop",
+            "[\"AB\",\"AB_init\"]",
             [],
             [
               "Tile2D:slot0",
@@ -2241,7 +2567,7 @@
               "AB/i.outer",
               "AB/l.outer"
             ],
-            "loop",
+            "[\"AB\",\"AB_init\"]",
             [],
             [
               "Tile2D:slot0",
@@ -2257,7 +2583,7 @@
               "CD_init/l_1",
               "CD_init/m"
             ],
-            "loop",
+            "[\"CD\",\"CD_init\"]",
             [],
             [
               "Tile2D:slot0",
@@ -2273,7 +2599,7 @@
               "CD/l_1.outer",
               "CD/m.outer"
             ],
-            "loop",
+            "[\"CD\",\"CD_init\"]",
             [],
             [
               "Tile2D:slot0",
@@ -2289,7 +2615,7 @@
               "E_init/i_1",
               "E_init/m_1"
             ],
-            "loop",
+            "[\"E\",\"E_init\"]",
             [],
             [
               "Tile2D:slot0",
@@ -2305,7 +2631,7 @@
               "E/i_1.outer",
               "E/m_1.outer"
             ],
-            "loop",
+            "[\"E\",\"E_init\"]",
             [],
             [
               "Tile2D:slot0",
@@ -2320,7 +2646,7 @@
             [
               "AB_init/l.outer.outer"
             ],
-            "loop",
+            "[\"AB\",\"AB_init\"]",
             [],
             []
           ],
@@ -2332,7 +2658,7 @@
             [
               "AB/l.outer.outer"
             ],
-            "loop",
+            "[\"AB\",\"AB_init\"]",
             [],
             []
           ],
@@ -2344,7 +2670,7 @@
             [
               "CD_init/m.outer.inner"
             ],
-            "loop",
+            "[\"CD\",\"CD_init\"]",
             [],
             []
           ],
@@ -2356,7 +2682,7 @@
             [
               "CD/m.outer.inner"
             ],
-            "loop",
+            "[\"CD\",\"CD_init\"]",
             [],
             []
           ],
@@ -2368,7 +2694,7 @@
             [
               "E_init/m_1.outer.outer"
             ],
-            "loop",
+            "[\"E\",\"E_init\"]",
             [],
             []
           ],
@@ -2380,7 +2706,7 @@
             [
               "E/m_1.outer.outer"
             ],
-            "loop",
+            "[\"E\",\"E_init\"]",
             [],
             []
           ]
@@ -2482,7 +2808,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 0,
               "dsl": "comp00.Parallelize(L0)",
               "affected_computations": [
@@ -2492,7 +2818,13 @@
               "operand_bindings": [
                 {
                   "target": "comp00",
-                  "computation": "AB_init"
+                  "computation": "AB_init",
+                  "iterator": "AB_init/i",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['AB_init', 'AB'])",
@@ -2510,7 +2842,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"AB\",\"AB_init\"]",
               "index": 1,
               "dsl": "comp01.Parallelize(L0)",
               "affected_computations": [
@@ -2520,7 +2852,13 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "AB"
+                  "computation": "AB",
+                  "iterator": "AB/i",
+                  "level": 0,
+                  "scope": [
+                    "AB",
+                    "AB_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['AB_init', 'AB'])",
@@ -2538,7 +2876,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 2,
               "dsl": "comp02.Parallelize(L0)",
               "affected_computations": [
@@ -2548,7 +2886,13 @@
               "operand_bindings": [
                 {
                   "target": "comp02",
-                  "computation": "CD_init"
+                  "computation": "CD_init",
+                  "iterator": "CD_init/l_1",
+                  "level": 0,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['CD_init', 'CD'])",
@@ -2566,7 +2910,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"CD\",\"CD_init\"]",
               "index": 3,
               "dsl": "comp03.Parallelize(L0)",
               "affected_computations": [
@@ -2576,7 +2920,13 @@
               "operand_bindings": [
                 {
                   "target": "comp03",
-                  "computation": "CD"
+                  "computation": "CD",
+                  "iterator": "CD/l_1",
+                  "level": 0,
+                  "scope": [
+                    "CD",
+                    "CD_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['CD_init', 'CD'])",
@@ -2594,7 +2944,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 4,
               "dsl": "comp04.Parallelize(L0)",
               "affected_computations": [
@@ -2604,7 +2954,13 @@
               "operand_bindings": [
                 {
                   "target": "comp04",
-                  "computation": "E_init"
+                  "computation": "E_init",
+                  "iterator": "E_init/i_1",
+                  "level": 0,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['E_init', 'E'])",
@@ -2622,7 +2978,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"E\",\"E_init\"]",
               "index": 5,
               "dsl": "comp05.Parallelize(L0)",
               "affected_computations": [
@@ -2632,7 +2988,13 @@
               "operand_bindings": [
                 {
                   "target": "comp05",
-                  "computation": "E"
+                  "computation": "E",
+                  "iterator": "E/i_1",
+                  "level": 0,
+                  "scope": [
+                    "E",
+                    "E_init"
+                  ]
                 }
               ],
               "native_action": "P(L0,comps=['E_init', 'E'])",
@@ -2642,7 +3004,7 @@
             }
           ]
         },
-        "skeleton_key": "83c0baff6ae5564cd3e19bfd5c3523525f04a10e0c1ddb08cb818ba607771b3e",
+        "skeleton_key": "f0e41d83b094a695016a63fdfb6bbbd05ecfaafcd67025aa6cf975e23f3fc8d0",
         "canonical_skeleton": [
           [
             "Parallelize",
@@ -2652,7 +3014,7 @@
             [
               "AB_init/i"
             ],
-            "loop",
+            "[\"AB\",\"AB_init\"]",
             [],
             []
           ],
@@ -2664,7 +3026,7 @@
             [
               "AB/i"
             ],
-            "loop",
+            "[\"AB\",\"AB_init\"]",
             [],
             []
           ],
@@ -2676,7 +3038,7 @@
             [
               "CD_init/l_1"
             ],
-            "loop",
+            "[\"CD\",\"CD_init\"]",
             [],
             []
           ],
@@ -2688,7 +3050,7 @@
             [
               "CD/l_1"
             ],
-            "loop",
+            "[\"CD\",\"CD_init\"]",
             [],
             []
           ],
@@ -2700,7 +3062,7 @@
             [
               "E_init/i_1"
             ],
-            "loop",
+            "[\"E\",\"E_init\"]",
             [],
             []
           ],
@@ -2712,7 +3074,7 @@
             [
               "E/i_1"
             ],
-            "loop",
+            "[\"E\",\"E_init\"]",
             [],
             []
           ]
@@ -2734,7 +3096,7 @@
               8
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"AB\",\"AB_init\"]",
             "index": 0,
             "dsl": "comp00.Tile2D(L0,L1,8,8)",
             "affected_computations": [
@@ -2744,7 +3106,23 @@
             "operand_bindings": [
               {
                 "target": "comp00",
-                "computation": "AB_init"
+                "computation": "AB_init",
+                "iterator": "AB_init/i",
+                "level": 0,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
+              },
+              {
+                "target": "comp00",
+                "computation": "AB_init",
+                "iterator": "AB_init/l",
+                "level": 1,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               }
             ],
             "native_action": "T2(L0,L1,8,8,comps=['AB_init', 'AB'])",
@@ -2762,7 +3140,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"AB\",\"AB_init\"]",
             "index": 0,
             "dsl": "comp00.Parallelize(L0)",
             "affected_computations": [
@@ -2772,7 +3150,13 @@
             "operand_bindings": [
               {
                 "target": "comp00",
-                "computation": "AB_init"
+                "computation": "AB_init",
+                "iterator": "AB_init/i",
+                "level": 0,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['AB_init', 'AB'])",
@@ -2796,7 +3180,7 @@
               8
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"AB\",\"AB_init\"]",
             "index": 1,
             "dsl": "comp01.Tile2D(L0,L1,8,8)",
             "affected_computations": [
@@ -2806,7 +3190,23 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "AB"
+                "computation": "AB",
+                "iterator": "AB/i.outer",
+                "level": 0,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "AB",
+                "iterator": "AB/l.outer",
+                "level": 1,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               }
             ],
             "native_action": "T2(L0,L1,8,8,comps=['AB_init', 'AB'])",
@@ -2824,7 +3224,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"AB\",\"AB_init\"]",
             "index": 1,
             "dsl": "comp01.Parallelize(L0)",
             "affected_computations": [
@@ -2834,7 +3234,13 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "AB"
+                "computation": "AB",
+                "iterator": "AB/i",
+                "level": 0,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['AB_init', 'AB'])",
@@ -2858,7 +3264,7 @@
               16
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"CD\",\"CD_init\"]",
             "index": 2,
             "dsl": "comp02.Tile2D(L0,L1,16,16)",
             "affected_computations": [
@@ -2868,7 +3274,23 @@
             "operand_bindings": [
               {
                 "target": "comp02",
-                "computation": "CD_init"
+                "computation": "CD_init",
+                "iterator": "CD_init/l_1",
+                "level": 0,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
+              },
+              {
+                "target": "comp02",
+                "computation": "CD_init",
+                "iterator": "CD_init/m",
+                "level": 1,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
               }
             ],
             "native_action": "T2(L0,L1,16,16,comps=['CD_init', 'CD'])",
@@ -2886,7 +3308,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"CD\",\"CD_init\"]",
             "index": 2,
             "dsl": "comp02.Parallelize(L0)",
             "affected_computations": [
@@ -2896,7 +3318,13 @@
             "operand_bindings": [
               {
                 "target": "comp02",
-                "computation": "CD_init"
+                "computation": "CD_init",
+                "iterator": "CD_init/l_1",
+                "level": 0,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['CD_init', 'CD'])",
@@ -2920,7 +3348,7 @@
               16
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"CD\",\"CD_init\"]",
             "index": 3,
             "dsl": "comp03.Tile2D(L0,L1,16,16)",
             "affected_computations": [
@@ -2930,7 +3358,23 @@
             "operand_bindings": [
               {
                 "target": "comp03",
-                "computation": "CD"
+                "computation": "CD",
+                "iterator": "CD/l_1.outer",
+                "level": 0,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
+              },
+              {
+                "target": "comp03",
+                "computation": "CD",
+                "iterator": "CD/m.outer",
+                "level": 1,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
               }
             ],
             "native_action": "T2(L0,L1,16,16,comps=['CD_init', 'CD'])",
@@ -2948,7 +3392,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"CD\",\"CD_init\"]",
             "index": 3,
             "dsl": "comp03.Parallelize(L0)",
             "affected_computations": [
@@ -2958,7 +3402,13 @@
             "operand_bindings": [
               {
                 "target": "comp03",
-                "computation": "CD"
+                "computation": "CD",
+                "iterator": "CD/l_1",
+                "level": 0,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['CD_init', 'CD'])",
@@ -2982,7 +3432,7 @@
               8
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"E\",\"E_init\"]",
             "index": 4,
             "dsl": "comp04.Tile2D(L0,L1,8,8)",
             "affected_computations": [
@@ -2992,7 +3442,23 @@
             "operand_bindings": [
               {
                 "target": "comp04",
-                "computation": "E_init"
+                "computation": "E_init",
+                "iterator": "E_init/i_1",
+                "level": 0,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
+              },
+              {
+                "target": "comp04",
+                "computation": "E_init",
+                "iterator": "E_init/m_1",
+                "level": 1,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
               }
             ],
             "native_action": "T2(L0,L1,8,8,comps=['E_init', 'E'])",
@@ -3010,7 +3476,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"E\",\"E_init\"]",
             "index": 4,
             "dsl": "comp04.Parallelize(L0)",
             "affected_computations": [
@@ -3020,7 +3486,13 @@
             "operand_bindings": [
               {
                 "target": "comp04",
-                "computation": "E_init"
+                "computation": "E_init",
+                "iterator": "E_init/i_1",
+                "level": 0,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['E_init', 'E'])",
@@ -3044,7 +3516,7 @@
               16
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"E\",\"E_init\"]",
             "index": 5,
             "dsl": "comp05.Tile2D(L0,L1,8,16)",
             "affected_computations": [
@@ -3054,7 +3526,23 @@
             "operand_bindings": [
               {
                 "target": "comp05",
-                "computation": "E"
+                "computation": "E",
+                "iterator": "E/i_1.outer",
+                "level": 0,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
+              },
+              {
+                "target": "comp05",
+                "computation": "E",
+                "iterator": "E/m_1.outer",
+                "level": 1,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
               }
             ],
             "native_action": "T2(L0,L1,8,16,comps=['E_init', 'E'])",
@@ -3072,7 +3560,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"E\",\"E_init\"]",
             "index": 5,
             "dsl": "comp05.Parallelize(L0)",
             "affected_computations": [
@@ -3082,7 +3570,13 @@
             "operand_bindings": [
               {
                 "target": "comp05",
-                "computation": "E"
+                "computation": "E",
+                "iterator": "E/i_1",
+                "level": 0,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
               }
             ],
             "native_action": "P(L0,comps=['E_init', 'E'])",
@@ -3102,7 +3596,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"AB\",\"AB_init\"]",
             "index": 6,
             "dsl": "comp00.Parallelize(L1)",
             "affected_computations": [
@@ -3112,7 +3606,13 @@
             "operand_bindings": [
               {
                 "target": "comp00",
-                "computation": "AB_init"
+                "computation": "AB_init",
+                "iterator": "AB_init/l.outer.outer",
+                "level": 1,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               }
             ],
             "native_action": "P(L1,comps=['AB_init', 'AB'])",
@@ -3133,7 +3633,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"AB\",\"AB_init\"]",
             "index": 7,
             "dsl": "comp01.Parallelize(L1)",
             "affected_computations": [
@@ -3143,7 +3643,13 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "AB"
+                "computation": "AB",
+                "iterator": "AB/l.outer.outer",
+                "level": 1,
+                "scope": [
+                  "AB",
+                  "AB_init"
+                ]
               }
             ],
             "native_action": "P(L1,comps=['AB_init', 'AB'])",
@@ -3164,7 +3670,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"CD\",\"CD_init\"]",
             "index": 8,
             "dsl": "comp02.Parallelize(L1)",
             "affected_computations": [
@@ -3174,7 +3680,13 @@
             "operand_bindings": [
               {
                 "target": "comp02",
-                "computation": "CD_init"
+                "computation": "CD_init",
+                "iterator": "CD_init/m.outer.inner",
+                "level": 1,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
               }
             ],
             "native_action": "P(L1,comps=['CD_init', 'CD'])",
@@ -3196,7 +3708,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"CD\",\"CD_init\"]",
             "index": 9,
             "dsl": "comp03.Parallelize(L1)",
             "affected_computations": [
@@ -3206,7 +3718,13 @@
             "operand_bindings": [
               {
                 "target": "comp03",
-                "computation": "CD"
+                "computation": "CD",
+                "iterator": "CD/m.outer.inner",
+                "level": 1,
+                "scope": [
+                  "CD",
+                  "CD_init"
+                ]
               }
             ],
             "native_action": "P(L1,comps=['CD_init', 'CD'])",
@@ -3228,7 +3746,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"E\",\"E_init\"]",
             "index": 10,
             "dsl": "comp04.Parallelize(L1)",
             "affected_computations": [
@@ -3238,7 +3756,13 @@
             "operand_bindings": [
               {
                 "target": "comp04",
-                "computation": "E_init"
+                "computation": "E_init",
+                "iterator": "E_init/m_1.outer.outer",
+                "level": 1,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
               }
             ],
             "native_action": "P(L1,comps=['E_init', 'E'])",
@@ -3260,7 +3784,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"E\",\"E_init\"]",
             "index": 11,
             "dsl": "comp05.Parallelize(L1)",
             "affected_computations": [
@@ -3270,7 +3794,13 @@
             "operand_bindings": [
               {
                 "target": "comp05",
-                "computation": "E"
+                "computation": "E",
+                "iterator": "E/m_1.outer.outer",
+                "level": 1,
+                "scope": [
+                  "E",
+                  "E_init"
+                ]
               }
             ],
             "native_action": "P(L1,comps=['E_init', 'E'])",
@@ -3284,7 +3814,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "combined-independent-branches",
@@ -3406,7 +3937,8 @@
       },
       "witness_verified": false,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "delete",
@@ -3493,7 +4025,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -3502,7 +4034,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -3512,7 +4058,7 @@
             }
           ]
         },
-        "skeleton_key": "1b669c660b079585bd09afb42492c6240f298451f3de68ff075f239bfed4ddc1",
+        "skeleton_key": "3196e763872e02dff782f17dc6201aa443e0da215f7e248c937fb5dc674a6526",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -3523,7 +4069,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -3531,7 +4077,8 @@
       },
       "witness_verified": false,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "REPAIR_FROM_INVALID_PARENT"
     },
     {
       "label": "replace",
@@ -3604,7 +4151,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -3613,7 +4160,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -3623,7 +4184,7 @@
             }
           ]
         },
-        "skeleton_key": "1b669c660b079585bd09afb42492c6240f298451f3de68ff075f239bfed4ddc1",
+        "skeleton_key": "3196e763872e02dff782f17dc6201aa443e0da215f7e248c937fb5dc674a6526",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -3634,7 +4195,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -3700,7 +4261,7 @@
                 8
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Tile2D(L1,L2,8,8)",
               "affected_computations": [
@@ -3709,7 +4270,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "T2(L1,L2,8,8,comps=['C_out'])",
@@ -3719,7 +4294,7 @@
             }
           ]
         },
-        "skeleton_key": "c9583016240d1c37397ddc30e5c5aca804732dc787041962beda5b2bdfd8cd95",
+        "skeleton_key": "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
         "canonical_skeleton": [
           [
             "Tile2D",
@@ -3730,7 +4305,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             [
               "Tile2D:slot0",
@@ -3752,7 +4327,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -3761,7 +4336,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -3783,7 +4372,7 @@
               8
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Tile2D(L1,L2,8,8)",
             "affected_computations": [
@@ -3792,7 +4381,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "T2(L1,L2,8,8,comps=['C_out'])",
@@ -3804,7 +4407,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "parameters",
@@ -3884,7 +4488,7 @@
                 8
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Tile2D(L1,L2,8,8)",
               "affected_computations": [
@@ -3893,7 +4497,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "T2(L1,L2,8,8,comps=['C_out'])",
@@ -3903,7 +4521,7 @@
             }
           ]
         },
-        "skeleton_key": "c9583016240d1c37397ddc30e5c5aca804732dc787041962beda5b2bdfd8cd95",
+        "skeleton_key": "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
         "canonical_skeleton": [
           [
             "Tile2D",
@@ -3914,7 +4532,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             [
               "Tile2D:slot0",
@@ -3983,7 +4601,7 @@
                 8
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Tile2D(L1,L2,4,8)",
               "affected_computations": [
@@ -3992,7 +4610,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "T2(L1,L2,4,8,comps=['C_out'])",
@@ -4002,7 +4634,7 @@
             }
           ]
         },
-        "skeleton_key": "c9583016240d1c37397ddc30e5c5aca804732dc787041962beda5b2bdfd8cd95",
+        "skeleton_key": "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
         "canonical_skeleton": [
           [
             "Tile2D",
@@ -4013,7 +4645,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             [
               "Tile2D:slot0",
@@ -4038,7 +4670,7 @@
               8
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Tile2D(L1,L2,8,8)",
             "affected_computations": [
@@ -4047,7 +4679,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "T2(L1,L2,8,8,comps=['C_out'])",
@@ -4069,7 +4715,7 @@
               8
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Tile2D(L1,L2,4,8)",
             "affected_computations": [
@@ -4078,7 +4724,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "T2(L1,L2,4,8,comps=['C_out'])",
@@ -4090,7 +4750,464 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
+    },
+    {
+      "label": "combined-solved",
+      "origin": "constructed",
+      "kernel": "gemm",
+      "size": "MEDIUM",
+      "parent": "",
+      "proposal": "comp01.Skew(L1,L2)+comp01.Interchange(L1,L2)+comp01.Fuse(comp00,L0)",
+      "source_sha256": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
+      "edits": [
+        {
+          "kind": "ADD",
+          "index": 0,
+          "before": null,
+          "after": "comp01.Skew(L1,L2)"
+        },
+        {
+          "kind": "ADD",
+          "index": 1,
+          "before": null,
+          "after": "comp01.Interchange(L1,L2)"
+        },
+        {
+          "kind": "ADD",
+          "index": 2,
+          "before": null,
+          "after": "comp01.Fuse(comp00,L0)"
+        }
+      ],
+      "edit_count": 3,
+      "replay_verified": true,
+      "parent_binding": {
+        "ok": true,
+        "status": "accepted",
+        "active_schedule": [],
+        "native_results": [
+          true
+        ],
+        "canonical_native": "",
+        "skeleton_witness": {
+          "workload": "gemm-MEDIUM",
+          "source": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
+          "shape": [
+            200,
+            240,
+            240,
+            220,
+            200,
+            220
+          ],
+          "computations": [
+            "C_init",
+            "C_out"
+          ],
+          "targets": {
+            "comp00": [
+              "C_init"
+            ],
+            "comp01": [
+              "C_out"
+            ]
+          },
+          "lineage": [
+            "C_init/i",
+            "C_init/j",
+            "C_out/i",
+            "C_out/j_0",
+            "C_out/k"
+          ],
+          "actions": []
+        },
+        "skeleton_key": "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57",
+        "canonical_skeleton": []
+      },
+      "proposal_binding": {
+        "ok": true,
+        "status": "accepted",
+        "active_schedule": [
+          "comp01.Skew(L1,L2)",
+          "comp01.Interchange(L1,L2)",
+          "comp01.Fuse(comp00,L0)"
+        ],
+        "native_results": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "canonical_native": "S(L1,L2,1,1,comps=['C_out'])|I(L1,L2,comps=['C_out'])|F(L0,comps=['C_out', 'C_init'])",
+        "skeleton_witness": {
+          "workload": "gemm-MEDIUM",
+          "source": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
+          "shape": [
+            200,
+            240,
+            240,
+            220,
+            200,
+            220
+          ],
+          "computations": [
+            "C_init",
+            "C_out"
+          ],
+          "targets": {
+            "comp00": [
+              "C_init"
+            ],
+            "comp01": [
+              "C_out"
+            ]
+          },
+          "lineage": [
+            "C_init/i",
+            "C_init/j",
+            "C_out/i",
+            "C_out/j_0",
+            "C_out/k",
+            "C_out/skew1_axis0",
+            "C_out/skew1_axis1"
+          ],
+          "actions": [
+            {
+              "op": "Skew",
+              "computations": [
+                "C_out"
+              ],
+              "iterators": [
+                "C_out/k",
+                "C_out/j_0"
+              ],
+              "params": [
+                1,
+                1
+              ],
+              "structure": [],
+              "scope": "[\"C_out\"]",
+              "index": 0,
+              "dsl": "comp01.Skew(L1,L2)",
+              "affected_computations": [
+                "C_out"
+              ],
+              "operand_bindings": [
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
+                }
+              ],
+              "native_action": "S(L1,L2,1,1,comps=['C_out'])",
+              "native_calls": [
+                1
+              ]
+            },
+            {
+              "op": "Interchange",
+              "computations": [
+                "C_out"
+              ],
+              "iterators": [
+                "C_out/skew1_axis0",
+                "C_out/skew1_axis1"
+              ],
+              "params": [],
+              "structure": [],
+              "scope": "[\"C_out\"]",
+              "index": 1,
+              "dsl": "comp01.Interchange(L1,L2)",
+              "affected_computations": [
+                "C_out"
+              ],
+              "operand_bindings": [
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/skew1_axis0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/skew1_axis1",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
+                }
+              ],
+              "native_action": "I(L1,L2,comps=['C_out'])",
+              "native_calls": [
+                2
+              ]
+            },
+            {
+              "op": "Fuse",
+              "computations": [
+                "C_out",
+                "C_init"
+              ],
+              "iterators": [
+                "C_out/i",
+                "C_init/i"
+              ],
+              "params": [],
+              "structure": [],
+              "scope": "[\"C_init\",\"C_out\"]",
+              "index": 2,
+              "dsl": "comp01.Fuse(comp00,L0)",
+              "affected_computations": [
+                "C_init",
+                "C_init",
+                "C_out",
+                "C_out"
+              ],
+              "operand_bindings": [
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/i",
+                  "level": 0,
+                  "scope": [
+                    "C_init",
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp00",
+                  "computation": "C_init",
+                  "iterator": "C_init/i",
+                  "level": 0,
+                  "scope": [
+                    "C_init",
+                    "C_out"
+                  ]
+                }
+              ],
+              "native_action": "F(L0,comps=['C_out', 'C_init'])",
+              "native_calls": [
+                3
+              ]
+            }
+          ]
+        },
+        "skeleton_key": "763daa79c240dc01a16b834b0365cd22ead3e466525caa32c9ac376cb3800912",
+        "canonical_skeleton": [
+          [
+            "Skew",
+            [
+              "C_out"
+            ],
+            [
+              "C_out/k",
+              "C_out/j_0"
+            ],
+            "[\"C_out\"]",
+            [],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            "Interchange",
+            [
+              "C_out"
+            ],
+            [
+              "C_out/skew1_axis0",
+              "C_out/skew1_axis1"
+            ],
+            "[\"C_out\"]",
+            [],
+            []
+          ],
+          [
+            "Fuse",
+            [
+              "C_out",
+              "C_init"
+            ],
+            [
+              "C_out/i",
+              "C_init/i"
+            ],
+            "[\"C_init\",\"C_out\"]",
+            [],
+            []
+          ]
+        ]
+      },
+      "edit_witnesses": [
+        {
+          "before": null,
+          "after": {
+            "op": "Skew",
+            "computations": [
+              "C_out"
+            ],
+            "iterators": [
+              "C_out/k",
+              "C_out/j_0"
+            ],
+            "params": [
+              1,
+              1
+            ],
+            "structure": [],
+            "scope": "[\"C_out\"]",
+            "index": 0,
+            "dsl": "comp01.Skew(L1,L2)",
+            "affected_computations": [
+              "C_out"
+            ],
+            "operand_bindings": [
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
+              }
+            ],
+            "native_action": "S(L1,L2,1,1,comps=['C_out'])",
+            "native_calls": [
+              1
+            ]
+          }
+        },
+        {
+          "before": null,
+          "after": {
+            "op": "Interchange",
+            "computations": [
+              "C_out"
+            ],
+            "iterators": [
+              "C_out/skew1_axis0",
+              "C_out/skew1_axis1"
+            ],
+            "params": [],
+            "structure": [],
+            "scope": "[\"C_out\"]",
+            "index": 1,
+            "dsl": "comp01.Interchange(L1,L2)",
+            "affected_computations": [
+              "C_out"
+            ],
+            "operand_bindings": [
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/skew1_axis0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/skew1_axis1",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
+              }
+            ],
+            "native_action": "I(L1,L2,comps=['C_out'])",
+            "native_calls": [
+              2
+            ]
+          }
+        },
+        {
+          "before": null,
+          "after": {
+            "op": "Fuse",
+            "computations": [
+              "C_out",
+              "C_init"
+            ],
+            "iterators": [
+              "C_out/i",
+              "C_init/i"
+            ],
+            "params": [],
+            "structure": [],
+            "scope": "[\"C_init\",\"C_out\"]",
+            "index": 2,
+            "dsl": "comp01.Fuse(comp00,L0)",
+            "affected_computations": [
+              "C_init",
+              "C_init",
+              "C_out",
+              "C_out"
+            ],
+            "operand_bindings": [
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/i",
+                "level": 0,
+                "scope": [
+                  "C_init",
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp00",
+                "computation": "C_init",
+                "iterator": "C_init/i",
+                "level": 0,
+                "scope": [
+                  "C_init",
+                  "C_out"
+                ]
+              }
+            ],
+            "native_action": "F(L0,comps=['C_out', 'C_init'])",
+            "native_calls": [
+              3
+            ]
+          }
+        }
+      ],
+      "witness_verified": true,
+      "ambiguous_sides": 0,
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "ambiguous-repeated",
@@ -4175,7 +5292,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4184,7 +5301,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4203,7 +5334,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 1,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4212,7 +5343,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4231,7 +5376,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 2,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4240,7 +5385,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4259,7 +5418,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 3,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4268,7 +5427,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4278,7 +5451,7 @@
             }
           ]
         },
-        "skeleton_key": "7352c83b7466ee7fb2129b633a46b8ace5d108835e2dec1de30113973bebc2ff",
+        "skeleton_key": "d261b490b1233123e8291c26ff01b6d6efcee27546aa847b9521027a103a04fc",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -4289,7 +5462,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -4302,7 +5475,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -4315,7 +5488,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -4328,7 +5501,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -4389,7 +5562,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4398,7 +5571,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4417,7 +5604,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 1,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4426,7 +5613,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4436,7 +5637,7 @@
             }
           ]
         },
-        "skeleton_key": "71e2a34aa8cc9c90bceec1498cbcd7937273aabcb8abf52dd724108fb7c921f3",
+        "skeleton_key": "1232de8aa8abe7beaf47dc1ea43fb713041165c3fb63f58dc2bbc001a98baffd",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -4447,7 +5648,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -4460,7 +5661,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -4484,7 +5685,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 2,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "skew",
@@ -4544,7 +5746,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "1e3097965dea432c7d36bc52a33124170b9cde93370a3523801e9c5728c38ec8",
+        "skeleton_key": "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -4605,7 +5807,7 @@
                 1
               ],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Skew(L1,L2)",
               "affected_computations": [
@@ -4614,7 +5816,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "S(L1,L2,1,1,comps=['C_out'])",
@@ -4624,7 +5840,7 @@
             }
           ]
         },
-        "skeleton_key": "e5a6e85a99e32373d777e40229e0644aa9dd394998f3e5c63b708477dc8127ef",
+        "skeleton_key": "2d8c98215c4e35259d9dab10520cba4dff4182abe8f976f308b176b869d254da",
         "canonical_skeleton": [
           [
             "Skew",
@@ -4635,7 +5851,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             [
               1,
@@ -4661,7 +5877,7 @@
               1
             ],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Skew(L1,L2)",
             "affected_computations": [
@@ -4670,7 +5886,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "S(L1,L2,1,1,comps=['C_out'])",
@@ -4682,7 +5912,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "interchange",
@@ -4742,7 +5973,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "1e3097965dea432c7d36bc52a33124170b9cde93370a3523801e9c5728c38ec8",
+        "skeleton_key": "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -4798,7 +6029,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4807,7 +6038,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4817,7 +6062,7 @@
             }
           ]
         },
-        "skeleton_key": "1b669c660b079585bd09afb42492c6240f298451f3de68ff075f239bfed4ddc1",
+        "skeleton_key": "3196e763872e02dff782f17dc6201aa443e0da215f7e248c937fb5dc674a6526",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -4828,7 +6073,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -4848,7 +6093,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -4857,7 +6102,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4869,7 +6128,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "repeated-delete",
@@ -4944,7 +6204,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4953,7 +6213,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4972,7 +6246,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 1,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -4981,7 +6255,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -4991,7 +6279,7 @@
             }
           ]
         },
-        "skeleton_key": "71e2a34aa8cc9c90bceec1498cbcd7937273aabcb8abf52dd724108fb7c921f3",
+        "skeleton_key": "1232de8aa8abe7beaf47dc1ea43fb713041165c3fb63f58dc2bbc001a98baffd",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -5002,7 +6290,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -5015,7 +6303,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -5074,7 +6362,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -5083,7 +6371,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5093,7 +6395,7 @@
             }
           ]
         },
-        "skeleton_key": "1b669c660b079585bd09afb42492c6240f298451f3de68ff075f239bfed4ddc1",
+        "skeleton_key": "3196e763872e02dff782f17dc6201aa443e0da215f7e248c937fb5dc674a6526",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -5104,7 +6406,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -5123,7 +6425,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 1,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -5132,7 +6434,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5145,7 +6461,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "native-illegal",
@@ -5205,7 +6522,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "1e3097965dea432c7d36bc52a33124170b9cde93370a3523801e9c5728c38ec8",
+        "skeleton_key": "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -5221,7 +6538,8 @@
       },
       "witness_verified": false,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "repeated-2",
@@ -5287,7 +6605,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "1e3097965dea432c7d36bc52a33124170b9cde93370a3523801e9c5728c38ec8",
+        "skeleton_key": "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -5345,7 +6663,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -5354,7 +6672,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5373,7 +6705,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 1,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -5382,7 +6714,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5392,7 +6738,7 @@
             }
           ]
         },
-        "skeleton_key": "71e2a34aa8cc9c90bceec1498cbcd7937273aabcb8abf52dd724108fb7c921f3",
+        "skeleton_key": "1232de8aa8abe7beaf47dc1ea43fb713041165c3fb63f58dc2bbc001a98baffd",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -5403,7 +6749,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -5416,7 +6762,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -5436,7 +6782,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -5445,7 +6791,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5467,7 +6827,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 1,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -5476,7 +6836,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5488,7 +6862,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "repeated-3",
@@ -5560,7 +6935,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "1e3097965dea432c7d36bc52a33124170b9cde93370a3523801e9c5728c38ec8",
+        "skeleton_key": "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -5620,7 +6995,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -5629,7 +7004,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5648,7 +7037,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 1,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -5657,7 +7046,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5676,7 +7079,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 2,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -5685,7 +7088,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5695,7 +7112,7 @@
             }
           ]
         },
-        "skeleton_key": "3a375532434a9d7222178fdc51053cfeb410cf2dac9710ddb13a4e2c8fa981d7",
+        "skeleton_key": "c58cf4c9064b2fd5a6c4f4784122ab8a68e6ba5d2b86c1094e54587312510b86",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -5706,7 +7123,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -5719,7 +7136,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -5732,7 +7149,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -5752,7 +7169,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -5761,7 +7178,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5783,7 +7214,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 1,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -5792,7 +7223,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5814,7 +7259,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 2,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -5823,7 +7268,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -5835,7 +7294,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "repeated-6",
@@ -5925,7 +7385,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "1e3097965dea432c7d36bc52a33124170b9cde93370a3523801e9c5728c38ec8",
+        "skeleton_key": "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -5991,7 +7451,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6000,7 +7460,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6019,7 +7493,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 1,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6028,7 +7502,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6047,7 +7535,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 2,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6056,7 +7544,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6075,7 +7577,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 3,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6084,7 +7586,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6103,7 +7619,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 4,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6112,7 +7628,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6131,7 +7661,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 5,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6140,7 +7670,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6150,7 +7694,7 @@
             }
           ]
         },
-        "skeleton_key": "b23f784aabfb6169889d6056057e14280fa3f8d26bede78d2de55baf1180ccad",
+        "skeleton_key": "867d2a2deb9b580a28914e16f3adb83d05cd1239e381a1d6b4c9a0d81ca6b028",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -6161,7 +7705,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -6174,7 +7718,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -6187,7 +7731,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -6200,7 +7744,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -6213,7 +7757,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -6226,7 +7770,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -6246,7 +7790,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -6255,7 +7799,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6277,7 +7835,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 1,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -6286,7 +7844,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6308,7 +7880,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 2,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -6317,7 +7889,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6339,7 +7925,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 3,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -6348,7 +7934,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6370,7 +7970,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 4,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -6379,7 +7979,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6401,7 +8015,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 5,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -6410,7 +8024,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6422,7 +8050,8 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     },
     {
       "label": "repeated-12",
@@ -6548,7 +8177,7 @@
           ],
           "actions": []
         },
-        "skeleton_key": "1e3097965dea432c7d36bc52a33124170b9cde93370a3523801e9c5728c38ec8",
+        "skeleton_key": "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57",
         "canonical_skeleton": []
       },
       "proposal_binding": {
@@ -6626,7 +8255,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 0,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6635,7 +8264,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6654,7 +8297,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 1,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6663,7 +8306,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6682,7 +8339,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 2,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6691,7 +8348,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6710,7 +8381,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 3,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6719,7 +8390,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6738,7 +8423,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 4,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6747,7 +8432,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6766,7 +8465,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 5,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6775,7 +8474,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6794,7 +8507,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 6,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6803,7 +8516,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6822,7 +8549,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 7,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6831,7 +8558,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6850,7 +8591,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 8,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6859,7 +8600,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6878,7 +8633,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 9,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6887,7 +8642,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6906,7 +8675,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 10,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6915,7 +8684,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6934,7 +8717,7 @@
               ],
               "params": [],
               "structure": [],
-              "scope": "loop",
+              "scope": "[\"C_out\"]",
               "index": 11,
               "dsl": "comp01.Interchange(L1,L2)",
               "affected_computations": [
@@ -6943,7 +8726,21 @@
               "operand_bindings": [
                 {
                   "target": "comp01",
-                  "computation": "C_out"
+                  "computation": "C_out",
+                  "iterator": "C_out/j_0",
+                  "level": 1,
+                  "scope": [
+                    "C_out"
+                  ]
+                },
+                {
+                  "target": "comp01",
+                  "computation": "C_out",
+                  "iterator": "C_out/k",
+                  "level": 2,
+                  "scope": [
+                    "C_out"
+                  ]
                 }
               ],
               "native_action": "I(L1,L2,comps=['C_out'])",
@@ -6953,7 +8750,7 @@
             }
           ]
         },
-        "skeleton_key": "6066264d098b05e51a13827a4b5d897b04815b9b5f2c542f5c37293647b87a22",
+        "skeleton_key": "b3686a7b7337031e76d19e158f868d5fe819e96a58337dffe0d9547133b52b5b",
         "canonical_skeleton": [
           [
             "Interchange",
@@ -6964,7 +8761,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -6977,7 +8774,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -6990,7 +8787,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7003,7 +8800,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7016,7 +8813,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7029,7 +8826,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7042,7 +8839,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7055,7 +8852,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7068,7 +8865,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7081,7 +8878,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7094,7 +8891,7 @@
               "C_out/k",
               "C_out/j_0"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ],
@@ -7107,7 +8904,7 @@
               "C_out/j_0",
               "C_out/k"
             ],
-            "loop",
+            "[\"C_out\"]",
             [],
             []
           ]
@@ -7127,7 +8924,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 0,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7136,7 +8933,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7158,7 +8969,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 1,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7167,7 +8978,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7189,7 +9014,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 2,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7198,7 +9023,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7220,7 +9059,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 3,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7229,7 +9068,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7251,7 +9104,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 4,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7260,7 +9113,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7282,7 +9149,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 5,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7291,7 +9158,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7313,7 +9194,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 6,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7322,7 +9203,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7344,7 +9239,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 7,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7353,7 +9248,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7375,7 +9284,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 8,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7384,7 +9293,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7406,7 +9329,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 9,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7415,7 +9338,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7437,7 +9374,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 10,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7446,7 +9383,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7468,7 +9419,7 @@
             ],
             "params": [],
             "structure": [],
-            "scope": "loop",
+            "scope": "[\"C_out\"]",
             "index": 11,
             "dsl": "comp01.Interchange(L1,L2)",
             "affected_computations": [
@@ -7477,7 +9428,21 @@
             "operand_bindings": [
               {
                 "target": "comp01",
-                "computation": "C_out"
+                "computation": "C_out",
+                "iterator": "C_out/j_0",
+                "level": 1,
+                "scope": [
+                  "C_out"
+                ]
+              },
+              {
+                "target": "comp01",
+                "computation": "C_out",
+                "iterator": "C_out/k",
+                "level": 2,
+                "scope": [
+                  "C_out"
+                ]
               }
             ],
             "native_action": "I(L1,L2,comps=['C_out'])",
@@ -7489,382 +9454,11 @@
       ],
       "witness_verified": true,
       "ambiguous_sides": 0,
-      "unavailable_sides": 0
-    },
-    {
-      "label": "combined-solved",
-      "origin": "constructed",
-      "kernel": "gemm",
-      "size": "MEDIUM",
-      "parent": "",
-      "proposal": "comp01.Skew(L1,L2)+comp01.Interchange(L1,L2)+comp01.Fuse(comp00,L0)",
-      "source_sha256": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
-      "edits": [
-        {
-          "kind": "ADD",
-          "index": 0,
-          "before": null,
-          "after": "comp01.Skew(L1,L2)"
-        },
-        {
-          "kind": "ADD",
-          "index": 1,
-          "before": null,
-          "after": "comp01.Interchange(L1,L2)"
-        },
-        {
-          "kind": "ADD",
-          "index": 2,
-          "before": null,
-          "after": "comp01.Fuse(comp00,L0)"
-        }
-      ],
-      "edit_count": 3,
-      "replay_verified": true,
-      "parent_binding": {
-        "ok": true,
-        "status": "accepted",
-        "active_schedule": [],
-        "native_results": [
-          true
-        ],
-        "canonical_native": "",
-        "skeleton_witness": {
-          "workload": "gemm-MEDIUM",
-          "source": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
-          "shape": [
-            200,
-            240,
-            240,
-            220,
-            200,
-            220
-          ],
-          "computations": [
-            "C_init",
-            "C_out"
-          ],
-          "targets": {
-            "comp00": [
-              "C_init"
-            ],
-            "comp01": [
-              "C_out"
-            ]
-          },
-          "lineage": [
-            "C_init/i",
-            "C_init/j",
-            "C_out/i",
-            "C_out/j_0",
-            "C_out/k"
-          ],
-          "actions": []
-        },
-        "skeleton_key": "1e3097965dea432c7d36bc52a33124170b9cde93370a3523801e9c5728c38ec8",
-        "canonical_skeleton": []
-      },
-      "proposal_binding": {
-        "ok": true,
-        "status": "accepted",
-        "active_schedule": [
-          "comp01.Skew(L1,L2)",
-          "comp01.Interchange(L1,L2)",
-          "comp01.Fuse(comp00,L0)"
-        ],
-        "native_results": [
-          true,
-          true,
-          true,
-          true
-        ],
-        "canonical_native": "S(L1,L2,1,1,comps=['C_out'])|I(L1,L2,comps=['C_out'])|F(L0,comps=['C_out', 'C_init'])",
-        "skeleton_witness": {
-          "workload": "gemm-MEDIUM",
-          "source": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
-          "shape": [
-            200,
-            240,
-            240,
-            220,
-            200,
-            220
-          ],
-          "computations": [
-            "C_init",
-            "C_out"
-          ],
-          "targets": {
-            "comp00": [
-              "C_init"
-            ],
-            "comp01": [
-              "C_out"
-            ]
-          },
-          "lineage": [
-            "C_init/i",
-            "C_init/j",
-            "C_out/i",
-            "C_out/j_0",
-            "C_out/k",
-            "C_out/skew1_axis0",
-            "C_out/skew1_axis1"
-          ],
-          "actions": [
-            {
-              "op": "Skew",
-              "computations": [
-                "C_out"
-              ],
-              "iterators": [
-                "C_out/k",
-                "C_out/j_0"
-              ],
-              "params": [
-                1,
-                1
-              ],
-              "structure": [],
-              "scope": "loop",
-              "index": 0,
-              "dsl": "comp01.Skew(L1,L2)",
-              "affected_computations": [
-                "C_out"
-              ],
-              "operand_bindings": [
-                {
-                  "target": "comp01",
-                  "computation": "C_out"
-                }
-              ],
-              "native_action": "S(L1,L2,1,1,comps=['C_out'])",
-              "native_calls": [
-                1
-              ]
-            },
-            {
-              "op": "Interchange",
-              "computations": [
-                "C_out"
-              ],
-              "iterators": [
-                "C_out/skew1_axis0",
-                "C_out/skew1_axis1"
-              ],
-              "params": [],
-              "structure": [],
-              "scope": "loop",
-              "index": 1,
-              "dsl": "comp01.Interchange(L1,L2)",
-              "affected_computations": [
-                "C_out"
-              ],
-              "operand_bindings": [
-                {
-                  "target": "comp01",
-                  "computation": "C_out"
-                }
-              ],
-              "native_action": "I(L1,L2,comps=['C_out'])",
-              "native_calls": [
-                2
-              ]
-            },
-            {
-              "op": "Fuse",
-              "computations": [
-                "C_out",
-                "C_init"
-              ],
-              "iterators": [
-                "C_out/i",
-                "C_init/i"
-              ],
-              "params": [],
-              "structure": [],
-              "scope": "loop",
-              "index": 2,
-              "dsl": "comp01.Fuse(comp00,L0)",
-              "affected_computations": [
-                "C_init",
-                "C_init",
-                "C_out",
-                "C_out"
-              ],
-              "operand_bindings": [
-                {
-                  "target": "comp01",
-                  "computation": "C_out"
-                },
-                {
-                  "target": "comp00",
-                  "computation": "C_init"
-                }
-              ],
-              "native_action": "F(L0,comps=['C_out', 'C_init'])",
-              "native_calls": [
-                3
-              ]
-            }
-          ]
-        },
-        "skeleton_key": "6faa05b6cb7110ffe23c9028fc46a8f5481c60384dbdb198714dc8405862451d",
-        "canonical_skeleton": [
-          [
-            "Skew",
-            [
-              "C_out"
-            ],
-            [
-              "C_out/k",
-              "C_out/j_0"
-            ],
-            "loop",
-            [],
-            [
-              1,
-              1
-            ]
-          ],
-          [
-            "Interchange",
-            [
-              "C_out"
-            ],
-            [
-              "C_out/skew1_axis0",
-              "C_out/skew1_axis1"
-            ],
-            "loop",
-            [],
-            []
-          ],
-          [
-            "Fuse",
-            [
-              "C_out",
-              "C_init"
-            ],
-            [
-              "C_out/i",
-              "C_init/i"
-            ],
-            "loop",
-            [],
-            []
-          ]
-        ]
-      },
-      "edit_witnesses": [
-        {
-          "before": null,
-          "after": {
-            "op": "Skew",
-            "computations": [
-              "C_out"
-            ],
-            "iterators": [
-              "C_out/k",
-              "C_out/j_0"
-            ],
-            "params": [
-              1,
-              1
-            ],
-            "structure": [],
-            "scope": "loop",
-            "index": 0,
-            "dsl": "comp01.Skew(L1,L2)",
-            "affected_computations": [
-              "C_out"
-            ],
-            "operand_bindings": [
-              {
-                "target": "comp01",
-                "computation": "C_out"
-              }
-            ],
-            "native_action": "S(L1,L2,1,1,comps=['C_out'])",
-            "native_calls": [
-              1
-            ]
-          }
-        },
-        {
-          "before": null,
-          "after": {
-            "op": "Interchange",
-            "computations": [
-              "C_out"
-            ],
-            "iterators": [
-              "C_out/skew1_axis0",
-              "C_out/skew1_axis1"
-            ],
-            "params": [],
-            "structure": [],
-            "scope": "loop",
-            "index": 1,
-            "dsl": "comp01.Interchange(L1,L2)",
-            "affected_computations": [
-              "C_out"
-            ],
-            "operand_bindings": [
-              {
-                "target": "comp01",
-                "computation": "C_out"
-              }
-            ],
-            "native_action": "I(L1,L2,comps=['C_out'])",
-            "native_calls": [
-              2
-            ]
-          }
-        },
-        {
-          "before": null,
-          "after": {
-            "op": "Fuse",
-            "computations": [
-              "C_out",
-              "C_init"
-            ],
-            "iterators": [
-              "C_out/i",
-              "C_init/i"
-            ],
-            "params": [],
-            "structure": [],
-            "scope": "loop",
-            "index": 2,
-            "dsl": "comp01.Fuse(comp00,L0)",
-            "affected_computations": [
-              "C_init",
-              "C_init",
-              "C_out",
-              "C_out"
-            ],
-            "operand_bindings": [
-              {
-                "target": "comp01",
-                "computation": "C_out"
-              },
-              {
-                "target": "comp00",
-                "computation": "C_init"
-              }
-            ],
-            "native_action": "F(L0,comps=['C_out', 'C_init'])",
-            "native_calls": [
-              3
-            ]
-          }
-        }
-      ],
-      "witness_verified": true,
-      "ambiguous_sides": 0,
-      "unavailable_sides": 0
+      "unavailable_sides": 0,
+      "classification": "VALID_PARENT"
     }
-  ]
+  ],
+  "valid_parent_pairs": 19,
+  "valid_parent_pairs_verified": 15,
+  "repair_from_invalid_parent_pairs": 1
 }

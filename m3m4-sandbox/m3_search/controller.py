@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, field
 from uuid import uuid4
 
 from .cache import ArtifactMemo
-from .keys import ArtifactCacheKey, MeasurementCacheKey, BoundAction, make_skeleton
+from .keys import ArtifactCacheKey, MeasurementCacheKey, BoundAction, SkeletonKey, make_skeleton
 from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter
 from m4_static.formatter import append_feedback
 from .diff_step import edit_witnesses, macro_diff, action_parts, PARAMS
@@ -75,16 +75,56 @@ def derive_skeleton(parent, bound, proposal):
     if len(rows) != len(schedule):
         raise ValueError("incomplete bound action list")
     actions = []
-    for text, row in zip(schedule, rows):
+    for index, (text, row) in enumerate(zip(schedule, rows)):
         target, op, args = action_parts(text)
+        canonical_dsl = f"{target}.{op}({','.join(args)})"
+        if type(row.get("index")) is not int or row["index"] != index or row.get("dsl") != canonical_dsl:
+            raise ValueError("bound action row index or canonical DSL mismatch")
         action = BoundAction(row["op"], sequence(row, "computations"), sequence(row, "iterators"),
                              row["scope"], sequence(row, "params"), sequence(row, "structure"))
         expected = targets.get(target, [target])
         if op == "Fuse":
+            if len(args) != 2:
+                raise ValueError("fusion requires a partner and iterator")
             partner = targets.get(args[0], [args[0]])
+            if len(expected) != 1 or len(partner) != 1:
+                raise ValueError("fusion targets must identify unique concrete computations")
             expected = expected + partner
         if action.op != op or not isinstance(expected, list) or action.computations != tuple(expected):
             raise ValueError("bound action transform or computation target mismatch")
+        if op == "Fuse":
+            if (target == args[0] or len(expected) != 2 or len(set(expected)) != 2
+                    or len(action.iterators) != 2):
+                raise ValueError("fusion requires two distinct concrete operands")
+        if len(expected) > 1 or "operand_bindings" in row:
+            # A single DSL group may contain several concrete computations.
+            # VG resolves a shared level to the first concrete member of that group.
+            operands = (target, args[0]) if op == "Fuse" else (target,) * len(action.iterators)
+            concrete_names = expected if op == "Fuse" else [expected[0]] * len(action.iterators)
+            bindings = sequence(row, "operand_bindings")
+            if len(bindings) != len(operands):
+                raise ValueError("missing ordered native operand bindings")
+            scopes = []
+            for binding, operand, concrete, iterator in zip(bindings, operands, concrete_names, action.iterators):
+                members = sequence(binding, "scope")
+                if (binding.get("target") != operand or binding.get("computation") != concrete
+                        or binding.get("iterator") != iterator or not iterator.startswith(concrete + "/")
+                        or concrete not in members or not set(members).issubset(computations)
+                        or len(members) != len(set(members))):
+                    raise ValueError("bound operand disagrees with concrete iterator or scope")
+                scopes.append(set(members))
+            if op == "Fuse":
+                affected = scopes[0] | scopes[1]
+            elif len(scopes) == 1:
+                affected = scopes[0]
+            else:
+                levels = [binding["level"] for binding in bindings]
+                if any(type(level) is not int or level < 0 for level in levels):
+                    raise ValueError("expected native materialized iterator levels")
+                affected = scopes[levels.index(min(levels))]
+            if (set(sequence(row, "affected_computations")) != affected
+                    or action.scope != canonical(sorted(affected))):
+                raise ValueError("bound operand scopes disagree with native action scope")
         if not set(action.iterators).issubset(lineage):
             raise ValueError("bound action iterator missing from stable lineage")
         arity = PARAMS.get(op)
@@ -124,7 +164,8 @@ class Controller:
             row["m4_evidence_delivered"] = bool(receipt and receipt["exchange_sha256"] ==
                 fingerprint([row["request_ref"], row["raw_request"], row["response_ref"],
                              row["raw_response"], receipt["parsed"], receipt["feedback"]]))
-        checkpoint(directory, {"version": 1, "config": asdict(self.config), "ledger": self.ledger,
+        checkpoint(directory, {"version": 1, "skeleton_key_schema_version": SkeletonKey.schema_version,
+                               "config": asdict(self.config), "ledger": self.ledger,
                                "tree": tree, "cache": self.memo.to_dict(),
                                "illegal_prefixes": self.prefix_memory.to_rows()})
         # Publish delivery only after the raw exchange and decision are committed.
@@ -136,6 +177,10 @@ class Controller:
         snapshot = recover(directory)
         if snapshot["version"] != 1:
             raise ValueError("unknown M3 checkpoint version")
+        schema = snapshot.get("skeleton_key_schema_version")
+        if schema != SkeletonKey.schema_version:
+            raise ValueError(f"incompatible skeleton_key_schema_version {schema!r}, "
+                             f"expected {SkeletonKey.schema_version!r}")
         tree = Tree.from_dict(snapshot["tree"])
         obj = cls(next(n for n in tree.nodes.values() if n.parent_id is None),
                   Config(**snapshot["config"]), clock)

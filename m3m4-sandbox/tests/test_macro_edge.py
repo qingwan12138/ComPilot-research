@@ -119,3 +119,90 @@ def test_ordered_fuse_rejects_reversed_native_operands():
     hooks.bind = reversed_bind
     attempt = ctl.step(hooks)
     assert attempt.status == "BIND_FAILED" and ctl.ledger["B"] == 0
+
+
+@pytest.mark.parametrize("field,value", [("index", None), ("dsl", None), ("index", False), ("index", 1),
+                                         ("dsl", "C.Reverse(L1)")])
+def test_bound_row_requires_exact_action_and_index(field, value):
+    ctl, hooks = engine(), Hooks()
+    hooks.schedule = [A]
+    bind = hooks.bind
+    def altered(parent, proposal):
+        result = bind(parent, proposal)
+        row = result["skeleton_witness"]["actions"][0]
+        if value is None:
+            del row[field]
+        else:
+            row[field] = value
+        return result
+    hooks.bind = altered
+    assert ctl.step(hooks).status == "BIND_FAILED"
+    assert ctl.ledger["S"] == 0
+
+
+@pytest.mark.parametrize("mutation", ["valid", "absent", "swapped", "concrete", "iterator", "scope", "affected"])
+def test_fuse_bound_operand_evidence(mutation):
+    ctl, hooks = engine(), Hooks()
+    hooks.schedule = ["C.Fuse(D,L0)"]
+    bind = hooks.bind
+    def altered(parent, proposal):
+        result = bind(parent, proposal)
+        row = result["skeleton_witness"]["actions"][0]
+        operands = row["operand_bindings"]
+        if mutation == "absent":
+            del row["operand_bindings"]
+        elif mutation == "swapped":
+            operands.reverse()
+        elif mutation == "concrete":
+            operands[0]["computation"] = "D"
+        elif mutation == "iterator":
+            operands[0]["iterator"] = operands[1]["iterator"]
+        elif mutation == "scope":
+            operands[0]["scope"] = ["D"]
+        elif mutation == "affected":
+            row["affected_computations"] = ["D"]
+        return result
+    hooks.bind = altered
+    result = ctl.step(hooks)
+    assert result.status == ("CONFIRMED" if mutation == "valid" else "BIND_FAILED")
+    if mutation != "valid":
+        assert ctl.ledger["S"] == 0
+
+
+def test_duplicate_text_and_iterator_with_different_native_scope():
+    ctl, hooks = engine(max_expand=1), Hooks()
+    bind = hooks.bind
+    def altered(parent, proposal):
+        result = bind(parent, proposal)
+        for index, row in enumerate(result["skeleton_witness"]["actions"]):
+            row["scope"] = ["scope-one", "scope-two"][index] if len(proposal) == 2 else "new-scope"
+        return result
+    hooks.bind = altered
+    hooks.schedule = [A, A]
+    assert ctl.step(hooks).child_id
+    hooks.schedule = [A]
+    assert ctl.step(hooks).child_id
+    edge = ctl.tree.edges[-1]
+    assert edge.edit_witnesses == [{"before": {"binding": "WITNESS_AMBIGUOUS", "dsl": A}, "after": None}]
+    assert edge.stable_iterators == []
+
+
+@pytest.mark.parametrize("drop_binding", [False, True])
+def test_grouped_target_records_concrete_iterator_owner(drop_binding):
+    ctl, hooks = engine(), Hooks()
+    hooks.schedule = [A]
+    bind = hooks.bind
+    def grouped(parent, proposal):
+        result = bind(parent, proposal)
+        witness = result["skeleton_witness"]
+        witness.update(computations=["first", "second"], targets={"C": ["first", "second"]},
+                       lineage=["first/i", "second/i"])
+        row = witness["actions"][0]
+        row.update(computations=["first", "second"], iterators=["first/i"], scope='["first","second"]',
+                   affected_computations=["first", "second"])
+        if not drop_binding:
+            row["operand_bindings"] = [dict(target="C", computation="first", iterator="first/i",
+                                            scope=["first", "second"])]
+        return result
+    hooks.bind = grouped
+    assert ctl.step(hooks).status == ("BIND_FAILED" if drop_binding else "CONFIRMED")

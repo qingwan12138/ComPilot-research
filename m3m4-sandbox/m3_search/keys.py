@@ -35,9 +35,11 @@ def dimensions(shape: tuple[int, ...]) -> None:
 
 
 class Identity:
+    schema_version = "v0.9"
+
     @property
     def digest(self) -> str:
-        wire = canonical_json([type(self).__name__, "v0.9", asdict(self)])
+        wire = canonical_json([type(self).__name__, self.schema_version, asdict(self)])
         return hashlib.sha256(wire.encode("utf-8")).hexdigest()
 
 
@@ -73,6 +75,8 @@ class BoundAction:
 
 @dataclass(frozen=True)
 class SkeletonKey(Identity):
+    schema_version = "v1.0"
+
     workload: str
     source: str
     shape: tuple[int, ...]

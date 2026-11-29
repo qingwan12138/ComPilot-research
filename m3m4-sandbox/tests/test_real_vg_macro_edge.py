@@ -39,3 +39,16 @@ def test_frozen_full_schedule_native_results():
             assert not (old['ok'] and new['ok'])
     kinds = {e['kind'] for r in cases.values() if r['witness_verified'] for e in r['edits']}
     assert kinds == {'ADD','DELETE','REPLACE','PARAMETERS'}
+
+def test_invalid_parent_repair_excluded_from_macro_edge_denominator():
+    data = json.loads((ROOT/'reports/real-vg-macro-edge-verify.json').read_text())
+    cases = {r['label']: r for r in data['cases']}
+    assert cases['delete']['classification'] == 'REPAIR_FROM_INVALID_PARENT'
+    assert cases['delete']['parent_binding']['status'] == 'illegal'
+    assert cases['delete']['proposal_binding']['ok']
+    assert cases['repeated-delete']['classification'] == 'VALID_PARENT'
+    assert cases['repeated-delete']['witness_verified']
+    assert data['repair_from_invalid_parent_pairs'] == 1
+    assert data['valid_parent_pairs'] == len(cases) - 1
+    assert data['valid_parent_pairs_verified'] == sum(
+        r['witness_verified'] for r in cases.values() if r['parent_binding']['ok'])

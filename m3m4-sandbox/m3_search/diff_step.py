@@ -138,8 +138,8 @@ def edit_witnesses(parent, bound, edits):
     old_rows = parent.bound_actions if len(parent.bound_actions) == n else [None] * n
 
     def identity(row):
-        if row and row.get("computations") and row.get("iterators"):
-            return tuple(row["computations"]), tuple(row["iterators"])
+        if row and row.get("computations") and row.get("iterators") and row.get("scope"):
+            return tuple(row["computations"]), tuple(row["iterators"]), row["scope"]
 
     def transitions(i, j):
         if i < n and j < m:

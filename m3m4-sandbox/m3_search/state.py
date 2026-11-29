@@ -49,6 +49,12 @@ class SearchNode:
     m4_feedback: str = ""
     m4_delivered: bool = False
     bound_actions: list = field(default_factory=list)
+    duplicate_hits: int = 0
+    consecutive_no_gain: int = 0
+
+    @property
+    def temporarily_saturated(self):
+        return self.duplicate_hits >= 2 or self.consecutive_no_gain >= 3
 
 
 @dataclass

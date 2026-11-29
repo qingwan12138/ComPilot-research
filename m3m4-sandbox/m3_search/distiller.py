@@ -79,6 +79,9 @@ def distill(tree, node, cap, token_count=None, required_input=""):
         sections[3][1].append(canonical(fact))
     if count(render()) > cap:
         raise ContextOverflow("mandatory schedule, lineage, scope and current evidence exceed token cap")
+    if tree.attempts and tree.attempts[-1].stages.get("CACHE") == "DUPLICATE_ARTIFACT":
+        offer(4, "Last compiled binary was byte-identical to a prior schedule; try a different "
+                 "loop order, tiling factor, vectorization, or parallel loop.")
     for attempt in reversed(tree.attempts):
         if (attempt.parent_id != node.node_id or
                 attempt.stages.get("PARENT_SCOPE", scope_identity(node)) != scope_identity(node)):

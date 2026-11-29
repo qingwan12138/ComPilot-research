@@ -173,7 +173,7 @@ def test_failure_stop_unconfirmed(kind,status,children,V,E):
     assert ctl.tree.global_best is None and not ctl.memo.lookup(h.key)
     assert not ctl.tree.nodes["root"].Q_stats and ctl.tree.nodes["root"].N_expand == 1
     if kind == "stop":
-        assert ctl.ledger["A"] == 0 and ctl.step(h) is None
+        assert ctl.ledger["A"] == 0 and ctl.step(h).status == "STOP"
 
 
 def test_context_scope_lineage_top2_and_overflow():

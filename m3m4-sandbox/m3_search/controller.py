@@ -190,6 +190,7 @@ class Controller:
         tree.global_best = None
         for node in tree.nodes.values():
             node.Q_stats.clear()
+            node.duplicate_hits = node.consecutive_no_gain = 0
             node.reward = None
             if node.parent_id is None and node.artifact_key and node.measurement_key:
                 node.reward = paired_reward(asdict(node), obj.config.min_paired_blocks)
@@ -227,7 +228,8 @@ class Controller:
         tree.prefix_environment = {"run": cfg.run_id, "source": cfg.source,
                                    "compiler": cfg.compiler, "target": cfg.target}
         parent = choose(tree, cfg.exploration, cfg.max_expand, cfg.seed,
-                        cfg.max_skeleton_expansions, cfg.max_skeleton_no_improve)
+                        cfg.max_skeleton_expansions, cfg.max_skeleton_no_improve,
+                        request_budget=cfg.budget_limit if cfg.budget_axis == "T" else None)
         if parent is None:
             return None
         attempt = None
@@ -439,6 +441,12 @@ class Controller:
                 attempt.stages["CACHE"] = "INCOMPLETE_IDENTITY"
             artifact = key.artifact if key else built.get("artifact_key")
             artifact_digest = artifact.digest if isinstance(artifact, ArtifactCacheKey) else None
+            if artifact_digest:
+                attempt.stages["COMPILE"]["artifact_key"] = artifact_digest
+                attempt.stages["COMPILE"]["identical_to_prior"] = (
+                    any(n.artifact_key == artifact_digest for n in tree.nodes.values()) or
+                    any(a.stages.get("COMPILE", {}).get("artifact_key") == artifact_digest
+                        for a in tree.attempts[:-1]))
             kernel = key.kernel if key else None
             stage = "STATIC"
             m4_record, feedback = None, ""

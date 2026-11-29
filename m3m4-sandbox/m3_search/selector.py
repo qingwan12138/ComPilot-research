@@ -49,6 +49,11 @@ def record_expansion(tree, attempt):
     parent = tree.nodes[attempt.parent_id]
     stats = tree.skeleton_stats.setdefault(parent.skeleton_key, SkeletonStats())
     stats.expansions += 1
+    if (attempt.stages.get("CACHE") == "DUPLICATE_ARTIFACT"
+            or attempt.stages.get("COMPILE", {}).get("identical_to_prior")):
+        parent.duplicate_hits += 1
+    # Only a newly evaluated child can improve the global incumbent.
+    parent.consecutive_no_gain = 0 if attempt.child_id else parent.consecutive_no_gain + 1
     child = tree.nodes.get(attempt.child_id)
     if child is None or child.reward is None or not child.measurement_key:
         return
@@ -70,7 +75,7 @@ def record_expansion(tree, attempt):
 
 def choose(tree, exploration, max_expand, seed,
            max_skeleton_expansions=DEFAULT_MAX_SKELETON_EXPANSIONS,
-           max_skeleton_no_improve=DEFAULT_MAX_SKELETON_NO_IMPROVE):
+           max_skeleton_no_improve=DEFAULT_MAX_SKELETON_NO_IMPROVE, request_budget=None):
     def available(node):
         stats = tree.skeleton_stats.get(node.skeleton_key)
         return stats is None or (stats.expansions < max_skeleton_expansions and
@@ -79,11 +84,33 @@ def choose(tree, exploration, max_expand, seed,
     total = len(tree.attempts)
     def rank(node):
         mean = fmean(node.Q_stats.values()) if node.Q_stats else 0.0
-        score = mean + exploration * math.sqrt(math.log1p(total) / (1 + node.N_expand))
+        stats = tree.skeleton_stats.get(node.skeleton_key)
+        visits = stats.expansions if stats else 0
+        bonus = math.sqrt(math.log1p(total) / (1 + node.N_expand + 0.5 * visits))
+        score = mean + exploration * bonus - 0.35 * node.duplicate_hits
         tie = hashlib.sha256(f"{seed}/{node.node_id}".encode()).digest()
         return (score, tie, node.node_id)
-    return max((n for n in tree.nodes.values() if n.status == "EXPANDABLE"
-                and n.N_expand < max_expand and available(n)), key=rank, default=None)
+    candidates = [n for n in tree.nodes.values() if n.status == "EXPANDABLE"
+                  and n.N_expand < max_expand and available(n)]
+    if request_budget is not None:
+        root = next(n for n in tree.nodes.values() if n.parent_id is None)
+        alternatives = [n for n in candidates if n is not root and not n.temporarily_saturated]
+        if not alternatives:
+            # A billed STOP or a local cap may close a branch but cannot strand
+            # a request-budgeted run with no unsaturated alternative.
+            if root not in candidates:
+                candidates.append(root)
+        elif root.status != "TERMINAL" and root not in candidates:
+            distinct = {n.skeleton_key for n in tree.nodes.values() if n.parent_id is not None}
+            limit = max(max_expand, 12, int(0.4 * request_budget))
+            # Let a freshly opened family receive its first visit before
+            # competing with it for an extra (above nominal cap) root visit.
+            unexplored_family = any(not tree.skeleton_stats.get(n.skeleton_key, SkeletonStats()).expansions
+                                    for n in alternatives)
+            if len(distinct) < 6 and root.N_expand < limit and not unexplored_family:
+                candidates.append(root)
+    fresh = [n for n in candidates if not n.temporarily_saturated]
+    return max(fresh or candidates, key=rank, default=None)
 
 
 def best_snapshot(node):

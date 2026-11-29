@@ -23,8 +23,8 @@ def test_shared_skeleton_plateau_resumes_and_skips_siblings(tmp_path):
     ctl.save(tmp_path)
     resumed = Controller.load(tmp_path, clock=lambda: 0)
     assert asdict(resumed.tree) == asdict(ctl.tree)
-    assert resumed.step(hooks) is None
-    assert resumed.ledger["T"] == 2
+    assert resumed.step(hooks).parent_id == "root"
+    assert resumed.ledger["T"] == 3
 
 
 def test_expansion_cap_counts_failed_proposals_without_reward():
@@ -35,11 +35,11 @@ def test_expansion_cap_counts_failed_proposals_without_reward():
         assert ctl.step(hooks).status == "NO_OP"
     stats = ctl.tree.skeleton_stats["unscheduled"]
     assert (stats.expansions, stats.valid_evals, stats.consecutive_no_improve) == (2, 0, 0)
-    assert stats.best_reward is None and ctl.step(hooks) is None
+    assert stats.best_reward is None and ctl.step(hooks).parent_id == "root"
 
 
 def test_cache_hits_do_not_count_as_new_family_evaluations():
-    ctl, hooks = engine(max_expand=1), Hooks()
+    ctl, hooks = engine(max_expand=1, budget_axis="E"), Hooks()
     for size in (2, 4, 8):
         hooks.schedule = [f"C.Unroll(L0,{size})"]
         attempt = ctl.step(hooks)
@@ -139,3 +139,33 @@ def test_cross_skeleton_macro_seeds_incumbent_and_charges_only_origin(tmp_path):
     assert (dest.expansions, dest.valid_evals, dest.consecutive_no_improve) == (1, 1, 1)
     ctl.save(tmp_path)
     assert asdict(Controller.load(tmp_path, clock=lambda: 0).tree) == asdict(ctl.tree)
+
+
+def test_root_without_children_uses_remaining_request_budget(tmp_path):
+    ctl, hooks = engine(budget_limit=30), Hooks()
+    ctl.ledger["T"] = 1  # Initialization was billed by the caller.
+    hooks.illegal = True
+    for n in range(1, 30):
+        attempt = ctl.step(hooks)
+        assert attempt is not None and attempt.parent_id == "root" and not attempt.child_id
+        if n == 4:
+            ctl.save(tmp_path)
+            ctl = Controller.load(tmp_path, clock=lambda: 0)
+    assert ctl.tree.nodes["root"].consecutive_no_gain == 29
+    assert ctl.ledger["T"] == 30 and ctl.step(hooks) is None
+
+
+def test_duplicate_saturation_switches_parent_and_delivers_feedback(tmp_path):
+    ctl, hooks = engine(exploration=0), Hooks()
+    for size in (2, 4, 8):
+        hooks.schedule = [f"C.Unroll(L0,{size})"]
+        attempt = ctl.step(hooks)
+        assert attempt.parent_id == "root"
+    parent = ctl.tree.nodes["root"]
+    assert parent.duplicate_hits == 2 and parent.temporarily_saturated
+    ctl.save(tmp_path)
+    ctl = Controller.load(tmp_path, clock=lambda: 0)
+    assert ctl.tree.nodes["root"].duplicate_hits == 2
+    assert ctl.step(hooks).parent_id != "root"
+    assert "byte-identical" in hooks.context
+    assert ctl.ledger["E"] == 1

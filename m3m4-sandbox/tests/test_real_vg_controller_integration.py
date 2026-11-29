@@ -18,6 +18,7 @@ def check_native_controller():
     sys.path.insert(0, str(ROOT))
     from scripts import verify_real_vg_macro_edge as vg
     from m3_search.controller import Config, Controller, derive_skeleton
+    from copy import deepcopy
     from dataclasses import replace
     from m3_search.distiller import distill
     from m3_search.diff_step import replay
@@ -89,6 +90,7 @@ def check_native_controller():
         derive_skeleton(parent, parent_bound, parent_schedule)
         parent.skeleton_key = parent_bound['skeleton_key']
         parent.canonical_skeleton = parent_bound['canonical_skeleton']
+        initial_parent = deepcopy(parent)
         ctl = Controller(parent, Config(context_cap=16384), clock=lambda: 0)
         hooks = NativeHooks()
         hooks.schedule = case['proposal'].split('+')
@@ -134,6 +136,26 @@ def check_native_controller():
             assert attempt.blacklist is None
             other_scope = replace(parent, preconditions={'different_scope':True})
             assert canonical(actual['reason']) not in distill(ctl.tree, other_scope, 16384)
+
+            # Mutate independent copies of the actual opt/20 receipt. Keep both copies
+            # of the native result in agreement to exercise the outcome check itself.
+            for damage in ("native_false", "wrong_state"):
+                corrupt = deepcopy(actual)
+                if damage == "native_false":
+                    corrupt["calls"][-1]["legality"] = corrupt["native_results"][-1] = False
+                else:
+                    corrupt["state"] = {}
+                rejected = Controller(deepcopy(initial_parent), Config(context_cap=16384), clock=lambda: 0)
+                bad_hooks = NativeHooks()
+                bad_hooks.schedule = case["proposal"].split("+")
+                bad_hooks.bind = lambda *_: corrupt
+                attempt = rejected.step(bad_hooks)
+                assert attempt.status == "RECEIPT_REJECTED"
+                assert attempt.stages["BIND"]["reason"] == actual["reason"]
+                assert "M4_FRONTEND" not in attempt.stages and attempt.blacklist is None
+                assert attempt.child_id is None and len(rejected.tree.nodes) == 1 and not rejected.tree.edges
+                assert not rejected.prefix_memory.to_rows()
+                assert all(attempt.ledger_delta[k] == 0 for k in "BVE")
 
 
     case, = [c for c in vg.cases() if c['label'] == 'native-illegal']

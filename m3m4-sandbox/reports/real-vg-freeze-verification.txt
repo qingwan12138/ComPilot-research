@@ -1,13 +1,13 @@
-........................................................................ [ 44%]
-........................................................................ [ 88%]
-..................                                                       [100%]
-162 passed in 46.20s
-bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/m3m4-vg-verify/final3.before
-bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/m3m4-vg-verify/final3.after
-b27b60e36a673e0ff1b25a6dece4d628e5ca66b713d8fd07063d9c4d21fbe108  /tmp/m3m4-vg-verify/final3-seals.before
-b27b60e36a673e0ff1b25a6dece4d628e5ca66b713d8fd07063d9c4d21fbe108  /tmp/m3m4-vg-verify/final3-seals.after
-99cda7cc61d50888fa223773ccf0414a0a0ec68eacbaccdd058d293f1ad27b4a  /tmp/m3m4-vg-verify/final3-binaries.before
-99cda7cc61d50888fa223773ccf0414a0a0ec68eacbaccdd058d293f1ad27b4a  /tmp/m3m4-vg-verify/final3-binaries.after
+........................................................................ [ 42%]
+........................................................................ [ 85%]
+.........................                                                [100%]
+169 passed in 45.88s
+bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/m3m4-vg-verify/seal-last.before
+bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/m3m4-vg-verify/seal-last.after
+b27b60e36a673e0ff1b25a6dece4d628e5ca66b713d8fd07063d9c4d21fbe108  /tmp/m3m4-vg-verify/seal-last-seals.before
+b27b60e36a673e0ff1b25a6dece4d628e5ca66b713d8fd07063d9c4d21fbe108  /tmp/m3m4-vg-verify/seal-last-seals.after
+99cda7cc61d50888fa223773ccf0414a0a0ec68eacbaccdd058d293f1ad27b4a  /tmp/m3m4-vg-verify/seal-last-binaries.before
+99cda7cc61d50888fa223773ccf0414a0a0ec68eacbaccdd058d293f1ad27b4a  /tmp/m3m4-vg-verify/seal-last-binaries.after
 Sealed receipts checked against the historical six-seals manifest and every member verified:
 3mm-MEDIUM-s11.json 12ca987f4b9d32a3acf1364191e348c9a797fed65f5d39732a651dc4cd914b3a
 cholesky-LARGE-s11.json 9fb7ca2bc2d6c267c8cf6879299af176650b177f1d62cc1bc65cfd80789a7dc1

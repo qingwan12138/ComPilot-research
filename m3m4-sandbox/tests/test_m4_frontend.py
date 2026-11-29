@@ -106,3 +106,29 @@ def test_duplicate_feedback_uses_unscheduled_reference(identity):
     else:
         assert "baseline" in feedback
         assert all(s not in feedback for s in ("XMM", "frame", "Parallel"))
+
+
+@pytest.mark.parametrize("damage", ["none", "native_false", "missing_after", "empty_after",
+                                    "broken_chain", "wrong_state", "wrong_before"])
+def test_rebind_receipt_consistency(damage):
+    from m4_static.frontend_diag import binding_result_receipt
+
+    report = json.loads((Path(__file__).resolve().parents[1] /
+                         "reports/real-vg-macro-edge-verify.json").read_text())
+    result = next(c["proposal_binding"] for c in report["cases"] if c["label"].endswith("/opt/20"))
+    steps = result["steps"]
+    if damage == "native_false":
+        result["calls"][-1]["legality"] = result["native_results"][-1] = False
+    elif damage == "missing_after":
+        del steps[0]["after"]
+    elif damage == "empty_after":
+        steps[0]["after"] = {}
+    elif damage == "broken_chain":
+        steps[1]["before"] = {}
+    elif damage == "wrong_state":
+        result["state"] = {}
+    elif damage == "wrong_before":
+        steps[-1]["before"] = {}
+    actions = result["proposal"].split("+")
+    normalized = binding_result_receipt(result, actions, actions)
+    assert (normalized is not None) == (damage == "none")

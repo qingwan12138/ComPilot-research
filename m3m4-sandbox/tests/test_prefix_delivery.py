@@ -195,7 +195,7 @@ def test_raw_rebind_whitespace_and_incomplete_prefix_namespace():
         return dict(ok=False, outcome="rebind_required", status="rebind_required",
                     reason="unbound", source="fixture-source", workload=parent.workload_key,
                     state={}, proposal="+".join(proposal), failed_action=1, completed_prefix=[],
-                    steps=[dict(step=1, action=OP, error="ValueError: C/foo cannot bind L0 unambiguously")],
+                    steps=[dict(step=1, action=OP, before={}, error="ValueError: C/foo cannot bind L0 unambiguously")],
                     calls=[], native_results=[])
     hooks.bind = bind
     attempt = ctl.step(hooks)

@@ -1,5 +1,6 @@
 """Read only the existing V-G/native receipts. No schedule or compiler imports."""
 from dataclasses import asdict, dataclass, replace
+import json
 import re
 from typing import Any, Mapping, Protocol, Sequence
 
@@ -16,6 +17,29 @@ def error_receipt(error: BindingFailure) -> dict[str, Any]:
                 prefix_calls=error.calls, feedback=str(error))
 
 
+def consistent_rebind_state(state, steps, native_results):
+    """A rebind failure leaves the last accepted tree intact."""
+    if (not isinstance(state, dict) or not isinstance(steps, list)
+            or not isinstance(native_results, list) or any(value is False for value in native_results)):
+        return False
+    if not steps:
+        return True
+
+    # JSON snapshots distinguish a Boolean bound from the integers 0 and 1.
+    def same_snapshot(left, right):
+        return isinstance(right, dict) and json.dumps(left, sort_keys=True) == json.dumps(right, sort_keys=True)
+
+    if not isinstance(steps[-1], dict) or not same_snapshot(state, steps[-1].get("before")):
+        return False
+    for step, following in zip(steps, steps[1:]):
+        if not isinstance(step, dict) or not isinstance(following, dict):
+            return False
+        after = step.get("after")
+        if not isinstance(after, dict) or not after or not same_snapshot(after, following.get("before")):
+            return False
+    return True
+
+
 def binding_result_receipt(result, proposal, rendered):
     """Normalize a frozen VG BindingError captured at the bind boundary."""
     outcome = result.get("outcome")
@@ -25,7 +49,7 @@ def binding_result_receipt(result, proposal, rendered):
             or not isinstance(result.get("state"), dict) or not result.get("reason")):
         return None
     steps, calls = result.get("steps"), result.get("calls")
-    if (not isinstance(steps, list) or not steps or len(steps) > len(proposal)
+    if (not isinstance(steps, list) or (not steps and outcome == "illegal") or len(steps) > len(proposal)
             or not isinstance(calls, list) or not all(isinstance(c, dict) for c in calls)):
         return None
     for n, step in enumerate(steps, 1):
@@ -33,11 +57,13 @@ def binding_result_receipt(result, proposal, rendered):
                 or step["step"] != n or step.get("action") != rendered[n - 1]):
             return None
     if (type(result.get("failed_action")) is not int or result["failed_action"] != len(steps)
-            or result.get("completed_prefix") != rendered[:len(steps)-1]
+            or result.get("completed_prefix") != rendered[:max(0, len(steps) - 1)]
             or not isinstance(result.get("native_results"), list)
             or len(result["native_results"]) != len(calls)
             or any(a is not c.get("legality") for a, c in zip(result["native_results"], calls))
-            or not steps[-1].get("error") or "after" in steps[-1]):
+            or (steps and (not steps[-1].get("error") or "after" in steps[-1]))):
+        return None
+    if outcome == "rebind_required" and not consistent_rebind_state(result["state"], steps, result["native_results"]):
         return None
     if outcome == "illegal":
         # VG issues one empty baseline, followed by disjoint per-action calls.

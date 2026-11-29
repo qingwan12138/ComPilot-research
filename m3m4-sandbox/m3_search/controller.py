@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from .cache import ArtifactMemo
 from .keys import ArtifactCacheKey, MeasurementCacheKey, BoundAction, SkeletonKey, make_skeleton
-from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter, binding_result_receipt
+from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter, binding_result_receipt, consistent_rebind_state
 from m4_static.formatter import append_feedback
 from .diff_step import edit_witnesses, macro_diff, action_parts, PARAMS
 from .distiller import current_feedback, distill, format_m4, scope_identity
@@ -382,8 +382,26 @@ class Controller:
                                        parent_id=legacy.get("parent_id", bound.get("parent_id", parent.node_id)))
                 adapter = adapters.get(raw_failure.get("outcome"))
                 if raw_failure is not bound and adapter is VGScopeConflictAdapter:
+                    # Historical planner receipts store the final snapshot in the
+                    # failed step's before field, not in a separate state field.
+                    steps = raw_failure.get("steps") or []
+                    calls = raw_failure.get("calls") or []
+                    last = steps[-1] if steps and isinstance(steps[-1], dict) else {}
+                    if (not isinstance(calls, list)
+                            or any(not isinstance(c, dict) or c.get("legality") is False for c in calls)
+                            or not consistent_rebind_state(bound.get("state", last.get("before")), steps,
+                                                           bound.get("native_results", []))):
+                        return finish("RECEIPT_REJECTED")
                     record_frontend_failure(legacy, adapter)
                 elif adapter:
+                    rendered = [f"{target}.{op}({','.join(args)})"
+                                for target, op, args in map(action_parts, proposal)]
+                    receipt = binding_result_receipt(raw_failure, proposal, rendered)
+                    if adapter is VGScopeConflictAdapter:
+                        if receipt is None:
+                            return finish("RECEIPT_REJECTED")
+                        if not receipt["bindings"]:  # VG setup failed before the first action.
+                            return finish("BIND_FAILED")
                     identity = (cfg.run_id, cfg.source, cfg.compiler, cfg.target, parent.workload_key)
                     complete = all(isinstance(v, str) and v.strip() and v.strip().upper() not in
                                    {"UNKNOWN", "UNAVAILABLE", "NONE"} for v in identity)
@@ -391,9 +409,7 @@ class Controller:
                             and bound.get("source") and (not cfg.source or bound["source"] == cfg.source)
                             and bound.get("workload") == parent.workload_key
                             and (adapter is VGScopeConflictAdapter or complete)):
-                        rendered = [f"{target}.{op}({','.join(args)})"
-                                    for target, op, args in map(action_parts, proposal)]
-                        record_frontend_failure(binding_result_receipt(raw_failure, proposal, rendered), adapter)
+                        record_frontend_failure(receipt, adapter)
                 if adapter is LegalityAdapter:
                     return finish("NATIVE_ILLEGAL")
                 return finish("BIND_FAILED")

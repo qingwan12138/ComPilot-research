@@ -132,9 +132,9 @@ def test_run_resume_cache_branching_and_reward(tmp_path):
     assert second.cache_source == a.attempt_id and second.parent_id == a.child_id
     assert hooks.nstatic == 1 and "Static SIMD delta" in hooks.context
     assert recovered.ledger == dict(T=2,A=2,S=2,B=2,V=1,E=1,H=0)
-    for ancestor in ("root", a.child_id):
-        assert len(recovered.tree.nodes[ancestor].Q_stats) == 1
-    assert len(recovered.tree.nodes) == 3
+    assert len(recovered.tree.nodes["root"].Q_stats) == 1
+    assert not recovered.tree.nodes[a.child_id].Q_stats
+    assert len(recovered.tree.nodes) == 2
     assert recovered.tree.global_best["node_id"] == a.child_id
     assert asdict(second) == asdict(ctl.step(hooks))
     recovered.save(tmp_path)
@@ -189,13 +189,13 @@ def test_context_scope_lineage_top2_and_overflow():
     with pytest.raises(ContextOverflow):
         distill(ctl.tree,r,10,required_input="mandatory")
     for i,(sk,score) in enumerate([("x",1),("x",3),("y",2),("z",0)]):
-        n = replace(r, node_id=str(i), skeleton_key=sk, reward=score)
+        n = replace(r, node_id=str(i), skeleton_key=sk, artifact_key=str(i), reward=score)
         ctl.tree.nodes[n.node_id] = n
     assert [n.reward for n in top_two(ctl.tree)] == [3,2]
     n = replace(r,active_schedule=[OP],m4_feedback="event detail",m4_evidence={"YMM_DELTA": 1})
     required = "Required B-prime input"
     view = distill(ctl.tree,n,4096,required_input=required)
-    for value in [required,OP,"source/i","Global Top-2 skeletons","event detail"]:
+    for value in [required,OP,"Global Top-2 skeletons","event detail"]:
         assert value in view
     n.m4_delivered = True
     assert "event detail" in distill(ctl.tree,n,4096)
@@ -267,7 +267,7 @@ def test_distinct_top_two_and_m4_survive_compaction():
     ctl = engine()
     r = ctl.tree.nodes["root"]
     for i in range(2):
-        n = replace(r,node_id=str(i),skeleton_key=f"sk-{i}",active_schedule=["x"*400],reward=i)
+        n = replace(r,node_id=str(i),skeleton_key=f"sk-{i}",artifact_key=str(i),active_schedule=["x"*400],reward=i)
         ctl.tree.nodes[n.node_id] = n
     r.m4_feedback = "Current event"
     view = distill(ctl.tree,r,350)
@@ -304,7 +304,11 @@ def test_incomplete_identity_runs_every_unique_ve_and_suppresses_q(with_artifact
     h.build = build
     for i in range(2):
         a = ctl.step(h)
-        assert a.status == "MISSING_MEASUREMENT_KEY" and a.cache_source is None and not a.stages.get("ERROR")
+        assert a.stages["REWARD"] == "MISSING_MEASUREMENT_KEY" and a.cache_source is None
+        if with_artifact and i:
+            assert a.status == "DUPLICATE_ARTIFACT" and a.child_id is None
+            continue
+        assert a.status == "MISSING_MEASUREMENT_KEY" and not a.stages.get("ERROR")
         n = ctl.tree.nodes[a.child_id]
         assert n.artifact_key == (h.key.artifact.digest if with_artifact else None)
         assert n.measurement_key is None and not ctl.tree.nodes[a.parent_id].Q_stats
@@ -380,3 +384,36 @@ def test_derived_skeleton_uses_native_skew_and_parameter_slots():
     assert sk("C.Skew(L0,L1)",[1,2]) != sk("C.Skew(L0,L1)",[2,1])
     assert sk("C.Unroll(L0,4)",[]) == sk("C.Unroll(L0,8)",[])
 
+
+
+def test_same_elf_alias_never_creates_a_frontier_node():
+    ctl, h = engine(max_expand=1), Hooks()
+    first = ctl.step(h)
+    h.schedule = ["C.Parallelize(L0)"]
+    alias = ctl.step(h)
+    assert alias.status == "DUPLICATE_ARTIFACT" and alias.child_id is None
+    assert alias.stages["COMPILE"]["representative_node"] == first.child_id
+    assert len(ctl.tree.nodes) == 2 and len(ctl.tree.edges) == 1
+    assert ctl.tree.nodes[alias.parent_id].duplicate_hits == 1
+    assert alias.cache_source == first.attempt_id and alias.ledger_delta["E"] == 0
+
+
+def test_top_two_skips_runner_up_with_the_same_elf():
+    ctl = engine()
+    r = ctl.tree.nodes["root"]
+    for i, (sk, elf) in enumerate([("p", "a"), ("pp", "a"), ("p", "b"), ("tile", "c")]):
+        key = ArtifactCacheKey(elf * 64)
+        ctl.tree.nodes[str(i)] = replace(r, node_id=str(i), skeleton_key=sk,
+                                         artifact_key=key.digest, reward=4-i)
+    assert [n.node_id for n in top_two(ctl.tree)] == ["0", "3"]
+
+
+def test_ancestor_path_exposes_only_public_levels():
+    ctl = engine()
+    r = ctl.tree.nodes["root"]
+    r.iterator_lineage = {"source": ["i_f","i","j_f_0"]}
+    r.computation_scope = {"comp01":["source"]}
+    r.action_history = [{"stable_iterators":["source/i_f"], "transform":"Parallelize"}]
+    path = distill(ctl.tree,r,4096).split("Ancestor path\n")[1].split("Global Top-2")[0]
+    assert all(s in path for s in ["comp01","L0","L1","L2"])
+    assert all(s not in path for s in ["i_f", '"i"', "j_f_0", "source"])

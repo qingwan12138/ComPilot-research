@@ -441,10 +441,16 @@ class Controller:
                 attempt.stages["CACHE"] = "INCOMPLETE_IDENTITY"
             artifact = key.artifact if key else built.get("artifact_key")
             artifact_digest = artifact.digest if isinstance(artifact, ArtifactCacheKey) else None
+            if artifact is None and built.get("so_sha256"):
+                artifact_digest = ArtifactCacheKey(built["so_sha256"]).digest
+            representative = None
             if artifact_digest:
+                representative = next((n for n in tree.nodes.values() if n.artifact_key == artifact_digest), None)
+                if representative is not None:
+                    attempt.stages["COMPILE"]["representative_node"] = representative.node_id
                 attempt.stages["COMPILE"]["artifact_key"] = artifact_digest
                 attempt.stages["COMPILE"]["identical_to_prior"] = (
-                    any(n.artifact_key == artifact_digest for n in tree.nodes.values()) or
+                    representative is not None or
                     any(a.stages.get("COMPILE", {}).get("artifact_key") == artifact_digest
                         for a in tree.attempts[:-1]))
             kernel = key.kernel if key else None
@@ -491,6 +497,8 @@ class Controller:
             reward = paired_reward(result, cfg.min_paired_blocks) if key else None
             if key is None:
                 attempt.stages["REWARD"] = "MISSING_MEASUREMENT_KEY"
+            if representative is not None:
+                return finish("DUPLICATE_ARTIFACT")
             stage = "STATE"
             nid = f"n{len(tree.nodes):06d}"
             bound_state = {name: copy.deepcopy(bound[name]) for name in (

@@ -1,4 +1,5 @@
-from dataclasses import asdict
+from dataclasses import asdict, replace
+from m3_search.keys import ArtifactCacheKey
 from itertools import product
 
 import pytest
@@ -74,6 +75,7 @@ def test_macro_witnesses_include_removed_and_added_targets_only():
     keep = "C.Parallelize(L0)"
     hooks.schedule = ["D.Reverse(L0)", keep, "F.Unroll(L0,2)"]
     assert ctl.step(hooks).child_id
+    hooks.key = replace(hooks.key, artifact=ArtifactCacheKey("e" * 64))
     hooks.schedule = [keep, "E.Unroll(L0,4)"]
     assert ctl.step(hooks).child_id
     edge = ctl.tree.edges[-1]
@@ -98,6 +100,7 @@ def test_duplicate_text_with_different_native_bindings(survivor, ambiguous):
     hooks.bind = stage_sensitive
     hooks.schedule = [A, A]
     assert ctl.step(hooks).child_id
+    hooks.key = replace(hooks.key, artifact=ArtifactCacheKey("e" * 64))
     hooks.schedule = [A]
     assert ctl.step(hooks).child_id
     edge = ctl.tree.edges[-1]
@@ -180,6 +183,7 @@ def test_duplicate_text_and_iterator_with_different_native_scope():
     hooks.bind = altered
     hooks.schedule = [A, A]
     assert ctl.step(hooks).child_id
+    hooks.key = replace(hooks.key, artifact=ArtifactCacheKey("e" * 64))
     hooks.schedule = [A]
     assert ctl.step(hooks).child_id
     edge = ctl.tree.edges[-1]

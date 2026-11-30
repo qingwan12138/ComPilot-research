@@ -29,22 +29,38 @@ def current_feedback(node, environment):
 
 
 def top_two(tree):
-    winners = {}
-    for node in sorted(tree.nodes.values(), key=lambda n: n.node_id):
-        if node.reward is None:
+    ranked = sorted((n for n in tree.nodes.values() if n.reward is not None and n.artifact_key),
+                    key=lambda n: (-n.reward, n.node_id))
+    winners = []
+    for node in ranked:
+        if any(node.skeleton_key == other.skeleton_key or node.artifact_key == other.artifact_key
+               for other in winners):
             continue
-        prev = winners.get(node.skeleton_key)
-        if prev is None or node.reward > prev.reward:
-            winners[node.skeleton_key] = node
-    return sorted(winners.values(), key=lambda n: (-n.reward, n.node_id))[:2]
+        winners.append(node)
+        if len(winners) == 2:
+            break
+    return winners
+
+
+def public_levels(node):
+    levels = {}
+    for comp, targets in node.computation_scope.items():
+        paths = [node.iterator_lineage.get(target) for target in targets]
+        shared = []
+        if paths and all(isinstance(path, (list, tuple)) for path in paths):
+            for index, iterators in enumerate(zip(*paths)):
+                if len(set(iterators)) != 1:
+                    break
+                shared.append(f"L{index}")
+        levels[comp] = shared
+    return canonical({"node": node.node_id, "levels": levels})
 
 
 def distill(tree, node, cap, token_count=None, required_input=""):
     count = token_count or (lambda x: len(x.encode("utf-8")))
     sections = [
         ["Active Schedule", [canonical(node.active_schedule)]],
-        ["Ancestor path", [canonical({"lineage": node.iterator_lineage,
-                                      "scope": node.computation_scope})]],
+        ["Ancestor path", [public_levels(node)]],
         ["Global Top-2 skeletons", []],
         ["Scoped failed prefixes", []],
         ["Latest M4 evidence", []],
@@ -79,7 +95,8 @@ def distill(tree, node, cap, token_count=None, required_input=""):
         sections[3][1].append(canonical(fact))
     if count(render()) > cap:
         raise ContextOverflow("mandatory schedule, lineage, scope and current evidence exceed token cap")
-    if tree.attempts and tree.attempts[-1].stages.get("CACHE") == "DUPLICATE_ARTIFACT":
+    if tree.attempts and (tree.attempts[-1].status == "DUPLICATE_ARTIFACT" or
+                          tree.attempts[-1].stages.get("CACHE") == "DUPLICATE_ARTIFACT"):
         offer(4, "Last compiled binary was byte-identical to a prior schedule; try a different "
                  "loop order, tiling factor, vectorization, or parallel loop.")
     for attempt in reversed(tree.attempts):
@@ -111,7 +128,7 @@ def distill(tree, node, cap, token_count=None, required_input=""):
     for winner in winners:
         offer(2, canonical([winner.node_id, winner.active_schedule]))
     for current in tree.ancestors(node):
-        if current.action_history:
-            offer(1, canonical(current.action_history[-1]), prepend=True)
+        if current.node_id != node.node_id:
+            offer(1, public_levels(current), prepend=True)
     return render()
 

@@ -3,6 +3,7 @@ from dataclasses import asdict, replace
 
 import pytest
 
+from m3_search.keys import ArtifactCacheKey
 from m3_search.controller import Controller
 from m3_search.state import checkpoint, recover
 from test_m3_0 import Hooks, engine
@@ -13,7 +14,7 @@ def test_shared_skeleton_plateau_resumes_and_skips_siblings(tmp_path):
     hooks = Hooks()
     for size in (2, 4):
         hooks.schedule = [f"C.Unroll(L0,{size})"]
-        hooks.key = replace(hooks.key, execution_profile=str(size))
+        hooks.key = replace(hooks.key, artifact=ArtifactCacheKey(str(size) * 64))
         attempt = ctl.step(hooks)
         assert attempt.status == "CONFIRMED"
     child = ctl.tree.nodes[attempt.child_id]
@@ -39,12 +40,13 @@ def test_expansion_cap_counts_failed_proposals_without_reward():
 
 
 def test_cache_hits_do_not_count_as_new_family_evaluations():
-    ctl, hooks = engine(max_expand=1, budget_axis="E"), Hooks()
+    ctl, hooks = engine(max_expand=2, exploration=0, budget_axis="E"), Hooks()
     for size in (2, 4, 8):
         hooks.schedule = [f"C.Unroll(L0,{size})"]
         attempt = ctl.step(hooks)
     stats = ctl.tree.skeleton_stats[ctl.tree.nodes[attempt.parent_id].skeleton_key]
-    assert attempt.cache_source and stats.expansions == 2
+    assert attempt.cache_source and stats.expansions == 1
+    assert attempt.child_id is None
     assert stats.valid_evals == stats.consecutive_no_improve == 0
 
 
@@ -123,7 +125,7 @@ def test_cross_skeleton_macro_seeds_incumbent_and_charges_only_origin(tmp_path):
         setattr(baseline, field, value)
     ctl = Controller(baseline, Config(max_expand=1), clock=lambda: 0)
     hooks.schedule = ["C.Reverse(L0)", "C.Unroll(L0,2)"]
-    hooks.key = replace(hooks.key, execution_profile="macro")
+    hooks.key = replace(hooks.key, artifact=ArtifactCacheKey("b" * 64))
     attempt = ctl.step(hooks)
     assert ctl.tree.edges[-1].edge_kind == "MACRO_STEP"
     child = ctl.tree.nodes[attempt.child_id]
@@ -134,7 +136,7 @@ def test_cross_skeleton_macro_seeds_incumbent_and_charges_only_origin(tmp_path):
     assert (dest.expansions, dest.valid_evals, dest.consecutive_no_improve) == (0, 0, 0)
     assert source.best_reward == dest.best_reward == child.reward
     hooks.schedule[-1] = "C.Unroll(L0,4)"
-    hooks.key = replace(hooks.key, execution_profile="changed")
+    hooks.key = replace(hooks.key, artifact=ArtifactCacheKey("c" * 64))
     assert ctl.step(hooks).status == "CONFIRMED"
     assert (dest.expansions, dest.valid_evals, dest.consecutive_no_improve) == (1, 1, 1)
     ctl.save(tmp_path)

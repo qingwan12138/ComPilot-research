@@ -1,0 +1,590 @@
+{
+  "archive": "pilot-c9i-multiseed",
+  "executed": {
+    "B": 0,
+    "V": 0,
+    "E": 0,
+    "LLM": 0
+  },
+  "runs": {
+    "3mm-MEDIUM-s11": {
+      "graph_kind": "producer_dag",
+      "stages": 3,
+      "statements": 6,
+      "producer_edges": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "m4_auto": true,
+      "physical_search_measurements": 10,
+      "tie_breaker": [],
+      "temporal_guard_before_binding": [],
+      "guard_by_observed_status": {}
+    },
+    "3mm-MEDIUM-s23": {
+      "graph_kind": "producer_dag",
+      "stages": 3,
+      "statements": 6,
+      "producer_edges": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "m4_auto": true,
+      "physical_search_measurements": 15,
+      "tie_breaker": [
+        {
+          "proposal": "p024",
+          "paired_blocks": [
+            [
+              9.433985,
+              9.413004
+            ],
+            [
+              9.474993,
+              9.402037
+            ],
+            [
+              9.390831,
+              9.413004
+            ]
+          ],
+          "speedup": 1.002228937754621,
+          "noise_band": 0.013593985596945978,
+          "archived_status": "UNCONFIRMED",
+          "archived_ref": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p024/times.jsonl",
+          "measurement_key": "e33ca224da4fcbb77d1a68e70ed107ff148d8c606dfe2a04dc6528f3a354b032",
+          "decision": "ELIGIBLE_FOR_ONE_RETEST",
+          "repeat_outcome": "UNOBSERVED"
+        },
+        {
+          "proposal": "p027",
+          "paired_blocks": [
+            [
+              9.432793,
+              9.351015
+            ],
+            [
+              9.413958,
+              9.320974
+            ],
+            [
+              9.421825,
+              9.313107
+            ]
+          ],
+          "speedup": 1.009975781500946,
+          "noise_band": 0.01,
+          "archived_status": "UNCONFIRMED",
+          "archived_ref": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p027/times.jsonl",
+          "measurement_key": "7104459aabff2784038acf13da4743c6b0f52bbe599969f61a9e5ecaac78f881",
+          "decision": "ELIGIBLE_FOR_ONE_RETEST",
+          "repeat_outcome": "UNOBSERVED"
+        }
+      ],
+      "temporal_guard_before_binding": [],
+      "guard_by_observed_status": {}
+    },
+    "fdtd-2d-MEDIUM-s11": {
+      "graph_kind": "temporal",
+      "stages": 3,
+      "statements": 4,
+      "producer_edges": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "m4_auto": false,
+      "physical_search_measurements": 5,
+      "tie_breaker": [
+        {
+          "proposal": "p019",
+          "paired_blocks": [
+            [
+              5.202055,
+              5.160809
+            ],
+            [
+              5.211115,
+              5.161047
+            ],
+            [
+              5.201817,
+              5.218983
+            ]
+          ],
+          "speedup": 1.0079921578186675,
+          "noise_band": 0.01,
+          "archived_status": "UNCONFIRMED",
+          "archived_ref": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/fdtd-2d-MEDIUM-s11/p019/times.jsonl",
+          "measurement_key": "42d13ba657bc69edff258fb22fdb74e85281de56fad9141b2553ea56bc131ac9",
+          "decision": "ELIGIBLE_FOR_ONE_RETEST",
+          "repeat_outcome": "UNOBSERVED"
+        }
+      ],
+      "temporal_guard_before_binding": [
+        {
+          "proposal": "p001",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p004",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p016",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p021",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p027",
+          "observed_status": "NATIVE_ILLEGAL"
+        }
+      ],
+      "guard_by_observed_status": {
+        "NATIVE_ILLEGAL": 5
+      }
+    },
+    "fdtd-2d-MEDIUM-s23": {
+      "graph_kind": "temporal",
+      "stages": 3,
+      "statements": 4,
+      "producer_edges": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "m4_auto": false,
+      "physical_search_measurements": 0,
+      "tie_breaker": [],
+      "temporal_guard_before_binding": [
+        {
+          "proposal": "p002",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p004",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p005",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p008",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p010",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p011",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p013",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p015",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p017",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p018",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p020",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p021",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p024",
+          "observed_status": "NATIVE_ILLEGAL"
+        },
+        {
+          "proposal": "p028",
+          "observed_status": "NATIVE_ILLEGAL"
+        }
+      ],
+      "guard_by_observed_status": {
+        "NATIVE_ILLEGAL": 14
+      }
+    },
+    "gemm-MEDIUM-s11": {
+      "graph_kind": "single_stage",
+      "stages": 1,
+      "statements": 2,
+      "producer_edges": [],
+      "m4_auto": false,
+      "physical_search_measurements": 5,
+      "tie_breaker": [],
+      "temporal_guard_before_binding": [],
+      "guard_by_observed_status": {}
+    },
+    "gemm-MEDIUM-s23": {
+      "graph_kind": "single_stage",
+      "stages": 1,
+      "statements": 2,
+      "producer_edges": [],
+      "m4_auto": false,
+      "physical_search_measurements": 8,
+      "tie_breaker": [],
+      "temporal_guard_before_binding": [],
+      "guard_by_observed_status": {}
+    }
+  },
+  "selector_counterfactual": {
+    "source": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s23/controller/state.json",
+    "budget": 12,
+    "observed_full_tree_history": {
+      "pre_choice_K": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        5,
+        5,
+        6,
+        7,
+        7,
+        7,
+        8,
+        8
+      ],
+      "choices_with_K_1_or_2": 15,
+      "choices_with_K_le_2": 16
+    },
+    "protocol": "Counterfactual fixed subtrees of real nodes; fresh equal visit counts and empty Q; only visits advance. Root excluded to isolate family scheduling.",
+    "archived_statement_count": 2,
+    "two_families": {
+      "v1.1": {
+        "selected": [
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000003",
+          "n000006"
+        ],
+        "families": [
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9"
+        ],
+        "switches": 9,
+        "parameter_sibling_visits": 2
+      },
+      "v1.2": {
+        "selected": [
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000003",
+          "n000006"
+        ],
+        "families": [
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9"
+        ],
+        "switches": 5,
+        "parameter_sibling_visits": 4
+      }
+    },
+    "three_families": {
+      "v1.1": {
+        "selected": [
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000003",
+          "n000006"
+        ],
+        "families": [
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9"
+        ],
+        "switches": 9,
+        "parameter_sibling_visits": 2
+      },
+      "v1.2": {
+        "selected": [
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000003",
+          "n000006"
+        ],
+        "families": [
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9"
+        ],
+        "switches": 9,
+        "parameter_sibling_visits": 2
+      }
+    },
+    "three_statements": {
+      "v1.1": {
+        "selected": [
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000003",
+          "n000006"
+        ],
+        "families": [
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9"
+        ],
+        "switches": 9,
+        "parameter_sibling_visits": 2
+      },
+      "v1.2": {
+        "selected": [
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000003",
+          "n000006"
+        ],
+        "families": [
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9"
+        ],
+        "switches": 9,
+        "parameter_sibling_visits": 2
+      }
+    },
+    "unknown_statements": {
+      "v1.1": {
+        "selected": [
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000003",
+          "n000006"
+        ],
+        "families": [
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9"
+        ],
+        "switches": 9,
+        "parameter_sibling_visits": 2
+      },
+      "v1.2": {
+        "selected": [
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000008",
+          "n000006",
+          "n000003",
+          "n000006",
+          "n000008",
+          "n000003",
+          "n000006"
+        ],
+        "families": [
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "6f8ed2da6243f1774d2681c66d327085efded6a87a39f5c4b83eb772162f9923",
+          "c6782317af84487fd654a9e6acae09012fa16fa78fd7cbcb2b4152f991f51ca9"
+        ],
+        "switches": 9,
+        "parameter_sibling_visits": 2
+      }
+    }
+  }
+}

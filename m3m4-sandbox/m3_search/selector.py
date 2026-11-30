@@ -77,10 +77,20 @@ def record_expansion(tree, attempt):
         stats.consecutive_no_improve += 1
 
 
+def discovered_families(nodes):
+    """Legal families discovered anywhere in the tree, including closed branches."""
+    return {n.skeleton_key for n in nodes if n.parent_id is not None
+            and n.legality_status == "LEGAL" and n.skeleton_key}
+
+
 def choose(tree, exploration, max_expand, seed,
            max_skeleton_expansions=DEFAULT_MAX_SKELETON_EXPANSIONS,
            max_skeleton_no_improve=DEFAULT_MAX_SKELETON_NO_IMPROVE, request_budget=None,
-           duplicate_elf_penalty=DEFAULT_DUPLICATE_ELF_PENALTY):
+           duplicate_elf_penalty=DEFAULT_DUPLICATE_ELF_PENALTY, *,
+           selector_version="v1.1", statement_count=None):
+    if selector_version not in ("v1.1", "v1.2"):
+        raise ValueError(f"unknown selector version {selector_version!r}")
+    narrow = False
     def available(node):
         stats = tree.skeleton_stats.get(node.skeleton_key)
         return stats is None or (stats.expansions < max_skeleton_expansions and
@@ -93,8 +103,10 @@ def choose(tree, exploration, max_expand, seed,
         visits = stats.expansions if stats else 0
         bonus = math.sqrt(math.log1p(total) / (1 + node.N_expand + 0.5 * visits))
         if node.duplicate_artifact:
-            bonus /= math.sqrt(max(2, tree.artifact_hits.get(node.artifact_key, 0)))
-        score = mean + exploration * bonus - duplicate_elf_penalty * node.duplicate_hits
+            hits = max(2, tree.artifact_hits.get(node.artifact_key, 0))
+            bonus /= math.sqrt(math.sqrt(hits)) if narrow else math.sqrt(hits)
+        penalty = duplicate_elf_penalty * (0.5 if narrow else 1)
+        score = mean + exploration * bonus - penalty * node.duplicate_hits
         tie = hashlib.sha256(f"{seed}/{node.node_id}".encode()).digest()
         return (score, tie, node.node_id)
     candidates = [n for n in tree.nodes.values() if n.status == "EXPANDABLE"
@@ -117,7 +129,19 @@ def choose(tree, exploration, max_expand, seed,
             if len(distinct) < 6 and root.N_expand < limit and not unexplored_family:
                 candidates.append(root)
     fresh = [n for n in candidates if not n.temporarily_saturated]
-    return max(fresh or candidates, key=rank, default=None)
+    frontier = fresh or candidates
+    if selector_version == "v1.2" and type(statement_count) is int and 1 <= statement_count <= 2:
+        families = discovered_families(tree.nodes.values())
+        narrow = 1 <= len(families) <= 2
+        if narrow and tree.attempts:
+            previous = tree.nodes[tree.attempts[-1].parent_id]
+            # Group up to two visits, then hand selection back to global UCB.
+            prior = tree.nodes[tree.attempts[-2].parent_id] if len(tree.attempts) >= 2 else None
+            if previous.skeleton_key in families and previous.parent_id is not None and (prior is None or prior.skeleton_key != previous.skeleton_key):
+                local = [n for n in frontier if n.parent_id is not None and n.skeleton_key == previous.skeleton_key]
+                if local:
+                    frontier = local
+    return max(frontier, key=rank, default=None)
 
 
 def best_snapshot(node):

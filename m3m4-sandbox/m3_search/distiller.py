@@ -59,14 +59,14 @@ def public_levels(node):
     return canonical({"node": node.node_id, "levels": levels})
 
 
-def distill(tree, node, cap, token_count=None, required_input=""):
+def distill(tree, node, cap, token_count=None, required_input="", *, include_m4=True, guidance=""):
     count = token_count or (lambda x: len(x.encode("utf-8")))
     sections = [
         ["Active Schedule", [canonical(node.active_schedule)]],
         ["Ancestor path", [public_levels(node)]],
         ["Global Top-2 skeletons", []],
         ["Scoped failed prefixes", []],
-        ["Latest M4 evidence", []],
+        ["Latest M4 evidence" if include_m4 else "Artifact reuse", []],
         ["Recent attempts at this parent", []],
     ]
     def render():
@@ -82,10 +82,10 @@ def distill(tree, node, cap, token_count=None, required_input=""):
     for winner in winners:
         sections[2][1].append(canonical({"id": winner.node_id, "skeleton": winner.skeleton_key,
                                         "reward": winner.reward}))
-    feedback = current_feedback(node, tree.prefix_environment)
+    feedback = current_feedback(node, tree.prefix_environment) if include_m4 else ""
     if feedback:
         sections[4][1].append(feedback)
-    matches = [a.blacklist for a in reversed(tree.attempts) if a.blacklist
+    matches = [a.blacklist for a in reversed(tree.attempts) if include_m4 and a.blacklist
                and a.blacklist["scope"] == scope_identity(node)
                and a.blacklist.get("environment") == tree.prefix_environment
                and a.blacklist.get("first_occurrence")]
@@ -98,6 +98,11 @@ def distill(tree, node, cap, token_count=None, required_input=""):
         sections[3][1].append(canonical(fact))
     if count(render()) > cap:
         raise ContextOverflow("mandatory schedule, lineage, scope and current evidence exceed token cap")
+    if guidance:
+        sections.append(["Temporal scheduling constraints", []])
+        offer(len(sections) - 1, guidance)
+        if not sections[-1][1]:
+            sections.pop()
     scope = scope_identity(node)
     for attempt in reversed(tree.attempts):
         if attempt.parent_id != node.node_id or attempt.stages.get("PARENT_SCOPE") != scope:

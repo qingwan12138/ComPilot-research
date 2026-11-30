@@ -6,6 +6,9 @@ import time
 from dataclasses import asdict, dataclass, field
 from uuid import uuid4
 
+from .paired_retest import marginal_positive, reconcile
+from .program_features import (extract_program_features, temporal_macro_hint,
+                               temporal_proposal_violation, temporal_parallel_violation)
 from .cache import ArtifactMemo, ArtifactSymbolKey
 from .keys import ArtifactCacheKey, MeasurementCacheKey, BoundAction, SkeletonKey, make_skeleton
 from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter, binding_result_receipt, consistent_rebind_state
@@ -42,7 +45,12 @@ class Config:
 
     duplicate_elf_penalty: float = DEFAULT_DUPLICATE_ELF_PENALTY
 
+    policy_version: str = "v1.1"
+    m4_mode: str = "auto"
+
     def __post_init__(self):
+        if self.policy_version not in {"v1.1", "v1.2"} or self.m4_mode not in {"auto", "off"}:
+            raise ValueError("expected policy_version v1.1/v1.2 and m4_mode auto/off")
         if any(type(v) is not int or v < 1 for v in (self.min_paired_blocks,
                 self.max_skeleton_expansions, self.max_skeleton_no_improve)):
             raise ValueError("skeleton limits and min_paired_blocks must be positive integers")
@@ -144,8 +152,9 @@ def derive_skeleton(parent, bound, proposal):
 
 
 class Controller:
-    def __init__(self, root, config=None, clock=time.monotonic, *, baseline_key=None):
+    def __init__(self, root, config=None, clock=time.monotonic, *, baseline_key=None, program=None):
         self.config = config or Config()
+        self.program_features = extract_program_features(program or {})
         self.tree = Tree.rooted(root)
         self.tree.global_best = None
         baseline = self.tree.nodes[root.node_id]
@@ -162,6 +171,11 @@ class Controller:
         self.prefix_memory = IllegalPrefixMemory()
         self.ledger = {k: 0 for k in "TASBVEH"}
         self.clock = clock
+
+    @property
+    def m4_enabled(self):
+        return self.config.m4_mode == "auto" and (
+            self.config.policy_version == "v1.1" or self.program_features["m4_enabled"])
 
     def _declare_baseline_contract(self, baseline, key):
         if not isinstance(key, MeasurementCacheKey):
@@ -208,6 +222,7 @@ class Controller:
                              row["raw_response"], receipt["parsed"], receipt["feedback"]]))
         checkpoint(directory, {"version": 1, "skeleton_key_schema_version": SkeletonKey.schema_version,
                                "execution_contract_fingerprint": self.execution_contract_fingerprint,
+                               "program_features": self.program_features,
                                "config": asdict(self.config), "ledger": self.ledger,
                                "tree": tree, "cache": self.memo.to_dict(),
                                "illegal_prefixes": self.prefix_memory.to_rows()})
@@ -227,6 +242,9 @@ class Controller:
         tree = Tree.from_dict(snapshot["tree"])
         obj = cls(next(n for n in tree.nodes.values() if n.parent_id is None),
                   Config(**snapshot["config"]), clock)
+        if obj.config.policy_version == "v1.2" and "program_features" not in snapshot:
+            raise ValueError("v1.2 checkpoint missing program features")
+        obj.program_features = snapshot.get("program_features", obj.program_features)
         obj.tree, obj.ledger = tree, snapshot["ledger"]
         obj.memo = ArtifactMemo.from_dict(snapshot["cache"], obj.config.min_paired_blocks)
         # Rebuild every derived score from qualified receipts, including legacy snapshots.
@@ -269,7 +287,7 @@ class Controller:
         obj.prefix_memory = IllegalPrefixMemory.from_rows(snapshot.get("illegal_prefixes", []))
         return obj
 
-    def step(self, hooks, *, required_input="", token_count=None):
+    def step(self, hooks, *, required_input="", token_count=None, remeasure=None):
         """One request at most. Caller supplies all stage hooks, native results and raw evidence."""
         start = self.clock()
         ledger_before = self.ledger.copy()
@@ -287,6 +305,7 @@ class Controller:
         parent = choose(tree, cfg.exploration, cfg.max_expand, cfg.seed,
                         cfg.max_skeleton_expansions, cfg.max_skeleton_no_improve,
                         duplicate_elf_penalty=cfg.duplicate_elf_penalty,
+                        selector_version=cfg.policy_version, statement_count=self.program_features.get("statement_count"),
                         request_budget=cfg.budget_limit if cfg.budget_axis == "T" else None)
         if parent is None:
             return None
@@ -335,6 +354,8 @@ class Controller:
                 attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
 
         def record_frontend_failure(receipt, adapter, *, source_matches=True):
+            if not self.m4_enabled:
+                return
             event = frontend_failure(receipt, adapter)
             if isinstance(event, str):  # A classification only; no scope fact to deliver.
                 return event
@@ -364,7 +385,10 @@ class Controller:
                 attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
 
         try:
-            context = distill(tree, parent, cfg.context_cap, token_count, required_input)
+            adaptive = cfg.policy_version == "v1.2"
+            hint = temporal_macro_hint(self.program_features) if adaptive else ""
+            context = distill(tree, parent, cfg.context_cap, token_count, required_input,
+                              include_m4=self.m4_enabled, guidance=hint)
             request, req_ref = hooks.request(context)
             if not req_ref:
                 raise ValueError("raw request reference required")
@@ -378,7 +402,7 @@ class Controller:
             parent.N_expand += 1
             if parent.N_expand >= cfg.max_expand:
                 parent.status = "EXPANSION_LIMIT"
-            feedback_sent = current_feedback(parent, tree.prefix_environment)
+            feedback_sent = current_feedback(parent, tree.prefix_environment) if self.m4_enabled else ""
             def contains_feedback(value):
                 if isinstance(value, str):
                     return feedback_sent in value
@@ -429,6 +453,9 @@ class Controller:
                                             "reason": macro.reason}
             if not macro.edits:
                 return finish(macro.kind)
+            if adaptive and (reason := temporal_proposal_violation(self.program_features, proposal)):
+                attempt.stages["TEMPORAL_GUARD"] = {"reason": reason, "source": "identity_prefix"}
+                return finish(reason)
             bound = run("BIND", None, hooks.bind, parent, proposal)
             bound = json.loads(canonical(bound))
             attempt.stages["BIND"] = bound
@@ -481,6 +508,9 @@ class Controller:
                     return finish("NATIVE_ILLEGAL")
                 return finish("BIND_FAILED")
             derive_skeleton(parent, bound, proposal)
+            if adaptive and (reason := temporal_parallel_violation(self.program_features, bound)):
+                attempt.stages["TEMPORAL_GUARD"] = {"reason": reason, "source": "bound_witness"}
+                return finish(reason)
             witnesses = edit_witnesses(parent, bound, macro.edits)
             attempt.stages["MACRO_DIFF"]["edit_witnesses"] = witnesses
             legality = run("LEGALITY", "S", hooks.legal, bound)
@@ -538,31 +568,32 @@ class Controller:
                     return finish("MEASUREMENT_KEY_MISMATCH")
             stage = "STATIC"
             m4_record, feedback = None, ""
-            try:
-                symbol = key.kernel.symbol if key else built.get("kernel_symbol")
-                elf_symbol = ArtifactSymbolKey(artifact.so_sha256, symbol) if artifact_digest and symbol else None
-                static_key = key.kernel if key else elf_symbol
-                static = self.memo.static_get(static_key) if static_key else None
-                if static is None:
-                    static = run("STATIC", None, hooks.static, built)
-                    if static_key and static is not None:
-                        self.memo.static_put(static_key, static)
-                if elf_symbol and static is not None and static_key != elf_symbol:
-                    self.memo.static_put(elf_symbol, static)
-                # Intrinsic kernel facts are reusable. Format comparisons against this parent.
-                m4_record = run("M4_EVENT", None, hooks.m4_event, parent, built, static)
-                canonical(m4_record)
-                if m4_record is not None:
-                    for name, expected in (("parent_id", parent.node_id), ("attempt_id", aid),
-                                           ("artifact_key", artifact_digest)):
-                        if name in m4_record and m4_record[name] != expected:
-                            raise ValueError("M4 record mismatches " + name)
-                feedback = format_m4(m4_record, token_count)
-                attempt.stages["M4_EVENT"] = copy.deepcopy(m4_record)
-            except Exception as exc:
-                m4_record, feedback = None, ""
-                # Missing optional static diagnostics must not gate independent V/E.
-                attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
+            if self.m4_enabled:
+                try:
+                    symbol = key.kernel.symbol if key else built.get("kernel_symbol")
+                    elf_symbol = ArtifactSymbolKey(artifact.so_sha256, symbol) if artifact_digest and symbol else None
+                    static_key = key.kernel if key else elf_symbol
+                    static = self.memo.static_get(static_key) if static_key else None
+                    if static is None:
+                        static = run("STATIC", None, hooks.static, built)
+                        if static_key and static is not None:
+                            self.memo.static_put(static_key, static)
+                    if elf_symbol and static is not None and static_key != elf_symbol:
+                        self.memo.static_put(elf_symbol, static)
+                    # Intrinsic kernel facts are reusable. Format comparisons against this parent.
+                    m4_record = run("M4_EVENT", None, hooks.m4_event, parent, built, static)
+                    canonical(m4_record)
+                    if m4_record is not None:
+                        for name, expected in (("parent_id", parent.node_id), ("attempt_id", aid),
+                                               ("artifact_key", artifact_digest)):
+                            if name in m4_record and m4_record[name] != expected:
+                                raise ValueError("M4 record mismatches " + name)
+                    feedback = format_m4(m4_record, token_count)
+                    attempt.stages["M4_EVENT"] = copy.deepcopy(m4_record)
+                except Exception as exc:
+                    m4_record, feedback = None, ""
+                    # Missing optional static diagnostics must not gate independent V/E.
+                    attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
             # Older callers supply only root digests. The first exact contract
             # from a build can authenticate and materialize that baseline entry.
             hit = self.memo.lookup(key)
@@ -579,6 +610,21 @@ class Controller:
                 if validation.get("validation_status") != "VALID" or not validation.get("validation_ref"):
                     return finish("VALIDATION_FAILED")
                 timing = run("MEASUREMENT", "E", hooks.measure, built)
+                if adaptive and key and marginal_positive(timing, cfg.min_paired_blocks):
+                    audit = {"initial": copy.deepcopy(timing), "measurement_key": key.digest}
+                    attempt.stages["TIE_BREAKER"] = audit
+                    retry = remeasure if remeasure is not None else getattr(hooks, "remeasure", None)
+                    if cfg.budget_axis in {"E", "H"} and exhausted():
+                        audit["decision"] = "BUDGET_EXHAUSTED"
+                    elif not callable(retry):
+                        audit["decision"] = "RETEST_UNAVAILABLE"
+                    else:
+                        try:
+                            repeat = run("REMEASUREMENT", "E", retry, built, copy.deepcopy(timing))
+                            audit["repeat"] = copy.deepcopy(repeat)
+                            timing, audit["decision"] = reconcile(timing, repeat, key, cfg.min_paired_blocks)
+                        except Exception as exc:
+                            audit.update(decision="RETEST_FAILED", error=str(exc))
                 result = {**timing, "validation_status": validation["validation_status"],
                           "validation_ref": validation["validation_ref"]}
                 if key and paired_reward(result, cfg.min_paired_blocks) is not None:

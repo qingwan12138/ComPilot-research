@@ -1,0 +1,20 @@
+Original AutoDL host; offline M3 v1.2 verification
+Frozen receipts and entries verified before and after, both equal to archived seal list
+3mm-MEDIUM-s11.json 12ca987f4b9d32a3acf1364191e348c9a797fed65f5d39732a651dc4cd914b3a
+cholesky-LARGE-s11.json 9fb7ca2bc2d6c267c8cf6879299af176650b177f1d62cc1bc65cfd80789a7dc1
+durbin-LARGE-s23.json 126852e0c62ab36076e7986c8a840b5dbe7d1e9d8f95ff0f73656c88cfe26a5c
+fdtd-2d-MEDIUM-s23.json 6a0e814ac23e5d2dcd146064da6459d001e09716731925eb4fa8537a3cd33d43
+ludcmp-LARGE-s11.json 010f85f3a66db1022f8a981175ede031e8cbedcd42a4b72ea309b868a76d2587
+ludcmp-MEDIUM-s23.json 2a72feb51d823a3104742d3904f2b719dc17fe0a7731f6f439db0ddb1f195200
+1477
+Frozen full file and symlink manifest, equal to stage2/autodl-final.manifest
+19766
+18dc43c225afe1b7d19930eb28fcf76577ec2a1879d15329096ef74532d09f35  /tmp/compilot-v12.Cxp9lZPW/frozen.after
+Pilot full regular-file hashes and symlink targets, byte-for-byte equal before and after
+12988
+7d18534d933cc906a90def7ab91e8eaf376e286d8b2127be3a57d9cfe3c71c4f  /tmp/compilot-v12.Cxp9lZPW/pilot.before
+7d18534d933cc906a90def7ab91e8eaf376e286d8b2127be3a57d9cfe3c71c4f  /tmp/compilot-v12.Cxp9lZPW/pilot.after
+Frozen git --no-optional-locks status -sb byte comparison
+bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/compilot-v12.Cxp9lZPW/git.before
+bd61ffbd60ca0d42fb06063c267aaf58aef223200bc5001662b557403450d3bc  /tmp/compilot-v12.Cxp9lZPW/git.after
+Offline live counts: B=0 V=0 E=0 LLM=0

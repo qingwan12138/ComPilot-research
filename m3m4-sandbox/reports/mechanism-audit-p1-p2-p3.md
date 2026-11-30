@@ -16,6 +16,19 @@
 
 归档计时虚机的 lscpu 显示 Intel(R) Xeon(R) 6982P-C（KVM，4 核、8 个逻辑 CPU）；B′ 冻结 system prompt 的 Effective target 和 cpu_model 均写 Intel(R) Xeon(R) Gold 6430。逐份核对 18 个 run 的 q001–q030，三个臂各 180 份、合计 540 份实际 system 消息的 UTF-8 SHA-256 均为 5a0a6bc731392db65c0d1e5513931fec7a5da469d35127138b02bdd5c30ccf1b。硬件描述偏差横跨所有臂；它限制了把结果解释为“准确识别实际机器后进行调度”以及外推至其他 CPU 的依据。三臂共享同一硬件描述和实际计时平台，内部对照的这两项条件一致；错误描述与各臂新增上下文的交互影响没有单独测量。 [实测机型](../pilot-c9i-multiseed/stage1/lscpu.txt) · [A 实际请求](../pilot-c9i-multiseed/runs/A/3mm-MEDIUM-s23/q002.json) · [B 实际请求](../pilot-c9i-multiseed/runs/B/3mm-MEDIUM-s23/q002.json) · [C 实际请求](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/q002.json) · [18 组请求回执](../pilot-c9i-multiseed/stage2/request-validation.json)
 
+### q020 的硬件描述与 p018 的执行契约
+
+C 组 `3mm/s23` 的 q020 对应逻辑提案 p018（n000013）。下表将同一提案的系统消息、虚拟机拓扑、测量键和逐块计时对齐。该 `MeasurementCacheKey` 摘要为 `e488e84cbf8de8c5720c0abbc84fa1bf943595f7d49e087254f11e4b4c733e5a`。[q020 原始系统消息](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/q020.json) · [p018 回执](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p018/attempt.json) · [p018 测量键](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p018/measurement-contract.json)
+
+| 项目 | 冻结 B′ 告知模型的值 | 实际记录与解释 |
+|---|---|---|
+| CPU affinity | 四线程 `[23, 85, 89, 94]`，单线程 CPU 23 | 虚拟机逻辑 CPU 仅有 0–7。测量键记录 `threads=4`、`cpu_affinity=[4, 2, 6, 0]`。排除预热后，p018 三个搜索块的候选均以 4 线程落在这四核；同块未调度基线实际只用 CPU 4。 |
+| L1d / L2 | 每核 48 KiB / 2 MiB | `lscpu` 显示 L1d 为 192 KiB / 4 实例，L2 为 8 MiB / 4 实例。按实例折算分别为 48 KiB、2 MiB，与提示对应。 |
+| 共享 L3 | 60 MiB | 虚拟机可见 504 MiB / 1 实例。该值描述访客机可见拓扑；本实验未测量虚拟机可独占的 L3 容量。 |
+| SIMD 与编译目标 | 32 B；`x86-64-linux-avx-large_buffers-sse41` | 虚拟 CPU 标志含 `avx512f` 等 AVX-512 能力。实际冻结的 Halide 编译目标启用 AVX / SSE4.1，有效向量宽度上限为 32 B。p018 测量键中的 `compile_options` 引用了该编译追踪报告的 SHA-256；该候选的静态指令计数为 YMM 4,231、ZMM 0。 |
+
+绑核与访客缓存规格取自[虚拟机拓扑](../pilot-c9i-multiseed/stage1/lscpu.txt)和[搜索期原始块](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p018/times.jsonl)。目标字符串由冻结链路的 `Halide Module::compile` 追踪取得，候选的机器码另有[编译旗标证据](https://github.com/qingwan12138/ComPilot-research/blob/1a855e076421c110dade3d4ba833c27b66f95efd/compiler_flags_report.md)和[p018 静态记录](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p018/static.json)可供核对。
+
 ## 测量口径与 3mm 终验
 
 未调度程序在四线程配置下统一记为 **Unscheduled under 4T profile (actual 1T)**。从每条 run 的 `three-tier/times.jsonl` 按块匹配、排除预热，核对全部 18 条轨迹的实际线程和已发布的中位数。下表的端到端加速是各块“单线程未调度耗时 / 赢家耗时”之中位数。“相对 B′”再除以本算子同种子 A 组的端到端加速。
@@ -129,6 +142,8 @@ Return the next full schedule, or STOP.
 ```
 
 本次 Latest M4 evidence 为空，m4_evidence_delivered=false。回复两次将调整联系到 M4。请求中实际可见的 n000003 来自 p004（三阶段并行 + 三处 4×8 分块）；n000006 来自 p008（三阶段并行 + 三处 8×16 分块 + 三处 Reverse）。新提案保留 n000006 的操作和顺序，将三个分块改为 16×32。近期尝试 a000015 也展示了 16×32。文本相似能指认这些上下文来源，无法确定模型内在决策依据。p018 新增一次 B、V、E，结算 CONFIRMED，生成 n000013，随后成为本 run 终验赢家；该步编译后生成的 M4_EVENT 发生在回复之后。 [p004 节点来源](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p004/attempt.json) · [p008 节点来源](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p008/attempt.json) · [p015 近期尝试](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p015/attempt.json) · [赢家终验](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/confirmation/result.json)
+
+**反例的适用边界。** 两例均取自 C 组（M3+M4），分别证明组合架构中存在已投递信息未被正确利用、空反馈被模型归因为 M4 的风险；单靠这两例无法认定 M4 是 B 组退化的唯一原因。
 
 ### A/B 两种子、两算子的失败分母
 

@@ -1,0 +1,61 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "missing_open",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "Reasoning: Further explore optimizations on the second part of the loop nest where dependencies still exist but could benefit from additional tiling and parallelization.\n\nProposal:\n```schedule>comp01.Interchange(L1,L3)+comp01.Tile2D(L3,L4,16,16)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp00.Parallelize(L0)+comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,8,18)",
+ "parent_skeleton_id": "dd09691884123074712c414e9bd9dab46e51461cefc7d033e04cbd1b7654ba62",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: Reasoning: Further explore optimizations on the second part of the loop nest where dependencies stil",
+ "record": {
+  "proposal": "Reasoning: Further explore optimizations on the second part of the loop nest where dependencies still exist but could benefit from additional tiling and parallelization.\n\nProposal:\n```schedule>comp01.Interchange(L1,L3)+comp01.Tile2D(L3,L4,16,16)",
+  "outcome": "format_invalid",
+  "feedback": "action 1 is incomplete or has unexpected text: Reasoning: Further explore optimizations on the second part of the loop nest where dependencies stil",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "action 1 is incomplete or has unexpected text: Reasoning: Further explore optimizations on the second part of the loop nest where dependencies stil\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:reasoning:furtherexploreoptimizationsonthesecondpartoftheloopnestwheredependenciesstillexistbutcouldbenefitfromadditionaltilingandparallelization.proposal:```schedule>comp01.interchange(l1,l3)+comp01.tile2d(l3,l4,16,16)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 21,
+ "q_prior": 21,
+ "q_after": 22,
+ "delivered_feedback": "action 1 is incomplete or has unexpected text: Reasoning: Further explore optimizations on the second part of the loop nest where dependencies stil\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}"
+}

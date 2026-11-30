@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Tile2D(L0,L1,10,10)+comp01.Tile2D(L0,L1,10,10)+comp02.Tile2D(L0,L1,10,10)+comp03.Tile2D(L0,L1,10,10)+comp04.Tile2D(L0,L1,10,10)+comp05.Tile2D(L0,L1,10,10)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)+comp04.Parallelize(L0)+comp05.Parallelize(L0)+comp05.Unroll(L-1,2)+comp01.Unroll(L-1,2)+comp04.Unroll(L-1,2)+comp03.Unroll(L-1,2)",
+ "outcome": "rebind_required",
+ "feedback": "rebind_required at action 15 comp04.Unroll(L-1,2): InvalidScheduleError: Cannot unroll again: comp04.Unroll(L-1,2) targets computations already unrolled by comp05.Unroll(L-1,2).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i.outer.outer\",\"L1\":\"@l.outer.outer\",\"L2\":\"@i.outer.inner\",\"L3\":\"@l.outer.inner\",\"L4\":\"@i.inner\",\"L5\":\"@l.inner\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i.outer.outer\",\"L1\":\"@l.outer.outer\",\"L2\":\"@i.outer.inner\",\"L3\":\"@l.outer.inner\",\"L4\":\"@i.inner\",\"L5\":\"@l.inner\",\"L6\":\"@k.outer\",\"L7\":\"@k.inner\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1.outer.outer\",\"L1\":\"@m.outer.outer\",\"L2\":\"@l_1.outer.inner\",\"L3\":\"@m.outer.inner\",\"L4\":\"@l_1.inner\",\"L5\":\"@m.inner\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1.outer.outer\",\"L1\":\"@m.outer.outer\",\"L2\":\"@l_1.outer.inner\",\"L3\":\"@m.outer.inner\",\"L4\":\"@l_1.inner\",\"L5\":\"@m.inner\",\"L6\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1.outer.outer\",\"L1\":\"@m_1.outer.outer\",\"L2\":\"@i_1.outer.inner\",\"L3\":\"@m_1.outer.inner\",\"L4\":\"@i_1.inner\",\"L5\":\"@m_1.inner\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1.outer.outer\",\"L1\":\"@m_1.outer.outer\",\"L2\":\"@i_1.outer.inner\",\"L3\":\"@m_1.outer.inner\",\"L4\":\"@i_1.inner\",\"L5\":\"@m_1.inner\",\"L6\":\"@l_3.outer\",\"L7\":\"@l_3.inner\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

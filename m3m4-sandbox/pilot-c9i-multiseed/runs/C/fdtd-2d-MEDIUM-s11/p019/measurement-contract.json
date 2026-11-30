@@ -1,0 +1,49 @@
+{
+ "key": {
+  "artifact": {
+   "so_sha256": "6907070ea7a6d949c47259f0b8428e6b3da666e7a95aaeac8cf37c63d47f977d"
+  },
+  "kernel": {
+   "symbol": "function_fdtd_2d_MEDIUM",
+   "machine_sha256": "5bd4616af1b157ba0221b29f06c96490a42b7f2bd044667cc544dc25b04d149c",
+   "normalized_sha256": "d3637b44646e05d26d86dc4009c29861cb0dd159b538cd369411b59d7b9dff41",
+   "scope_sha256": "258c5c03611fb65f840a475d58d45c556da74c175db9d3526979482e2fafcace",
+   "architecture": "EM_X86_64",
+   "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0"
+  },
+  "workload": "fdtd-2d-MEDIUM",
+  "source": "502af8b2c1c606e98e18e2245a812e6823fa7bfd734c2cc9fcfc67727389f184",
+  "shape": [
+   100,
+   200,
+   240,
+   200,
+   240,
+   200,
+   240
+  ],
+  "io_contract": "float64/b_fict[100]/a_input;b_ey[200,240]/a_output;b_ex[200,240]/a_output;b_hz[200,240]/a_output",
+  "compiler": "23935bd8163382ddff91ba292fbe33fb2389fc8124194dee56fe2f428915c366",
+  "llvm": "LLVM embedded in Halide DSO:9e603da7c362587168791341eb3fc7cea80fa571b0caa2aff19a065128cb5332",
+  "halide": "9e603da7c362587168791341eb3fc7cea80fa571b0caa2aff19a065128cb5332",
+  "tiralib": "7f02b11ee05975ab959b8d4f84632aae147f887b2c6d1248bf93da902545a1a2",
+  "compile_options": [
+   "7922958dba5983710f5336512ebff313eea5a040a53948f832eaacecd52a8440",
+   "c039c1c462652b918d1cf38aad632ae2b23001535360cd07f1b614e988e32f03"
+  ],
+  "target_profile": "8a7c8edf2d5df314b88fbbcee82c226b9e1cd63b8840d2b4ac55d46a2d243314",
+  "execution_profile": "cb3e3a86796a2e913e21429ba73ae294a0dd5230b55a4f69c15b501a77b515c9",
+  "threads": 4,
+  "cpu_affinity": [
+   4,
+   2,
+   6,
+   0
+  ],
+  "measurement_protocol": "7947710911fe164d07b34b8c85c22b39b02aebd08c3090adfd7faf614cc036f3",
+  "paired_baseline": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "verification_contract": "ce7148c0282144e27196c04e5aa73f11f382c8dd25b22fdf770fe535d590c95b"
+ },
+ "digest": "42d13ba657bc69edff258fb22fdb74e85281de56fad9141b2553ea56bc131ac9",
+ "execution_contract_fingerprint": "0fbdfffcabe153b4bd26ef1cff17c5e8dfa330a8b3cc759812b17f5a5e241fe4"
+}

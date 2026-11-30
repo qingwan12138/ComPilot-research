@@ -1,0 +1,55 @@
+B/3mm q2 p1 format_invalid
+B/3mm q3 p2 format_invalid
+B/3mm q4 p3 no_proposal
+B/3mm q5 p4 format_invalid
+B/3mm q6 p5 format_invalid
+B/3mm q7 p6 format_invalid
+B/3mm q8 p7 format_invalid
+B/3mm q9 p8 duplicate
+B/3mm q10 p9 format_invalid
+B/3mm q11 p10 duplicate
+B/3mm q12 p11 format_invalid
+B/3mm q13 p12 format_invalid
+B/3mm q14 p13 format_invalid
+B/3mm q15 p14 ran
+B/3mm q16 p15 format_invalid
+B/3mm q17 p16 format_invalid
+B/3mm q18 p17 format_invalid
+B/3mm q19 p18 format_invalid
+B/3mm q20 p19 format_invalid
+B/3mm q21 p20 duplicate
+B/3mm q22 p21 format_invalid
+B/3mm q23 p22 format_invalid
+B/3mm q24 p23 duplicate
+B/3mm q25 p24 format_invalid
+B/3mm q26 p25 duplicate
+B/3mm q27 p26 format_invalid
+B/3mm q28 p27 format_invalid
+B/3mm q29 p28 format_invalid
+B/3mm q30 p29 duplicate
+{
+  "kernel": "3mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "selected_sha": "ffb354b686a4adc1bc79d62fc22cd25e9f21c081ab04c16148737474e193c179",
+  "base_sha": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+  "selected_schedule": "P(L0,comps=['AB_init', 'AB'])",
+  "tier": "short",
+  "tier_reference_ms": 9.982109,
+  "blocks": 11,
+  "warmups_per_arm": 1,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "scaled_MAD": 0.007265509249398669,
+  "median_ms": {
+    "unscheduled_1t": 9.716988,
+    "unscheduled_4t": 9.71508,
+    "optimized_4t": 7.647991
+  },
+  "paired_speedup": {
+    "optimized_vs_1t": 1.2726760922697038,
+    "optimized_vs_4t": 1.270278691489046,
+    "unscheduled_4t_vs_1t": 1.0011300203378934
+  },
+  "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/3mm-MEDIUM-s23/three-tier/verification.json",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/3mm-MEDIUM-s23/three-tier/times.jsonl"
+}

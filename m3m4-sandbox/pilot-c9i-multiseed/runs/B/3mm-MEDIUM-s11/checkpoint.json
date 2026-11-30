@@ -1,0 +1,242 @@
+{
+ "arm": "Bprime",
+ "T": 23,
+ "P": 29,
+ "A": 27,
+ "S": 166,
+ "B": 12,
+ "E": 12,
+ "V": 12,
+ "seen": [
+  "ast:I(L0,L1,comps=['AB_init', 'AB'])|I(L0,L1,comps=['CD_init', 'CD'])|I(L0,L1,comps=['E_init', 'E'])|T2(L0,L1,180,95,comps=['AB_init', 'AB'])|T2(L0,L1,190,105,comps=['CD_init', 'CD'])|T2(L0,L1,180,105,comps=['E_init', 'E'])",
+  "ast:P(L0,comps=['AB_init', 'AB'])",
+  "ast:P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,10,10,comps=['AB_init', 'AB'])|T2(L0,L1,10,10,comps=['CD_init', 'CD'])|T2(L0,L1,10,10,comps=['E_init', 'E'])",
+  "ast:P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,180,95,comps=['AB_init', 'AB'])|T2(L0,L1,190,105,comps=['CD_init', 'CD'])|T2(L0,L1,180,105,comps=['E_init', 'E'])",
+  "ast:P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,360,190,comps=['AB_init', 'AB'])|T2(L0,L1,380,210,comps=['CD_init', 'CD'])|T2(L0,L1,360,210,comps=['E_init', 'E'])",
+  "ast:P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,90,190,comps=['AB_init', 'AB'])|T2(L0,L1,190,210,comps=['CD_init', 'CD'])|T2(L0,L1,90,210,comps=['E_init', 'E'])",
+  "ast:P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,90,95,comps=['AB_init', 'AB'])|T2(L0,L1,95,210,comps=['CD_init', 'CD'])|T2(L0,L1,90,210,comps=['E_init', 'E'])",
+  "ast:T2(L0,L1,170,95,comps=['AB_init', 'AB'])|T2(L0,L1,190,95,comps=['CD_init', 'CD'])|T2(L0,L1,180,105,comps=['E_init', 'E'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])",
+  "ast:T2(L0,L1,180,95,comps=['AB_init', 'AB'])|T2(L0,L1,190,105,comps=['CD_init', 'CD'])|T2(L0,L1,180,105,comps=['E_init', 'E'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])",
+  "ast:T2(L0,L1,90,190,comps=['AB_init', 'AB'])|T2(L0,L1,190,210,comps=['CD_init', 'CD'])|T2(L0,L1,90,210,comps=['E_init', 'E'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])",
+  "ast:T2(L0,L1,90,38,comps=['AB_init', 'AB'])|T2(L0,L1,380,700,comps=['AB_init', 'AB'])|T2(L0,L1,95,105,comps=['CD_init', 'CD'])|T2(L0,L1,220,105,comps=['CD_init', 'CD'])|T2(L0,L1,90,105,comps=['E_init', 'E'])|T2(L0,L1,180,105,comps=['E_init', 'E'])",
+  "ast:T2(L0,L1,90,95,comps=['AB_init', 'AB'])|T2(L0,L1,95,105,comps=['CD_init', 'CD'])|T2(L0,L1,90,105,comps=['E_init', 'E'])|T2(L0,L1,180,95,comps=['AB_init', 'AB'])|T2(L0,L1,190,105,comps=['CD_init', 'CD'])|T2(L0,L1,180,105,comps=['E_init', 'E'])",
+  "malformed:```schedule>comp01.tile2d(l0,l1,180,95)+comp03.tile2d(l0,l1,190,105)+comp05.tile2d(l0,l1,180,105)+comp00.parallelize(l0)+comp02.parallelize(l0)+comp04.parallelize(l0)",
+  "malformed:comp01.tile2d(l0,l1,10,10)+comp01.treatas(l2,l3)+comp01.unroll(l2,2)+comp03.tile2d(l0,l1,10,10)+comp03.treatas(l2,l3)+comp03.unroll(l2,2)+comp05.tile2d(l0,l1,10,10)+comp05.treatas(l2,l3)+comp05.unroll(l2,2)",
+  "text:comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp04.Interchange(L0,L1)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+  "text:comp00.Parallelize(L0)",
+  "text:comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,10,10)+comp03.Tile2D(L0,L1,10,10)+comp05.Tile2D(L0,L1,10,10)",
+  "text:comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+  "text:comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)+comp01.Unroll(L2,2)+comp03.Unroll(L2,2)+comp05.Unroll(L2,2)",
+  "text:comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)+comp01.Unroll(L2,3)+comp03.Unroll(L2,3)+comp05.Unroll(L2,3)",
+  "text:comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,360,190)+comp03.Tile2D(L0,L1,380,210)+comp05.Tile2D(L0,L1,360,210)",
+  "text:comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,90,190)+comp03.Tile2D(L0,L1,190,210)+comp05.Tile2D(L0,L1,90,210)",
+  "text:comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,90,95)+comp03.Tile2D(L0,L1,95,210)+comp05.Tile2D(L0,L1,90,210)",
+  "text:comp00.Tile2D(L0,L1,180,95)+comp01.Tile2D(L0,L1,190,105)+comp02.Tile2D(L0,L1,190,155)+comp03.Tile2D(L0,L1,220,105)+comp04.Tile2D(L0,L1,180,105)+comp05.Tile2D(L0,L1,180,210)+comp05.Unroll(L2,4)",
+  "text:comp00.Tile2D(L0,L1,180,95)+comp02.Tile2D(L0,L1,190,105)+comp04.Tile2D(L0,L1,180,105)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+  "text:comp00.Tile2D(L0,L1,90,38)+comp01.Tile2D(L0,L1,380,700)+comp02.Tile2D(L0,L1,95,105)+comp03.Tile2D(L0,L1,220,105)+comp04.Tile2D(L0,L1,90,105)+comp05.Tile2D(L0,L1,180,105)",
+  "text:comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,95,105)+comp04.Tile2D(L0,L1,90,105)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+  "text:comp01.Interchange(L1,L2)+comp03.Interchange(L1,L2)+comp05.Interchange(L1,L2)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+  "text:comp01.Tile2D(L0,L1,10,10)+comp03.Tile2D(L0,L1,10,10)+comp05.Tile2D(L0,L1,10,10)+comp01.Unroll(L2,3)+comp03.Unroll(L2,3)+comp05.Unroll(L2,3)",
+  "text:comp01.Tile2D(L0,L1,170,95)+comp03.Tile2D(L0,L1,190,95)+comp05.Tile2D(L0,L1,180,105)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+  "text:comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+  "text:comp01.Tile2D(L0,L1,90,190)+comp03.Tile2D(L0,L1,190,210)+comp05.Tile2D(L0,L1,90,210)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+  "text:comp01.Tile2D(L0,L1,90,190)+comp03.Tile2D(L0,L1,190,210)+comp05.Tile2D(L0,L1,90,210)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp00.Interchange(L0,L1)",
+  "text:comp01.Tile2D(L1,L3,190,200)+comp03.Tile2D(L1,L3,210,220)+comp05.Tile2D(L1,L3,210,220)",
+  "text:comp01.Unroll(L2,6)+comp03.Unroll(L2,6)+comp05.Unroll(L2,6)"
+ ],
+ "history": [
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+   "ran",
+   5.259991,
+   1.8920059564484686
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)+comp01.Unroll(L2,2)+comp03.Unroll(L2,2)+comp05.Unroll(L2,2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)+comp01.Unroll(L2,3)+comp03.Unroll(L2,3)+comp05.Unroll(L2,3)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,10,10)+comp03.Tile2D(L0,L1,10,10)+comp05.Tile2D(L0,L1,10,10)",
+   "ran",
+   2.922058,
+   3.4106561197621676
+  ],
+  [
+   "comp01.Tile2D(L0,L1,10,10)+comp03.Tile2D(L0,L1,10,10)+comp05.Tile2D(L0,L1,10,10)+comp01.Unroll(L2,3)+comp03.Unroll(L2,3)+comp05.Unroll(L2,3)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,10,10)+comp01.TreatAs(L2,L3)+comp01.Unroll(L2,2)+comp03.Tile2D(L0,L1,10,10)+comp03.TreatAs(L2,L3)+comp03.Unroll(L2,2)+comp05.Tile2D(L0,L1,10,10)+comp05.TreatAs(L2,L3)+comp05.Unroll(L2,2)",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,360,190)+comp03.Tile2D(L0,L1,380,210)+comp05.Tile2D(L0,L1,360,210)",
+   "ran",
+   2.733946,
+   3.63870208116766
+  ],
+  [
+   "comp00.Tile2D(L0,L1,180,95)+comp02.Tile2D(L0,L1,190,105)+comp04.Tile2D(L0,L1,180,105)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   null,
+   "no_proposal",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,180,95)+comp01.Tile2D(L0,L1,190,105)+comp02.Tile2D(L0,L1,190,155)+comp03.Tile2D(L0,L1,220,105)+comp04.Tile2D(L0,L1,180,105)+comp05.Tile2D(L0,L1,180,210)+comp05.Unroll(L2,4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   null,
+   "stop_attempt",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,90,95)+comp02.Tile2D(L0,L1,95,105)+comp04.Tile2D(L0,L1,90,105)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+   "ran",
+   9.947062,
+   0.9990891782920422
+  ],
+  [
+   "comp00.Tile2D(L0,L1,90,38)+comp01.Tile2D(L0,L1,380,700)+comp02.Tile2D(L0,L1,95,105)+comp03.Tile2D(L0,L1,220,105)+comp04.Tile2D(L0,L1,90,105)+comp05.Tile2D(L0,L1,180,105)",
+   "ran",
+   9.983063,
+   1.0035241122197514
+  ],
+  [
+   "comp01.Unroll(L2,6)+comp03.Unroll(L2,6)+comp05.Unroll(L2,6)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,90,190)+comp03.Tile2D(L0,L1,190,210)+comp05.Tile2D(L0,L1,90,210)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+   "ran",
+   4.210949,
+   2.3783263582627097
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,90,190)+comp03.Tile2D(L0,L1,190,210)+comp05.Tile2D(L0,L1,90,210)",
+   "ran",
+   4.222155,
+   2.3504994487412234
+  ],
+  [
+   "comp01.Tile2D(L1,L3,190,200)+comp03.Tile2D(L1,L3,210,220)+comp05.Tile2D(L1,L3,210,220)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,90,190)+comp03.Tile2D(L0,L1,190,210)+comp05.Tile2D(L0,L1,90,210)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,90,190)+comp03.Tile2D(L0,L1,190,210)+comp05.Tile2D(L0,L1,90,210)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp04.Interchange(L0,L1)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+   "ran",
+   9.992838,
+   0.9937986804038481
+  ],
+  [
+   "comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+   "ran",
+   5.392075,
+   1.857136445616947
+  ],
+  [
+   "comp01.Tile2D(L0,L1,170,95)+comp03.Tile2D(L0,L1,190,95)+comp05.Tile2D(L0,L1,180,105)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+   "ran",
+   6.447077,
+   1.5621813419014954
+  ],
+  [
+   "```schedule>comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L1,L2)+comp03.Interchange(L1,L2)+comp05.Interchange(L1,L2)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "ran",
+   7.877827,
+   1.268599910779976
+  ],
+  [
+   "comp00.Interchange(L0,L1)+comp02.Interchange(L0,L1)+comp04.Interchange(L0,L1)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,90,190)+comp03.Tile2D(L0,L1,190,210)+comp05.Tile2D(L0,L1,90,210)+comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp00.Interchange(L0,L1)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,90,95)+comp03.Tile2D(L0,L1,95,210)+comp05.Tile2D(L0,L1,90,210)",
+   "ran",
+   5.232096,
+   1.8906243613813072
+  ]
+ ],
+ "analysis": "Reasoning: Analyze the loop dependencies and structure to identify potential optimizations.\n\nThe given loop nest consists of three independent sections, each performing matrix or vector multiplication followed by another operation. Each section is highly parallelizable, but the dependencies between operations can be analyzed further to see if we can optimize the performance.\n\nLet's consider the dependencies:\n\n1. **First Section**: \n   ```cpp\n   for(int a=0; a<180; a++){\n       for(int b=0; b<190; b++){\n           buf_4[a][b] = 0.0;\n           for(int c=0; c<200; c++){\n               buf_4[a][b] = buf_0[a][c]*buf_1[c][b] + buf_4[a][b];\n           }\n       }\n   }\n   ```\n   This section initializes `buf_4` and performs a dot product between `buf_0` and `buf_1`.\n\n2. **Second Section**:\n   ```cpp\n   for(int d=0; d<190; d++){\n       for(int e=0; e<210; e++){\n           buf_5[d][e] = 0.0;\n           for(int f=0; f<220; f++){\n               buf_5[d][e] = buf_2[d][f]*buf_3[f][e] + buf_5[d][e];\n           }\n       }\n   }\n   ```\n   This section initializes `buf_5` and performs a dot product between `buf_2` and `buf_3`.\n\n3. **Third Section**:\n   ```cpp\n   for(int g=0; g<180; g++){\n       for(int h=0; h<210; h++){\n           buf_6[g][h] = 0.0;\n           for(int i=0; i<190; i++){\n               buf_6[g][h] = buf_4[g][i]*buf_5[i][h] + buf_6[g][h];\n           }\n       }\n   }\n   ```\n   This section initializes `buf_6` and performs a dot product between `buf_4` and `buf_5`, which uses results from the first two sections.\n\n### Potential Optimizations:\n- **Parallelization of Outer Loops**: Since these loops operate independently, they are good candidates for parallelism.\n- **Inner Loop Tile Size**: Adjusting the tile size for the inner loops can reduce bank conflicts and improve data locality.\n- **Dependency Analysis**: Check if there are any dependencies that prevent further parallelization or if certain parts can be overlapped.\n\n### Next Steps:\nPropose some potential schedules based on the analysis above.\n\n1. **Parallelize Outer Loops**:\n   ```cpp\n   <schedule>comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)</schedule>\n   ```\n\n2. **Tile Inner Loops**:\n   ```cpp\n   <schedule>comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)</schedule>\n   ```\n\nThese proposals aim to leverage parallelism effectively and potentially reduce contention and improve data caching behavior. However, further exploration might be needed to determine the optimal schedule parameters for the specific machine and workload characteristics.",
+ "current": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,90,95)+comp03.Tile2D(L0,L1,95,210)+comp05.Tile2D(L0,L1,90,210)",
+ "current_skeleton": "19b3448965e81f43c5d6a3f0bb5614b67c014d03b186e3249ee5f62ab2a8ae0a",
+ "stop_attempts": [
+  {
+   "p": 11,
+   "T": 9,
+   "min_T": 30,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 0,
+   "continuation": "The current speedup is not sufficient. Try more transformations to push for higher efficiency."
+  }
+ ],
+ "continuation": null,
+ "feedback": "Verified, median 5.2321 ms (paired 1.891x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@l.outer\",\"L2\":\"@i.inner\",\"L3\":\"@l.inner\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@l.outer\",\"L2\":\"@i.inner\",\"L3\":\"@l.inner\",\"L4\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1.outer\",\"L1\":\"@l_1.inner\",\"L2\":\"@m.inner\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1.outer\",\"L1\":\"@l_1.inner\",\"L2\":\"@m.inner\",\"L3\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1.outer\",\"L1\":\"@i_1.inner\",\"L2\":\"@m_1.inner\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1.outer\",\"L1\":\"@i_1.inner\",\"L2\":\"@m_1.inner\",\"L3\":\"@l_3\"},\"uncertainty\":null}}}\nCompiler observation:\nStatic SIMD delta: XMM -3, YMM +0, ZMM +0.\nStatic stack delta: frame bytes +80, memory ops +9.\nParallel region generated.",
+ "current_canonical": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,90,95,comps=['AB_init', 'AB'])|T2(L0,L1,95,210,comps=['CD_init', 'CD'])|T2(L0,L1,90,210,comps=['E_init', 'E'])",
+ "T_native": 23,
+ "T_http": 30
+}

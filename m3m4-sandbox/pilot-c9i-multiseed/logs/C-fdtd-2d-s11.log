@@ -1,0 +1,54 @@
+{"T": 2, "status": "NATIVE_ILLEGAL", "parent": "root", "child": null, "error": null}
+{"T": 3, "status": "BIND_FAILED", "parent": "root", "child": null, "error": null}
+{"T": 4, "status": "UNKNOWN_BINDING_FAILURE", "parent": "root", "child": null, "error": null}
+{"T": 5, "status": "NATIVE_ILLEGAL", "parent": "root", "child": null, "error": null}
+{"T": 6, "status": "UNKNOWN_BINDING_FAILURE", "parent": "root", "child": null, "error": null}
+{"T": 7, "status": "PARSE_FAILED", "parent": "root", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "Fuse expects 2 arguments, received 3"}}
+{"T": 8, "status": "UNCONFIRMED", "parent": "root", "child": "n000001", "error": null}
+{"T": 9, "status": "UNKNOWN_BINDING_FAILURE", "parent": "n000001", "child": null, "error": null}
+{"T": 10, "status": "NATIVE_ILLEGAL", "parent": "n000001", "child": null, "error": null}
+{"T": 11, "status": "UNKNOWN_BINDING_FAILURE", "parent": "n000001", "child": null, "error": null}
+{"T": 12, "status": "STOP", "parent": "root", "child": null, "error": null}
+{"T": 13, "status": "PARSE_FAILED", "parent": "root", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "Tile2D argument 2: expected L, received 'j_f'"}}
+{"T": 14, "status": "PARSE_FAILED", "parent": "root", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "Interchange argument 2: expected L, received 'I'"}}
+{"T": 15, "status": "CONFIRMED", "parent": "n000001", "child": "n000002", "error": null}
+{"T": 16, "status": "CONFIRMED", "parent": "n000002", "child": "n000003", "error": null}
+{"T": 17, "status": "NATIVE_ILLEGAL", "parent": "n000003", "child": null, "error": null}
+{"T": 18, "status": "BIND_FAILED", "parent": "n000003", "child": null, "error": null}
+{"T": 19, "status": "PARSE_FAILED", "parent": "n000002", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "Fuse expects 2 arguments, received 3"}}
+{"T": 20, "status": "UNCONFIRMED", "parent": "n000003", "child": "n000004", "error": null}
+{"T": 21, "status": "CONFIRMED", "parent": "n000004", "child": "n000005", "error": null}
+{"T": 22, "status": "NATIVE_ILLEGAL", "parent": "n000002", "child": null, "error": null}
+{"T": 23, "status": "NO_OP", "parent": "n000005", "child": null, "error": null}
+{"T": 24, "status": "PARSE_FAILED", "parent": "n000004", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "action 1 is incomplete or has unexpected text: comp01 Fuse comp02,L2"}}
+{"T": 26, "status": "PARSE_FAILED", "parent": "n000002", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "unpaired, malformed or multiple schedule tags"}}
+{"T": 27, "status": "CONFIRMED", "parent": "n000003", "child": "n000006", "error": null}
+{"T": 28, "status": "PARSE_FAILED", "parent": "n000006", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "unknown operation ReviseTile2D"}}
+{"T": 29, "status": "NATIVE_ILLEGAL", "parent": "n000006", "child": null, "error": null}
+{"T": 30, "status": "CONFIRMED", "parent": "n000006", "child": "n000007", "error": null}
+{
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 11,
+  "selected_sha": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "base_sha": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "selected_schedule": "",
+  "tier": "short",
+  "tier_reference_ms": 5.321026,
+  "blocks": 11,
+  "warmups_per_arm": 1,
+  "terminal_reason": "same_binary_after_minimum_blocks",
+  "scaled_MAD": 0.0063769871335932,
+  "median_ms": {
+    "unscheduled_1t": 5.334854,
+    "unscheduled_4t": 5.342007,
+    "optimized_4t": 5.328178
+  },
+  "paired_speedup": {
+    "optimized_vs_1t": 0.998294110425659,
+    "optimized_vs_4t": 0.9992832898704529,
+    "unscheduled_4t_vs_1t": 0.9981148222710763
+  },
+  "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/fdtd-2d-MEDIUM-s11/three-tier/verification.json",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/fdtd-2d-MEDIUM-s11/three-tier/times.jsonl"
+}

@@ -1,0 +1,224 @@
+{
+ "arm": "Bprime",
+ "T": 24,
+ "P": 29,
+ "A": 29,
+ "S": 40,
+ "B": 3,
+ "E": 3,
+ "V": 3,
+ "seen": [
+  "ast:P(L0,comps=['C_init', 'C_out'])",
+  "ast:P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+  "ast:U(L1,4,comps=['C_init'])",
+  "malformed:comp00.parallelize(l0)comp00.unroll(l-1,2)",
+  "text:comp00.Parallelize(L0)",
+  "text:comp00.Parallelize(L0)+comp00.Skew(L1,L2)+comp01.Skew(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,16,16)+comp01.Tile2D(L0,L1,16,16)+comp01.Skew(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,16,16)+comp01.Tile2D(L0,L2,16,16)",
+  "text:comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,4,8)",
+  "text:comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,4,8)+comp01.Fuse(comp00,L0)+comp01.Tile2D(L0,L2,4,8)+comp01.Interchange(L1,L2)+comp01.Reverse(L2)",
+  "text:comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp01.Skew(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,8,8)+comp00.Skew(L1,L2)+comp01.Tile2D(L0,L1,8,8)+comp01.Skew(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L2,8,16)",
+  "text:comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L2,8,8)",
+  "text:comp00.Parallelize(L0)+comp01.Interchange(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp01.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)",
+  "text:comp00.Tile2D(L0,L1,4,4)+comp01.Tile2D(L0,L1,4,4)+comp01.Skew(L1,L2)",
+  "text:comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp00.Parallelize(L0)",
+  "text:comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp01.Skew(L1,L2)",
+  "text:comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,8,1)",
+  "text:comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)",
+  "text:comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)+comp01.Skew(L1,L2)",
+  "text:comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)+comp01.Skew(L2,L1)",
+  "text:comp00.Tile2D(L0,L1,5,8)+comp01.Tile2D(L0,L2,4,8)+comp01.Skew(L2,L1)",
+  "text:comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)+comp01.Interchange(L1,L2)+comp01.Reverse(L2)",
+  "text:comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L2,16,8)+comp01.Reverse(L2)",
+  "text:comp00.Unroll(L1,4)"
+ ],
+ "history": [
+  [
+   "comp00.Parallelize(L0)",
+   "ran",
+   1.504898,
+   1.426014254786703
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp01.Skew(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)+comp01.Skew(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,5,8)+comp01.Tile2D(L0,L2,4,8)+comp01.Skew(L2,L1)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Skew(L1,L2)+comp01.Skew(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp00.Parallelize(L0)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,4)+comp01.Tile2D(L0,L1,4,4)+comp01.Skew(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,8,8)+comp00.Skew(L1,L2)+comp01.Tile2D(L0,L1,8,8)+comp01.Skew(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L1,8,8)+comp01.Interchange(L1,L2)+comp01.Reverse(L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)\ncomp00.Unroll(L-1,2)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp01.Skew(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)+comp01.Skew(L2,L1)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)+comp01.Skew(L1,L2)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,4,8)+comp01.Fuse(comp00,L0)+comp01.Tile2D(L0,L2,4,8)+comp01.Interchange(L1,L2)+comp01.Reverse(L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,16,16)+comp01.Tile2D(L0,L1,16,16)+comp01.Skew(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L2,8,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,4,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,8,1)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L2,4,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,16,16)+comp01.Tile2D(L0,L2,16,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Interchange(L1,L2)",
+   "ran",
+   1.420021,
+   1.492265783991978
+  ],
+  [
+   "comp00.Parallelize(L0)+comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L2,8,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,8,8)+comp01.Tile2D(L0,L2,16,8)+comp01.Reverse(L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Unroll(L1,4)",
+   "ran",
+   2.167225,
+   0.9874586164334576
+  ]
+ ],
+ "analysis": "Reasoning: Analyze the given loop nest and dependencies to identify opportunities for optimization.\n\nThe original loop nest consists of three nested loops:\n1. Outer loop `L0` over `a`\n2. First inner loop `L1` over `b`\n3. Second inner loop `L2` over `c`\n\nDependencies are observed between `comp00` and `comp01`. Specifically, `comp01` accesses data written by `comp00`. This dependency suggests that `comp00` should be executed before `comp01`.\n\nTo optimize the performance, we can consider several strategies:\n\n1. **Parallelization**: The outer loop `L0` over `a` can be parallelized to take advantage of multiple threads.\n2. **Tile2D**: Both inner loops `L1` and `L2` can be tiled to reduce cache misses and improve locality.\n3. **Skewing**: To minimize stride conflicts and improve memory access patterns, the two inner loops `L1` and `L2` can be skewed relative to each other.\n\nThese strategies can help to reduce latency and improve overall throughput. \n\nNext step: Propose some initial schedules based on these observations.",
+ "current": "comp00.Unroll(L1,4)",
+ "current_skeleton": "0d8c07baf4cae2a68207e59b418679ee6d1bf52281eaddfd63bda438c5f3f496",
+ "stop_attempts": [],
+ "continuation": null,
+ "feedback": "Verified, median 2.16723 ms (paired 0.9875x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j.outer\",\"L2\":\"@j.inner\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}\nCompiler observation:\nStatic SIMD delta: XMM -96, YMM -143, ZMM +0.\nStatic stack delta: frame bytes +0, memory ops +0.\nKernel code differs from baseline.",
+ "current_canonical": "U(L1,4,comps=['C_init'])",
+ "T_native": 24,
+ "T_http": 30
+}

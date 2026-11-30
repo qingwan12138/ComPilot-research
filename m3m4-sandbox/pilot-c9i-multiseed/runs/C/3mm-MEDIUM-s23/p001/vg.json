@@ -1,0 +1,7621 @@
+{
+ "steps": [
+  {
+   "step": 1,
+   "action": "comp00.Parallelize(L0)",
+   "before": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB_init",
+        "AB"
+       ],
+       [
+        "AB_init",
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB_init",
+        "AB"
+       ],
+       [
+        "AB_init",
+        "AB"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD_init",
+        "CD"
+       ],
+       [
+        "CD_init",
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD_init",
+        "CD"
+       ],
+       [
+        "CD_init",
+        "CD"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E_init",
+        "E"
+       ],
+       [
+        "E_init",
+        "E"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E_init",
+        "E"
+       ],
+       [
+        "E_init",
+        "E"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "AB_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i",
+     "node_id": [
+      "AB_init",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 180,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 179",
+     "parent": null,
+     "children": [
+      [
+       "AB_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "AB_init",
+      "AB"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      AB_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 199; c5 += 1)\n        AB(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 189; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      CD_init(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 219; c5 += 1)\n        CD(10, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      E_init(20, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        E(20, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "AB_init": "AB_init",
+    "AB": "AB",
+    "CD_init": "CD_init",
+    "CD": "CD",
+    "E_init": "E_init",
+    "E": "E"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "native_maps": {
+    "AB_init": "{ AB_init[t22, t23] -> [i = t22, l = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+    "AB": "{ AB[t25, t26, t27] -> [i = t25, l = t26, k = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+    "CD_init": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+    "CD": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+    "E_init": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+    "E": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "AB_init": {
+     "previous": "{ AB_init[t22, t23] -> [i = t22, l = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "AB": {
+     "previous": "{ AB[t25, t26, t27] -> [i = t25, l = t26, k = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "CD_init": {
+     "previous": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "CD": {
+     "previous": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "E_init": {
+     "previous": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "E": {
+     "previous": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "AB_init",
+    "AB"
+   ],
+   "native_action": "P(L0,comps=['AB_init', 'AB'])",
+   "canonical_prefix": "P(L0,comps=['AB_init', 'AB'])",
+   "native_call_indices": [
+    1
+   ]
+  },
+  {
+   "step": 2,
+   "action": "comp02.Parallelize(L0)",
+   "before": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "CD_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "l_1",
+     "node_id": [
+      "CD_init",
+      0
+     ],
+     "name": "c1_1",
+     "lower": 0,
+     "upper": 190,
+     "ast_line": 6,
+     "ast_name": "c1",
+     "condition": "c1 <= 189",
+     "parent": null,
+     "children": [
+      [
+       "CD_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "CD_init",
+      "CD"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      AB_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 199; c5 += 1)\n        AB(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 189; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      CD_init(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 219; c5 += 1)\n        CD(10, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      E_init(20, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        E(20, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "AB_init": "AB_init",
+    "AB": "AB",
+    "CD_init": "CD_init",
+    "CD": "CD",
+    "E_init": "E_init",
+    "E": "E"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "native_maps": {
+    "AB_init": "{ AB_init[t22, t23] -> [i = t22, l = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+    "AB": "{ AB[t25, t26, t27] -> [i = t25, l = t26, k = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+    "CD_init": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+    "CD": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+    "E_init": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+    "E": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "AB_init": {
+     "previous": "{ AB_init[t22, t23] -> [i = t22, l = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "AB": {
+     "previous": "{ AB[t25, t26, t27] -> [i = t25, l = t26, k = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "CD_init": {
+     "previous": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "CD": {
+     "previous": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "E_init": {
+     "previous": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "E": {
+     "previous": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "CD_init",
+    "CD"
+   ],
+   "native_action": "P(L0,comps=['CD_init', 'CD'])",
+   "canonical_prefix": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])",
+   "native_call_indices": [
+    2
+   ]
+  },
+  {
+   "step": 3,
+   "action": "comp04.Parallelize(L0)",
+   "before": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "E_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i_1",
+     "node_id": [
+      "E_init",
+      0
+     ],
+     "name": "c1_2",
+     "lower": 0,
+     "upper": 180,
+     "ast_line": 11,
+     "ast_name": "c1",
+     "condition": "c1 <= 179",
+     "parent": null,
+     "children": [
+      [
+       "E_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "E_init",
+      "E"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      AB_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 199; c5 += 1)\n        AB(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 189; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      CD_init(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 219; c5 += 1)\n        CD(10, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      E_init(20, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        E(20, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "AB_init": "AB_init",
+    "AB": "AB",
+    "CD_init": "CD_init",
+    "CD": "CD",
+    "E_init": "E_init",
+    "E": "E"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "native_maps": {
+    "AB_init": "{ AB_init[t22, t23] -> [i = t22, l = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+    "AB": "{ AB[t25, t26, t27] -> [i = t25, l = t26, k = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+    "CD_init": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+    "CD": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+    "E_init": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+    "E": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "AB_init": {
+     "previous": "{ AB_init[t22, t23] -> [i = t22, l = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "AB": {
+     "previous": "{ AB[t25, t26, t27] -> [i = t25, l = t26, k = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "CD_init": {
+     "previous": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "CD": {
+     "previous": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "E_init": {
+     "previous": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "E": {
+     "previous": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "E_init",
+    "E"
+   ],
+   "native_action": "P(L0,comps=['E_init', 'E'])",
+   "canonical_prefix": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])",
+   "native_call_indices": [
+    3
+   ]
+  },
+  {
+   "step": 4,
+   "action": "comp00.Reverse(L0)",
+   "before": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "AB_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i",
+     "node_id": [
+      "AB_init",
+      0
+     ],
+     "name": "c1",
+     "lower": 0,
+     "upper": 180,
+     "ast_line": 1,
+     "ast_name": "c1",
+     "condition": "c1 <= 179",
+     "parent": null,
+     "children": [
+      [
+       "AB_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "AB_init",
+      "AB"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = -179; c1 <= 0; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      AB_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 199; c5 += 1)\n        AB(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 189; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      CD_init(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 219; c5 += 1)\n        CD(10, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      E_init(20, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        E(20, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "AB_init": "AB_init",
+    "AB": "AB",
+    "CD_init": "CD_init",
+    "CD": "CD",
+    "E_init": "E_init",
+    "E": "E"
+   },
+   "witness_ast": "0|iterator|c1|-179|c1 <= 0|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "native_maps": {
+    "AB_init": "{ AB_init[t22, t23] -> [t52 = -t22, t57 = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+    "AB": "{ AB[t25, t26, t27] -> [t61 = -t25, t66 = t26, t68 = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+    "CD_init": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+    "CD": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+    "E_init": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+    "E": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "AB_init": {
+     "previous": "{ AB_init[t22, t23] -> [i = t22, l = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [-x0,x1] }",
+     "verified": true
+    },
+    "AB": {
+     "previous": "{ AB[t25, t26, t27] -> [i = t25, l = t26, k = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+     "expected_change": "{ [x0,x1,x2] -> [-x0,x1,x2] }",
+     "verified": true
+    },
+    "CD_init": {
+     "previous": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "CD": {
+     "previous": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "E_init": {
+     "previous": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "E": {
+     "previous": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "AB_init",
+    "AB"
+   ],
+   "native_action": "R(L0,comps=['AB_init', 'AB'])",
+   "canonical_prefix": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])",
+   "native_call_indices": [
+    4
+   ]
+  },
+  {
+   "step": 5,
+   "action": "comp02.Reverse(L0)",
+   "before": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 189",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "CD_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "l_1",
+     "node_id": [
+      "CD_init",
+      0
+     ],
+     "name": "c1_1",
+     "lower": 0,
+     "upper": 190,
+     "ast_line": 6,
+     "ast_name": "c1",
+     "condition": "c1 <= 189",
+     "parent": null,
+     "children": [
+      [
+       "CD_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "CD_init",
+      "CD"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = -179; c1 <= 0; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      AB_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 199; c5 += 1)\n        AB(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = -189; c1 <= 0; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      CD_init(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 219; c5 += 1)\n        CD(10, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      E_init(20, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        E(20, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "AB_init": "AB_init",
+    "AB": "AB",
+    "CD_init": "CD_init",
+    "CD": "CD",
+    "E_init": "E_init",
+    "E": "E"
+   },
+   "witness_ast": "0|iterator|c1|-179|c1 <= 0|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|-189|c1 <= 0|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "native_maps": {
+    "AB_init": "{ AB_init[t22, t23] -> [t52 = -t22, t57 = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+    "AB": "{ AB[t25, t26, t27] -> [t61 = -t25, t66 = t26, t68 = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+    "CD_init": "{ CD_init[t29, t30] -> [t70 = -t29, t75 = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+    "CD": "{ CD[t32, t33, t34] -> [t79 = -t32, t84 = t33, t86 = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+    "E_init": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+    "E": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "AB_init": {
+     "previous": "{ AB_init[t22, t23] -> [t52 = -t22, t57 = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "AB": {
+     "previous": "{ AB[t25, t26, t27] -> [t61 = -t25, t66 = t26, t68 = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "CD_init": {
+     "previous": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [-x0,x1] }",
+     "verified": true
+    },
+    "CD": {
+     "previous": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+     "expected_change": "{ [x0,x1,x2] -> [-x0,x1,x2] }",
+     "verified": true
+    },
+    "E_init": {
+     "previous": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "E": {
+     "previous": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": -189,
+        "upper": 1,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": -189,
+        "upper": 1,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "CD_init",
+    "CD"
+   ],
+   "native_action": "R(L0,comps=['CD_init', 'CD'])",
+   "canonical_prefix": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])|R(L0,comps=['CD_init', 'CD'])",
+   "native_call_indices": [
+    5
+   ]
+  },
+  {
+   "step": 6,
+   "action": "comp04.Reverse(L0)",
+   "before": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": -189,
+        "upper": 1,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": -189,
+        "upper": 1,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": 0,
+        "upper": 180,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 179",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "E_init",
+     "input": "L0",
+     "level": 0,
+     "schedule_level": 0,
+     "role": "i_1",
+     "node_id": [
+      "E_init",
+      0
+     ],
+     "name": "c1_2",
+     "lower": 0,
+     "upper": 180,
+     "ast_line": 11,
+     "ast_name": "c1",
+     "condition": "c1 <= 179",
+     "parent": null,
+     "children": [
+      [
+       "E_init",
+       1
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "E_init",
+      "E"
+     ]
+    }
+   ],
+   "isl_c_ast": "{\n  for (int c1 = -179; c1 <= 0; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      AB_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 199; c5 += 1)\n        AB(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = -189; c1 <= 0; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      CD_init(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 219; c5 += 1)\n        CD(10, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = -179; c1 <= 0; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      E_init(20, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        E(20, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "AB_init": "AB_init",
+    "AB": "AB",
+    "CD_init": "CD_init",
+    "CD": "CD",
+    "E_init": "E_init",
+    "E": "E"
+   },
+   "witness_ast": "0|iterator|c1|-179|c1 <= 0|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|-189|c1 <= 0|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|-179|c1 <= 0|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "native_maps": {
+    "AB_init": "{ AB_init[t22, t23] -> [t52 = -t22, t57 = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+    "AB": "{ AB[t25, t26, t27] -> [t61 = -t25, t66 = t26, t68 = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+    "CD_init": "{ CD_init[t29, t30] -> [t70 = -t29, t75 = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+    "CD": "{ CD[t32, t33, t34] -> [t79 = -t32, t84 = t33, t86 = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+    "E_init": "{ E_init[t36, t37] -> [t88 = -t36, t93 = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+    "E": "{ E[t39, t40, t41] -> [t97 = -t39, t102 = t40, t104 = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "AB_init": {
+     "previous": "{ AB_init[t22, t23] -> [t52 = -t22, t57 = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "AB": {
+     "previous": "{ AB[t25, t26, t27] -> [t61 = -t25, t66 = t26, t68 = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "CD_init": {
+     "previous": "{ CD_init[t29, t30] -> [t70 = -t29, t75 = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "CD": {
+     "previous": "{ CD[t32, t33, t34] -> [t79 = -t32, t84 = t33, t86 = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "E_init": {
+     "previous": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+     "expected_change": "{ [x0,x1] -> [-x0,x1] }",
+     "verified": true
+    },
+    "E": {
+     "previous": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }",
+     "expected_change": "{ [x0,x1,x2] -> [-x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "AB_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "AB": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i",
+        "node_id": [
+         "AB_init",
+         0
+        ],
+        "name": "c1",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "AB_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "l",
+        "node_id": [
+         "AB_init",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 189",
+        "parent": [
+         "AB_init",
+         0
+        ],
+        "children": [
+         [
+          "AB",
+          2
+         ]
+        ],
+        "direct": [
+         "AB_init"
+        ],
+        "members": [
+         "AB_init",
+         "AB"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "k",
+        "node_id": [
+         "AB",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c5",
+        "condition": "c5 <= 199",
+        "parent": [
+         "AB_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "AB"
+        ],
+        "members": [
+         "AB"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i",
+       "l",
+       "k"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB",
+        "AB_init"
+       ],
+       [
+        "AB"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "CD_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": -189,
+        "upper": 1,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "CD": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "l_1",
+        "node_id": [
+         "CD_init",
+         0
+        ],
+        "name": "c1_1",
+        "lower": -189,
+        "upper": 1,
+        "ast_line": 6,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "CD_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m",
+        "node_id": [
+         "CD_init",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "CD_init",
+         0
+        ],
+        "children": [
+         [
+          "CD",
+          2
+         ]
+        ],
+        "direct": [
+         "CD_init"
+        ],
+        "members": [
+         "CD_init",
+         "CD"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "CD",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 220,
+        "ast_line": 9,
+        "ast_name": "c5",
+        "condition": "c5 <= 219",
+        "parent": [
+         "CD_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "CD"
+        ],
+        "members": [
+         "CD"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "l_1",
+       "m",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD",
+        "CD_init"
+       ],
+       [
+        "CD"
+       ]
+      ]
+     }
+    },
+    "comp04": {
+     "E_init": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ]
+      ]
+     }
+    },
+    "comp05": {
+     "E": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "i_1",
+        "node_id": [
+         "E_init",
+         0
+        ],
+        "name": "c1_2",
+        "lower": -179,
+        "upper": 1,
+        "ast_line": 11,
+        "ast_name": "c1",
+        "condition": "c1 <= 0",
+        "parent": null,
+        "children": [
+         [
+          "E_init",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "m_1",
+        "node_id": [
+         "E_init",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 210,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 209",
+        "parent": [
+         "E_init",
+         0
+        ],
+        "children": [
+         [
+          "E",
+          2
+         ]
+        ],
+        "direct": [
+         "E_init"
+        ],
+        "members": [
+         "E_init",
+         "E"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "l_3",
+        "node_id": [
+         "E",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 190,
+        "ast_line": 14,
+        "ast_name": "c5",
+        "condition": "c5 <= 189",
+        "parent": [
+         "E_init",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "E"
+        ],
+        "members": [
+         "E"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "i_1",
+       "m_1",
+       "l_3"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E",
+        "E_init"
+       ],
+       [
+        "E"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "E_init",
+    "E"
+   ],
+   "native_action": "R(L0,comps=['E_init', 'E'])",
+   "canonical_prefix": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])|R(L0,comps=['CD_init', 'CD'])|R(L0,comps=['E_init', 'E'])",
+   "native_call_indices": [
+    6
+   ]
+  }
+ ],
+ "calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "additional_info": "",
+   "seconds": 0.08324195600016537,
+   "isl_c_ast": "{\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 189; c3 += 1) {\n      AB_init(0, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 199; c5 += 1)\n        AB(0, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 189; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      CD_init(10, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 219; c5 += 1)\n        CD(10, c1, 0, c3, 10, c5, 0);\n    }\n  for (int c1 = 0; c1 <= 179; c1 += 1)\n    for (int c3 = 0; c3 <= 209; c3 += 1) {\n      E_init(20, c1, 0, c3, 0, 0, 0);\n      for (int c5 = 0; c5 <= 189; c5 += 1)\n        E(20, c1, 0, c3, 10, c5, 0);\n    }\n}\n",
+   "source_computations": {
+    "AB_init": "AB_init",
+    "AB": "AB",
+    "CD_init": "CD_init",
+    "CD": "CD",
+    "E_init": "E_init",
+    "E": "E"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "native_maps": {
+    "AB_init": "{ AB_init[t22, t23] -> [i = t22, l = t23] : 0 <= t22 <= 179 and 0 <= t23 <= 189 }",
+    "AB": "{ AB[t25, t26, t27] -> [i = t25, l = t26, k = t27] : 0 <= t25 <= 179 and 0 <= t26 <= 189 and 0 <= t27 <= 199 }",
+    "CD_init": "{ CD_init[t29, t30] -> [l = t29, m = t30] : 0 <= t29 <= 189 and 0 <= t30 <= 209 }",
+    "CD": "{ CD[t32, t33, t34] -> [l = t32, m = t33, j = t34] : 0 <= t32 <= 189 and 0 <= t33 <= 209 and 0 <= t34 <= 219 }",
+    "E_init": "{ E_init[t36, t37] -> [i = t36, m = t37] : 0 <= t36 <= 179 and 0 <= t37 <= 209 }",
+    "E": "{ E[t39, t40, t41] -> [i = t39, m = t40, l = t41] : 0 <= t39 <= 179 and 0 <= t40 <= 209 and 0 <= t41 <= 189 }"
+   },
+   "coordinate_proofs": {
+    "AB_init": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "AB": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "CD_init": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "CD": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "E_init": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "E": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['AB_init', 'AB'])",
+   "legality_dsl": "P(L0,comps=['AB_init', 'AB'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "additional_info": "",
+   "seconds": 0.08498713199969643
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])",
+   "legality_dsl": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "additional_info": "",
+   "seconds": 0.08784629499996299
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])",
+   "legality_dsl": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "additional_info": "",
+   "seconds": 0.09110964399997101
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])",
+   "legality_dsl": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|-179|c1 <= 0|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|0|c1 <= 189|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "additional_info": "",
+   "seconds": 0.09084751099999266
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])|R(L0,comps=['CD_init', 'CD'])",
+   "legality_dsl": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])|R(L0,comps=['CD_init', 'CD'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|-179|c1 <= 0|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|-189|c1 <= 0|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|0|c1 <= 179|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "additional_info": "",
+   "seconds": 0.09225905799985412
+  },
+  {
+   "operation": "legality",
+   "schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])|R(L0,comps=['CD_init', 'CD'])|R(L0,comps=['E_init', 'E'])",
+   "legality_dsl": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])|R(L0,comps=['CD_init', 'CD'])|R(L0,comps=['E_init', 'E'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|-179|c1 <= 0|1\n1|iterator|c3|0|c3 <= 189|1\n2|computation|AB_init\n2|iterator|c5|0|c5 <= 199|1\n3|computation|AB\n0|iterator|c1|-189|c1 <= 0|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|CD_init\n2|iterator|c5|0|c5 <= 219|1\n3|computation|CD\n0|iterator|c1|-179|c1 <= 0|1\n1|iterator|c3|0|c3 <= 209|1\n2|computation|E_init\n2|iterator|c5|0|c5 <= 189|1\n3|computation|E\n",
+   "additional_info": "",
+   "seconds": 0.093040523000127
+  }
+ ],
+ "canonical": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|R(L0,comps=['AB_init', 'AB'])|R(L0,comps=['CD_init', 'CD'])|R(L0,comps=['E_init', 'E'])"
+}

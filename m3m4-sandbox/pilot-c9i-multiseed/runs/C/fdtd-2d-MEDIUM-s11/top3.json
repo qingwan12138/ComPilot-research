@@ -1,0 +1,35 @@
+{
+ "winners": [
+  {
+   "object": "6907070ea7a6d949c47259f0b8428e6b3da666e7a95aaeac8cf37c63d47f977d",
+   "canonical": "R(L1,comps=['ey_slice'])",
+   "latency_ms": 5.161047,
+   "paired_speedup": 1.0079921578186675,
+   "normalized_latency": 0.992071210319768,
+   "parallel": false,
+   "folder": "p019",
+   "baseline": false
+  },
+  {
+   "object": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+   "canonical": "",
+   "latency_ms": 5.321026,
+   "paired_speedup": 1.0,
+   "normalized_latency": 1.0,
+   "parallel": false,
+   "folder": "unscheduled",
+   "baseline": true
+  },
+  {
+   "object": "1debb2cb4fb580b9d420201df4d57812c4434ebcbf4ea3f80a2e388517f3025f",
+   "canonical": "U(L1,2,comps=['ey_slice'])",
+   "latency_ms": 5.194902,
+   "paired_speedup": 0.9949975957198038,
+   "normalized_latency": 1.0050275541385378,
+   "parallel": false,
+   "folder": "p007",
+   "baseline": false
+  }
+ ],
+ "objects": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/21f0302553170ef09bec/objects"
+}

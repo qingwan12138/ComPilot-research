@@ -1,0 +1,53 @@
+A/3mm q2 p1 ran
+A/3mm q3 p2 duplicate
+A/3mm q4 p3 ran
+A/3mm q5 p4 ran
+A/3mm q6 p5 format_invalid
+A/3mm q8 p6 no_proposal
+A/3mm q9 p7 ran
+A/3mm q10 p8 rebind_required
+A/3mm q12 p9 no_proposal
+A/3mm q13 p10 ran
+A/3mm q14 p11 stop
+A/3mm q15 p12 ran
+A/3mm q16 p13 no_proposal
+A/3mm q17 p14 format_invalid
+A/3mm q18 p15 ran
+A/3mm q19 p16 ran
+A/3mm q20 p17 ran
+A/3mm q21 p18 no_proposal
+A/3mm q22 p19 duplicate
+A/3mm q23 p20 ran
+A/3mm q24 p21 duplicate
+A/3mm q25 p22 ran
+A/3mm q26 p23 rebind_required
+A/3mm q27 p24 duplicate
+A/3mm q28 p25 rebind_required
+A/3mm q29 p26 ran
+A/3mm q30 p27 duplicate
+{
+  "kernel": "3mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "selected_sha": "5c0f05f6bd98fe7ebe54173dd000dd933019ffd87784db1fd93ce12f468db6b1",
+  "base_sha": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+  "selected_schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,8,16,comps=['AB_init', 'AB'])|T2(L0,L1,8,16,comps=['CD_init', 'CD'])|T2(L0,L1,8,16,comps=['E_init', 'E'])|U(L4,2,comps=['AB'])|U(L4,2,comps=['CD'])|U(L4,2,comps=['E'])",
+  "tier": "short",
+  "tier_reference_ms": 10.006189,
+  "blocks": 11,
+  "warmups_per_arm": 1,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "scaled_MAD": 0.02136207975287074,
+  "median_ms": {
+    "unscheduled_1t": 9.852886,
+    "unscheduled_4t": 9.860039,
+    "optimized_4t": 2.424002
+  },
+  "paired_speedup": {
+    "optimized_vs_1t": 4.063758440422883,
+    "optimized_vs_4t": 4.064538723357619,
+    "unscheduled_4t_vs_1t": 0.9992992770919249
+  },
+  "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/3mm-MEDIUM-s11/three-tier/verification.json",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/3mm-MEDIUM-s11/three-tier/times.jsonl"
+}

@@ -1,0 +1,88 @@
+{
+ "record": {
+  "SCHEMA_VERSION": "m4.static/1.1",
+  "ARCHITECTURE": "EM_X86_64",
+  "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+  "TARGET": "x86_64",
+  "COMPILE_CONFIG": "db76937164c71a173faf0761004c65c4eed50d64cd52ad1a5cfae19d9b2729d1",
+  "SO_SHA256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "KERNEL_SYMBOL": "function_fdtd_2d_MEDIUM",
+  "KernelCodeKey": {
+   "symbol": "function_fdtd_2d_MEDIUM",
+   "architecture": "EM_X86_64",
+   "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+   "machine_sha256": "60db5004fea7fe12bd9f40401dbd6fbf09610cce0e27a61a9475a82db58c4fdc",
+   "normalized_sha256": "f4deed28424c073af0626f08e91f228b285141aad6727f27489a718487da25cc",
+   "scope_sha256": "74d245d7fdbd2f4d6063287e13cfd771063ee6698938e80e4da1a7bc61104035"
+  },
+  "SCOPE_SYMBOLS": [
+   "function_fdtd_2d_MEDIUM"
+  ],
+  "SPILL_STATUS": "UNKNOWN",
+  "PARALLEL_CODEGEN": "PARALLEL_REGION_NOT_FOUND",
+  "PARALLEL_SITES": [],
+  "IDENTITY_STATUS": "SO_IDENTICAL_TO_BASELINE",
+  "PRIOR_SOURCE": "UNAVAILABLE",
+  "COMPARABILITY": "COMPARABLE",
+  "XMM": 165,
+  "YMM": 80,
+  "ZMM": 0,
+  "STATIC_VECTOR_LOAD_COUNT": 71,
+  "STATIC_VECTOR_STORE_COUNT": 140,
+  "STATIC_VECTOR_ARITH_COUNT": 34,
+  "SCALAR_SIMD_INSN_COUNT": 101,
+  "UNCLASSIFIED_SIMD_INSN_COUNT": 0,
+  "STACK_FRAME_BYTES": 48,
+  "STACK_MEMORY_OP_COUNT": 2,
+  "STATIC_VECTOR_INSN_COUNT": 245,
+  "XMM_DELTA": 0,
+  "YMM_DELTA": 0,
+  "ZMM_DELTA": 0,
+  "STATIC_VECTOR_LOAD_COUNT_DELTA": 0,
+  "STATIC_VECTOR_STORE_COUNT_DELTA": 0,
+  "STATIC_VECTOR_ARITH_COUNT_DELTA": 0,
+  "SCALAR_SIMD_INSN_COUNT_DELTA": 0,
+  "UNCLASSIFIED_SIMD_INSN_COUNT_DELTA": 0,
+  "STACK_FRAME_BYTES_DELTA": 0,
+  "STACK_MEMORY_OP_COUNT_DELTA": 0,
+  "STATIC_VECTOR_INSN_COUNT_DELTA": 0,
+  "STACK_FRAME_BYTES_RATIO": 1.0,
+  "STACK_MEMORY_OP_COUNT_RATIO": 1.0
+ },
+ "event_type": "CodegenEvent",
+ "event": {
+  "identity": "SO_IDENTICAL_TO_BASELINE",
+  "simd": [
+   [
+    "XMM",
+    0
+   ],
+   [
+    "YMM",
+    0
+   ],
+   [
+    "ZMM",
+    0
+   ]
+  ],
+  "stack": [
+   [
+    "STACK_FRAME_BYTES",
+    0
+   ],
+   [
+    "STACK_MEMORY_OP_COUNT",
+    0
+   ]
+  ],
+  "parallel": "PARALLEL_REGION_NOT_FOUND",
+  "remark": null
+ },
+ "feedback": "Verified, median 5.33319 ms (paired 0.9957x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}\nCompiler observation:\nShared object identical to baseline.",
+ "suffix": "\nCompiler observation:\nShared object identical to baseline.",
+ "suffix_tokens": 10,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

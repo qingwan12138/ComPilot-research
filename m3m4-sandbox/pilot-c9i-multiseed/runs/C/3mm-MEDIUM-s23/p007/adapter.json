@@ -1,0 +1,18 @@
+{
+ "S": 1,
+ "B": 1,
+ "V": 0,
+ "E": 0,
+ "canonical": "T2(L1,L2,4,8,comps=['AB_init', 'AB'])|T2(L1,L2,4,8,comps=['CD_init', 'CD'])|T2(L1,L2,4,8,comps=['E_init', 'E'])",
+ "key": "ast:T2(L1,L2,4,8,comps=['AB_init', 'AB'])|T2(L1,L2,4,8,comps=['CD_init', 'CD'])|T2(L1,L2,4,8,comps=['E_init', 'E'])",
+ "proposal": "comp01.Tile2D(L1,L2,4,8)+comp03.Tile2D(L1,L2,4,8)+comp05.Tile2D(L1,L2,4,8)",
+ "T": 1,
+ "parallel": false,
+ "legality_schedule": "T2(L1,L2,4,8,comps=['AB_init', 'AB'])|T2(L1,L2,4,8,comps=['CD_init', 'CD'])|T2(L1,L2,4,8,comps=['E_init', 'E'])",
+ "solver_s": 0.27670153400003983,
+ "legality": true,
+ "compile_s": 1.2591646030000447,
+ "object_sha256": "a4ecb1ebc4f19ddde1d1f35c35ee5ad9844ae8d6e391c19531ff8fa25a18c81f",
+ "object": "216ed6a6e3a49ca6e24b6aee601d65cc95a0bb362646622c54deb111485699f3",
+ "status": "CONFIRMED"
+}

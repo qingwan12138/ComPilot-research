@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L0,L1,32,32)+comp01.Tile2D(L0,L1,32,32)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+ "outcome": "rebind_required",
+ "feedback": "rebind_required at action 3 comp00.Tile2D(L0,L1,32,32): ValueError: Tile2D: C_out does not share the requested iterator on L1\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

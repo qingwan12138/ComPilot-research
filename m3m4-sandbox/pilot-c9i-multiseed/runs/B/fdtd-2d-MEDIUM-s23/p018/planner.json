@@ -1,0 +1,78 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": null,
+ "parent_skeleton_id": null,
+ "first_failure": "duplicate",
+ "record": {
+  "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)",
+  "outcome": "duplicate",
+  "feedback": "Repeated concrete proposal.",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Repeated concrete proposal.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "ey_slice": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@j_f"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "ey_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i",
+     "L2": "@j_f_0"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "ex_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i_f",
+     "L2": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "hz_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i_m",
+     "L2": "@j_m"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 18,
+ "q_prior": 18,
+ "q_after": 19,
+ "delivered_feedback": "Repeated concrete proposal.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}"
+}

@@ -1,0 +1,149 @@
+{
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "canonical": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,4,8,comps=['C_out'])",
+ "key": "ast:F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,4,8,comps=['C_out'])",
+ "proposal": "comp00.Fuse(comp01,L0)+comp01.Tile2D(L1,L2,4,8)",
+ "T": 1,
+ "parallel": false,
+ "legality_schedule": "F(L0,comps=['C_init', 'C_out'])|T2(L1,L2,4,8,comps=['C_out'])",
+ "solver_s": 0.06578142599983039,
+ "legality": true,
+ "compile_s": 0.8970431789998656,
+ "object_sha256": "9c0ae054a51a4880fdc319b508b9f1d629caf0fc199ca96a8257a3f342114764",
+ "object": "37d1b7365b316394b9be7156e49a4a7d39554b2d7cfd2ccfeecacf3373d9b95f",
+ "verification": {
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.0028814679999413784,
+  "library_sha256": "37d1b7365b316394b9be7156e49a4a7d39554b2d7cfd2ccfeecacf3373d9b95f",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7",
+   "fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e",
+   "5fe5958d7633c7856f918eee7c36902b4e9dbe2724613f97a40d67eb051cdadb"
+  ],
+  "expected_sha256": [
+   "3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7",
+   "fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e",
+   "a06b8288effebfe235e5ce7bde89044f35fae589564de81e87d6b7e933a4ecb6"
+  ],
+  "output_sha256": [
+   [
+    "3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7",
+    "fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e",
+    "df322cef75b00d360c57c9358ada41b04993a693d9ccf0a034d12e63cedb41e2"
+   ],
+   [
+    "3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7",
+    "fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e",
+    "df322cef75b00d360c57c9358ada41b04993a693d9ccf0a034d12e63cedb41e2"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 3.552713678800501e-15
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 3.552713678800501e-15
+     }
+    }
+   }
+  ],
+  "wall_s": 0.09645649699996284,
+  "verify_s": 0.1285936340000262,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "baseline_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+ "blocks": 3,
+ "raw_ms": [
+  4.432201,
+  4.413128,
+  4.441023
+ ],
+ "baseline_raw_ms": [
+  2.197981,
+  2.137899,
+  2.126932
+ ],
+ "latency_ms": 4.432201,
+ "baseline_median_ms": 2.137899,
+ "normalized_latency": 2.064235962503374,
+ "paired_speedup": 0.4844407413517124,
+ "median_paired_speedup": 0.4844407413517124,
+ "scaled_MAD": 0.00817261055933662,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s23/p027/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified search measurement.",
+ "retained_at_commit": false,
+ "status": "CONFIRMED"
+}

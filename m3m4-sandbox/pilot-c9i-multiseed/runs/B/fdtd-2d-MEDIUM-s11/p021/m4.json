@@ -1,0 +1,88 @@
+{
+ "record": {
+  "SCHEMA_VERSION": "m4.static/1.1",
+  "ARCHITECTURE": "EM_X86_64",
+  "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+  "TARGET": "x86_64",
+  "COMPILE_CONFIG": "db76937164c71a173faf0761004c65c4eed50d64cd52ad1a5cfae19d9b2729d1",
+  "SO_SHA256": "a1dbe4385c6fb17293e071567afeb2e3014a7cd5981d5788b07714948c4a244b",
+  "KERNEL_SYMBOL": "function_fdtd_2d_MEDIUM",
+  "KernelCodeKey": {
+   "symbol": "function_fdtd_2d_MEDIUM",
+   "architecture": "EM_X86_64",
+   "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+   "machine_sha256": "3ffa978c6b5f2de06a666c6e96c47490edc21fc6b89093296224928609b90271",
+   "normalized_sha256": "ab00ed0abebb62ecebf87f3ffaaa0a4bf3c0c328b40375397abaaefce4fb3dd7",
+   "scope_sha256": "ab1ae9fb8312d117ecc58da3cdcab2cd8c76ef0d93659b2355bdd87edbc4f304"
+  },
+  "SCOPE_SYMBOLS": [
+   "function_fdtd_2d_MEDIUM"
+  ],
+  "SPILL_STATUS": "UNKNOWN",
+  "PARALLEL_CODEGEN": "PARALLEL_REGION_NOT_FOUND",
+  "PARALLEL_SITES": [],
+  "IDENTITY_STATUS": "KERNEL_CODE_CHANGED",
+  "PRIOR_SOURCE": "UNAVAILABLE",
+  "COMPARABILITY": "COMPARABLE",
+  "XMM": 609,
+  "YMM": 857,
+  "ZMM": 0,
+  "STATIC_VECTOR_LOAD_COUNT": 737,
+  "STATIC_VECTOR_STORE_COUNT": 362,
+  "STATIC_VECTOR_ARITH_COUNT": 367,
+  "SCALAR_SIMD_INSN_COUNT": 81,
+  "UNCLASSIFIED_SIMD_INSN_COUNT": 0,
+  "STACK_FRAME_BYTES": 48,
+  "STACK_MEMORY_OP_COUNT": 36,
+  "STATIC_VECTOR_INSN_COUNT": 1466,
+  "XMM_DELTA": 444,
+  "YMM_DELTA": 777,
+  "ZMM_DELTA": 0,
+  "STATIC_VECTOR_LOAD_COUNT_DELTA": 666,
+  "STATIC_VECTOR_STORE_COUNT_DELTA": 222,
+  "STATIC_VECTOR_ARITH_COUNT_DELTA": 333,
+  "SCALAR_SIMD_INSN_COUNT_DELTA": -20,
+  "UNCLASSIFIED_SIMD_INSN_COUNT_DELTA": 0,
+  "STACK_FRAME_BYTES_DELTA": 0,
+  "STACK_MEMORY_OP_COUNT_DELTA": 34,
+  "STATIC_VECTOR_INSN_COUNT_DELTA": 1221,
+  "STACK_FRAME_BYTES_RATIO": 1.0,
+  "STACK_MEMORY_OP_COUNT_RATIO": 18.0
+ },
+ "event_type": "CodegenEvent",
+ "event": {
+  "identity": "KERNEL_CODE_CHANGED",
+  "simd": [
+   [
+    "XMM",
+    444
+   ],
+   [
+    "YMM",
+    777
+   ],
+   [
+    "ZMM",
+    0
+   ]
+  ],
+  "stack": [
+   [
+    "STACK_FRAME_BYTES",
+    0
+   ],
+   [
+    "STACK_MEMORY_OP_COUNT",
+    34
+   ]
+  ],
+  "parallel": "PARALLEL_REGION_NOT_FOUND",
+  "remark": null
+ },
+ "feedback": "Verified, median 5.70512 ms (paired 0.99x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i.outer\",\"L2\":\"@j_f_0.outer\",\"L3\":\"@i.inner\",\"L4\":\"@j_f_0.inner\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f.outer\",\"L2\":\"@j.outer\",\"L3\":\"@i_f.inner\",\"L4\":\"@j.inner\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}\nCompiler observation:\nStatic SIMD delta: XMM +444, YMM +777, ZMM +0.\nStatic stack delta: frame bytes +0, memory ops +34.\nKernel code differs from baseline.",
+ "suffix": "\nCompiler observation:\nStatic SIMD delta: XMM +444, YMM +777, ZMM +0.\nStatic stack delta: frame bytes +0, memory ops +34.\nKernel code differs from baseline.",
+ "suffix_tokens": 48,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

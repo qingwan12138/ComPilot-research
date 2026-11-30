@@ -1,0 +1,422 @@
+{
+ "unscheduled_1t": {
+  "status": "VALID",
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 47011,
+  "input_mode": "generated",
+  "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+  "reference_s": 0.0072931269996843184,
+  "library_sha256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "buffer_order": [
+   "ex",
+   "ey",
+   "hz",
+   "fict"
+  ],
+  "input_sha256": [
+   "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+   "9486447c5c63f85f8201ae5c5015744ab4f10a668d9024f479dfae7071517d88",
+   "5f33de8b23169d702c5da68171e72394615171d3e60a1d4005a574ff7d48b627",
+   "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+  ],
+  "expected_sha256": [
+   "9daf0bf3b601e03edb5b42a96c1e72ebb25a03f84c914b1395b19b85e995c332",
+   "f5cfea999ede52c7337ae1fbab6b067bf9f07901e6c1a95d0c3714d494cc2e29",
+   "2a8d2227f8f12d2dbd760e4b93cd3135b161bc8c6f1ad79defdc5f7fd4388aaf",
+   "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+  ],
+  "output_sha256": [
+   [
+    "7914b43ab198ec4ede5b27a75715cf899a7bfde59fd09f7c5f1f9679dcea9af6",
+    "12fb485a798ca9f125a870b5909992dc6dbffd2c46ca67a10984cd53d85afff2",
+    "a4b40192c3437009a0a9358bcd6ed7379431fb8a74033670fe0d3b189e2920e9",
+    "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+   ],
+   [
+    "7914b43ab198ec4ede5b27a75715cf899a7bfde59fd09f7c5f1f9679dcea9af6",
+    "12fb485a798ca9f125a870b5909992dc6dbffd2c46ca67a10984cd53d85afff2",
+    "a4b40192c3437009a0a9358bcd6ed7379431fb8a74033670fe0d3b189e2920e9",
+    "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 100,
+  "last_step_max_change": {
+   "ex": 1.3172020644268956,
+   "ey": 1.4283010891618317,
+   "hz": 2.2337224276388086
+  },
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 5.162537064506978e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 5.162537064506978e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   }
+  ],
+  "wall_s": 0.10817655899973033,
+  "verify_s": 0.14214619699987452,
+  "verify_rc": 0,
+  "configured_threads": 1
+ },
+ "unscheduled_4t": {
+  "status": "VALID",
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 47011,
+  "input_mode": "generated",
+  "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+  "reference_s": 0.007267991999924561,
+  "library_sha256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "buffer_order": [
+   "ex",
+   "ey",
+   "hz",
+   "fict"
+  ],
+  "input_sha256": [
+   "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+   "9486447c5c63f85f8201ae5c5015744ab4f10a668d9024f479dfae7071517d88",
+   "5f33de8b23169d702c5da68171e72394615171d3e60a1d4005a574ff7d48b627",
+   "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+  ],
+  "expected_sha256": [
+   "9daf0bf3b601e03edb5b42a96c1e72ebb25a03f84c914b1395b19b85e995c332",
+   "f5cfea999ede52c7337ae1fbab6b067bf9f07901e6c1a95d0c3714d494cc2e29",
+   "2a8d2227f8f12d2dbd760e4b93cd3135b161bc8c6f1ad79defdc5f7fd4388aaf",
+   "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+  ],
+  "output_sha256": [
+   [
+    "7914b43ab198ec4ede5b27a75715cf899a7bfde59fd09f7c5f1f9679dcea9af6",
+    "12fb485a798ca9f125a870b5909992dc6dbffd2c46ca67a10984cd53d85afff2",
+    "a4b40192c3437009a0a9358bcd6ed7379431fb8a74033670fe0d3b189e2920e9",
+    "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+   ],
+   [
+    "7914b43ab198ec4ede5b27a75715cf899a7bfde59fd09f7c5f1f9679dcea9af6",
+    "12fb485a798ca9f125a870b5909992dc6dbffd2c46ca67a10984cd53d85afff2",
+    "a4b40192c3437009a0a9358bcd6ed7379431fb8a74033670fe0d3b189e2920e9",
+    "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 100,
+  "last_step_max_change": {
+   "ex": 1.3172020644268956,
+   "ey": 1.4283010891618317,
+   "hz": 2.2337224276388086
+  },
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 5.162537064506978e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 5.162537064506978e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   }
+  ],
+  "wall_s": 0.10952208199978486,
+  "verify_s": 0.1431412389997604,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "optimized_4t": {
+  "status": "VALID",
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 47011,
+  "input_mode": "generated",
+  "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+  "reference_s": 0.007474908999938634,
+  "library_sha256": "d4bcc353dc2857b0c9f49607a0cff2a2af90a96fb2b56de0b82345cbe7bfcb97",
+  "buffer_order": [
+   "ex",
+   "ey",
+   "hz",
+   "fict"
+  ],
+  "input_sha256": [
+   "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+   "9486447c5c63f85f8201ae5c5015744ab4f10a668d9024f479dfae7071517d88",
+   "5f33de8b23169d702c5da68171e72394615171d3e60a1d4005a574ff7d48b627",
+   "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+  ],
+  "expected_sha256": [
+   "9daf0bf3b601e03edb5b42a96c1e72ebb25a03f84c914b1395b19b85e995c332",
+   "f5cfea999ede52c7337ae1fbab6b067bf9f07901e6c1a95d0c3714d494cc2e29",
+   "2a8d2227f8f12d2dbd760e4b93cd3135b161bc8c6f1ad79defdc5f7fd4388aaf",
+   "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+  ],
+  "output_sha256": [
+   [
+    "7914b43ab198ec4ede5b27a75715cf899a7bfde59fd09f7c5f1f9679dcea9af6",
+    "12fb485a798ca9f125a870b5909992dc6dbffd2c46ca67a10984cd53d85afff2",
+    "a4b40192c3437009a0a9358bcd6ed7379431fb8a74033670fe0d3b189e2920e9",
+    "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+   ],
+   [
+    "7914b43ab198ec4ede5b27a75715cf899a7bfde59fd09f7c5f1f9679dcea9af6",
+    "12fb485a798ca9f125a870b5909992dc6dbffd2c46ca67a10984cd53d85afff2",
+    "a4b40192c3437009a0a9358bcd6ed7379431fb8a74033670fe0d3b189e2920e9",
+    "e032e7a072f17d6871b3f65e25278f6a1d2bbb6da7ac56d861feb3654e4fc783"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 100,
+  "last_step_max_change": {
+   "ex": 1.3172020644268956,
+   "ey": 1.4283010891618317,
+   "hz": 2.2337224276388086
+  },
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 5.162537064506978e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 5.162537064506978e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   }
+  ],
+  "wall_s": 0.1074856440000076,
+  "verify_s": 0.141122063000239,
+  "verify_rc": 0,
+  "configured_threads": 4
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "proposal": "comp01.Parallelize(L0)+comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,16,16)",
+ "outcome": "duplicate",
+ "feedback": "Repeated native canonical AST.",
+ "T": 0,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

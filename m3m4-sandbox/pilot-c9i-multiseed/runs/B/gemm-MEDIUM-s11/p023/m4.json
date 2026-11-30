@@ -1,0 +1,11 @@
+{
+ "record": null,
+ "event_type": null,
+ "event": null,
+ "feedback": "rebind_required at action 2 comp00.Tile2D(L0,L1,32,16): ValueError: Tile2D: C_out does not share the requested iterator on L1\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j_0\",\"L2\":\"@k\"},\"uncertainty\":null}}}",
+ "suffix": "",
+ "suffix_tokens": 0,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

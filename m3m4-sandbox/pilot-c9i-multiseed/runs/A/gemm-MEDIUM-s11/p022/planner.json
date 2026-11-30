@@ -1,0 +1,58 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+ "parent_skeleton_id": "47d2dbc2cb08ac7e56feb9f81cc830ba01a373bc46ed0560ac21a58c1838e6d5",
+ "first_failure": "duplicate",
+ "record": {
+  "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+  "outcome": "duplicate",
+  "feedback": "Repeated concrete proposal.",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Repeated concrete proposal.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 22,
+ "q_prior": 22,
+ "q_after": 23,
+ "delivered_feedback": "Repeated concrete proposal.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}"
+}

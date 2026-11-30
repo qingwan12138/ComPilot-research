@@ -1,0 +1,26 @@
+{
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "seed": 23,
+ "selected_sha": "9261dcb783f2e0040a2a824d31e7cb13179fcfa2d0e839b4d99cf4dab8820143",
+ "base_sha": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+ "selected_schedule": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+ "tier": "short",
+ "tier_reference_ms": 2.128124,
+ "blocks": 11,
+ "warmups_per_arm": 1,
+ "terminal_reason": "outside_prespecified_noise_band",
+ "scaled_MAD": 0.01275846389748139,
+ "median_ms": {
+  "unscheduled_1t": 2.128124,
+  "unscheduled_4t": 2.131939,
+  "optimized_4t": 1.422882
+ },
+ "paired_speedup": {
+  "optimized_vs_1t": 1.498578523431572,
+  "optimized_vs_4t": 1.4930223045049813,
+  "unscheduled_4t_vs_1t": 0.9998873186090002
+ },
+ "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/gemm-MEDIUM-s23/three-tier/verification.json",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/gemm-MEDIUM-s23/three-tier/times.jsonl"
+}

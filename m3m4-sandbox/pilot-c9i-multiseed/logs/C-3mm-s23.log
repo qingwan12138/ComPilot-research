@@ -1,0 +1,54 @@
+{"T": 2, "status": "CONFIRMED", "parent": "root", "child": "n000001", "error": null}
+{"T": 3, "status": "PARSE_FAILED", "parent": "root", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "Tile3D expects 6 arguments, received 5"}}
+{"T": 4, "status": "CONFIRMED", "parent": "root", "child": "n000002", "error": null}
+{"T": 5, "status": "CONFIRMED", "parent": "root", "child": "n000003", "error": null}
+{"T": 6, "status": "NATIVE_ILLEGAL", "parent": "n000003", "child": null, "error": null}
+{"T": 7, "status": "CONFIRMED", "parent": "n000002", "child": "n000004", "error": null}
+{"T": 8, "status": "CONFIRMED", "parent": "n000001", "child": "n000005", "error": null}
+{"T": 9, "status": "CONFIRMED", "parent": "root", "child": "n000006", "error": null}
+{"T": 10, "status": "UNKNOWN_BINDING_FAILURE", "parent": "n000006", "child": null, "error": null}
+{"T": 12, "status": "REQUEST_FAILED", "parent": "root", "child": null, "error": {"stage": "REQUEST", "type": "ValueError", "message": "truncated model response"}}
+{"T": 13, "status": "CONFIRMED", "parent": "root", "child": "n000007", "error": null}
+{"T": 14, "status": "CONFIRMED", "parent": "n000007", "child": "n000008", "error": null}
+{"T": 15, "status": "CONFIRMED", "parent": "n000007", "child": "n000009", "error": null}
+{"T": 16, "status": "CONFIRMED", "parent": "n000009", "child": "n000010", "error": null}
+{"T": 17, "status": "CONFIRMED", "parent": "root", "child": "n000011", "error": null}
+{"T": 18, "status": "CONFIRMED", "parent": "n000009", "child": "n000012", "error": null}
+{"T": 19, "status": "BIND_FAILED", "parent": "n000009", "child": null, "error": null}
+{"T": 20, "status": "CONFIRMED", "parent": "root", "child": "n000013", "error": null}
+{"T": 21, "status": "UNCONFIRMED", "parent": "n000013", "child": "n000014", "error": null}
+{"T": 22, "status": "BIND_FAILED", "parent": "n000014", "child": null, "error": null}
+{"T": 23, "status": "BIND_FAILED", "parent": "n000009", "child": null, "error": null}
+{"T": 24, "status": "NATIVE_ILLEGAL", "parent": "n000007", "child": null, "error": null}
+{"T": 25, "status": "BIND_FAILED", "parent": "n000003", "child": null, "error": null}
+{"T": 26, "status": "UNCONFIRMED", "parent": "n000014", "child": "n000015", "error": null}
+{"T": 27, "status": "PARSE_FAILED", "parent": "n000015", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "action 1 is incomplete or has unexpected text: comp00.Tile2D(L0,L1,16,32)\n    comp02.Tile2D(L0,L1,16,32)\n    comp04.Tile2D(L0,L1,16,32)\n    comp01."}}
+{"T": 28, "status": "UNCONFIRMED", "parent": "n000015", "child": "n000016", "error": null}
+{"T": 29, "status": "UNCONFIRMED", "parent": "n000016", "child": "n000017", "error": null}
+{"T": 30, "status": "CONFIRMED", "parent": "n000017", "child": "n000018", "error": null}
+{
+  "kernel": "3mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "selected_sha": "e1a31d9254c8bb3f8c33ce7269abc70c74b9027095607d801772e8e634f1123a",
+  "base_sha": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+  "selected_schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,16,32,comps=['AB_init', 'AB'])|T2(L1,L2,16,32,comps=['CD_init', 'CD'])|T2(L1,L2,16,32,comps=['E_init', 'E'])|R(L1,comps=['AB_init', 'AB'])|R(L1,comps=['CD_init', 'CD'])|R(L1,comps=['E_init', 'E'])",
+  "tier": "short",
+  "tier_reference_ms": 9.438038,
+  "blocks": 11,
+  "warmups_per_arm": 1,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "scaled_MAD": 0.15128398322222938,
+  "median_ms": {
+    "unscheduled_1t": 9.331942,
+    "unscheduled_4t": 9.330034,
+    "optimized_4t": 1.142979
+  },
+  "paired_speedup": {
+    "optimized_vs_1t": 8.165865941367155,
+    "optimized_vs_4t": 8.15942449731132,
+    "unscheduled_4t_vs_1t": 1.00171341866174
+  },
+  "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/three-tier/verification.json",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/three-tier/times.jsonl"
+}

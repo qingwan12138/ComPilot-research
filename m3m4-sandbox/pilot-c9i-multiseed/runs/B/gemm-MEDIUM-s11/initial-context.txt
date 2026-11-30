@@ -1,0 +1,23 @@
+Original loop nest:
+for(int a=0; a<200; a++){
+    for(int b=0; b<220; b++){
+        // comp_ID: comp00
+        buf_2[a][b] = 1.2*buf_2[a][b];
+    }
+    for(int c=0; c<240; c++){
+        for(int d=0; d<220; d++){
+            // comp_ID: comp01
+            buf_2[a][d] = 1.5*buf_0[a][c]*buf_1[c][d] + buf_2[a][d];
+        }
+    }
+}
+Initial comp IDs, levels and roles: {"comp00": {"C_init": {"levels": {"L0": "@i", "L1": "@j"}, "uncertainty": null}}, "comp01": {"C_out": {"levels": {"L0": "@i", "L1": "@k", "L2": "@j_0"}, "uncertainty": null}}}
+Verified unscheduled median: 2.254009 ms.
+
+Initial loop tree and action scope
+L0 i[C_init,L0] parent=forest shared=comp00,comp01
+L1 j[C_init,L1] parent=i[C_init,L0] shared=comp00
+L1 k[C_out,L1] parent=i[C_init,L0] shared=comp01
+L2 j_0[C_out,L2] parent=k[C_out,L1] shared=comp01
+Mutually exclusive sibling branches under i[C_init,L0]: j[C_init,L1]=comp00 | k[C_out,L1]=comp01
+For Tile2D and Interchange, selecting a comp ID also selects every computation sharing the outermost targeted iterator. All affected computations must share the requested inner iterator. Equal depths in sibling branches denote distinct iterators. Tile2D permits a missing trailing level only when the native binding certifies padding. Re-evaluate scope after each transformation.

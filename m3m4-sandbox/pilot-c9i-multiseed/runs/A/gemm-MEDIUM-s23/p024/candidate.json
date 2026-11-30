@@ -1,0 +1,167 @@
+{
+ "canonical": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])|T2(L1,L2,16,16,comps=['C_out'])|T2(L2,L3,8,18,comps=['C_out'])",
+ "key": "ast:P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])|T2(L1,L2,16,16,comps=['C_out'])|T2(L2,L3,8,18,comps=['C_out'])",
+ "proposal": "comp00.Parallelize(L0)+comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,16,16)+comp01.Tile2D(L2,L3,8,18)",
+ "T": 1,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": true,
+ "legality_schedule": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])|T2(L1,L2,16,16,comps=['C_out'])|T2(L2,L3,8,18,comps=['C_out'])",
+ "solver_s": 0.1706439340000543,
+ "legality": true,
+ "compile_s": 1.0857212739997522,
+ "object_sha256": "57916af17bd3d641a6158939b19893f57f53e90385abed384deb6be27e1e6413",
+ "object": "0869fe9d4b2d2e547eb0eb490c25c39c2b4e8979ce8d75bec665a7dafdf0cf94",
+ "baseline_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+ "verification": {
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.0028617789998861554,
+  "library_sha256": "0869fe9d4b2d2e547eb0eb490c25c39c2b4e8979ce8d75bec665a7dafdf0cf94",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7",
+   "fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e",
+   "5fe5958d7633c7856f918eee7c36902b4e9dbe2724613f97a40d67eb051cdadb"
+  ],
+  "expected_sha256": [
+   "3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7",
+   "fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e",
+   "a06b8288effebfe235e5ce7bde89044f35fae589564de81e87d6b7e933a4ecb6"
+  ],
+  "output_sha256": [
+   [
+    "3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7",
+    "fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e",
+    "84474f8b2a9b8d56d979093ca799f124a6aaae78efb3a3bc6177bf23be532f7c"
+   ],
+   [
+    "3ab34794e958e98c95b8ae81913a1e9fd29fd446a3b46ef37389768c120495a7",
+    "fe371e2361ab55f019db4a60a780efc38e11a634514a9643e52326de0d79019e",
+    "84474f8b2a9b8d56d979093ca799f124a6aaae78efb3a3bc6177bf23be532f7c"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 9.325873406851315e-15
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 9.325873406851315e-15
+     }
+    }
+   }
+  ],
+  "wall_s": 0.08651477200010049,
+  "verify_s": 0.11758712599976207,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "blocks": 3,
+ "raw_ms": [
+  0.507116,
+  0.519991,
+  0.514984
+ ],
+ "baseline_raw_ms": [
+  2.166986,
+  2.110958,
+  2.124071
+ ],
+ "latency_ms": 0.514984,
+ "baseline_median_ms": 2.124071,
+ "normalized_latency": 0.24245140581458907,
+ "paired_speedup": 4.124537849719602,
+ "median_paired_speedup": 4.124537849719602,
+ "scaled_MAD": 0.0962696242025003,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/gemm-MEDIUM-s23/p024/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 0.514984 ms (paired 4.125x).",
+ "wall_s": 2.3060523979997924,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "candidate.so",
+   "bytes": 116792
+  },
+  {
+   "file": "base-rebuilt.so",
+   "bytes": 116728
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 177
+  },
+  {
+   "file": "function_gemm_MEDIUM_Ws0Kw.o.h",
+   "bytes": 95469
+  }
+ ]
+}

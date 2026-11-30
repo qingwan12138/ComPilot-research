@@ -1,0 +1,20 @@
+{
+ "record": null,
+ "event_type": "LegalityFailure",
+ "event": {
+  "step": 4,
+  "canonical_prefix": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])|R(L1,comps=['C_init'])|R(L1,comps=['C_out'])",
+  "repeat": false,
+  "first_occurrence": "p004",
+  "extra_s": 0,
+  "extra_h": 0.0,
+  "illegal_in_isolation": [],
+  "all_legal_in_isolation": false
+ },
+ "feedback": "illegal at action 4 comp01.Reverse(L1): ValueError: native legality rejected this prefix\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}\nCompiler observation:\nFIRST_OBSERVED_ILLEGAL_PREFIX: step 4.",
+ "suffix": "\nCompiler observation:\nFIRST_OBSERVED_ILLEGAL_PREFIX: step 4.",
+ "suffix_tokens": 15,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

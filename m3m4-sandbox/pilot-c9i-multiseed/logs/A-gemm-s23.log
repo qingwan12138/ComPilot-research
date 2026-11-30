@@ -1,0 +1,55 @@
+A/gemm q2 p1 ran
+A/gemm q3 p2 rebind_required
+A/gemm q4 p3 ran
+A/gemm q5 p4 ran
+A/gemm q6 p5 format_invalid
+A/gemm q7 p6 ran
+A/gemm q8 p7 ran
+A/gemm q9 p8 ran
+A/gemm q10 p9 rebind_required
+A/gemm q11 p10 ran
+A/gemm q12 p11 ran
+A/gemm q13 p12 rebind_required
+A/gemm q14 p13 duplicate
+A/gemm q15 p14 duplicate
+A/gemm q16 p15 ran
+A/gemm q17 p16 ran
+A/gemm q18 p17 duplicate
+A/gemm q19 p18 duplicate
+A/gemm q20 p19 ran
+A/gemm q21 p20 ran
+A/gemm q22 p21 format_invalid
+A/gemm q23 p22 rebind_required
+A/gemm q24 p23 ran
+A/gemm q25 p24 ran
+A/gemm q26 p25 duplicate
+A/gemm q27 p26 no_proposal
+A/gemm q28 p27 ran
+A/gemm q29 p28 no_proposal
+A/gemm q30 p29 no_proposal
+{
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "selected_sha": "91d723d02718e69c3ca0dc4038ac66d76d19b4323e09e5edaaec253a8e033ecf",
+  "base_sha": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+  "selected_schedule": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])|T2(L1,L2,16,16,comps=['C_out'])",
+  "tier": "short",
+  "tier_reference_ms": 2.129078,
+  "blocks": 11,
+  "warmups_per_arm": 1,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "scaled_MAD": 0.08063336270061443,
+  "median_ms": {
+    "unscheduled_1t": 2.130985,
+    "unscheduled_4t": 2.127886,
+    "optimized_4t": 0.519037
+  },
+  "paired_speedup": {
+    "optimized_vs_1t": 4.105717494169251,
+    "optimized_vs_4t": 4.120810269788088,
+    "unscheduled_4t_vs_1t": 0.9966339219538595
+  },
+  "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/gemm-MEDIUM-s23/three-tier/verification.json",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/gemm-MEDIUM-s23/three-tier/times.jsonl"
+}

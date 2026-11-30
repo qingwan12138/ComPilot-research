@@ -1,0 +1,5271 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": "STRUCTURAL_MUTATE",
+ "decision_inferred": true,
+ "decision_reason": "derived from bound AST",
+ "decision": "STRUCTURAL_MUTATE",
+ "parser_form": "tag",
+ "bindings": [
+  {
+   "step": 1,
+   "action": "comp01.Tile2D(L1,L2,16,16)",
+   "before": {
+    "comp00": {
+     "ey_slice": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j_f",
+        "node_id": [
+         "ey_slice",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "ey_slice"
+        ],
+        "members": [
+         "ey_slice"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "j_f"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ey_slice",
+        "ey_out",
+        "ex_out",
+        "hz_out"
+       ],
+       [
+        "ey_slice"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "ey_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i",
+        "node_id": [
+         "ey_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 1,
+        "upper": 200,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 199",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ey_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_f_0",
+        "node_id": [
+         "ey_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 239",
+        "parent": [
+         "ey_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "ey_out"
+        ],
+        "members": [
+         "ey_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i",
+       "j_f_0"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ey_slice",
+        "ey_out",
+        "ex_out",
+        "hz_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "ex_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_f",
+        "node_id": [
+         "ex_out",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 7,
+        "ast_name": "c3",
+        "condition": "c3 <= 199",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ex_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "ex_out",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 1,
+        "upper": 240,
+        "ast_line": 8,
+        "ast_name": "c5",
+        "condition": "c5 <= 239",
+        "parent": [
+         "ex_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "ex_out"
+        ],
+        "members": [
+         "ex_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_f",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ey_slice",
+        "ey_out",
+        "ex_out",
+        "hz_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "hz_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_m",
+        "node_id": [
+         "hz_out",
+         1
+        ],
+        "name": "c3_3",
+        "lower": 0,
+        "upper": 199,
+        "ast_line": 10,
+        "ast_name": "c3",
+        "condition": "c3 <= 198",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "hz_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "hz_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_m",
+        "node_id": [
+         "hz_out",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 239,
+        "ast_line": 11,
+        "ast_name": "c5",
+        "condition": "c5 <= 238",
+        "parent": [
+         "hz_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "hz_out"
+        ],
+        "members": [
+         "hz_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_m",
+       "j_m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ey_slice",
+        "ey_out",
+        "ex_out",
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "ey_out",
+     "input": "L1",
+     "level": 1,
+     "schedule_level": 1,
+     "role": "i",
+     "node_id": [
+      "ey_out",
+      1
+     ],
+     "name": "c3_1",
+     "lower": 1,
+     "upper": 200,
+     "ast_line": 4,
+     "ast_name": "c3",
+     "condition": "c3 <= 199",
+     "parent": [
+      "ey_slice",
+      0
+     ],
+     "children": [
+      [
+       "ey_out",
+       2
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "ey_out"
+     ]
+    },
+    {
+     "comp": "ey_out",
+     "input": "L2",
+     "level": 2,
+     "schedule_level": 2,
+     "role": "j_f_0",
+     "node_id": [
+      "ey_out",
+      2
+     ],
+     "name": "c5",
+     "lower": 0,
+     "upper": 240,
+     "ast_line": 5,
+     "ast_name": "c5",
+     "condition": "c5 <= 239",
+     "parent": [
+      "ey_out",
+      1
+     ],
+     "children": [],
+     "direct": [
+      "ey_out"
+     ],
+     "members": [
+      "ey_out"
+     ]
+    }
+   ],
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 0; c3 <= 239; c3 += 1)\n    ey_slice(0, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n  for (int c3 = 0; c3 <= 12; c3 += 1)\n    for (int c5 = 0; c5 <= 14; c5 += 1)\n      for (int c7 = max(0, -16 * c3 + 1); c7 <= min(15, -16 * c3 + 199); c7 += 1)\n        for (int c9 = 0; c9 <= 15; c9 += 1)\n          ey_out(0, c1, 10, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 0; c3 <= 199; c3 += 1)\n    for (int c5 = 1; c5 <= 239; c5 += 1)\n      ex_out(0, c1, 20, c3, 0, c5, 0, 0, 0, 0, 0);\n  for (int c3 = 0; c3 <= 198; c3 += 1)\n    for (int c5 = 0; c5 <= 238; c5 += 1)\n      hz_out(0, c1, 30, c3, 0, c5, 0, 0, 0, 0, 0);\n}\n",
+   "source_computations": {
+    "ey_slice": "ey_slice",
+    "ey_out": "ey_out",
+    "ex_out": "ex_out",
+    "hz_out": "hz_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(0, -16 * c3 + 1)|c7 <= min(15, -16 * c3 + 199)|1\n4|iterator|c9|0|c9 <= 15|1\n5|computation|ey_out\n1|iterator|c3|0|c3 <= 199|1\n2|iterator|c5|1|c5 <= 239|1\n3|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "native_maps": {
+    "ey_slice": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+    "ey_out": "{ ey_out[t15, t16, t17] -> [t48 = t15, t50, t43, t52, t45] : (-t16 + t52) mod 16 = 0 and (-t17 + t45) mod 16 = 0 and 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 and -15 + t16 <= 16t50 <= t16 and -15 + t17 <= 16t43 <= t17 and 0 <= t52 <= 15 and 0 <= t45 <= 15 }",
+    "ex_out": "{ ex_out[t19, t20, t21] -> [t = t19, i_f = t20, j = t21] : 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 }",
+    "hz_out": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }"
+   },
+   "coordinate_proofs": {
+    "ey_slice": {
+     "previous": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "ey_out": {
+     "previous": "{ ey_out[t15, t16, t17] -> [t = t15, i = t16, j_f = t17] : 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1)/16),floor((x2)/16),(x1 mod 16),(x2 mod 16)] }",
+     "verified": true
+    },
+    "ex_out": {
+     "previous": "{ ex_out[t19, t20, t21] -> [t = t19, i_f = t20, j = t21] : 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "hz_out": {
+     "previous": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "ey_slice": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j_f",
+        "node_id": [
+         "ey_slice",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "ey_slice"
+        ],
+        "members": [
+         "ey_slice"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "j_f"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_slice"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "ey_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "ey_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ey_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_f_0.outer",
+        "node_id": [
+         "ey_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ey_out",
+         1
+        ],
+        "children": [
+         [
+          "ey_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "ey_out",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(0, -16 * c3 + 1)",
+        "upper": "min(15, -16 * c3 + 199)",
+        "ast_line": 6,
+        "ast_name": "c7",
+        "condition": "c7 <= min(15, -16 * c3 + 199)",
+        "parent": [
+         "ey_out",
+         2
+        ],
+        "children": [
+         [
+          "ey_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_f_0.inner",
+        "node_id": [
+         "ey_out",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": 16,
+        "ast_line": 7,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ey_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ey_out"
+        ],
+        "members": [
+         "ey_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j_f_0.outer",
+       "i.inner",
+       "j_f_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "ex_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_f",
+        "node_id": [
+         "ex_out",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 199",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ex_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "ex_out",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 1,
+        "upper": 240,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 239",
+        "parent": [
+         "ex_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "ex_out"
+        ],
+        "members": [
+         "ex_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_f",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "hz_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_m",
+        "node_id": [
+         "hz_out",
+         1
+        ],
+        "name": "c3_3",
+        "lower": 0,
+        "upper": 199,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 198",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "hz_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "hz_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_m",
+        "node_id": [
+         "hz_out",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 239,
+        "ast_line": 13,
+        "ast_name": "c5",
+        "condition": "c5 <= 238",
+        "parent": [
+         "hz_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "hz_out"
+        ],
+        "members": [
+         "hz_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_m",
+       "j_m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "ey_out"
+   ],
+   "native_action": "T2(L1,L2,16,16,comps=['ey_out'])",
+   "canonical_prefix": "T2(L1,L2,16,16,comps=['ey_out'])",
+   "native_call_indices": [
+    1
+   ]
+  },
+  {
+   "step": 2,
+   "action": "comp02.Tile2D(L1,L2,16,16)",
+   "before": {
+    "comp00": {
+     "ey_slice": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j_f",
+        "node_id": [
+         "ey_slice",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "ey_slice"
+        ],
+        "members": [
+         "ey_slice"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "j_f"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_slice"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "ey_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "ey_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ey_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_f_0.outer",
+        "node_id": [
+         "ey_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ey_out",
+         1
+        ],
+        "children": [
+         [
+          "ey_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "ey_out",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(0, -16 * c3 + 1)",
+        "upper": "min(15, -16 * c3 + 199)",
+        "ast_line": 6,
+        "ast_name": "c7",
+        "condition": "c7 <= min(15, -16 * c3 + 199)",
+        "parent": [
+         "ey_out",
+         2
+        ],
+        "children": [
+         [
+          "ey_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_f_0.inner",
+        "node_id": [
+         "ey_out",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": 16,
+        "ast_line": 7,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ey_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ey_out"
+        ],
+        "members": [
+         "ey_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j_f_0.outer",
+       "i.inner",
+       "j_f_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "ex_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_f",
+        "node_id": [
+         "ex_out",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 200,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 199",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ex_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j",
+        "node_id": [
+         "ex_out",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 1,
+        "upper": 240,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 239",
+        "parent": [
+         "ex_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "ex_out"
+        ],
+        "members": [
+         "ex_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_f",
+       "j"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "hz_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_m",
+        "node_id": [
+         "hz_out",
+         1
+        ],
+        "name": "c3_3",
+        "lower": 0,
+        "upper": 199,
+        "ast_line": 12,
+        "ast_name": "c3",
+        "condition": "c3 <= 198",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "hz_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "hz_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_m",
+        "node_id": [
+         "hz_out",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 239,
+        "ast_line": 13,
+        "ast_name": "c5",
+        "condition": "c5 <= 238",
+        "parent": [
+         "hz_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "hz_out"
+        ],
+        "members": [
+         "hz_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_m",
+       "j_m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "ex_out",
+     "input": "L1",
+     "level": 1,
+     "schedule_level": 1,
+     "role": "i_f",
+     "node_id": [
+      "ex_out",
+      1
+     ],
+     "name": "c3_2",
+     "lower": 0,
+     "upper": 200,
+     "ast_line": 9,
+     "ast_name": "c3",
+     "condition": "c3 <= 199",
+     "parent": [
+      "ey_slice",
+      0
+     ],
+     "children": [
+      [
+       "ex_out",
+       2
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "ex_out"
+     ]
+    },
+    {
+     "comp": "ex_out",
+     "input": "L2",
+     "level": 2,
+     "schedule_level": 2,
+     "role": "j",
+     "node_id": [
+      "ex_out",
+      2
+     ],
+     "name": "c5_1",
+     "lower": 1,
+     "upper": 240,
+     "ast_line": 10,
+     "ast_name": "c5",
+     "condition": "c5 <= 239",
+     "parent": [
+      "ex_out",
+      1
+     ],
+     "children": [],
+     "direct": [
+      "ex_out"
+     ],
+     "members": [
+      "ex_out"
+     ]
+    }
+   ],
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 0; c3 <= 239; c3 += 1)\n    ey_slice(0, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n  for (int c3 = 0; c3 <= 12; c3 += 1)\n    for (int c5 = 0; c5 <= 14; c5 += 1)\n      for (int c7 = max(0, -16 * c3 + 1); c7 <= min(15, -16 * c3 + 199); c7 += 1)\n        for (int c9 = 0; c9 <= 15; c9 += 1)\n          ey_out(0, c1, 10, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 0; c3 <= 12; c3 += 1)\n    for (int c5 = 0; c5 <= 14; c5 += 1)\n      for (int c7 = 0; c7 <= min(15, -16 * c3 + 199); c7 += 1)\n        for (int c9 = max(0, -16 * c5 + 1); c9 <= 15; c9 += 1)\n          ex_out(0, c1, 20, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 0; c3 <= 198; c3 += 1)\n    for (int c5 = 0; c5 <= 238; c5 += 1)\n      hz_out(0, c1, 30, c3, 0, c5, 0, 0, 0, 0, 0);\n}\n",
+   "source_computations": {
+    "ey_slice": "ey_slice",
+    "ey_out": "ey_out",
+    "ex_out": "ex_out",
+    "hz_out": "hz_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(0, -16 * c3 + 1)|c7 <= min(15, -16 * c3 + 199)|1\n4|iterator|c9|0|c9 <= 15|1\n5|computation|ey_out\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|0|c7 <= min(15, -16 * c3 + 199)|1\n4|iterator|c9|max(0, -16 * c5 + 1)|c9 <= 15|1\n5|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "native_maps": {
+    "ey_slice": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+    "ey_out": "{ ey_out[t15, t16, t17] -> [t48 = t15, t50, t43, t52, t45] : (-t16 + t52) mod 16 = 0 and (-t17 + t45) mod 16 = 0 and 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 and -15 + t16 <= 16t50 <= t16 and -15 + t17 <= 16t43 <= t17 and 0 <= t52 <= 15 and 0 <= t45 <= 15 }",
+    "ex_out": "{ ex_out[t19, t20, t21] -> [t72 = t19, t74, t67, t76, t69] : (-t20 + t76) mod 16 = 0 and (-t21 + t69) mod 16 = 0 and 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 and -15 + t20 <= 16t74 <= t20 and -15 + t21 <= 16t67 <= t21 and 0 <= t76 <= 15 and 0 <= t69 <= 15 }",
+    "hz_out": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }"
+   },
+   "coordinate_proofs": {
+    "ey_slice": {
+     "previous": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "ey_out": {
+     "previous": "{ ey_out[t15, t16, t17] -> [t48 = t15, t50, t43, t52, t45] : (-t16 + t52) mod 16 = 0 and (-t17 + t45) mod 16 = 0 and 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 and -15 + t16 <= 16t50 <= t16 and -15 + t17 <= 16t43 <= t17 and 0 <= t52 <= 15 and 0 <= t45 <= 15 }",
+     "expected_change": "{ [x0,x1,x2,x3,x4] -> [x0,x1,x2,x3,x4] }",
+     "verified": true
+    },
+    "ex_out": {
+     "previous": "{ ex_out[t19, t20, t21] -> [t = t19, i_f = t20, j = t21] : 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1)/16),floor((x2)/16),(x1 mod 16),(x2 mod 16)] }",
+     "verified": true
+    },
+    "hz_out": {
+     "previous": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "ey_slice": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j_f",
+        "node_id": [
+         "ey_slice",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "ey_slice"
+        ],
+        "members": [
+         "ey_slice"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "j_f"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_slice"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "ey_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "ey_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ey_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_f_0.outer",
+        "node_id": [
+         "ey_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ey_out",
+         1
+        ],
+        "children": [
+         [
+          "ey_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "ey_out",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(0, -16 * c3 + 1)",
+        "upper": "min(15, -16 * c3 + 199)",
+        "ast_line": 6,
+        "ast_name": "c7",
+        "condition": "c7 <= min(15, -16 * c3 + 199)",
+        "parent": [
+         "ey_out",
+         2
+        ],
+        "children": [
+         [
+          "ey_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_f_0.inner",
+        "node_id": [
+         "ey_out",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": 16,
+        "ast_line": 7,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ey_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ey_out"
+        ],
+        "members": [
+         "ey_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j_f_0.outer",
+       "i.inner",
+       "j_f_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "ex_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_f.outer",
+        "node_id": [
+         "ex_out",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ex_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j.outer",
+        "node_id": [
+         "ex_out",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ex_out",
+         1
+        ],
+        "children": [
+         [
+          "ex_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i_f.inner",
+        "node_id": [
+         "ex_out",
+         3
+        ],
+        "name": "c7_1",
+        "lower": 0,
+        "upper": "min(15, -16 * c3 + 199)",
+        "ast_line": 11,
+        "ast_name": "c7",
+        "condition": "c7 <= min(15, -16 * c3 + 199)",
+        "parent": [
+         "ex_out",
+         2
+        ],
+        "children": [
+         [
+          "ex_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j.inner",
+        "node_id": [
+         "ex_out",
+         4
+        ],
+        "name": "c9_1",
+        "lower": "max(0, -16 * c5 + 1)",
+        "upper": 16,
+        "ast_line": 12,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ex_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ex_out"
+        ],
+        "members": [
+         "ex_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_f.outer",
+       "j.outer",
+       "i_f.inner",
+       "j.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "hz_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_m",
+        "node_id": [
+         "hz_out",
+         1
+        ],
+        "name": "c3_3",
+        "lower": 0,
+        "upper": 199,
+        "ast_line": 14,
+        "ast_name": "c3",
+        "condition": "c3 <= 198",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "hz_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "hz_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_m",
+        "node_id": [
+         "hz_out",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 239,
+        "ast_line": 15,
+        "ast_name": "c5",
+        "condition": "c5 <= 238",
+        "parent": [
+         "hz_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "hz_out"
+        ],
+        "members": [
+         "hz_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_m",
+       "j_m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "ex_out"
+   ],
+   "native_action": "T2(L1,L2,16,16,comps=['ex_out'])",
+   "canonical_prefix": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])",
+   "native_call_indices": [
+    2
+   ]
+  },
+  {
+   "step": 3,
+   "action": "comp01.Reverse(L3)",
+   "before": {
+    "comp00": {
+     "ey_slice": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j_f",
+        "node_id": [
+         "ey_slice",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "ey_slice"
+        ],
+        "members": [
+         "ey_slice"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "j_f"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_slice"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "ey_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "ey_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ey_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_f_0.outer",
+        "node_id": [
+         "ey_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ey_out",
+         1
+        ],
+        "children": [
+         [
+          "ey_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "ey_out",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(0, -16 * c3 + 1)",
+        "upper": "min(15, -16 * c3 + 199)",
+        "ast_line": 6,
+        "ast_name": "c7",
+        "condition": "c7 <= min(15, -16 * c3 + 199)",
+        "parent": [
+         "ey_out",
+         2
+        ],
+        "children": [
+         [
+          "ey_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_f_0.inner",
+        "node_id": [
+         "ey_out",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": 16,
+        "ast_line": 7,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ey_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ey_out"
+        ],
+        "members": [
+         "ey_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j_f_0.outer",
+       "i.inner",
+       "j_f_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "ex_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_f.outer",
+        "node_id": [
+         "ex_out",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ex_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j.outer",
+        "node_id": [
+         "ex_out",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ex_out",
+         1
+        ],
+        "children": [
+         [
+          "ex_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i_f.inner",
+        "node_id": [
+         "ex_out",
+         3
+        ],
+        "name": "c7_1",
+        "lower": 0,
+        "upper": "min(15, -16 * c3 + 199)",
+        "ast_line": 11,
+        "ast_name": "c7",
+        "condition": "c7 <= min(15, -16 * c3 + 199)",
+        "parent": [
+         "ex_out",
+         2
+        ],
+        "children": [
+         [
+          "ex_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j.inner",
+        "node_id": [
+         "ex_out",
+         4
+        ],
+        "name": "c9_1",
+        "lower": "max(0, -16 * c5 + 1)",
+        "upper": 16,
+        "ast_line": 12,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ex_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ex_out"
+        ],
+        "members": [
+         "ex_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_f.outer",
+       "j.outer",
+       "i_f.inner",
+       "j.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "hz_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_m",
+        "node_id": [
+         "hz_out",
+         1
+        ],
+        "name": "c3_3",
+        "lower": 0,
+        "upper": 199,
+        "ast_line": 14,
+        "ast_name": "c3",
+        "condition": "c3 <= 198",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "hz_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "hz_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_m",
+        "node_id": [
+         "hz_out",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 239,
+        "ast_line": 15,
+        "ast_name": "c5",
+        "condition": "c5 <= 238",
+        "parent": [
+         "hz_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "hz_out"
+        ],
+        "members": [
+         "hz_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_m",
+       "j_m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "ey_out",
+     "input": "L3",
+     "level": 3,
+     "schedule_level": 3,
+     "role": "i.inner",
+     "node_id": [
+      "ey_out",
+      3
+     ],
+     "name": "c7",
+     "lower": "max(0, -16 * c3 + 1)",
+     "upper": "min(15, -16 * c3 + 199)",
+     "ast_line": 6,
+     "ast_name": "c7",
+     "condition": "c7 <= min(15, -16 * c3 + 199)",
+     "parent": [
+      "ey_out",
+      2
+     ],
+     "children": [
+      [
+       "ey_out",
+       4
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "ey_out"
+     ]
+    }
+   ],
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 0; c3 <= 239; c3 += 1)\n    ey_slice(0, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n  for (int c3 = 0; c3 <= 12; c3 += 1)\n    for (int c5 = 0; c5 <= 14; c5 += 1)\n      for (int c7 = max(-15, 16 * c3 - 199); c7 <= min(0, 16 * c3 - 1); c7 += 1)\n        for (int c9 = 0; c9 <= 15; c9 += 1)\n          ey_out(0, c1, 10, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 0; c3 <= 12; c3 += 1)\n    for (int c5 = 0; c5 <= 14; c5 += 1)\n      for (int c7 = 0; c7 <= min(15, -16 * c3 + 199); c7 += 1)\n        for (int c9 = max(0, -16 * c5 + 1); c9 <= 15; c9 += 1)\n          ex_out(0, c1, 20, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 0; c3 <= 198; c3 += 1)\n    for (int c5 = 0; c5 <= 238; c5 += 1)\n      hz_out(0, c1, 30, c3, 0, c5, 0, 0, 0, 0, 0);\n}\n",
+   "source_computations": {
+    "ey_slice": "ey_slice",
+    "ey_out": "ey_out",
+    "ex_out": "ex_out",
+    "hz_out": "hz_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(-15, 16 * c3 - 199)|c7 <= min(0, 16 * c3 - 1)|1\n4|iterator|c9|0|c9 <= 15|1\n5|computation|ey_out\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|0|c7 <= min(15, -16 * c3 + 199)|1\n4|iterator|c9|max(0, -16 * c5 + 1)|c9 <= 15|1\n5|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "native_maps": {
+    "ey_slice": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+    "ey_out": "{ ey_out[t15, t16, t17] -> [t83 = t15, t85, t87, t80, t91] : (t16 + t80) mod 16 = 0 and (-t17 + t91) mod 16 = 0 and 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 and -15 + t16 <= 16t85 <= t16 and -15 + t17 <= 16t87 <= t17 and -15 <= t80 <= 0 and 0 <= t91 <= 15 }",
+    "ex_out": "{ ex_out[t19, t20, t21] -> [t72 = t19, t74, t67, t76, t69] : (-t20 + t76) mod 16 = 0 and (-t21 + t69) mod 16 = 0 and 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 and -15 + t20 <= 16t74 <= t20 and -15 + t21 <= 16t67 <= t21 and 0 <= t76 <= 15 and 0 <= t69 <= 15 }",
+    "hz_out": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }"
+   },
+   "coordinate_proofs": {
+    "ey_slice": {
+     "previous": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "ey_out": {
+     "previous": "{ ey_out[t15, t16, t17] -> [t48 = t15, t50, t43, t52, t45] : (-t16 + t52) mod 16 = 0 and (-t17 + t45) mod 16 = 0 and 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 and -15 + t16 <= 16t50 <= t16 and -15 + t17 <= 16t43 <= t17 and 0 <= t52 <= 15 and 0 <= t45 <= 15 }",
+     "expected_change": "{ [x0,x1,x2,x3,x4] -> [x0,x1,x2,-x3,x4] }",
+     "verified": true
+    },
+    "ex_out": {
+     "previous": "{ ex_out[t19, t20, t21] -> [t72 = t19, t74, t67, t76, t69] : (-t20 + t76) mod 16 = 0 and (-t21 + t69) mod 16 = 0 and 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 and -15 + t20 <= 16t74 <= t20 and -15 + t21 <= 16t67 <= t21 and 0 <= t76 <= 15 and 0 <= t69 <= 15 }",
+     "expected_change": "{ [x0,x1,x2,x3,x4] -> [x0,x1,x2,x3,x4] }",
+     "verified": true
+    },
+    "hz_out": {
+     "previous": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "ey_slice": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j_f",
+        "node_id": [
+         "ey_slice",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "ey_slice"
+        ],
+        "members": [
+         "ey_slice"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "j_f"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_slice"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "ey_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "ey_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ey_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_f_0.outer",
+        "node_id": [
+         "ey_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ey_out",
+         1
+        ],
+        "children": [
+         [
+          "ey_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "ey_out",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(-15, 16 * c3 - 199)",
+        "upper": "min(0, 16 * c3 - 1)",
+        "ast_line": 6,
+        "ast_name": "c7",
+        "condition": "c7 <= min(0, 16 * c3 - 1)",
+        "parent": [
+         "ey_out",
+         2
+        ],
+        "children": [
+         [
+          "ey_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_f_0.inner",
+        "node_id": [
+         "ey_out",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": 16,
+        "ast_line": 7,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ey_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ey_out"
+        ],
+        "members": [
+         "ey_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j_f_0.outer",
+       "i.inner",
+       "j_f_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "ex_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_f.outer",
+        "node_id": [
+         "ex_out",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ex_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j.outer",
+        "node_id": [
+         "ex_out",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ex_out",
+         1
+        ],
+        "children": [
+         [
+          "ex_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i_f.inner",
+        "node_id": [
+         "ex_out",
+         3
+        ],
+        "name": "c7_1",
+        "lower": 0,
+        "upper": "min(15, -16 * c3 + 199)",
+        "ast_line": 11,
+        "ast_name": "c7",
+        "condition": "c7 <= min(15, -16 * c3 + 199)",
+        "parent": [
+         "ex_out",
+         2
+        ],
+        "children": [
+         [
+          "ex_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j.inner",
+        "node_id": [
+         "ex_out",
+         4
+        ],
+        "name": "c9_1",
+        "lower": "max(0, -16 * c5 + 1)",
+        "upper": 16,
+        "ast_line": 12,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ex_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ex_out"
+        ],
+        "members": [
+         "ex_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_f.outer",
+       "j.outer",
+       "i_f.inner",
+       "j.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "hz_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_m",
+        "node_id": [
+         "hz_out",
+         1
+        ],
+        "name": "c3_3",
+        "lower": 0,
+        "upper": 199,
+        "ast_line": 14,
+        "ast_name": "c3",
+        "condition": "c3 <= 198",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "hz_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "hz_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_m",
+        "node_id": [
+         "hz_out",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 239,
+        "ast_line": 15,
+        "ast_name": "c5",
+        "condition": "c5 <= 238",
+        "parent": [
+         "hz_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "hz_out"
+        ],
+        "members": [
+         "hz_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_m",
+       "j_m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "ey_out"
+   ],
+   "native_action": "R(L3,comps=['ey_out'])",
+   "canonical_prefix": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])",
+   "native_call_indices": [
+    3
+   ]
+  },
+  {
+   "step": 4,
+   "action": "comp02.Reverse(L3)",
+   "before": {
+    "comp00": {
+     "ey_slice": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j_f",
+        "node_id": [
+         "ey_slice",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "ey_slice"
+        ],
+        "members": [
+         "ey_slice"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "j_f"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_slice"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "ey_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "ey_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ey_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_f_0.outer",
+        "node_id": [
+         "ey_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ey_out",
+         1
+        ],
+        "children": [
+         [
+          "ey_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "ey_out",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(-15, 16 * c3 - 199)",
+        "upper": "min(0, 16 * c3 - 1)",
+        "ast_line": 6,
+        "ast_name": "c7",
+        "condition": "c7 <= min(0, 16 * c3 - 1)",
+        "parent": [
+         "ey_out",
+         2
+        ],
+        "children": [
+         [
+          "ey_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_f_0.inner",
+        "node_id": [
+         "ey_out",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": 16,
+        "ast_line": 7,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ey_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ey_out"
+        ],
+        "members": [
+         "ey_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j_f_0.outer",
+       "i.inner",
+       "j_f_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "ex_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_f.outer",
+        "node_id": [
+         "ex_out",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ex_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j.outer",
+        "node_id": [
+         "ex_out",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ex_out",
+         1
+        ],
+        "children": [
+         [
+          "ex_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i_f.inner",
+        "node_id": [
+         "ex_out",
+         3
+        ],
+        "name": "c7_1",
+        "lower": 0,
+        "upper": "min(15, -16 * c3 + 199)",
+        "ast_line": 11,
+        "ast_name": "c7",
+        "condition": "c7 <= min(15, -16 * c3 + 199)",
+        "parent": [
+         "ex_out",
+         2
+        ],
+        "children": [
+         [
+          "ex_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j.inner",
+        "node_id": [
+         "ex_out",
+         4
+        ],
+        "name": "c9_1",
+        "lower": "max(0, -16 * c5 + 1)",
+        "upper": 16,
+        "ast_line": 12,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ex_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ex_out"
+        ],
+        "members": [
+         "ex_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_f.outer",
+       "j.outer",
+       "i_f.inner",
+       "j.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "hz_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_m",
+        "node_id": [
+         "hz_out",
+         1
+        ],
+        "name": "c3_3",
+        "lower": 0,
+        "upper": 199,
+        "ast_line": 14,
+        "ast_name": "c3",
+        "condition": "c3 <= 198",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "hz_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "hz_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_m",
+        "node_id": [
+         "hz_out",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 239,
+        "ast_line": 15,
+        "ast_name": "c5",
+        "condition": "c5 <= 238",
+        "parent": [
+         "hz_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "hz_out"
+        ],
+        "members": [
+         "hz_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_m",
+       "j_m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ]
+      ]
+     }
+    }
+   },
+   "bindings": [
+    {
+     "comp": "ex_out",
+     "input": "L3",
+     "level": 3,
+     "schedule_level": 3,
+     "role": "i_f.inner",
+     "node_id": [
+      "ex_out",
+      3
+     ],
+     "name": "c7_1",
+     "lower": 0,
+     "upper": "min(15, -16 * c3 + 199)",
+     "ast_line": 11,
+     "ast_name": "c7",
+     "condition": "c7 <= min(15, -16 * c3 + 199)",
+     "parent": [
+      "ex_out",
+      2
+     ],
+     "children": [
+      [
+       "ex_out",
+       4
+      ]
+     ],
+     "direct": [],
+     "members": [
+      "ex_out"
+     ]
+    }
+   ],
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 0; c3 <= 239; c3 += 1)\n    ey_slice(0, c1, 0, c3, 0, 0, 0, 0, 0, 0, 0);\n  for (int c3 = 0; c3 <= 12; c3 += 1)\n    for (int c5 = 0; c5 <= 14; c5 += 1)\n      for (int c7 = max(-15, 16 * c3 - 199); c7 <= min(0, 16 * c3 - 1); c7 += 1)\n        for (int c9 = 0; c9 <= 15; c9 += 1)\n          ey_out(0, c1, 10, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 0; c3 <= 12; c3 += 1)\n    for (int c5 = 0; c5 <= 14; c5 += 1)\n      for (int c7 = max(-15, 16 * c3 - 199); c7 <= 0; c7 += 1)\n        for (int c9 = max(0, -16 * c5 + 1); c9 <= 15; c9 += 1)\n          ex_out(0, c1, 20, c3, 0, c5, 0, c7, 0, c9, 0);\n  for (int c3 = 0; c3 <= 198; c3 += 1)\n    for (int c5 = 0; c5 <= 238; c5 += 1)\n      hz_out(0, c1, 30, c3, 0, c5, 0, 0, 0, 0, 0);\n}\n",
+   "source_computations": {
+    "ey_slice": "ey_slice",
+    "ey_out": "ey_out",
+    "ex_out": "ex_out",
+    "hz_out": "hz_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(-15, 16 * c3 - 199)|c7 <= min(0, 16 * c3 - 1)|1\n4|iterator|c9|0|c9 <= 15|1\n5|computation|ey_out\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(-15, 16 * c3 - 199)|c7 <= 0|1\n4|iterator|c9|max(0, -16 * c5 + 1)|c9 <= 15|1\n5|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "native_maps": {
+    "ey_slice": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+    "ey_out": "{ ey_out[t15, t16, t17] -> [t83 = t15, t85, t87, t80, t91] : (t16 + t80) mod 16 = 0 and (-t17 + t91) mod 16 = 0 and 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 and -15 + t16 <= 16t85 <= t16 and -15 + t17 <= 16t87 <= t17 and -15 <= t80 <= 0 and 0 <= t91 <= 15 }",
+    "ex_out": "{ ex_out[t19, t20, t21] -> [t96 = t19, t98, t100, t93, t104] : (t20 + t93) mod 16 = 0 and (-t21 + t104) mod 16 = 0 and 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 and -15 + t20 <= 16t98 <= t20 and -15 + t21 <= 16t100 <= t21 and -15 <= t93 <= 0 and 0 <= t104 <= 15 }",
+    "hz_out": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }"
+   },
+   "coordinate_proofs": {
+    "ey_slice": {
+     "previous": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "ey_out": {
+     "previous": "{ ey_out[t15, t16, t17] -> [t83 = t15, t85, t87, t80, t91] : (t16 + t80) mod 16 = 0 and (-t17 + t91) mod 16 = 0 and 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 and -15 + t16 <= 16t85 <= t16 and -15 + t17 <= 16t87 <= t17 and -15 <= t80 <= 0 and 0 <= t91 <= 15 }",
+     "expected_change": "{ [x0,x1,x2,x3,x4] -> [x0,x1,x2,x3,x4] }",
+     "verified": true
+    },
+    "ex_out": {
+     "previous": "{ ex_out[t19, t20, t21] -> [t72 = t19, t74, t67, t76, t69] : (-t20 + t76) mod 16 = 0 and (-t21 + t69) mod 16 = 0 and 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 and -15 + t20 <= 16t74 <= t20 and -15 + t21 <= 16t67 <= t21 and 0 <= t76 <= 15 and 0 <= t69 <= 15 }",
+     "expected_change": "{ [x0,x1,x2,x3,x4] -> [x0,x1,x2,-x3,x4] }",
+     "verified": true
+    },
+    "hz_out": {
+     "previous": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "after": {
+    "comp00": {
+     "ey_slice": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "j_f",
+        "node_id": [
+         "ey_slice",
+         1
+        ],
+        "name": "c3",
+        "lower": 0,
+        "upper": 240,
+        "ast_line": 2,
+        "ast_name": "c3",
+        "condition": "c3 <= 239",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [],
+        "direct": [
+         "ey_slice"
+        ],
+        "members": [
+         "ey_slice"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "j_f"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_slice"
+       ]
+      ]
+     }
+    },
+    "comp01": {
+     "ey_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i.outer",
+        "node_id": [
+         "ey_out",
+         1
+        ],
+        "name": "c3_1",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 4,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ey_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_f_0.outer",
+        "node_id": [
+         "ey_out",
+         2
+        ],
+        "name": "c5",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 5,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ey_out",
+         1
+        ],
+        "children": [
+         [
+          "ey_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i.inner",
+        "node_id": [
+         "ey_out",
+         3
+        ],
+        "name": "c7",
+        "lower": "max(-15, 16 * c3 - 199)",
+        "upper": "min(0, 16 * c3 - 1)",
+        "ast_line": 6,
+        "ast_name": "c7",
+        "condition": "c7 <= min(0, 16 * c3 - 1)",
+        "parent": [
+         "ey_out",
+         2
+        ],
+        "children": [
+         [
+          "ey_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j_f_0.inner",
+        "node_id": [
+         "ey_out",
+         4
+        ],
+        "name": "c9",
+        "lower": 0,
+        "upper": 16,
+        "ast_line": 7,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ey_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ey_out"
+        ],
+        "members": [
+         "ey_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i.outer",
+       "j_f_0.outer",
+       "i.inner",
+       "j_f_0.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ],
+       [
+        "ey_out"
+       ]
+      ]
+     }
+    },
+    "comp02": {
+     "ex_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_f.outer",
+        "node_id": [
+         "ex_out",
+         1
+        ],
+        "name": "c3_2",
+        "lower": 0,
+        "upper": 13,
+        "ast_line": 9,
+        "ast_name": "c3",
+        "condition": "c3 <= 12",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "ex_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j.outer",
+        "node_id": [
+         "ex_out",
+         2
+        ],
+        "name": "c5_1",
+        "lower": 0,
+        "upper": 15,
+        "ast_line": 10,
+        "ast_name": "c5",
+        "condition": "c5 <= 14",
+        "parent": [
+         "ex_out",
+         1
+        ],
+        "children": [
+         [
+          "ex_out",
+          3
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 3,
+        "schedule_level": 3,
+        "role": "i_f.inner",
+        "node_id": [
+         "ex_out",
+         3
+        ],
+        "name": "c7_1",
+        "lower": "max(-15, 16 * c3 - 199)",
+        "upper": 1,
+        "ast_line": 11,
+        "ast_name": "c7",
+        "condition": "c7 <= 0",
+        "parent": [
+         "ex_out",
+         2
+        ],
+        "children": [
+         [
+          "ex_out",
+          4
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ex_out"
+        ]
+       },
+       {
+        "level": 4,
+        "schedule_level": 4,
+        "role": "j.inner",
+        "node_id": [
+         "ex_out",
+         4
+        ],
+        "name": "c9_1",
+        "lower": "max(0, -16 * c5 + 1)",
+        "upper": 16,
+        "ast_line": 12,
+        "ast_name": "c9",
+        "condition": "c9 <= 15",
+        "parent": [
+         "ex_out",
+         3
+        ],
+        "children": [],
+        "direct": [
+         "ex_out"
+        ],
+        "members": [
+         "ex_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_f.outer",
+       "j.outer",
+       "i_f.inner",
+       "j.inner"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ],
+       [
+        "ex_out"
+       ]
+      ]
+     }
+    },
+    "comp03": {
+     "hz_out": {
+      "levels": [
+       {
+        "level": 0,
+        "schedule_level": 0,
+        "role": "t",
+        "node_id": [
+         "ey_slice",
+         0
+        ],
+        "name": "c1",
+        "lower": 0,
+        "upper": 100,
+        "ast_line": 1,
+        "ast_name": "c1",
+        "condition": "c1 <= 99",
+        "parent": null,
+        "children": [
+         [
+          "ey_slice",
+          1
+         ],
+         [
+          "ey_out",
+          1
+         ],
+         [
+          "ex_out",
+          1
+         ],
+         [
+          "hz_out",
+          1
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "ey_slice",
+         "ey_out",
+         "ex_out",
+         "hz_out"
+        ]
+       },
+       {
+        "level": 1,
+        "schedule_level": 1,
+        "role": "i_m",
+        "node_id": [
+         "hz_out",
+         1
+        ],
+        "name": "c3_3",
+        "lower": 0,
+        "upper": 199,
+        "ast_line": 14,
+        "ast_name": "c3",
+        "condition": "c3 <= 198",
+        "parent": [
+         "ey_slice",
+         0
+        ],
+        "children": [
+         [
+          "hz_out",
+          2
+         ]
+        ],
+        "direct": [],
+        "members": [
+         "hz_out"
+        ]
+       },
+       {
+        "level": 2,
+        "schedule_level": 2,
+        "role": "j_m",
+        "node_id": [
+         "hz_out",
+         2
+        ],
+        "name": "c5_2",
+        "lower": 0,
+        "upper": 239,
+        "ast_line": 15,
+        "ast_name": "c5",
+        "condition": "c5 <= 238",
+        "parent": [
+         "hz_out",
+         1
+        ],
+        "children": [],
+        "direct": [
+         "hz_out"
+        ],
+        "members": [
+         "hz_out"
+        ]
+       }
+      ],
+      "uncertainty": null,
+      "schedule_roles": [
+       "t",
+       "i_m",
+       "j_m"
+      ],
+      "elided": [],
+      "schedule_members": [
+       [
+        "ex_out",
+        "ey_out",
+        "ey_slice",
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ],
+       [
+        "hz_out"
+       ]
+      ]
+     }
+    }
+   },
+   "affected_computations": [
+    "ex_out"
+   ],
+   "native_action": "R(L3,comps=['ex_out'])",
+   "canonical_prefix": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+   "native_call_indices": [
+    4
+   ]
+  }
+ ],
+ "prefix_calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|1|c3 <= 199|1\n2|iterator|c5|0|c5 <= 239|1\n3|computation|ey_out\n1|iterator|c3|0|c3 <= 199|1\n2|iterator|c5|1|c5 <= 239|1\n3|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "additional_info": "",
+   "seconds": 0.09825012799956312,
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 0; c3 <= 239; c3 += 1)\n    ey_slice(0, c1, 0, c3, 0, 0, 0);\n  for (int c3 = 1; c3 <= 199; c3 += 1)\n    for (int c5 = 0; c5 <= 239; c5 += 1)\n      ey_out(0, c1, 10, c3, 0, c5, 0);\n  for (int c3 = 0; c3 <= 199; c3 += 1)\n    for (int c5 = 1; c5 <= 239; c5 += 1)\n      ex_out(0, c1, 20, c3, 0, c5, 0);\n  for (int c3 = 0; c3 <= 198; c3 += 1)\n    for (int c5 = 0; c5 <= 238; c5 += 1)\n      hz_out(0, c1, 30, c3, 0, c5, 0);\n}\n",
+   "source_computations": {
+    "ey_slice": "ey_slice",
+    "ey_out": "ey_out",
+    "ex_out": "ex_out",
+    "hz_out": "hz_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|1|c3 <= 199|1\n2|iterator|c5|0|c5 <= 239|1\n3|computation|ey_out\n1|iterator|c3|0|c3 <= 199|1\n2|iterator|c5|1|c5 <= 239|1\n3|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "native_maps": {
+    "ey_slice": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+    "ey_out": "{ ey_out[t15, t16, t17] -> [t = t15, i = t16, j_f = t17] : 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 }",
+    "ex_out": "{ ex_out[t19, t20, t21] -> [t = t19, i_f = t20, j = t21] : 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 }",
+    "hz_out": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }"
+   },
+   "coordinate_proofs": {
+    "ey_slice": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "ey_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "ex_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "hz_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,16,16,comps=['ey_out'])",
+   "legality_dsl": "T2(L1,L2,16,16,comps=['ey_out'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(0, -16 * c3 + 1)|c7 <= min(15, -16 * c3 + 199)|1\n4|iterator|c9|0|c9 <= 15|1\n5|computation|ey_out\n1|iterator|c3|0|c3 <= 199|1\n2|iterator|c5|1|c5 <= 239|1\n3|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "additional_info": "",
+   "seconds": 0.15278914300006363
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])",
+   "legality_dsl": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(0, -16 * c3 + 1)|c7 <= min(15, -16 * c3 + 199)|1\n4|iterator|c9|0|c9 <= 15|1\n5|computation|ey_out\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|0|c7 <= min(15, -16 * c3 + 199)|1\n4|iterator|c9|max(0, -16 * c5 + 1)|c9 <= 15|1\n5|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "additional_info": "",
+   "seconds": 0.19142598200005523
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])",
+   "legality_dsl": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(-15, 16 * c3 - 199)|c7 <= min(0, 16 * c3 - 1)|1\n4|iterator|c9|0|c9 <= 15|1\n5|computation|ey_out\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|0|c7 <= min(15, -16 * c3 + 199)|1\n4|iterator|c9|max(0, -16 * c5 + 1)|c9 <= 15|1\n5|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "additional_info": "",
+   "seconds": 0.1932607450003161
+  },
+  {
+   "operation": "legality",
+   "schedule": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+   "legality_dsl": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(-15, 16 * c3 - 199)|c7 <= min(0, 16 * c3 - 1)|1\n4|iterator|c9|0|c9 <= 15|1\n5|computation|ey_out\n1|iterator|c3|0|c3 <= 12|1\n2|iterator|c5|0|c5 <= 14|1\n3|iterator|c7|max(-15, 16 * c3 - 199)|c7 <= 0|1\n4|iterator|c9|max(0, -16 * c5 + 1)|c9 <= 15|1\n5|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "additional_info": "",
+   "seconds": 0.1928450890000022
+  }
+ ],
+ "candidate_text": "comp01.Tile2D(L1,L2,16,16)+comp02.Tile2D(L1,L2,16,16)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+ "decision_audit": "derived",
+ "decision_phase": "post_bind",
+ "derived_decision": "STRUCTURAL_MUTATE",
+ "explicit_correct": null,
+ "active_before": "comp01.Tile2D(L1,L2,8,24)+comp02.Tile2D(L1,L2,8,24)",
+ "parent_skeleton_id": "9328cdffa740e5d9c4aa44af41524bc5fb34b46ba66c40057344615d4aaae69c",
+ "binding_wall_s": 1.82906717700007,
+ "canonical": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+ "skeleton_id": "4fa8c013e72ad681a048f75e125e2adc3831234518ab2a113f7ad7157f257de8",
+ "skeleton": [
+  [
+   "comp01",
+   "Tile2D",
+   [
+    [
+     "ey_out",
+     "i"
+    ],
+    [
+     "ey_out",
+     "j_f_0"
+    ]
+   ]
+  ],
+  [
+   "comp02",
+   "Tile2D",
+   [
+    [
+     "ex_out",
+     "i_f"
+    ],
+    [
+     "ex_out",
+     "j"
+    ]
+   ]
+  ],
+  [
+   "comp01",
+   "Reverse",
+   [
+    [
+     "ey_out",
+     "i.inner"
+    ]
+   ]
+  ],
+  [
+   "comp02",
+   "Reverse",
+   [
+    [
+     "ex_out",
+     "i_f.inner"
+    ]
+   ]
+  ]
+ ],
+ "decision_evidence": "native_bound_skeleton",
+ "active_dsl": "comp01.Tile2D(L1,L2,16,16)+comp02.Tile2D(L1,L2,16,16)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+ "active_decision": "STRUCTURAL_MUTATE",
+ "record": {
+  "canonical": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "key": "ast:T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "proposal": "comp01.Tile2D(L1,L2,16,16)+comp02.Tile2D(L1,L2,16,16)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "T": 1,
+  "S": 1,
+  "B": 1,
+  "V": 1,
+  "E": 1,
+  "parallel": false,
+  "legality_schedule": "T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "solver_s": 0.19283681699971567,
+  "legality": true,
+  "compile_s": 1.1423939790001896,
+  "object_sha256": "27465243dbb341e784174bde8c0546e35482a12504a2e247952aad34f6744ee1",
+  "object": "d29a2bb129a0a930ac22d18c445c14e4495773ac8860937a514b3eef903eb4e1",
+  "baseline_sha256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "verification": {
+   "status": "VALID",
+   "kernel": "fdtd-2d",
+   "size": "MEDIUM",
+   "seed": 11,
+   "input_mode": "generated",
+   "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+   "reference_s": 0.007906398000159243,
+   "library_sha256": "d29a2bb129a0a930ac22d18c445c14e4495773ac8860937a514b3eef903eb4e1",
+   "buffer_order": [
+    "ex",
+    "ey",
+    "hz",
+    "fict"
+   ],
+   "input_sha256": [
+    "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+    "8377db78c403b08f7d1eeb9f16885f60843063343a2f4d947c8a36c994f40fe8",
+    "5d8434e183814c1c02e05883977f53f668a707d4ddda5e4f88e24c12bc8ede0f",
+    "808df1f2833c26e9a236d44162a0055f9c3c41a4ff84929b0e9586e7af6e40a0"
+   ],
+   "expected_sha256": [
+    "37e0c188698e4a44e6da5997772eb9250980f17b932621079d784583d30f0d8f",
+    "03e5acc88a35bca2384450e4984b266dc088c11b4a07d1c652c9382b3a7b227b",
+    "9c1742a8bd92477faa820af742e042c45ad87d8c938bdc15f56586df183a981b",
+    "808df1f2833c26e9a236d44162a0055f9c3c41a4ff84929b0e9586e7af6e40a0"
+   ],
+   "output_sha256": [
+    [
+     "ddd289c2e75770041848268dce8dfa6b95050ed883f3e71f89ef39390a68cdc6",
+     "d159805597bc4423f53d5dee19d0a5244e8bec11b8f793ff0d98047f9bbb6004",
+     "bb7b945c771ce7e6812b2c724bb42095329ab3f32c987d37c64f66e7a20713eb",
+     "808df1f2833c26e9a236d44162a0055f9c3c41a4ff84929b0e9586e7af6e40a0"
+    ],
+    [
+     "ddd289c2e75770041848268dce8dfa6b95050ed883f3e71f89ef39390a68cdc6",
+     "d159805597bc4423f53d5dee19d0a5244e8bec11b8f793ff0d98047f9bbb6004",
+     "bb7b945c771ce7e6812b2c724bb42095329ab3f32c987d37c64f66e7a20713eb",
+     "808df1f2833c26e9a236d44162a0055f9c3c41a4ff84929b0e9586e7af6e40a0"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 1e-11,
+   "residual_relative_limit": 2e-12,
+   "steps": 100,
+   "last_step_max_change": {
+    "ex": 1.4842598537495797,
+    "ey": 1.546433131398421,
+    "hz": 2.309708552812217
+   },
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "ex_finite": true,
+      "ex_all_values": true,
+      "ey_finite": true,
+      "ey_all_values": true,
+      "hz_finite": true,
+      "hz_all_values": true,
+      "fict_finite": true,
+      "fict_unchanged": true,
+      "ex_first_column": true,
+      "ey_first_row_final_forcing": true,
+      "hz_last_row": true,
+      "hz_last_column": true,
+      "ex_distinguish_one_short": true,
+      "ey_distinguish_one_short": true,
+      "hz_distinguish_one_short": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "ex": {
+       "role": "mutable",
+       "max_abs_error": 1.0658141036401503e-14
+      },
+      "ey": {
+       "role": "mutable",
+       "max_abs_error": 1.4210854715202004e-14
+      },
+      "hz": {
+       "role": "mutable",
+       "max_abs_error": 5.703770789011742e-15
+      },
+      "fict": {
+       "role": "immutable",
+       "byte_equal": true
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "ex_finite": true,
+      "ex_all_values": true,
+      "ey_finite": true,
+      "ey_all_values": true,
+      "hz_finite": true,
+      "hz_all_values": true,
+      "fict_finite": true,
+      "fict_unchanged": true,
+      "ex_first_column": true,
+      "ey_first_row_final_forcing": true,
+      "hz_last_row": true,
+      "hz_last_column": true,
+      "ex_distinguish_one_short": true,
+      "ey_distinguish_one_short": true,
+      "hz_distinguish_one_short": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "ex": {
+       "role": "mutable",
+       "max_abs_error": 1.0658141036401503e-14
+      },
+      "ey": {
+       "role": "mutable",
+       "max_abs_error": 1.4210854715202004e-14
+      },
+      "hz": {
+       "role": "mutable",
+       "max_abs_error": 5.703770789011742e-15
+      },
+      "fict": {
+       "role": "immutable",
+       "byte_equal": true
+      }
+     }
+    }
+   ],
+   "wall_s": 0.11247624899988296,
+   "verify_s": 0.14604858300026535,
+   "verify_rc": 0,
+   "configured_threads": 4
+  },
+  "blocks": 3,
+  "raw_ms": [
+   7.467985,
+   7.313967,
+   7.963896
+  ],
+  "baseline_raw_ms": [
+   5.3339,
+   5.59783,
+   5.350113
+  ],
+  "latency_ms": 7.467985,
+  "baseline_median_ms": 5.350113,
+  "normalized_latency": 1.4000984270421268,
+  "paired_speedup": 0.7142354999373994,
+  "median_paired_speedup": 0.7142354999373994,
+  "scaled_MAD": 0.06292089144818289,
+  "tier": "search",
+  "tier_reference_ms": null,
+  "terminal_reason": "fixed_search_median_of_3",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/fdtd-2d-MEDIUM-s11/p017/times.jsonl",
+  "warmups_per_arm": 1,
+  "outcome": "ran",
+  "feedback": "Verified, median 7.46798 ms (paired 0.7142x).",
+  "wall_s": 1.6185634270000264,
+  "retained_at_commit": false,
+  "gc_deleted": [
+   {
+    "file": "candidate.so",
+    "bytes": 116736
+   },
+   {
+    "file": "cpu.json",
+    "bytes": 147
+   },
+   {
+    "file": "function_fdtd_2d_MEDIUM_wLWwQ.o.h",
+    "bytes": 95527
+   }
+  ]
+ },
+ "feedback": "Verified, median 7.46798 ms (paired 0.7142x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i.outer\",\"L2\":\"@j_f_0.outer\",\"L3\":\"@i.inner\",\"L4\":\"@j_f_0.inner\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f.outer\",\"L2\":\"@j.outer\",\"L3\":\"@i_f.inner\",\"L4\":\"@j.inner\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "text:comp01.Tile2D(L1,L2,16,16)+comp02.Tile2D(L1,L2,16,16)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "ast:T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])"
+ ],
+ "state_visible": {
+  "comp00": {
+   "ey_slice": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@j_f"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "ey_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i.outer",
+     "L2": "@j_f_0.outer",
+     "L3": "@i.inner",
+     "L4": "@j_f_0.inner"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "ex_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i_f.outer",
+     "L2": "@j.outer",
+     "L3": "@i_f.inner",
+     "L4": "@j.inner"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "hz_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i_m",
+     "L2": "@j_m"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 17,
+ "q_prior": 17,
+ "q_after": 18,
+ "delivered_feedback": "Verified, median 7.46798 ms (paired 0.7142x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i.outer\",\"L2\":\"@j_f_0.outer\",\"L3\":\"@i.inner\",\"L4\":\"@j_f_0.inner\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f.outer\",\"L2\":\"@j.outer\",\"L3\":\"@i_f.inner\",\"L4\":\"@j.inner\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}\nCompiler observation:\nStatic SIMD delta: XMM -20, YMM -34, ZMM +0.\nStatic stack delta: frame bytes +8, memory ops +39.\nKernel code differs from baseline."
+}

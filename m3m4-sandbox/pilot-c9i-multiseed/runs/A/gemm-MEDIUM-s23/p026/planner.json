@@ -1,0 +1,59 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": null,
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": null,
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp00.Parallelize(L0)+comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,16,16)+comp01.Tile2D(L2,L3,8,18)",
+ "parent_skeleton_id": "fed461b988584feea065a100b22dd67177fcec0edf8bcad2f57a7b6ceadf323a",
+ "first_failure": "format",
+ "parser_error": "second DSL proposal outside schedule block",
+ "record": {
+  "proposal": "",
+  "outcome": "no_proposal",
+  "feedback": "second DSL proposal outside schedule block",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "second DSL proposal outside schedule block\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 0,
+ "p": 26,
+ "q_prior": 26,
+ "q_after": 27,
+ "delivered_feedback": "second DSL proposal outside schedule block\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}"
+}

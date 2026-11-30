@@ -1,0 +1,59 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\n",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp01.Unroll(L2,4)",
+ "parent_skeleton_id": "c5dec91e0a87193309b18b015782b1fc971a7ee83cd5f18a2cc98cc8c6a0c086",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)",
+ "record": {
+  "proposal": "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\n",
+  "outcome": "duplicate",
+  "feedback": "Repeated invalid text. action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Repeated invalid text. action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 8,
+ "q_prior": 8,
+ "q_after": 9,
+ "delivered_feedback": "Repeated invalid text. action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}"
+}

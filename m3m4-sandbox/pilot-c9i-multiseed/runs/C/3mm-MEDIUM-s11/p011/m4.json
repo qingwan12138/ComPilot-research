@@ -1,0 +1,69 @@
+{
+ "SCHEMA_VERSION": "m4.static/1.1",
+ "ARCHITECTURE": "EM_X86_64",
+ "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+ "TARGET": "x86_64",
+ "COMPILE_CONFIG": "db76937164c71a173faf0761004c65c4eed50d64cd52ad1a5cfae19d9b2729d1",
+ "SO_SHA256": "3bf710b17a974b461067b958d6e3e506f0eeed55fe26865067b09d0ac008aeb1",
+ "KERNEL_SYMBOL": "function_3mm_MEDIUM",
+ "KernelCodeKey": {
+  "symbol": "function_3mm_MEDIUM",
+  "architecture": "EM_X86_64",
+  "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+  "machine_sha256": "5fd9cbc03a402e504a977bbf0ee495a8ecb2c767ba26cf5cc923c18e8dbf641e",
+  "normalized_sha256": "98136174b1a82154c78b927a05c467ef1d8ab6d1fd97679d55a5801db1001f26",
+  "scope_sha256": "1930867c6536142eb181b0d3ce8b3134e00caa020fb32224f2649d69d9f16dd5"
+ },
+ "SCOPE_SYMBOLS": [
+  "function_3mm_MEDIUM",
+  "function_3mm_MEDIUM_par_for_c1__2",
+  "function_3mm_MEDIUM_par_for_c1__1",
+  "function_3mm_MEDIUM_par_for_c1"
+ ],
+ "SPILL_STATUS": "UNKNOWN",
+ "PARALLEL_CODEGEN": "PARALLEL_REGION_GENERATED",
+ "PARALLEL_SITES": [
+  {
+   "symbol": "function_3mm_MEDIUM",
+   "offset": 215,
+   "callee": "halide_do_par_for"
+  },
+  {
+   "symbol": "function_3mm_MEDIUM",
+   "offset": 264,
+   "callee": "halide_do_par_for"
+  },
+  {
+   "symbol": "function_3mm_MEDIUM",
+   "offset": 316,
+   "callee": "halide_do_par_for"
+  }
+ ],
+ "IDENTITY_STATUS": "KERNEL_CODE_CHANGED",
+ "PRIOR_SOURCE": "UNAVAILABLE",
+ "COMPARABILITY": "COMPARABLE",
+ "XMM": 937,
+ "YMM": 901,
+ "ZMM": 0,
+ "STATIC_VECTOR_LOAD_COUNT": 822,
+ "STATIC_VECTOR_STORE_COUNT": 330,
+ "STATIC_VECTOR_ARITH_COUNT": 380,
+ "SCALAR_SIMD_INSN_COUNT": 592,
+ "UNCLASSIFIED_SIMD_INSN_COUNT": 0,
+ "STACK_FRAME_BYTES": 1608,
+ "STACK_MEMORY_OP_COUNT": 1075,
+ "STATIC_VECTOR_INSN_COUNT": 1838,
+ "XMM_DELTA": 934,
+ "YMM_DELTA": 901,
+ "ZMM_DELTA": 0,
+ "STATIC_VECTOR_LOAD_COUNT_DELTA": 822,
+ "STATIC_VECTOR_STORE_COUNT_DELTA": 330,
+ "STATIC_VECTOR_ARITH_COUNT_DELTA": 380,
+ "SCALAR_SIMD_INSN_COUNT_DELTA": 571,
+ "UNCLASSIFIED_SIMD_INSN_COUNT_DELTA": 0,
+ "STACK_FRAME_BYTES_DELTA": 1552,
+ "STACK_MEMORY_OP_COUNT_DELTA": 1073,
+ "STATIC_VECTOR_INSN_COUNT_DELTA": 1835,
+ "STACK_FRAME_BYTES_RATIO": 28.714285714285715,
+ "STACK_MEMORY_OP_COUNT_RATIO": 537.5
+}

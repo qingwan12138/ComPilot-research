@@ -1,0 +1,35 @@
+{
+ "winners": [
+  {
+   "object": "fc0d85250ffd582ce63d8dedcec83fccae2ef937c7c42e2640ffded18b7299a6",
+   "canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,8,16,comps=['C_out'])",
+   "latency_ms": 1.085997,
+   "paired_speedup": 1.9585063310487965,
+   "normalized_latency": 0.5105931924480895,
+   "parallel": true,
+   "folder": "p016",
+   "baseline": false
+  },
+  {
+   "object": "6beedf67083db2441b01ff46c168723d0e083a659c97f49e309d6346f5e4b448",
+   "canonical": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,8,8,comps=['C_out'])",
+   "latency_ms": 1.368046,
+   "paired_speedup": 1.5576851947960813,
+   "normalized_latency": 0.6419782401096208,
+   "parallel": true,
+   "folder": "p025",
+   "baseline": false
+  },
+  {
+   "object": "cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103",
+   "canonical": "P(L0,comps=['C_init', 'C_out'])",
+   "latency_ms": 1.533031,
+   "paired_speedup": 1.4278387064579907,
+   "normalized_latency": 0.7003592180805063,
+   "parallel": true,
+   "folder": "p001",
+   "baseline": false
+  }
+ ],
+ "objects": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/96d40fea73e9a54cd379/objects"
+}

@@ -1,0 +1,20 @@
+{
+ "run": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/gemm-MEDIUM-s23",
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "seed": 23,
+ "execution_profile_sha256": "db76937164c71a173faf0761004c65c4eed50d64cd52ad1a5cfae19d9b2729d1",
+ "scratch": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/f268bb92e02f3ad22131/scratch-uj_3msrl",
+ "objects": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/f268bb92e02f3ad22131/objects",
+ "server": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/f268bb92e02f3ad22131/scratch-uj_3msrl/function_gemm_MEDIUM_9bzBw_server",
+ "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/linear-algebra/blas/gemm/function_gemm_MEDIUM_generator.cpp",
+ "generator_sha256": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
+ "server_sha256": "bb9c9d4f16d9bdbf4e22aa2c5100bd8594636e96c768f9ec7e3387b0001c2bf0",
+ "cpus": [
+  4,
+  2,
+  6,
+  0
+ ],
+ "primary_cpu": 4
+}

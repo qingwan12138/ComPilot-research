@@ -1,0 +1,110 @@
+{
+  "passed": false,
+  "cpu_checks": 44,
+  "groups": [
+    {
+      "kernel": "3mm",
+      "threads": 1,
+      "min": 8.631945,
+      "median": 8.677006,
+      "max": 8.733988,
+      "mad": 0.030040999999999762,
+      "maxdev_pct": 0.6567011708877422,
+      "span_pct": 1.1821553543262864
+    },
+    {
+      "kernel": "3mm",
+      "threads": 4,
+      "min": 2.405167,
+      "median": 2.4385455,
+      "max": 2.465963,
+      "mad": 0.018954499999999985,
+      "maxdev_pct": 1.3687872545334905,
+      "span_pct": 2.5277246860612834
+    },
+    {
+      "kernel": "gemm",
+      "threads": 1,
+      "min": 2.006054,
+      "median": 2.0624395,
+      "max": 2.136946,
+      "mad": 0.020503999999999856,
+      "maxdev_pct": 3.6125423315447573,
+      "span_pct": 6.524849281225742
+    },
+    {
+      "kernel": "gemm",
+      "threads": 4,
+      "min": 1.482964,
+      "median": 1.513004,
+      "max": 1.537085,
+      "mad": 0.005959999999999965,
+      "maxdev_pct": 1.9854541032277553,
+      "span_pct": 3.6495154299093002
+    }
+  ],
+  "cpu": {
+    "timing": [
+      4,
+      2,
+      6,
+      0
+    ],
+    "primary": 4,
+    "siblings": [
+      "4-5",
+      "2-3",
+      "6-7",
+      "0-1"
+    ],
+    "allowed": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "sealed_files": 1477,
+  "revision": "13f7e9adfe78f91a63a8c8f48b0e64b4b50b7497",
+  "source_models_copied": false,
+  "smoke_sha256": [
+    "53053595a431910c866af524f5f8bd4e3e7b62054ab828a7d8ffb7768386a702",
+    "53053595a431910c866af524f5f8bd4e3e7b62054ab828a7d8ffb7768386a702"
+  ],
+  "security": {
+    "security-before.txt": "2026-11-30T22:10:05+08:00\ninactive\n   1614       1  0.0 00:00:00 AliYunDunUpdate\n   1704       1  0.1 00:00:01 AliYunDun\n   1726       1  0.2 00:00:01 AliYunDunMonito\n",
+    "security-window-before.txt": "   1614 Tsl  00:00:00 AliYunDunUpdate\n   1704 Tsl  00:00:01 AliYunDun\n   1726 Tsl  00:00:02 AliYunDunMonito\n",
+    "security-window-after.txt": "   1614 Tsl  00:00:00 AliYunDunUpdate\n   1704 Tsl  00:00:01 AliYunDun\n   1726 Tsl  00:00:02 AliYunDunMonito\n",
+    "security-after-window.txt": "   1614 Ssl  00:00:00 AliYunDunUpdate\n   1704 Ssl  00:00:01 AliYunDun\n   1726 Ssl  00:00:02 AliYunDunMonito\n"
+  },
+  "load": {
+    "load.before": " 22:15:47 up 19 min,  0 users,  load average: 0.11, 0.08, 0.02\n",
+    "load.after": " 22:17:46 up 21 min,  0 users,  load average: 0.01, 0.05, 0.01\n"
+  },
+  "guest_cpu_busy_pct": 0.11565555672379269,
+  "guest_steal_pct": 0.0,
+  "outliers": [
+    {
+      "kernel": "gemm",
+      "threads": 1,
+      "block": 2,
+      "ms": 2.007961
+    },
+    {
+      "kernel": "gemm",
+      "threads": 1,
+      "block": 3,
+      "ms": 2.006054
+    },
+    {
+      "kernel": "gemm",
+      "threads": 1,
+      "block": 9,
+      "ms": 2.136946
+    }
+  ]
+}

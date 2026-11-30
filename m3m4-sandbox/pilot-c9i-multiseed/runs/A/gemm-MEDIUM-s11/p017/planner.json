@@ -1,0 +1,61 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "\ncomp00.Tile2D(L0,L1,16,16)\ncomp01.Tile2D(L0,L1,16,16)\ncomp01.Interchange(L1,L2)\n",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+ "parent_skeleton_id": "47d2dbc2cb08ac7e56feb9f81cc830ba01a373bc46ed0560ac21a58c1838e6d5",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: comp00.Tile2D(L0,L1,16,16)\ncomp01.Tile2D(L0,L1,16,16)\ncomp01.Interchange(L1,L2)",
+ "record": {
+  "proposal": "\ncomp00.Tile2D(L0,L1,16,16)\ncomp01.Tile2D(L0,L1,16,16)\ncomp01.Interchange(L1,L2)\n",
+  "outcome": "format_invalid",
+  "feedback": "action 1 is incomplete or has unexpected text: comp00.Tile2D(L0,L1,16,16)\ncomp01.Tile2D(L0,L1,16,16)\ncomp01.Interchange(L1,L2)",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "action 1 is incomplete or has unexpected text: comp00.Tile2D(L0,L1,16,16)\ncomp01.Tile2D(L0,L1,16,16)\ncomp01.Interchange(L1,L2)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:comp00.tile2d(l0,l1,16,16)comp01.tile2d(l0,l1,16,16)comp01.interchange(l1,l2)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 17,
+ "q_prior": 17,
+ "q_after": 18,
+ "delivered_feedback": "action 1 is incomplete or has unexpected text: comp00.Tile2D(L0,L1,16,16)\ncomp01.Tile2D(L0,L1,16,16)\ncomp01.Interchange(L1,L2)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}"
+}

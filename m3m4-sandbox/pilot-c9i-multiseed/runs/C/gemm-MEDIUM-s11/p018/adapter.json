@@ -1,0 +1,18 @@
+{
+ "S": 1,
+ "B": 1,
+ "V": 0,
+ "E": 0,
+ "canonical": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+ "key": "ast:P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+ "proposal": "comp00.Parallelize(L0)+comp01.Interchange(L1,L2)",
+ "T": 1,
+ "parallel": true,
+ "legality_schedule": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+ "solver_s": 0.0376814880000893,
+ "legality": true,
+ "compile_s": 0.8632456830000592,
+ "object_sha256": "51a6ac81fd408c0047c79f4c33c9a259d6e2b93ba2e18365a68ac2ec146a8594",
+ "object": "9261dcb783f2e0040a2a824d31e7cb13179fcfa2d0e839b4d99cf4dab8820143",
+ "status": "DUPLICATE_ARTIFACT"
+}

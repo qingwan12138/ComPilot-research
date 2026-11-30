@@ -1,0 +1,52 @@
+{
+ "steps": [],
+ "calls": [
+  {
+   "operation": "legality",
+   "schedule": "",
+   "legality_dsl": "",
+   "legality": true,
+   "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|1|c3 <= 199|1\n2|iterator|c5|0|c5 <= 239|1\n3|computation|ey_out\n1|iterator|c3|0|c3 <= 199|1\n2|iterator|c5|1|c5 <= 239|1\n3|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "additional_info": "",
+   "seconds": 0.09325571200042759,
+   "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1) {\n  for (int c3 = 0; c3 <= 239; c3 += 1)\n    ey_slice(0, c1, 0, c3, 0, 0, 0);\n  for (int c3 = 1; c3 <= 199; c3 += 1)\n    for (int c5 = 0; c5 <= 239; c5 += 1)\n      ey_out(0, c1, 10, c3, 0, c5, 0);\n  for (int c3 = 0; c3 <= 199; c3 += 1)\n    for (int c5 = 1; c5 <= 239; c5 += 1)\n      ex_out(0, c1, 20, c3, 0, c5, 0);\n  for (int c3 = 0; c3 <= 198; c3 += 1)\n    for (int c5 = 0; c5 <= 238; c5 += 1)\n      hz_out(0, c1, 30, c3, 0, c5, 0);\n}\n",
+   "source_computations": {
+    "ey_slice": "ey_slice",
+    "ey_out": "ey_out",
+    "ex_out": "ex_out",
+    "hz_out": "hz_out"
+   },
+   "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 239|1\n2|computation|ey_slice\n1|iterator|c3|1|c3 <= 199|1\n2|iterator|c5|0|c5 <= 239|1\n3|computation|ey_out\n1|iterator|c3|0|c3 <= 199|1\n2|iterator|c5|1|c5 <= 239|1\n3|computation|ex_out\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 238|1\n3|computation|hz_out\n",
+   "native_maps": {
+    "ey_slice": "{ ey_slice[t12, t13] -> [t = t12, j_f = t13] : 0 <= t12 <= 99 and 0 <= t13 <= 239 }",
+    "ey_out": "{ ey_out[t15, t16, t17] -> [t = t15, i = t16, j_f = t17] : 0 <= t15 <= 99 and 0 < t16 <= 199 and 0 <= t17 <= 239 }",
+    "ex_out": "{ ex_out[t19, t20, t21] -> [t = t19, i_f = t20, j = t21] : 0 <= t19 <= 99 and 0 <= t20 <= 199 and 0 < t21 <= 239 }",
+    "hz_out": "{ hz_out[t23, t24, t25] -> [t = t23, i_m = t24, j_m = t25] : 0 <= t23 <= 99 and 0 <= t24 <= 198 and 0 <= t25 <= 238 }"
+   },
+   "coordinate_proofs": {
+    "ey_slice": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1] -> [x0,x1] }",
+     "verified": true
+    },
+    "ey_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "ex_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    },
+    "hz_out": {
+     "previous": "IDENTITY",
+     "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+     "verified": true
+    }
+   },
+   "source_bound_differences": []
+  }
+ ],
+ "canonical": ""
+}

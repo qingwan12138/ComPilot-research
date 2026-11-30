@@ -1,0 +1,48 @@
+{
+ "key": {
+  "artifact": {
+   "so_sha256": "cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103"
+  },
+  "kernel": {
+   "symbol": "function_gemm_MEDIUM",
+   "machine_sha256": "3340b8fe78d1c525e15bfd45b7be90e8cd4a7cf2ea2e515a8652bb2f36ed454f",
+   "normalized_sha256": "310dbe5afa1fbcecf4f4e3dc4d572f74f6e50f84355ec8eaf97434b9bba07ab2",
+   "scope_sha256": "d51aec422aac2d342c9098bf52533e14cbc0b30a682f5e82f9606134c9406f80",
+   "architecture": "EM_X86_64",
+   "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0"
+  },
+  "workload": "gemm-MEDIUM",
+  "source": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
+  "shape": [
+   200,
+   240,
+   240,
+   220,
+   200,
+   220
+  ],
+  "io_contract": "float64/b_A[200,240]/a_input;b_B[240,220]/a_input;b_C[200,220]/a_output",
+  "compiler": "a488751dc72b91bda1427d87b7b4459b90eace12770aba4ba105e52b34130f3f",
+  "llvm": "LLVM embedded in Halide DSO:9e603da7c362587168791341eb3fc7cea80fa571b0caa2aff19a065128cb5332",
+  "halide": "9e603da7c362587168791341eb3fc7cea80fa571b0caa2aff19a065128cb5332",
+  "tiralib": "7f02b11ee05975ab959b8d4f84632aae147f887b2c6d1248bf93da902545a1a2",
+  "compile_options": [
+   "7922958dba5983710f5336512ebff313eea5a040a53948f832eaacecd52a8440",
+   "c039c1c462652b918d1cf38aad632ae2b23001535360cd07f1b614e988e32f03"
+  ],
+  "target_profile": "8a7c8edf2d5df314b88fbbcee82c226b9e1cd63b8840d2b4ac55d46a2d243314",
+  "execution_profile": "cb3e3a86796a2e913e21429ba73ae294a0dd5230b55a4f69c15b501a77b515c9",
+  "threads": 4,
+  "cpu_affinity": [
+   4,
+   2,
+   6,
+   0
+  ],
+  "measurement_protocol": "12142f65362659c6a1dc6daf88901f3adc964f103a89071d62eeac3dbaebed49",
+  "paired_baseline": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+  "verification_contract": "2ed86d7aff6677764f1ac0e272ea6aa12972f376f069309b0f5eb6e81be0a4fc"
+ },
+ "digest": "504bedd9edcbf7d74c4168815925750e2adcd113f8b941f42f36b0c5915c50ac",
+ "execution_contract_fingerprint": "7abb6600eb4c525a282124cebb0a2ae3a9d7aa2b5ac13e878407b031d74c3a72"
+}

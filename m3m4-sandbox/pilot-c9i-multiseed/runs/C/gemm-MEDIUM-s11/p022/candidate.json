@@ -1,0 +1,148 @@
+{
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "canonical": "P(L1,comps=['C_init'])|I(L1,L2,comps=['C_out'])",
+ "key": "ast:P(L1,comps=['C_init'])|I(L1,L2,comps=['C_out'])",
+ "proposal": "comp00.Parallelize(L1)+comp01.Interchange(L1,L2)",
+ "T": 1,
+ "parallel": true,
+ "legality_schedule": "P(L1,comps=['C_init'])|I(L1,L2,comps=['C_out'])",
+ "solver_s": 0.03661313099973995,
+ "legality": true,
+ "compile_s": 0.8386861120002322,
+ "object_sha256": "b452b9e1c5685150d6874f829df30d58d050d634c4051b479e18665ecef49ba3",
+ "object": "67499824d3000358fa09594cecd9a1743c9a80b3cc6a267210ab50f3d50a51e3",
+ "verification": {
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.0031160149997049302,
+  "library_sha256": "67499824d3000358fa09594cecd9a1743c9a80b3cc6a267210ab50f3d50a51e3",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+   "bb1dcb18a6dd81cc91eaebc691f79a67111c193b07f332fb9e5f5aff798120b9"
+  ],
+  "expected_sha256": [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+   "c0528e79852c532a7643e618ffdee57193e4ed5b18f3e1a99cfe14d15b0686bf"
+  ],
+  "output_sha256": [
+   [
+    "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+    "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+    "3fe6f40313a0e920f2c08060908013d06285a45ec3b9aa7cda7df4cde3d3fa94"
+   ],
+   [
+    "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+    "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+    "3fe6f40313a0e920f2c08060908013d06285a45ec3b9aa7cda7df4cde3d3fa94"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 3.552713678800501e-15
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 3.552713678800501e-15
+     }
+    }
+   }
+  ],
+  "wall_s": 0.12268502499955503,
+  "verify_s": 0.15681654099989828,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "baseline_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+ "blocks": 3,
+ "raw_ms": [
+  14.027834,
+  15.181065,
+  13.962984
+ ],
+ "baseline_raw_ms": [
+  2.25687,
+  2.275944,
+  2.270937
+ ],
+ "latency_ms": 14.027834,
+ "baseline_median_ms": 2.270937,
+ "normalized_latency": 6.215614545809019,
+ "paired_speedup": 0.16088513736333065,
+ "median_paired_speedup": 0.16088513736333065,
+ "scaled_MAD": 0.0026014707713528998,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s11/p022/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified search measurement.",
+ "retained_at_commit": false
+}

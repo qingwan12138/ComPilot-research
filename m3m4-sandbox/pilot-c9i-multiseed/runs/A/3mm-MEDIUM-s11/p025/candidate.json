@@ -1,0 +1,11 @@
+{
+ "proposal": "comp01.Tile2D(L0,L1,128,256)+comp03.Tile2D(L0,L1,128,256)+comp05.Tile2D(L0,L1,128,256)+comp01.Interchange(L1,L2)+comp03.Interchange(L1,L2)+comp05.Interchange(L1,L2)",
+ "outcome": "rebind_required",
+ "feedback": "rebind_required at action 4 comp01.Interchange(L1,L2): ValueError: comp01/AB: L1 resolves to materialized L1 (c5, native schedule L2); the current TiraLib action would address a different coordinate\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@i.inner\",\"L2\":\"@l.inner\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@i.inner\",\"L2\":\"@l.inner\",\"L3\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1.outer\",\"L1\":\"@l_1.inner\",\"L2\":\"@m.inner\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1.outer\",\"L1\":\"@l_1.inner\",\"L2\":\"@m.inner\",\"L3\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1.outer\",\"L1\":\"@i_1.inner\",\"L2\":\"@m_1.inner\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1.outer\",\"L1\":\"@i_1.inner\",\"L2\":\"@m_1.inner\",\"L3\":\"@l_3\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

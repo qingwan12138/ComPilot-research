@@ -1,0 +1,79 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": null,
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": null,
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp01.Fuse(comp02,L2)",
+ "parent_skeleton_id": "5d9e402e34e7b4c10758b5e5782559eafd9f3474d8e3609bc53b385a0ea938c3",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: Reasoning: Explore different fusion strategies to potentially combine redundant operations and reduc",
+ "record": {
+  "proposal": "",
+  "outcome": "no_proposal",
+  "feedback": "action 1 is incomplete or has unexpected text: Reasoning: Explore different fusion strategies to potentially combine redundant operations and reduc",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "action 1 is incomplete or has unexpected text: Reasoning: Explore different fusion strategies to potentially combine redundant operations and reduc\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "ey_slice": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@j_f"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "ey_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i",
+     "L2": "@j_f_0"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "ex_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i_f",
+     "L2": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "hz_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i_m",
+     "L2": "@j_m"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 0,
+ "p": 21,
+ "q_prior": 21,
+ "q_after": 22,
+ "delivered_feedback": "action 1 is incomplete or has unexpected text: Reasoning: Explore different fusion strategies to potentially combine redundant operations and reduc\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}"
+}

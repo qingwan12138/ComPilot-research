@@ -1,0 +1,55 @@
+{"T": 2, "status": "CONFIRMED", "parent": "root", "child": "n000001", "error": null}
+{"T": 3, "status": "DUPLICATE_ARTIFACT", "parent": "root", "child": null, "error": null}
+{"T": 4, "status": "PARSE_FAILED", "parent": "root", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp02.Parallelize(L0)\ncomp04.Parallelize(L0)\ncomp01.Tile2D(L0,L1,4,8)\ncomp03"}}
+{"T": 5, "status": "CONFIRMED", "parent": "root", "child": "n000002", "error": null}
+{"T": 6, "status": "PARSE_FAILED", "parent": "n000002", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp00.Parallelize(L1)\ncomp02.Parallelize(L0)\ncomp02.Parallelize(L1)\ncomp04.P"}}
+{"T": 7, "status": "CONFIRMED", "parent": "n000001", "child": "n000003", "error": null}
+{"T": 8, "status": "NATIVE_ILLEGAL", "parent": "n000001", "child": null, "error": null}
+{"T": 9, "status": "PARSE_FAILED", "parent": "n000001", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp02.Parallelize(L0)\ncomp03.Parallelize(L0)\ncomp04.P"}}
+{"T": 10, "status": "PARSE_FAILED", "parent": "n000001", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "unpaired, malformed or multiple schedule tags"}}
+{"T": 11, "status": "UNKNOWN_BINDING_FAILURE", "parent": "n000003", "child": null, "error": null}
+{"T": 12, "status": "CONFIRMED", "parent": "root", "child": "n000004", "error": null}
+{"T": 13, "status": "CONFIRMED", "parent": "n000004", "child": "n000005", "error": null}
+{"T": 14, "status": "CONFIRMED", "parent": "n000005", "child": "n000006", "error": null}
+{"T": 15, "status": "PARSE_FAILED", "parent": "n000005", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "action 1 is incomplete or has unexpected text: Reasoning: Explore more tiling and parallelization configurations, and also consider reversing the i"}}
+{"T": 16, "status": "BIND_FAILED", "parent": "n000005", "child": null, "error": null}
+{"T": 17, "status": "STOP", "parent": "n000005", "child": null, "error": null}
+{"T": 18, "status": "CONFIRMED", "parent": "n000004", "child": "n000007", "error": null}
+{"T": 19, "status": "PARSE_FAILED", "parent": "n000004", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "action 1 is incomplete or has unexpected text: Reasoning: Explore other tiling factor combinations and potentially introduce skewing or reversal of"}}
+{"T": 20, "status": "DUPLICATE_ARTIFACT", "parent": "n000004", "child": null, "error": null}
+{"T": 21, "status": "CONFIRMED", "parent": "n000006", "child": "n000008", "error": null}
+{"T": 22, "status": "NATIVE_ILLEGAL", "parent": "n000002", "child": null, "error": null}
+{"T": 23, "status": "STOP", "parent": "root", "child": null, "error": null}
+{"T": 24, "status": "PARSE_FAILED", "parent": "n000007", "child": null, "error": {"stage": "PARSE", "type": "ProposalError", "message": "action 1 is incomplete or has unexpected text: ```schedule>comp01.Tile2D(L1,L2,16,32)"}}
+{"T": 25, "status": "NATIVE_ILLEGAL", "parent": "n000002", "child": null, "error": null}
+{"T": 26, "status": "CONFIRMED", "parent": "n000007", "child": "n000009", "error": null}
+{"T": 27, "status": "CONFIRMED", "parent": "n000007", "child": "n000010", "error": null}
+{"T": 28, "status": "CONFIRMED", "parent": "n000009", "child": "n000011", "error": null}
+{"T": 29, "status": "CONFIRMED", "parent": "n000011", "child": "n000012", "error": null}
+{"T": 30, "status": "CONFIRMED", "parent": "n000011", "child": "n000013", "error": null}
+{
+  "kernel": "3mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "selected_sha": "3bf710b17a974b461067b958d6e3e506f0eeed55fe26865067b09d0ac008aeb1",
+  "base_sha": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+  "selected_schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,16,32,comps=['AB_init', 'AB'])|T2(L1,L2,16,32,comps=['CD_init', 'CD'])|T2(L1,L2,16,32,comps=['E_init', 'E'])",
+  "tier": "short",
+  "tier_reference_ms": 9.985209,
+  "blocks": 11,
+  "warmups_per_arm": 1,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "scaled_MAD": 0.07799494893932471,
+  "median_ms": {
+    "unscheduled_1t": 10.020018,
+    "unscheduled_4t": 10.026932,
+    "optimized_4t": 2.007008
+  },
+  "paired_speedup": {
+    "optimized_vs_1t": 4.997504245125081,
+    "optimized_vs_4t": 5.005938690827341,
+    "unscheduled_4t_vs_1t": 0.9979064900206299
+  },
+  "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s11/three-tier/verification.json",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s11/three-tier/times.jsonl"
+}

@@ -1,0 +1,44 @@
+{
+ "SCHEMA_VERSION": "m4.static/1.1",
+ "ARCHITECTURE": "EM_X86_64",
+ "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+ "TARGET": "x86_64",
+ "COMPILE_CONFIG": "db76937164c71a173faf0761004c65c4eed50d64cd52ad1a5cfae19d9b2729d1",
+ "SO_SHA256": "ffb354b686a4adc1bc79d62fc22cd25e9f21c081ab04c16148737474e193c179",
+ "KERNEL_SYMBOL": "function_3mm_MEDIUM",
+ "KernelCodeKey": {
+  "symbol": "function_3mm_MEDIUM",
+  "architecture": "EM_X86_64",
+  "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+  "machine_sha256": "dfe897872cb2a9a508cc7b713cbf4dc03eb02b2d78f0cdc36769cac6975eae3a",
+  "normalized_sha256": "d277d183b92ec29355303096b093208caa4e5735c65a96f9aeca76345acdb356",
+  "scope_sha256": "27e2ba76d064b2d150bbb1710ac4bfbba37c6608d46675392cd33e1cad9f2c96"
+ },
+ "SCOPE_SYMBOLS": [
+  "function_3mm_MEDIUM",
+  "function_3mm_MEDIUM_par_for_c1"
+ ],
+ "SPILL_STATUS": "UNKNOWN",
+ "PARALLEL_CODEGEN": "PARALLEL_REGION_GENERATED",
+ "PARALLEL_SITES": [
+  {
+   "symbol": "function_3mm_MEDIUM",
+   "offset": 212,
+   "callee": "halide_do_par_for"
+  }
+ ],
+ "IDENTITY_STATUS": "KERNEL_IDENTITY_UNKNOWN",
+ "PRIOR_SOURCE": "UNAVAILABLE",
+ "COMPARABILITY": "NOT_COMPARABLE",
+ "XMM": 2,
+ "YMM": 0,
+ "ZMM": 0,
+ "STATIC_VECTOR_LOAD_COUNT": 0,
+ "STATIC_VECTOR_STORE_COUNT": 0,
+ "STATIC_VECTOR_ARITH_COUNT": 0,
+ "SCALAR_SIMD_INSN_COUNT": 22,
+ "UNCLASSIFIED_SIMD_INSN_COUNT": 0,
+ "STACK_FRAME_BYTES": 88,
+ "STACK_MEMORY_OP_COUNT": 7,
+ "STATIC_VECTOR_INSN_COUNT": 2
+}

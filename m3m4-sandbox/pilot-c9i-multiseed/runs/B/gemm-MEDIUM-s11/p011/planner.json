@@ -1,0 +1,66 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": "STOP",
+ "decision_inferred": false,
+ "decision_reason": "explicit stop",
+ "decision": "STOP",
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": null,
+ "decision_audit": "derived",
+ "decision_phase": "stop",
+ "derived_decision": "STOP",
+ "explicit_correct": null,
+ "active_before": "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+ "parent_skeleton_id": "c26d1dead98ec2c5b8276861a78da792b19a5185c56ab796a5d70a64e7008867",
+ "stop_attempt": {
+  "p": 11,
+  "T": 10,
+  "min_T": 30,
+  "accepted": false,
+  "outcome": "stop_attempt",
+  "continuation_index": 0,
+  "continuation": "The current speedup is not sufficient. Try more transformations to push for higher efficiency."
+ },
+ "record": {
+  "proposal": "",
+  "outcome": "stop",
+  "feedback": "Planner explicitly requested STOP.",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Planner explicitly requested STOP.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 0,
+ "p": 11,
+ "q_prior": 11,
+ "q_after": 12,
+ "delivered_feedback": "Planner explicitly requested STOP.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}"
+}

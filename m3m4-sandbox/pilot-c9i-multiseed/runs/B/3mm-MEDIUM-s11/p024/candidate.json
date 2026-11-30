@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,180,95)+comp03.Tile2D(L0,L1,190,105)+comp05.Tile2D(L0,L1,180,105)",
+ "outcome": "duplicate",
+ "feedback": "Repeated concrete proposal.",
+ "T": 0,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

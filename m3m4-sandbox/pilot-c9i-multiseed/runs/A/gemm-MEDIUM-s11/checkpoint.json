@@ -1,0 +1,223 @@
+{
+ "arm": "Bprime",
+ "T": 20,
+ "P": 29,
+ "A": 28,
+ "S": 30,
+ "B": 6,
+ "E": 6,
+ "V": 6,
+ "seen": [
+  "ast:F(L0,comps=['C_out', 'C_init'])",
+  "ast:P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "ast:P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+  "ast:P(L0,comps=['C_init', 'C_out'])|U(L2,2,comps=['C_out'])",
+  "ast:T2(L1,L2,8,16,comps=['C_out'])",
+  "ast:U(L2,4,comps=['C_out'])",
+  "malformed:```schedule>comp01.parallelize(l0)",
+  "malformed:comp00.parallelize(l0)+comp01.parallelize(l0)+comp01.interchange(l1,l2)+comp00.interleave(l1)",
+  "malformed:comp00.parallelize(l0)comp01.interchange(l1,l2)comp01.tile2d(l0,l1,8,16)",
+  "malformed:comp00.parallelize(l0)comp01.parallelize(l0)",
+  "malformed:comp00.parallelize(l0)comp01.parallelize(l0)comp00.reverse(l1)comp01.reverse(l1)",
+  "malformed:comp00.parallelize(l0)comp01.parallelize(l0)comp01.interchange(l1,l2)",
+  "malformed:comp00.parallelize(l0)comp01.parallelize(l0)comp01.tile2d(l1,l2,4,8)comp01.reverse(l-1)",
+  "malformed:comp00.tile2d(l0,l1,16,16)comp01.tile2d(l0,l1,16,16)comp01.interchange(l1,l2)",
+  "malformed:comp00.tile2d(l0,l1,4,8)comp01.tile2d(l0,l1,4,8)comp01.interchange(l1,l2)",
+  "malformed:comp00.tile2d(l0,l1,8,16)comp01.tile2d(l0,l1,8,16)comp00.interchange(l1,l2)comp01.interchange(l1,l2)",
+  "text:comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Reverse(L1)+comp01.Reverse(L1)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp01.Unroll(L2,2)",
+  "text:comp01.Fuse(comp00,L0)",
+  "text:comp01.Tile2D(L0,L1,8,16)",
+  "text:comp01.Tile2D(L1,L2,8,16)",
+  "text:comp01.Tile3D(L1,L2,L-1,4,8,16)+comp01.Unroll(L-1,2)",
+  "text:comp01.Unroll(L2,4)"
+ ],
+ "history": [
+  [
+   "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "ran",
+   1.5378,
+   1.4734707609573592
+  ],
+  [
+   "comp01.Fuse(comp00,L0)",
+   "ran",
+   2.285957,
+   1.000834661369396
+  ],
+  [
+   "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Interchange(L1,L2)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   null,
+   "no_proposal",
+   null,
+   null
+  ],
+  [
+   "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Tile2D(L1,L2,4,8)\ncomp01.Reverse(L-1)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp01.Unroll(L2,4)",
+   "ran",
+   4.413843,
+   0.5113704769290616
+  ],
+  [
+   "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\n",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile3D(L1,L2,L-1,4,8,16)+comp01.Unroll(L-1,2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+   "ran",
+   1.503944,
+   1.5214017277239047
+  ],
+  [
+   "\ncomp00.Tile2D(L0,L1,4,8)\ncomp01.Tile2D(L0,L1,4,8)\ncomp01.Interchange(L1,L2)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "\ncomp00.Tile2D(L0,L1,4,8)\ncomp01.Tile2D(L0,L1,4,8)\ncomp01.Interchange(L1,L2)\n",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "\ncomp00.Tile2D(L0,L1,16,16)\ncomp01.Tile2D(L0,L1,16,16)\ncomp01.Interchange(L1,L2)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "\ncomp00.Tile2D(L0,L1,8,16)\ncomp01.Tile2D(L0,L1,8,16)\ncomp00.Interchange(L1,L2)\ncomp01.Interchange(L1,L2)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L1,8,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)+comp00.Interleave(L1)",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "```schedule>comp01.Parallelize(L0)",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "\ncomp00.Parallelize(L0)\ncomp01.Interchange(L1,L2)\ncomp01.Tile2D(L0,L1,8,16)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp00.Reverse(L1)\ncomp01.Reverse(L1)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Reverse(L1)+comp01.Reverse(L1)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Unroll(L2,2)",
+   "ran",
+   2.146959,
+   1.0496516960193765
+  ],
+  [
+   "comp01.Tile2D(L1,L2,8,16)",
+   "ran",
+   3.278017,
+   0.6960517898409881
+  ]
+ ],
+ "analysis": "Reasoning: Analyze the loop dependencies and potential benefits of various parallelization strategies. This will help in identifying the best schedule to minimize the verified paired runtime on the actual target. \n\nThe initial loop nest consists of two nested loops, with `comp00` depending on the values generated by `comp01`. The goal is to improve the performance by utilizing parallelism and potentially reordering iterations where possible without violating the data dependency constraints.\n\nLet's break down the analysis based on the given information:\n\n1. **Data Dependencies**:\n   - `comp01` modifies `buf_2[a][d]`, which is used by both `comp00` and `comp01`.\n   - `comp00` uses the updated value of `buf_2[a][b]`.\n\n2. **Parallel Regions**:\n   - `comp00` can be safely parallelized across the outer loop variable `a`.\n   - `comp01` can be parallelized across the outer loop variable `a`.\n   - However, due to the update dependencies, these loops cannot be fully parallelized together. There is a race condition where `comp01` may read the old value of `buf_2[a][d]` before `comp00` updates it.\n\n3. **Possible Transformations**:\n   - **Parallelization**:\n     - Paralleling `comp00` can be done at the expense of creating redundant calculations since `comp01` is already modifying the same array elements.\n   - **Skewing and Interchanging**:\n     - Interchanging the loops might help in better load balancing but will still not resolve the data dependency issue unless handled with proper synchronization mechanisms like locks.\n\nGiven the constraints and the need to optimize for the verified paired runtime, the most promising approach would be to parallelize `comp01` while carefully managing the data flow to avoid race conditions. One possible strategy could be to use a locking mechanism to synchronize access to `buf_2[a][d]`.\n\nHowever, in the absence of a locking mechanism being implemented here, we can explore parallelizing `comp00` and `comp01` independently but with careful timing considerations.\n\nFinal reasoning and schedule proposal:\n1. Try parallelizing `comp00` and `comp01` independently to reduce sequential dependencies and overlapping computations.\n2. If necessary, implement synchronization mechanisms (e.g., mutexes) to ensure correct data flow.\n\n```\n<schedule>\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\n</schedule>\n```",
+ "current": "comp01.Tile2D(L1,L2,8,16)",
+ "current_skeleton": "eedfd1165e63565d5bc1ac91193fb35cc5e7b614a2814997d9c38818892bfa40",
+ "stop_attempts": [],
+ "continuation": null,
+ "feedback": "Verified, median 3.27802 ms (paired 0.6961x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k.outer\",\"L2\":\"@j_0.outer\",\"L3\":\"@k.inner\",\"L4\":\"@j_0.inner\"},\"uncertainty\":null}}}",
+ "current_canonical": "T2(L1,L2,8,16,comps=['C_out'])",
+ "T_native": 20,
+ "T_http": 30
+}

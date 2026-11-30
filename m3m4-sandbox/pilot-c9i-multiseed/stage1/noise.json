@@ -1,0 +1,728 @@
+[
+  {
+    "block": 0,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.517057,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048147.419271,
+      "kernel_end_unix": 1796048147.420788,
+      "thread_cpus_after": {
+        "3325": 4,
+        "3326": 2,
+        "3327": 6,
+        "3328": 0
+      }
+    }
+  },
+  {
+    "block": 0,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.015829,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048147.430684,
+      "kernel_end_unix": 1796048147.4327,
+      "thread_cpus_after": {
+        "3329": 4
+      }
+    }
+  },
+  {
+    "block": 0,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.43187,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048147.441987,
+      "kernel_end_unix": 1796048147.444419,
+      "thread_cpus_after": {
+        "3330": 4,
+        "3331": 2,
+        "3332": 6,
+        "3333": 0
+      }
+    }
+  },
+  {
+    "block": 0,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.704185,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048147.453832,
+      "kernel_end_unix": 1796048147.462536,
+      "thread_cpus_after": {
+        "3334": 4
+      }
+    }
+  },
+  {
+    "block": 1,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.63409,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048147.471787,
+      "kernel_end_unix": 1796048147.480421,
+      "thread_cpus_after": {
+        "3335": 4
+      }
+    }
+  },
+  {
+    "block": 1,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.448082,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048147.489557,
+      "kernel_end_unix": 1796048147.492005,
+      "thread_cpus_after": {
+        "3336": 4,
+        "3337": 2,
+        "3338": 6,
+        "3339": 0
+      }
+    }
+  },
+  {
+    "block": 1,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.038002,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048147.50115,
+      "kernel_end_unix": 1796048147.503188,
+      "thread_cpus_after": {
+        "3340": 4
+      }
+    }
+  },
+  {
+    "block": 1,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.513004,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048147.512316,
+      "kernel_end_unix": 1796048147.513829,
+      "thread_cpus_after": {
+        "3341": 4,
+        "3342": 2,
+        "3343": 6,
+        "3344": 0
+      }
+    }
+  },
+  {
+    "block": 2,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.510859,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048160.618668,
+      "kernel_end_unix": 1796048160.620179,
+      "thread_cpus_after": {
+        "3345": 4,
+        "3346": 2,
+        "3347": 6,
+        "3348": 0
+      }
+    }
+  },
+  {
+    "block": 2,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.007961,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048160.629602,
+      "kernel_end_unix": 1796048160.63161,
+      "thread_cpus_after": {
+        "3349": 4
+      }
+    }
+  },
+  {
+    "block": 2,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.45595,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048160.641011,
+      "kernel_end_unix": 1796048160.643467,
+      "thread_cpus_after": {
+        "3350": 4,
+        "3351": 2,
+        "3352": 6,
+        "3353": 0
+      }
+    }
+  },
+  {
+    "block": 2,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.631945,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048160.652911,
+      "kernel_end_unix": 1796048160.661543,
+      "thread_cpus_after": {
+        "3354": 4
+      }
+    }
+  },
+  {
+    "block": 3,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.69298,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048173.81885,
+      "kernel_end_unix": 1796048173.827543,
+      "thread_cpus_after": {
+        "3421": 4
+      }
+    }
+  },
+  {
+    "block": 3,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.434969,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048173.8374,
+      "kernel_end_unix": 1796048173.839835,
+      "thread_cpus_after": {
+        "3422": 4,
+        "3423": 2,
+        "3424": 6,
+        "3425": 0
+      }
+    }
+  },
+  {
+    "block": 3,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.006054,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048173.849097,
+      "kernel_end_unix": 1796048173.851103,
+      "thread_cpus_after": {
+        "3426": 4
+      }
+    }
+  },
+  {
+    "block": 3,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.482964,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048173.860191,
+      "kernel_end_unix": 1796048173.861674,
+      "thread_cpus_after": {
+        "3427": 4,
+        "3428": 2,
+        "3429": 6,
+        "3430": 0
+      }
+    }
+  },
+  {
+    "block": 4,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.523018,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048187.01865,
+      "kernel_end_unix": 1796048187.020173,
+      "thread_cpus_after": {
+        "3431": 4,
+        "3432": 2,
+        "3433": 6,
+        "3434": 0
+      }
+    }
+  },
+  {
+    "block": 4,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.068996,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048187.029569,
+      "kernel_end_unix": 1796048187.031638,
+      "thread_cpus_after": {
+        "3435": 4
+      }
+    }
+  },
+  {
+    "block": 4,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.424955,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048187.040957,
+      "kernel_end_unix": 1796048187.043382,
+      "thread_cpus_after": {
+        "3436": 4,
+        "3437": 2,
+        "3438": 6,
+        "3439": 0
+      }
+    }
+  },
+  {
+    "block": 4,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.651018,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048187.052761,
+      "kernel_end_unix": 1796048187.061412,
+      "thread_cpus_after": {
+        "3440": 4
+      }
+    }
+  },
+  {
+    "block": 5,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.714199,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048200.218886,
+      "kernel_end_unix": 1796048200.2276,
+      "thread_cpus_after": {
+        "3441": 4
+      }
+    }
+  },
+  {
+    "block": 5,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.442122,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048200.237114,
+      "kernel_end_unix": 1796048200.239556,
+      "thread_cpus_after": {
+        "3442": 4,
+        "3443": 2,
+        "3444": 6,
+        "3445": 0
+      }
+    }
+  },
+  {
+    "block": 5,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.074003,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048200.248885,
+      "kernel_end_unix": 1796048200.250959,
+      "thread_cpus_after": {
+        "3446": 4
+      }
+    }
+  },
+  {
+    "block": 5,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.507044,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048200.260285,
+      "kernel_end_unix": 1796048200.261792,
+      "thread_cpus_after": {
+        "3447": 4,
+        "3448": 2,
+        "3449": 6,
+        "3450": 0
+      }
+    }
+  },
+  {
+    "block": 6,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.517057,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048213.418804,
+      "kernel_end_unix": 1796048213.420321,
+      "thread_cpus_after": {
+        "3452": 4,
+        "3453": 2,
+        "3454": 6,
+        "3455": 0
+      }
+    }
+  },
+  {
+    "block": 6,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.07901,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048213.429808,
+      "kernel_end_unix": 1796048213.431887,
+      "thread_cpus_after": {
+        "3456": 4
+      }
+    }
+  },
+  {
+    "block": 6,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.418041,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048213.441256,
+      "kernel_end_unix": 1796048213.443674,
+      "thread_cpus_after": {
+        "3457": 4,
+        "3458": 2,
+        "3459": 6,
+        "3460": 0
+      }
+    }
+  },
+  {
+    "block": 6,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.677006,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048213.45306,
+      "kernel_end_unix": 1796048213.461737,
+      "thread_cpus_after": {
+        "3461": 4
+      }
+    }
+  },
+  {
+    "block": 7,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.700132,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048226.618851,
+      "kernel_end_unix": 1796048226.627551,
+      "thread_cpus_after": {
+        "3465": 4
+      }
+    }
+  },
+  {
+    "block": 7,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.465963,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048226.637064,
+      "kernel_end_unix": 1796048226.63953,
+      "thread_cpus_after": {
+        "3466": 4,
+        "3467": 2,
+        "3468": 6,
+        "3469": 0
+      }
+    }
+  },
+  {
+    "block": 7,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.098083,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048226.648885,
+      "kernel_end_unix": 1796048226.650983,
+      "thread_cpus_after": {
+        "3470": 4
+      }
+    }
+  },
+  {
+    "block": 7,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.513004,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048226.660086,
+      "kernel_end_unix": 1796048226.661599,
+      "thread_cpus_after": {
+        "3471": 4,
+        "3472": 2,
+        "3473": 6,
+        "3474": 0
+      }
+    }
+  },
+  {
+    "block": 8,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.537085,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048239.818779,
+      "kernel_end_unix": 1796048239.820316,
+      "thread_cpus_after": {
+        "3475": 4,
+        "3476": 2,
+        "3477": 6,
+        "3478": 0
+      }
+    }
+  },
+  {
+    "block": 8,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.055883,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048239.829771,
+      "kernel_end_unix": 1796048239.831827,
+      "thread_cpus_after": {
+        "3479": 4
+      }
+    }
+  },
+  {
+    "block": 8,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.413988,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048239.841093,
+      "kernel_end_unix": 1796048239.843507,
+      "thread_cpus_after": {
+        "3480": 4,
+        "3481": 2,
+        "3482": 6,
+        "3483": 0
+      }
+    }
+  },
+  {
+    "block": 8,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.642912,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048239.852965,
+      "kernel_end_unix": 1796048239.861608,
+      "thread_cpus_after": {
+        "3484": 4
+      }
+    }
+  },
+  {
+    "block": 9,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.677006,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048253.018887,
+      "kernel_end_unix": 1796048253.027564,
+      "thread_cpus_after": {
+        "3485": 4
+      }
+    }
+  },
+  {
+    "block": 9,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.465963,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048253.037033,
+      "kernel_end_unix": 1796048253.039499,
+      "thread_cpus_after": {
+        "3486": 4,
+        "3487": 2,
+        "3488": 6,
+        "3489": 0
+      }
+    }
+  },
+  {
+    "block": 9,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.136946,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048253.04886,
+      "kernel_end_unix": 1796048253.050997,
+      "thread_cpus_after": {
+        "3490": 4
+      }
+    }
+  },
+  {
+    "block": 9,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.507044,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048253.060272,
+      "kernel_end_unix": 1796048253.061779,
+      "thread_cpus_after": {
+        "3491": 4,
+        "3492": 2,
+        "3493": 6,
+        "3494": 0
+      }
+    }
+  },
+  {
+    "block": 10,
+    "kernel": "gemm",
+    "n": 4,
+    "ms": 1.527071,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048266.218813,
+      "kernel_end_unix": 1796048266.22034,
+      "thread_cpus_after": {
+        "3495": 4,
+        "3496": 2,
+        "3497": 6,
+        "3498": 0
+      }
+    }
+  },
+  {
+    "block": 10,
+    "kernel": "gemm",
+    "n": 1,
+    "ms": 2.05493,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048266.229888,
+      "kernel_end_unix": 1796048266.231943,
+      "thread_cpus_after": {
+        "3499": 4
+      }
+    }
+  },
+  {
+    "block": 10,
+    "kernel": "3mm",
+    "n": 4,
+    "ms": 2.405167,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048266.24132,
+      "kernel_end_unix": 1796048266.243725,
+      "thread_cpus_after": {
+        "3500": 4,
+        "3501": 2,
+        "3502": 6,
+        "3503": 0
+      }
+    }
+  },
+  {
+    "block": 10,
+    "kernel": "3mm",
+    "n": 1,
+    "ms": 8.733988,
+    "cpu": {
+      "main_cpu_before": 4,
+      "main_cpu_after": 4,
+      "kernel_start_unix": 1796048266.253134,
+      "kernel_end_unix": 1796048266.261868,
+      "thread_cpus_after": {
+        "3504": 4
+      }
+    }
+  }
+]

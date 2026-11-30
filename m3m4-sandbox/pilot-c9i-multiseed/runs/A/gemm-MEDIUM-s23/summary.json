@@ -1,0 +1,309 @@
+{
+ "group": "A",
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "seed": 23,
+ "T": 30,
+ "T_native": 21,
+ "P": 29,
+ "A": 26,
+ "S": 81,
+ "B": 15,
+ "V": 15,
+ "E": 15,
+ "Q_init": 1,
+ "Q_opt": 29,
+ "unique_skeletons": 8,
+ "skeleton_keys": [
+  "0fb1c6ae4b9213f9b83d0f7ff582a9e60e12acca8378f4166f9a15a20010058a",
+  "183b8725f6ea82633580b66e733183815dadb802c091c039bf0270d6392bf06e",
+  "1bd0bb9e0162344aaace8efbbef3ef0e6ab1076f8a371f6274e42ee5d7408525",
+  "2cf2c46e4233739ff32453b8d987acc503276a1338346d558a5636b9322e5258",
+  "38545088b58a607aa88dcd2e374cd24ccc1a57c68b03d50da2a1486faeb12499",
+  "4d0e004913be22f8827ba829a7e30b99968b72b8e6240556e07bdadf60e93a24",
+  "df0fdd8bc911ec8f36c35ed2019d22d6f76473db83f8a6526738125ee3b62870",
+  "e21154daee5f91a5b911d965d005ac9cc6e930f3db9e8ecb9329f2a40b49fad5"
+ ],
+ "bprime_unique_skeletons": 9,
+ "repeat_prefix_recognized": 0,
+ "repeat_prefix_intercepted_pre_native": 0,
+ "native_legal_proposals": 16,
+ "native_legal_denominator": 29,
+ "native_legal_rate": 0.5517241379310345,
+ "stop": "HTTP_REQUEST_CAP",
+ "stop_attempts": [],
+ "outcomes": {
+  "ran": 15,
+  "rebind_required": 4,
+  "format_invalid": 2,
+  "duplicate": 5,
+  "no_proposal": 3
+ },
+ "prompt_tokens": 113056,
+ "completion_tokens": 4252,
+ "retries": 0,
+ "truncated_http": 0,
+ "started_unix": 1796050494.450534,
+ "finished_unix": 1796050618.6951299,
+ "baseline": 2.129078,
+ "confirmation": {
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "base_sha": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+  "selected_sha": "91d723d02718e69c3ca0dc4038ac66d76d19b4323e09e5edaaec253a8e033ecf",
+  "selected_schedule": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])|T2(L1,L2,16,16,comps=['C_out'])",
+  "selected_folder": "p007",
+  "base_verify": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "seed": 47023,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.0028596359998118714,
+   "library_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+    "a6dd90362c1fffcb2328be370eb9d410d5ed34bd0f29d35151c069687be781b0",
+    "35909305fe57385c6d96e21461cd342379ebf8c0386ffe6baed65e1493a15b33"
+   ],
+   "expected_sha256": [
+    "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+    "a6dd90362c1fffcb2328be370eb9d410d5ed34bd0f29d35151c069687be781b0",
+    "9dbb9d1695b89f524a8a9823e95ae96cbce87f3289ab9f80b965383177e7efad"
+   ],
+   "output_sha256": [
+    [
+     "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+     "a6dd90362c1fffcb2328be370eb9d410d5ed34bd0f29d35151c069687be781b0",
+     "6180ba64bf34cac28994b99c26423b8b89b9a6f79c64e3f53ba9d2e72687c4e6"
+    ],
+    [
+     "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+     "a6dd90362c1fffcb2328be370eb9d410d5ed34bd0f29d35151c069687be781b0",
+     "6180ba64bf34cac28994b99c26423b8b89b9a6f79c64e3f53ba9d2e72687c4e6"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 5.329070518200751e-15
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 5.329070518200751e-15
+      }
+     }
+    }
+   ],
+   "wall_s": 0.0928472979999242,
+   "verify_s": 0.12480615599997691,
+   "verify_rc": 0,
+   "configured_threads": 4
+  },
+  "selected_verify": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "seed": 47023,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.0029155769998396863,
+   "library_sha256": "91d723d02718e69c3ca0dc4038ac66d76d19b4323e09e5edaaec253a8e033ecf",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+    "a6dd90362c1fffcb2328be370eb9d410d5ed34bd0f29d35151c069687be781b0",
+    "35909305fe57385c6d96e21461cd342379ebf8c0386ffe6baed65e1493a15b33"
+   ],
+   "expected_sha256": [
+    "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+    "a6dd90362c1fffcb2328be370eb9d410d5ed34bd0f29d35151c069687be781b0",
+    "9dbb9d1695b89f524a8a9823e95ae96cbce87f3289ab9f80b965383177e7efad"
+   ],
+   "output_sha256": [
+    [
+     "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+     "a6dd90362c1fffcb2328be370eb9d410d5ed34bd0f29d35151c069687be781b0",
+     "10339f8190163d895bc705f726499252ef41126a7bb659c893bebad1a29d75c7"
+    ],
+    [
+     "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+     "a6dd90362c1fffcb2328be370eb9d410d5ed34bd0f29d35151c069687be781b0",
+     "10339f8190163d895bc705f726499252ef41126a7bb659c893bebad1a29d75c7"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 1.0658141036401503e-14
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 1.0658141036401503e-14
+      }
+     }
+    }
+   ],
+   "wall_s": 0.08809930100005658,
+   "verify_s": 0.12001650899992455,
+   "verify_rc": 0,
+   "configured_threads": 4
+  },
+  "blocks": 11,
+  "raw_ms": [
+   0.520945,
+   0.49901,
+   0.51713,
+   0.509977,
+   0.500917,
+   0.509024,
+   0.502825,
+   0.518084,
+   0.511169,
+   0.515223,
+   0.514984
+  ],
+  "baseline_raw_ms": [
+   2.116203,
+   2.121925,
+   2.122879,
+   2.170086,
+   2.110958,
+   2.14386,
+   2.115965,
+   2.110958,
+   2.130032,
+   2.135992,
+   2.110004
+  ],
+  "latency_ms": 0.511169,
+  "baseline_median_ms": 2.121925,
+  "normalized_latency": 0.23998184064840342,
+  "paired_speedup": 4.166981957043561,
+  "median_paired_speedup": 4.166981957043561,
+  "scaled_MAD": 0.09172142742936093,
+  "tier": "short",
+  "tier_reference_ms": 2.129078,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/gemm-MEDIUM-s23/confirmation/times.jsonl",
+  "warmups_per_arm": 1,
+  "median_selected_ms": 0.511169
+ },
+ "final_speedup": 4.166981957043561,
+ "m4_appends": 0
+}

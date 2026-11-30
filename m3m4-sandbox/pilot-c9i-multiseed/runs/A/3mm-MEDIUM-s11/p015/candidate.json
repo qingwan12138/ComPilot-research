@@ -1,0 +1,201 @@
+{
+ "canonical": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,8,16,comps=['AB_init', 'AB'])|T2(L0,L1,8,16,comps=['CD_init', 'CD'])|T2(L0,L1,8,16,comps=['E_init', 'E'])",
+ "key": "ast:P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,8,16,comps=['AB_init', 'AB'])|T2(L0,L1,8,16,comps=['CD_init', 'CD'])|T2(L0,L1,8,16,comps=['E_init', 'E'])",
+ "proposal": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,8,16)+comp03.Tile2D(L0,L1,8,16)+comp05.Tile2D(L0,L1,8,16)",
+ "T": 1,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": true,
+ "legality_schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,8,16,comps=['AB_init', 'AB'])|T2(L0,L1,8,16,comps=['CD_init', 'CD'])|T2(L0,L1,8,16,comps=['E_init', 'E'])",
+ "solver_s": 0.33871138599988626,
+ "legality": true,
+ "compile_s": 1.3583965279999575,
+ "object_sha256": "c63c341513a7d0a5acff8a4dcb574ac2ed689055cd3b902ff03698634bd99294",
+ "object": "5cf591435e8d6692eef4a168431dfd93a39d433f7f3b7b658142f8394b905d3c",
+ "baseline_sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+ "verification": {
+  "status": "VALID",
+  "kernel": "3mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "input_mode": "generated",
+  "reference_sha256": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+  "reference_s": 0.012750785999969594,
+  "library_sha256": "5cf591435e8d6692eef4a168431dfd93a39d433f7f3b7b658142f8394b905d3c",
+  "buffer_order": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "input_sha256": [
+   "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+   "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+   "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+   "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+   "198ea64787914e299cd700203cfeb16d48cfbf58ebc0783ec704cb4c97fdb7f2"
+  ],
+  "expected_sha256": [
+   "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+   "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+   "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+   "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+   "2f8bae4a8f8a90f3a68067ccac63ba9f1e15d51758f3e4200fcc1912eee697a0"
+  ],
+  "output_sha256": [
+   [
+    "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+    "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+    "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+    "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+    "2f8bae4a8f8a90f3a68067ccac63ba9f1e15d51758f3e4200fcc1912eee697a0"
+   ],
+   [
+    "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+    "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+    "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+    "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+    "2f8bae4a8f8a90f3a68067ccac63ba9f1e15d51758f3e4200fcc1912eee697a0"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 4e-10,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_unchanged": true,
+     "D_finite": true,
+     "D_unchanged": true,
+     "E_finite": true,
+     "E_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "D": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "E": {
+      "role": "mutable",
+      "max_abs_error": 0.0
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_unchanged": true,
+     "D_finite": true,
+     "D_unchanged": true,
+     "E_finite": true,
+     "E_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "D": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "E": {
+      "role": "mutable",
+      "max_abs_error": 0.0
+     }
+    }
+   }
+  ],
+  "wall_s": 0.10904099799995493,
+  "verify_s": 0.14233378800008722,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "blocks": 3,
+ "raw_ms": [
+  2.796888,
+  2.811909,
+  2.794981
+ ],
+ "baseline_raw_ms": [
+  9.976149,
+  9.973049,
+  9.958029
+ ],
+ "latency_ms": 2.796888,
+ "baseline_median_ms": 9.973049,
+ "normalized_latency": 0.2806761257674586,
+ "paired_speedup": 3.562825292908968,
+ "median_paired_speedup": 3.562825292908968,
+ "scaled_MAD": 0.0060036266042608,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/3mm-MEDIUM-s11/p015/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 2.79689 ms (paired 3.563x).",
+ "wall_s": 2.975321125000164,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "function_3mm_MEDIUM_tcKwW.o.h",
+   "bytes": 95538
+  },
+  {
+   "file": "candidate.so",
+   "bytes": 116904
+  },
+  {
+   "file": "base-rebuilt.so",
+   "bytes": 116728
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 173
+  }
+ ]
+}

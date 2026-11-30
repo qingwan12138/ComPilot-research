@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)+comp04.Parallelize(L0)+comp05.Parallelize(L0)+comp00.Interchange(L0,L1)+comp00.Skew(L0,L1)+comp01.Interchange(L0,L1,L2)+comp01.Skew(L0,L1,L2)+comp02.Interchange(L0,L1)+comp02.Skew(L0,L1)+comp03.Interchange(L0,L1,L2)+comp03.Skew(L0,L1,L2)+comp04.Interchange(L0,L1)+comp04.Skew(L0,L1)+comp05.Interchange(L0,L1,L2)+comp05.Skew(L0,L1,L2)",
+ "outcome": "format_invalid",
+ "feedback": "Interchange expects 2 arguments, received 3",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

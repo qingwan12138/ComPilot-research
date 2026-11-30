@@ -1,0 +1,201 @@
+{
+ "canonical": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,8,16,comps=['AB_init', 'AB'])|T2(L0,L1,8,16,comps=['CD_init', 'CD'])|T2(L0,L1,8,16,comps=['E_init', 'E'])|U(L4,2,comps=['AB'])|U(L4,2,comps=['CD'])|U(L4,2,comps=['E'])",
+ "key": "ast:P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,8,16,comps=['AB_init', 'AB'])|T2(L0,L1,8,16,comps=['CD_init', 'CD'])|T2(L0,L1,8,16,comps=['E_init', 'E'])|U(L4,2,comps=['AB'])|U(L4,2,comps=['CD'])|U(L4,2,comps=['E'])",
+ "proposal": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,8,16)+comp03.Tile2D(L0,L1,8,16)+comp05.Tile2D(L0,L1,8,16)+comp01.Unroll(L-1,2)+comp03.Unroll(L-1,2)+comp05.Unroll(L-1,2)",
+ "T": 1,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": true,
+ "legality_schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L0,L1,8,16,comps=['AB_init', 'AB'])|T2(L0,L1,8,16,comps=['CD_init', 'CD'])|T2(L0,L1,8,16,comps=['E_init', 'E'])|U(L4,2,comps=['AB'])|U(L4,2,comps=['CD'])|U(L4,2,comps=['E'])",
+ "solver_s": 0.8773036480001792,
+ "legality": true,
+ "compile_s": 2.041514240000197,
+ "object_sha256": "c5eb3e611f6d85c35936a610a0db3bb507ba7278146546f60dbd3a962f3936eb",
+ "object": "5c0f05f6bd98fe7ebe54173dd000dd933019ffd87784db1fd93ce12f468db6b1",
+ "baseline_sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+ "verification": {
+  "status": "VALID",
+  "kernel": "3mm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "input_mode": "generated",
+  "reference_sha256": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+  "reference_s": 0.012898827999833884,
+  "library_sha256": "5c0f05f6bd98fe7ebe54173dd000dd933019ffd87784db1fd93ce12f468db6b1",
+  "buffer_order": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "input_sha256": [
+   "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+   "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+   "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+   "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+   "198ea64787914e299cd700203cfeb16d48cfbf58ebc0783ec704cb4c97fdb7f2"
+  ],
+  "expected_sha256": [
+   "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+   "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+   "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+   "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+   "2f8bae4a8f8a90f3a68067ccac63ba9f1e15d51758f3e4200fcc1912eee697a0"
+  ],
+  "output_sha256": [
+   [
+    "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+    "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+    "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+    "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+    "d25b893117b4d52787e36b2ae88cab999c7b4f276e97314308d832e8ecce1ca3"
+   ],
+   [
+    "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+    "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+    "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+    "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+    "d25b893117b4d52787e36b2ae88cab999c7b4f276e97314308d832e8ecce1ca3"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 4e-10,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_unchanged": true,
+     "D_finite": true,
+     "D_unchanged": true,
+     "E_finite": true,
+     "E_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "D": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "E": {
+      "role": "mutable",
+      "max_abs_error": 7.815970093361102e-14
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_unchanged": true,
+     "D_finite": true,
+     "D_unchanged": true,
+     "E_finite": true,
+     "E_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "D": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "E": {
+      "role": "mutable",
+      "max_abs_error": 7.815970093361102e-14
+     }
+    }
+   }
+  ],
+  "wall_s": 0.11036943000021893,
+  "verify_s": 0.1443275999999969,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "blocks": 3,
+ "raw_ms": [
+  2.46191,
+  2.440929,
+  2.45595
+ ],
+ "baseline_raw_ms": [
+  10.032892,
+  9.97591,
+  9.990931
+ ],
+ "latency_ms": 2.45595,
+ "baseline_median_ms": 9.990931,
+ "normalized_latency": 0.24538388333094785,
+ "paired_speedup": 4.075247267365582,
+ "median_paired_speedup": 4.075247267365582,
+ "scaled_MAD": 0.010668493850595004,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/3mm-MEDIUM-s11/p010/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 2.45595 ms (paired 4.075x).",
+ "wall_s": 4.20674353000004,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "function_3mm_MEDIUM_tcKwW.o.h",
+   "bytes": 95538
+  },
+  {
+   "file": "candidate.so",
+   "bytes": 116904
+  },
+  {
+   "file": "base-rebuilt.so",
+   "bytes": 116728
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 173
+  }
+ ]
+}

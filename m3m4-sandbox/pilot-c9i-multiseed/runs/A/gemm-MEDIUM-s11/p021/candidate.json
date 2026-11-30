@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)+comp00.Interleave(L1)",
+ "outcome": "format_invalid",
+ "feedback": "unknown operation Interleave",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

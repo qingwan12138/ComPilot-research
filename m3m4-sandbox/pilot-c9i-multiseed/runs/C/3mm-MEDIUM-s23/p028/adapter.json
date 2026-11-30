@@ -1,0 +1,18 @@
+{
+ "S": 1,
+ "B": 1,
+ "V": 0,
+ "E": 0,
+ "canonical": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,8,16,comps=['AB_init', 'AB'])|T2(L1,L2,8,16,comps=['CD_init', 'CD'])|T2(L1,L2,8,16,comps=['E_init', 'E'])|R(L1,comps=['AB_init', 'AB'])|R(L1,comps=['CD_init', 'CD'])|R(L1,comps=['E_init', 'E'])",
+ "key": "ast:P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,8,16,comps=['AB_init', 'AB'])|T2(L1,L2,8,16,comps=['CD_init', 'CD'])|T2(L1,L2,8,16,comps=['E_init', 'E'])|R(L1,comps=['AB_init', 'AB'])|R(L1,comps=['CD_init', 'CD'])|R(L1,comps=['E_init', 'E'])",
+ "proposal": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L1,L2,8,16)+comp03.Tile2D(L1,L2,8,16)+comp05.Tile2D(L1,L2,8,16)+comp01.Reverse(L1)+comp03.Reverse(L1)+comp05.Reverse(L1)",
+ "T": 1,
+ "parallel": true,
+ "legality_schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,8,16,comps=['AB_init', 'AB'])|T2(L1,L2,8,16,comps=['CD_init', 'CD'])|T2(L1,L2,8,16,comps=['E_init', 'E'])|R(L1,comps=['AB_init', 'AB'])|R(L1,comps=['CD_init', 'CD'])|R(L1,comps=['E_init', 'E'])",
+ "solver_s": 0.29847099199969307,
+ "legality": true,
+ "compile_s": 1.2554874269999345,
+ "object_sha256": "58ad8070b014e46f305e6f477696e40d7da74793ea8e14c2ca54a628a037a323",
+ "object": "74a12e029c7392bcb425150e4c142b83b5b2d739fbfb1d81514e3e530d88614d",
+ "status": "CONFIRMED"
+}

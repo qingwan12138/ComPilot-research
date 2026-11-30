@@ -1,0 +1,11 @@
+{
+ "proposal": "comp01.Tile2D(L0,L1,10,10)+comp03.Tile2D(L0,L1,10,10)+comp05.Tile2D(L0,L1,10,10)+comp01.Unroll(L2,3)+comp03.Unroll(L2,3)+comp05.Unroll(L2,3)",
+ "outcome": "rebind_required",
+ "feedback": "rebind_required at action 4 comp01.Unroll(L2,3): ValueError: AB_init: cannot identify full-tile and tail partitions\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@l.outer\",\"L2\":\"@i.inner\",\"L3\":\"@l.inner\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@l.outer\",\"L2\":\"@i.inner\",\"L3\":\"@l.inner\",\"L4\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1.outer\",\"L1\":\"@m.outer\",\"L2\":\"@l_1.inner\",\"L3\":\"@m.inner\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1.outer\",\"L1\":\"@m.outer\",\"L2\":\"@l_1.inner\",\"L3\":\"@m.inner\",\"L4\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1.outer\",\"L1\":\"@m_1.outer\",\"L2\":\"@i_1.inner\",\"L3\":\"@m_1.inner\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1.outer\",\"L1\":\"@m_1.outer\",\"L2\":\"@i_1.inner\",\"L3\":\"@m_1.inner\",\"L4\":\"@l_3\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

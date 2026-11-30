@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Fuse(comp01,L1)+comp00.Fuse(comp02,L1)+comp00.Fuse(comp03,L1)",
+ "outcome": "illegal",
+ "feedback": "illegal at action 3 comp00.Fuse(comp03,L1): CannotApplyException: Cannot update the loop tree for an illegal schedule prefix.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@fused2_axis1\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@fused2_axis1\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@fused2_axis1\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

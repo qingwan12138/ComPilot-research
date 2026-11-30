@@ -1,0 +1,81 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp01.Parallelize(L0)+comp01.Tile2D(L1,L2,8,16)-comp01.Unroll(L-1,4)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp01.Tile2D(L1,L2,8,16)",
+ "parent_skeleton_id": "6a9b7a0b84ac034cb6dfc460f881dc94050d5dc56f922e277078662cd8595c55",
+ "first_failure": "format",
+ "parser_error": "action 2 is incomplete or has unexpected text: comp01.Tile2D(L1,L2,8,16)-comp01.Unroll(L-1,4)",
+ "record": {
+  "proposal": "comp01.Parallelize(L0)+comp01.Tile2D(L1,L2,8,16)-comp01.Unroll(L-1,4)",
+  "outcome": "format_invalid",
+  "feedback": "action 2 is incomplete or has unexpected text: comp01.Tile2D(L1,L2,8,16)-comp01.Unroll(L-1,4)",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "action 2 is incomplete or has unexpected text: comp01.Tile2D(L1,L2,8,16)-comp01.Unroll(L-1,4)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:comp01.parallelize(l0)+comp01.tile2d(l1,l2,8,16)-comp01.unroll(l-1,4)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "ey_slice": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@j_f"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "ey_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i",
+     "L2": "@j_f_0"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "ex_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i_f",
+     "L2": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "hz_out": {
+    "levels": {
+     "L0": "@t",
+     "L1": "@i_m",
+     "L2": "@j_m"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 10,
+ "q_prior": 10,
+ "q_after": 11,
+ "delivered_feedback": "action 2 is incomplete or has unexpected text: comp01.Tile2D(L1,L2,8,16)-comp01.Unroll(L-1,4)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}"
+}

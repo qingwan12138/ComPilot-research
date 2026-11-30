@@ -1,0 +1,403 @@
+{
+ "seed": 11,
+ "nodes": 9,
+ "edges": 8,
+ "skeleton_stats": {
+  "3cee15a2e9a072f12003cc53e38a0d869c493cb023459ae7a36a2c875c8e2e57": {
+   "expansions": 10,
+   "valid_evals": 2,
+   "best_reward": 0.3880975051252654,
+   "consecutive_no_improve": 1,
+   "measurements": [
+    "03976ee5173c291e9ce3e2804c1849fd159dbc8b8e277c1fdb64ace1a44a2275",
+    "3f2cffb5827b3eae38c087b7788b6a38128d180ca6a0bf4c9b6aab1361da0d1f"
+   ]
+  },
+  "a2dce0e905d07c354df16daa7db652dc1b2cee23f75a120397803ef8f2560cee": {
+   "expansions": 3,
+   "valid_evals": 0,
+   "best_reward": 0.3880975051252654,
+   "consecutive_no_improve": 0,
+   "measurements": []
+  },
+  "ad9623cfceb782e22455846bb80585c74b1b0e8f522859f377f48833a0c75481": {
+   "expansions": 3,
+   "valid_evals": 2,
+   "best_reward": -0.8672296086556686,
+   "consecutive_no_improve": 1,
+   "measurements": [
+    "d4d47a6bb623fd44c5a6b9d11dd35d26b706a96bfb4c54aec2c15c086ab5f2e4",
+    "9820fe1db3e85920be719c18ecbeb297c849e39ab3d50708417d6a3d6db13084"
+   ]
+  },
+  "3196e763872e02dff782f17dc6201aa443e0da215f7e248c937fb5dc674a6526": {
+   "expansions": 4,
+   "valid_evals": 1,
+   "best_reward": 0.4072502700688774,
+   "consecutive_no_improve": 0,
+   "measurements": [
+    "342738a529d5044ceccdb6afd20ec47887b4f4aae2dfe2a3ea7d652dce00ea66"
+   ]
+  },
+  "ea44c46c86f1a6ccb8268fc5cf52a0890b1f96fbe04938ac6a1157a87ee96f4f": {
+   "expansions": 4,
+   "valid_evals": 0,
+   "best_reward": 0.4072502700688774,
+   "consecutive_no_improve": 0,
+   "measurements": []
+  },
+  "b3bdb15d96dfb2089662493e7b2dd4266a328b612c74f82fc84735d0e4ed3e50": {
+   "expansions": 4,
+   "valid_evals": 0,
+   "best_reward": -1.8270646011376623,
+   "consecutive_no_improve": 0,
+   "measurements": []
+  },
+  "096134218c539ec053b402ef2b61e7188933517bf9948ece876cd01b1def92c6": {
+   "expansions": 1,
+   "valid_evals": 0,
+   "best_reward": 0.3880975051252654,
+   "consecutive_no_improve": 0,
+   "measurements": []
+  }
+ },
+ "artifact_hits": {
+  "769bdd9a1d0884c686b953088b749f9d7164ecdb0cdae3ab0dfc5780b647a2ca": 1,
+  "ee271dda6c1289351b51adfc19982992753ba4eb875c880a97f6982d70bd4e35": 3,
+  "45ccb3e50f9ac3fcbcca955a70c567e8070315e5ba88879d030cda12d4f75f62": 1,
+  "bb6b7dd0f43e5a3b9099df912bfbde1cf7175502da3474615fc057c3b28a8553": 1,
+  "04239cf712e29bd563c8685d53a52f2156a1ca3ef7b32eb76ff379d92a241300": 3,
+  "9ddc40d7246e5de36a9c6752bbdb2fbb64d3596f35dfb50059559e7df88ab9af": 1
+ },
+ "global_best": {
+  "node_id": "n000004",
+  "reward": 0.4072502700688774,
+  "raw_schedule": [
+   "comp00.Parallelize(L0)",
+   "comp01.Interchange(L1,L2)"
+  ],
+  "active_schedule": [
+   "comp00.Parallelize(L0)",
+   "comp01.Interchange(L1,L2)"
+  ],
+  "artifact_key": "04239cf712e29bd563c8685d53a52f2156a1ca3ef7b32eb76ff379d92a241300",
+  "measurement_key": "342738a529d5044ceccdb6afd20ec47887b4f4aae2dfe2a3ea7d652dce00ea66",
+  "validation_ref": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s11/p016/validation.json",
+  "measurement_ref": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s11/p016/times.jsonl",
+  "paired_blocks": [
+   [
+    2.272129,
+    1.512051
+   ],
+   [
+    2.274036,
+    1.51515
+   ],
+   [
+    2.276897,
+    1.488924
+   ]
+  ],
+  "noise_flagged": false
+ },
+ "cache_hits": 4,
+ "execution_contract_fingerprint": "defa95d28c05eee37b4694593b4e8f120a78fc8e682d8643ab9a40132c4e423c",
+ "T": 30,
+ "logical_opt": 29,
+ "optimization_requests": 29,
+ "stop": "BUDGET",
+ "ledger": {
+  "T": 30,
+  "A": 25,
+  "S": 39,
+  "B": 9,
+  "V": 5,
+  "E": 5,
+  "H": 73.63027754300037
+ },
+ "physical_search": {
+  "S": 49,
+  "B": 9,
+  "V": 5,
+  "E": 5
+ },
+ "winner": {
+  "object": "9261dcb783f2e0040a2a824d31e7cb13179fcfa2d0e839b4d99cf4dab8820143",
+  "parallel": true,
+  "canonical": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+  "folder": "p016",
+  "selected_node": "n000004",
+  "selected_schedule": [
+   "comp00.Parallelize(L0)",
+   "comp01.Interchange(L1,L2)"
+  ]
+ },
+ "noise_withheld": 0,
+ "statuses": {
+  "UNKNOWN_BINDING_FAILURE": 11,
+  "CONFIRMED": 8,
+  "NO_OP": 4,
+  "PARSE_FAILED": 3,
+  "STOP": 1,
+  "DUPLICATE_ARTIFACT": 1,
+  "BIND_FAILED": 1
+ },
+ "confirmation": {
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "base_sha": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+  "selected_sha": "9261dcb783f2e0040a2a824d31e7cb13179fcfa2d0e839b4d99cf4dab8820143",
+  "selected_schedule": "P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+  "selected_folder": "p016",
+  "base_verify": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "seed": 47011,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.0031055849999575003,
+   "library_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+    "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+    "88774ae574e7a7efafc6f209e4cfad3e60130cd0a20d08d8163a4175b27344ba"
+   ],
+   "expected_sha256": [
+    "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+    "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+    "5f24799ae8343e3b9fa996b99ed309a395a47341c14a6709e2fc710010fac795"
+   ],
+   "output_sha256": [
+    [
+     "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+     "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+     "86acbd7b4ae6a4a13a402f65020fb0d52c75dd1784653028e5c2305d68b4951b"
+    ],
+    [
+     "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+     "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+     "86acbd7b4ae6a4a13a402f65020fb0d52c75dd1784653028e5c2305d68b4951b"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 4.440892098500626e-15
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 4.440892098500626e-15
+      }
+     }
+    }
+   ],
+   "wall_s": 0.09678497599998082,
+   "verify_s": 0.13110616699987077,
+   "verify_rc": 0,
+   "configured_threads": 4
+  },
+  "selected_verify": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "seed": 47011,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.003102249000221491,
+   "library_sha256": "9261dcb783f2e0040a2a824d31e7cb13179fcfa2d0e839b4d99cf4dab8820143",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+    "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+    "88774ae574e7a7efafc6f209e4cfad3e60130cd0a20d08d8163a4175b27344ba"
+   ],
+   "expected_sha256": [
+    "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+    "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+    "5f24799ae8343e3b9fa996b99ed309a395a47341c14a6709e2fc710010fac795"
+   ],
+   "output_sha256": [
+    [
+     "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+     "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+     "86acbd7b4ae6a4a13a402f65020fb0d52c75dd1784653028e5c2305d68b4951b"
+    ],
+    [
+     "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+     "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+     "86acbd7b4ae6a4a13a402f65020fb0d52c75dd1784653028e5c2305d68b4951b"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 4.440892098500626e-15
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 4.440892098500626e-15
+      }
+     }
+    }
+   ],
+   "wall_s": 0.09461875300030442,
+   "verify_s": 0.12868859199988947,
+   "verify_rc": 0,
+   "configured_threads": 4
+  },
+  "blocks": 11,
+  "raw_ms": [
+   1.477957,
+   1.507044,
+   1.468897,
+   1.461029,
+   1.467943,
+   1.483917,
+   1.549006,
+   1.476049,
+   1.487017,
+   1.484156,
+   1.481056
+  ],
+  "baseline_raw_ms": [
+   2.274036,
+   2.276182,
+   2.25997,
+   2.254009,
+   2.264977,
+   2.272844,
+   2.255917,
+   2.275944,
+   2.330065,
+   2.267122,
+   2.267838
+  ],
+  "latency_ms": 1.481056,
+  "baseline_median_ms": 2.267838,
+  "normalized_latency": 0.6499630526068929,
+  "paired_speedup": 1.5385489928837761,
+  "median_paired_speedup": 1.5385489928837761,
+  "scaled_MAD": 0.010225922142194687,
+  "tier": "short",
+  "tier_reference_ms": 2.25687,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s11/confirmation/times.jsonl",
+  "warmups_per_arm": 1,
+  "median_selected_ms": 1.481056
+ }
+}

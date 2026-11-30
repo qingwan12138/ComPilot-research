@@ -1,0 +1,244 @@
+{
+ "arm": "Bprime",
+ "T": 25,
+ "P": 29,
+ "A": 26,
+ "S": 44,
+ "B": 3,
+ "E": 3,
+ "V": 3,
+ "seen": [
+  "ast:I(L1,L2,comps=['C_out'])",
+  "ast:P(L0,comps=['C_init', 'C_out'])",
+  "ast:P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "malformed:comp00.parallelize(l0)+comp01.parallelize(l0)comp00.tile2d(l0,l1,32,32)+comp01.tile2d(l0,l2,32,8)",
+  "text:comp00.Fuse(comp01,L0)+comp00.Tile2D(L0,L1,16,16)+comp00.Tile2D(L0,L2,8,8)+comp00.Unroll(L-1,4)",
+  "text:comp00.Parallelize(L0)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Reverse(L1)+comp01.Reverse(L1)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L0,L1,32,32)+comp01.Tile2D(L0,L1,32,32)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L0,L1,32,32)+comp01.Tile2D(L0,L1,32,32)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+  "text:comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,64,32)",
+  "text:comp00.Parallelize(L0)+comp01.Tile3D(L0,L1,L2,16,8,32)",
+  "text:comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)",
+  "text:comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+  "text:comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Unroll(L1,4)+comp01.Unroll(L1,4)",
+  "text:comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)+comp01.Unroll(L2,16)",
+  "text:comp00.Tile2D(L0,L1,32,32)+comp01.Tile2D(L0,L2,32,8)+comp00.Unroll(L-1,4)+comp01.Unroll(L-1,4)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+  "text:comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp00.Unroll(L-1,2)+comp01.Unroll(L-1,2)",
+  "text:comp00.Tile2D(L0,L1,64,16)+comp01.Tile2D(L0,L1,64,16)",
+  "text:comp00.Tile2D(L0,L1,64,32)",
+  "text:comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,220,32)",
+  "text:comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,64,32)",
+  "text:comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,64,32)+comp00.Unroll(L-1,8)+comp01.Unroll(L-1,8)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+  "text:comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,64,32)+comp01.Unroll(L-1,2)",
+  "text:comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)",
+  "text:comp01.Interchange(L1,L2)",
+  "text:comp01.Interchange(L1,L2)+comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)+comp01.Unroll(L2,16)",
+  "text:comp01.Tile2D(L0,L2,32,8)+comp00.Tile2D(L0,L1,32,8)"
+ ],
+ "history": [
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "ran",
+   1.538992,
+   1.4697132928566232
+  ],
+  [
+   "comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,64,32)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,220,32)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Reverse(L1)+comp01.Reverse(L1)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,64,32)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,64,32)+comp01.Unroll(L-1,2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Tile3D(L0,L1,L2,16,8,32)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)+comp01.Tile2D(L0,L1,4,8)+comp00.Unroll(L-1,2)+comp01.Unroll(L-1,2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)+comp00.Parallelize(L0)+comp01.Parallelize(L0)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,64,32)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   null,
+   "stop_attempt",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Unroll(L1,4)+comp01.Unroll(L1,4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)+comp01.Unroll(L2,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,64,16)+comp01.Tile2D(L0,L1,64,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L1,L2,4,8)+comp01.Tile2D(L1,L2,4,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   null,
+   "no_proposal",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L1,L2)",
+   "ran",
+   5.406857,
+   0.42126445477383023
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L0,L1,32,32)+comp01.Tile2D(L0,L1,32,32)+comp00.Interchange(L1,L2)+comp01.Interchange(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L1,L2)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp00.Tile2D(L0,L1,16,16)+comp00.Tile2D(L0,L2,8,8)+comp00.Unroll(L-1,4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   null,
+   "stop_attempt",
+   null,
+   null
+  ],
+  [
+   "comp01.Interchange(L1,L2)+comp00.Tile2D(L0,L1,32,16)+comp01.Tile2D(L0,L1,32,16)+comp01.Unroll(L2,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp00.Tile2D(L0,L1,32,32)+comp01.Tile2D(L0,L1,32,32)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L0,L2,32,8)+comp00.Tile2D(L0,L1,32,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0)",
+   "ran",
+   1.532078,
+   1.4849048155511664
+  ],
+  [
+   "comp00.Tile2D(L0,L1,64,32)+comp01.Tile2D(L0,L1,64,32)+comp00.Unroll(L-1,8)+comp01.Unroll(L-1,8)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L0) + comp01.Parallelize(L0)\ncomp00.Tile2D(L0, L1, 32, 32) + comp01.Tile2D(L0, L2, 32, 8)\n",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,32,32)+comp01.Tile2D(L0,L2,32,8)+comp00.Unroll(L-1,4)+comp01.Unroll(L-1,4)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp01.Interchange(L1,L2)",
+   "rebind_required",
+   null,
+   null
+  ]
+ ],
+ "analysis": "Reasoning: Analyze the loop dependencies and potential benefits of various parallelization strategies. This will help in identifying the best schedule to minimize the verified paired runtime on the actual target. \n\nThe initial loop nest consists of two nested loops, with `comp00` depending on the values generated by `comp01`. The goal is to improve the performance by utilizing parallelism and potentially reordering iterations where possible without violating the data dependency constraints.\n\nLet's break down the analysis based on the given information:\n\n1. **Data Dependencies**:\n   - `comp01` modifies `buf_2[a][d]`, which is used by both `comp00` and `comp01`.\n   - `comp00` uses the updated value of `buf_2[a][b]`.\n\n2. **Parallel Regions**:\n   - `comp00` can be safely parallelized across the outer loop variable `a`.\n   - `comp01` can be parallelized across the outer loop variable `a`.\n   - However, due to the update dependencies, these loops cannot be executed concurrently for the same iteration of `a`.\n\n3. **Tiling Options**:\n   - Given the dimensions (e.g., `200` for `a` and `220` for both `b` and `d`), tiling can be explored to balance the workload and reduce cache misses.\n   - A balanced tiling could involve tiling along `a` while keeping dimensions like `b` and `d` small enough such that each tile fits well within cache.\n\n4. **Interchanging Loops**:\n   - Exchanging `b` and `d` might provide some benefit if accessing elements in a more contiguous manner improves cache locality, although it depends on the distribution of `buf_0` and `buf_1`.\n\nBefore proposing any specific schedules, let's consider how we could improve the loop nest. We will evaluate different proposals to see if they help in minimizing the paired runtime by leveraging parallelism and better memory access patterns.\n\nNext steps will include evaluating different tiling and parallelization strategies to identify the most promising approach.",
+ "current": "comp00.Parallelize(L0)",
+ "current_skeleton": "0e6db6478cfb32082bea99e8e647da572723d84a95683840a08a271efdb149d7",
+ "stop_attempts": [
+  {
+   "p": 11,
+   "T": 10,
+   "min_T": 30,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 0,
+   "continuation": "The current speedup is not sufficient. Try more transformations to push for higher efficiency."
+  },
+  {
+   "p": 22,
+   "T": 18,
+   "min_T": 30,
+   "accepted": false,
+   "outcome": "stop_attempt",
+   "continuation_index": 1,
+   "continuation": "Ending now might leave performance gains on the table. Could you revisit your choices and see if there's more to explore?"
+  }
+ ],
+ "continuation": null,
+ "feedback": "rebind_required at action 1 comp00.Tile2D(L0,L1,32,32): ValueError: Tile2D: C_out does not share the requested iterator on L1\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "current_canonical": "P(L0,comps=['C_init', 'C_out'])",
+ "T_native": 25,
+ "T_http": 30
+}

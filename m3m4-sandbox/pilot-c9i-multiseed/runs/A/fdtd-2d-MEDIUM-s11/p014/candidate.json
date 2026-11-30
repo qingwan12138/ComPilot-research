@@ -1,0 +1,11 @@
+{
+ "proposal": "comp01.Fuse(comp02,L2)+comp01.Tile3D(L1,L2,L3,4,8,16)",
+ "outcome": "rebind_required",
+ "feedback": "rebind_required at action 2 comp01.Tile3D(L1,L2,L3,4,8,16): ValueError: comp01/ey_out cannot bind L3 unambiguously\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@fused1_axis1\",\"L2\":\"@fused1_axis2\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@fused1_axis1\",\"L2\":\"@fused1_axis2\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

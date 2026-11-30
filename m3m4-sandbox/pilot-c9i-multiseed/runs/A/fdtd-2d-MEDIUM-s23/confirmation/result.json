@@ -1,0 +1,328 @@
+{
+ "kernel": "fdtd-2d",
+ "size": "MEDIUM",
+ "seed": 23,
+ "base_sha": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+ "selected_sha": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+ "selected_schedule": "",
+ "selected_folder": "unscheduled",
+ "base_verify": {
+  "status": "VALID",
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 47023,
+  "input_mode": "generated",
+  "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+  "reference_s": 0.007530661999680888,
+  "library_sha256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "buffer_order": [
+   "ex",
+   "ey",
+   "hz",
+   "fict"
+  ],
+  "input_sha256": [
+   "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+   "663ce047ffcaa47d819dab220b7170db10053a8ac533ddf63e032adbdb175f73",
+   "5072ad665a08acf044c2d3061cfe576c802fdaaf995b494b403f96dff1a3360f",
+   "c1b455d021506e97dea2c2dbc1a1759428d91a9319ddf47098e24d323b75f598"
+  ],
+  "expected_sha256": [
+   "6b03360bbbe133e102a4b6e1caf295cc36863587466d34e9de2e6b6481ee6fea",
+   "e79b9f210cb5d2b3018c5fccfcef9e82900ad777b6b85d49efbb223bc35b451d",
+   "a53c86589a1314fdd277ba56162339d2e5b6bd0081e98e080c409b1cf477d62a",
+   "c1b455d021506e97dea2c2dbc1a1759428d91a9319ddf47098e24d323b75f598"
+  ],
+  "output_sha256": [
+   [
+    "897551997d21b40f643258787b593b1e168024a7ae15aef2d002adb5a947f8b5",
+    "c27b587090ab2061b598f9c936866107d0212e1e8bef58fbf680304ff67642a0",
+    "8c030672ae2b8994fda4948d6e3f622ca85cb9568ecee1d32916e6d2e4cbc6b5",
+    "c1b455d021506e97dea2c2dbc1a1759428d91a9319ddf47098e24d323b75f598"
+   ],
+   [
+    "897551997d21b40f643258787b593b1e168024a7ae15aef2d002adb5a947f8b5",
+    "c27b587090ab2061b598f9c936866107d0212e1e8bef58fbf680304ff67642a0",
+    "8c030672ae2b8994fda4948d6e3f622ca85cb9568ecee1d32916e6d2e4cbc6b5",
+    "c1b455d021506e97dea2c2dbc1a1759428d91a9319ddf47098e24d323b75f598"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 100,
+  "last_step_max_change": {
+   "ex": 1.3796816468006137,
+   "ey": 1.3927080525113138,
+   "hz": 2.3414096870256884
+  },
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 8.43769498715119e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 8.43769498715119e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   }
+  ],
+  "wall_s": 0.1036894349999784,
+  "verify_s": 0.13593214800039277,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "selected_verify": {
+  "status": "VALID",
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 47023,
+  "input_mode": "generated",
+  "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+  "reference_s": 0.006850515000223822,
+  "library_sha256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "buffer_order": [
+   "ex",
+   "ey",
+   "hz",
+   "fict"
+  ],
+  "input_sha256": [
+   "0113ba3b21ef6ac2e0c49f8a295bae059577a07f1f29614c474b5e759bffc7aa",
+   "663ce047ffcaa47d819dab220b7170db10053a8ac533ddf63e032adbdb175f73",
+   "5072ad665a08acf044c2d3061cfe576c802fdaaf995b494b403f96dff1a3360f",
+   "c1b455d021506e97dea2c2dbc1a1759428d91a9319ddf47098e24d323b75f598"
+  ],
+  "expected_sha256": [
+   "6b03360bbbe133e102a4b6e1caf295cc36863587466d34e9de2e6b6481ee6fea",
+   "e79b9f210cb5d2b3018c5fccfcef9e82900ad777b6b85d49efbb223bc35b451d",
+   "a53c86589a1314fdd277ba56162339d2e5b6bd0081e98e080c409b1cf477d62a",
+   "c1b455d021506e97dea2c2dbc1a1759428d91a9319ddf47098e24d323b75f598"
+  ],
+  "output_sha256": [
+   [
+    "897551997d21b40f643258787b593b1e168024a7ae15aef2d002adb5a947f8b5",
+    "c27b587090ab2061b598f9c936866107d0212e1e8bef58fbf680304ff67642a0",
+    "8c030672ae2b8994fda4948d6e3f622ca85cb9568ecee1d32916e6d2e4cbc6b5",
+    "c1b455d021506e97dea2c2dbc1a1759428d91a9319ddf47098e24d323b75f598"
+   ],
+   [
+    "897551997d21b40f643258787b593b1e168024a7ae15aef2d002adb5a947f8b5",
+    "c27b587090ab2061b598f9c936866107d0212e1e8bef58fbf680304ff67642a0",
+    "8c030672ae2b8994fda4948d6e3f622ca85cb9568ecee1d32916e6d2e4cbc6b5",
+    "c1b455d021506e97dea2c2dbc1a1759428d91a9319ddf47098e24d323b75f598"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 100,
+  "last_step_max_change": {
+   "ex": 1.3796816468006137,
+   "ey": 1.3927080525113138,
+   "hz": 2.3414096870256884
+  },
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 8.43769498715119e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 8.43769498715119e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   }
+  ],
+  "wall_s": 0.10182886400025382,
+  "verify_s": 0.13382274699961272,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "blocks": 11,
+ "raw_ms": [
+  5.162001,
+  5.390882,
+  5.034208,
+  5.144119,
+  5.031109,
+  5.113125,
+  5.084038,
+  5.048037,
+  5.179882,
+  5.043983,
+  5.015135
+ ],
+ "baseline_raw_ms": [
+  5.368948,
+  5.103111,
+  5.055904,
+  5.023956,
+  5.190849,
+  5.046844,
+  5.125999,
+  5.074024,
+  5.203009,
+  5.341053,
+  5.043983
+ ],
+ "latency_ms": 5.084038,
+ "baseline_median_ms": 5.103111,
+ "normalized_latency": 0.9948784239097017,
+ "paired_speedup": 1.0051479416652453,
+ "median_paired_speedup": 1.0051479416652453,
+ "scaled_MAD": 0.026851154711865995,
+ "tier": "short",
+ "tier_reference_ms": 5.134106,
+ "terminal_reason": "same_binary_after_minimum_blocks",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/fdtd-2d-MEDIUM-s23/confirmation/times.jsonl",
+ "warmups_per_arm": 1,
+ "median_selected_ms": 5.084038
+}

@@ -1,0 +1,11 @@
+{
+ "proposal": "comp01.Tile2D(L1,L2,64,128)+comp03.Tile2D(L1,L2,64,128)+comp01.Unroll(L-1,4)+comp03.Unroll(L-1,4)",
+ "outcome": "illegal",
+ "feedback": "illegal at action 3 comp01.Unroll(L-1,4): ValueError: native legality rejected this prefix\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i.outer\",\"L2\":\"@j_f_0.outer\",\"L3\":\"@i.inner\",\"L4\":\"@j_f_0.inner\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m.outer\",\"L2\":\"@j_m.outer\",\"L3\":\"@i_m.inner\",\"L4\":\"@j_m.inner\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

@@ -1,0 +1,20 @@
+{
+ "record": null,
+ "event_type": "LegalityFailure",
+ "event": {
+  "step": 4,
+  "canonical_prefix": "T2(L1,L2,4,8,comps=['ey_out'])|T2(L1,L2,4,8,comps=['ex_out'])|F(L0,comps=['ey_out', 'ex_out'])|F(L0,comps=['ey_out', 'hz_out'])",
+  "repeat": false,
+  "first_occurrence": "p006",
+  "extra_s": 0,
+  "extra_h": 0.0,
+  "illegal_in_isolation": [],
+  "all_legal_in_isolation": false
+ },
+ "feedback": "illegal at action 4 comp01.Fuse(comp03,L0): CannotApplyException: Cannot update the loop tree for an illegal schedule prefix.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i.outer\",\"L2\":\"@j_f_0.outer\",\"L3\":\"@i.inner\",\"L4\":\"@j_f_0.inner\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f.outer\",\"L2\":\"@j.outer\",\"L3\":\"@i_f.inner\",\"L4\":\"@j.inner\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}\nCompiler observation:\nFIRST_OBSERVED_ILLEGAL_PREFIX: step 4.",
+ "suffix": "\nCompiler observation:\nFIRST_OBSERVED_ILLEGAL_PREFIX: step 4.",
+ "suffix_tokens": 15,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

@@ -1,0 +1,107 @@
+{
+ "record": {
+  "SCHEMA_VERSION": "m4.static/1.1",
+  "ARCHITECTURE": "EM_X86_64",
+  "ABI": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+  "TARGET": "x86_64",
+  "COMPILE_CONFIG": "db76937164c71a173faf0761004c65c4eed50d64cd52ad1a5cfae19d9b2729d1",
+  "SO_SHA256": "bd4af94f88544048100a25e4158a434e74a0035b95ab6aa8fb4e746d59ca2945",
+  "KERNEL_SYMBOL": "function_3mm_MEDIUM",
+  "KernelCodeKey": {
+   "symbol": "function_3mm_MEDIUM",
+   "architecture": "EM_X86_64",
+   "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0",
+   "machine_sha256": "048356fb2ba7e4d6d504a3b372220c429bccd2a3835fc5d57294c3248a77b8d5",
+   "normalized_sha256": "0a53b09e8e01d4a109832bcf318651d6a2e99979380e69282e300c6215b79a21",
+   "scope_sha256": "a9ee2797e9c0ab1450a2654b7c87c06f7389ce268c438b289188d207fc39bdb7"
+  },
+  "SCOPE_SYMBOLS": [
+   "function_3mm_MEDIUM",
+   "function_3mm_MEDIUM_par_for_c3__1",
+   "function_3mm_MEDIUM_par_for_c3",
+   "function_3mm_MEDIUM_par_for_c1"
+  ],
+  "SPILL_STATUS": "UNKNOWN",
+  "PARALLEL_CODEGEN": "PARALLEL_REGION_GENERATED",
+  "PARALLEL_SITES": [
+   {
+    "symbol": "function_3mm_MEDIUM",
+    "offset": 215,
+    "callee": "halide_do_par_for"
+   },
+   {
+    "symbol": "function_3mm_MEDIUM",
+    "offset": 264,
+    "callee": "halide_do_par_for"
+   },
+   {
+    "symbol": "function_3mm_MEDIUM",
+    "offset": 316,
+    "callee": "halide_do_par_for"
+   }
+  ],
+  "IDENTITY_STATUS": "KERNEL_CODE_CHANGED",
+  "PRIOR_SOURCE": "UNAVAILABLE",
+  "COMPARABILITY": "COMPARABLE",
+  "XMM": 0,
+  "YMM": 0,
+  "ZMM": 0,
+  "STATIC_VECTOR_LOAD_COUNT": 0,
+  "STATIC_VECTOR_STORE_COUNT": 0,
+  "STATIC_VECTOR_ARITH_COUNT": 0,
+  "SCALAR_SIMD_INSN_COUNT": 32,
+  "UNCLASSIFIED_SIMD_INSN_COUNT": 0,
+  "STACK_FRAME_BYTES": 136,
+  "STACK_MEMORY_OP_COUNT": 13,
+  "STATIC_VECTOR_INSN_COUNT": 0,
+  "XMM_DELTA": -3,
+  "YMM_DELTA": 0,
+  "ZMM_DELTA": 0,
+  "STATIC_VECTOR_LOAD_COUNT_DELTA": 0,
+  "STATIC_VECTOR_STORE_COUNT_DELTA": 0,
+  "STATIC_VECTOR_ARITH_COUNT_DELTA": 0,
+  "SCALAR_SIMD_INSN_COUNT_DELTA": 11,
+  "UNCLASSIFIED_SIMD_INSN_COUNT_DELTA": 0,
+  "STACK_FRAME_BYTES_DELTA": 80,
+  "STACK_MEMORY_OP_COUNT_DELTA": 11,
+  "STATIC_VECTOR_INSN_COUNT_DELTA": -3,
+  "STACK_FRAME_BYTES_RATIO": 2.4285714285714284,
+  "STACK_MEMORY_OP_COUNT_RATIO": 6.5
+ },
+ "event_type": "CodegenEvent",
+ "event": {
+  "identity": "KERNEL_CODE_CHANGED",
+  "simd": [
+   [
+    "XMM",
+    -3
+   ],
+   [
+    "YMM",
+    0
+   ],
+   [
+    "ZMM",
+    0
+   ]
+  ],
+  "stack": [
+   [
+    "STACK_FRAME_BYTES",
+    80
+   ],
+   [
+    "STACK_MEMORY_OP_COUNT",
+    11
+   ]
+  ],
+  "parallel": "PARALLEL_REGION_GENERATED",
+  "remark": null
+ },
+ "feedback": "Verified, median 6.44708 ms (paired 1.562x).\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@l.outer\",\"L2\":\"@i.inner\",\"L3\":\"@l.inner\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i.outer\",\"L1\":\"@l.outer\",\"L2\":\"@i.inner\",\"L3\":\"@l.inner\",\"L4\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@m.outer\",\"L1\":\"@l_1.inner\",\"L2\":\"@m.inner\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@m.outer\",\"L1\":\"@l_1.inner\",\"L2\":\"@m.inner\",\"L3\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@m_1.outer\",\"L1\":\"@i_1.inner\",\"L2\":\"@m_1.inner\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@m_1.outer\",\"L1\":\"@i_1.inner\",\"L2\":\"@m_1.inner\",\"L3\":\"@l_3\"},\"uncertainty\":null}}}\nCompiler observation:\nStatic SIMD delta: XMM -3, YMM +0, ZMM +0.\nStatic stack delta: frame bytes +80, memory ops +11.\nParallel region generated.",
+ "suffix": "\nCompiler observation:\nStatic SIMD delta: XMM -3, YMM +0, ZMM +0.\nStatic stack delta: frame bytes +80, memory ops +11.\nParallel region generated.",
+ "suffix_tokens": 43,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

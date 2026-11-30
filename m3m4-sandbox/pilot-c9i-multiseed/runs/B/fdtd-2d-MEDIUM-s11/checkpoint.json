@@ -1,0 +1,237 @@
+{
+ "arm": "Bprime",
+ "T": 27,
+ "P": 29,
+ "A": 29,
+ "S": 90,
+ "B": 13,
+ "E": 13,
+ "V": 13,
+ "seen": [
+  "ast:F(L0,comps=['ey_out', 'ex_out'])",
+  "ast:F(L0,comps=['ey_slice', 'ey_out'])|F(L0,comps=['ey_out', 'ex_out'])|F(L0,comps=['ex_out', 'hz_out'])",
+  "ast:I(L1,L2,comps=['ey_out'])|T2(L1,L2,32,64,comps=['ey_out'])|T2(L1,L2,32,64,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "ast:T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])",
+  "ast:T2(L1,L2,16,16,comps=['ey_out'])|T2(L1,L2,16,16,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "ast:T2(L1,L2,32,32,comps=['ey_out'])|T2(L1,L2,32,32,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "ast:T2(L1,L2,32,64,comps=['ey_out'])|T2(L1,L2,32,64,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "ast:T2(L1,L2,4,16,comps=['ey_out'])|T2(L1,L2,4,16,comps=['ex_out'])",
+  "ast:T2(L1,L2,4,8,comps=['ey_out'])|T2(L1,L2,4,8,comps=['ex_out'])",
+  "ast:T2(L1,L2,64,128,comps=['ey_out'])",
+  "ast:T2(L1,L2,64,128,comps=['ey_out'])|T2(L1,L2,64,128,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "ast:T2(L1,L2,64,192,comps=['ey_out'])|T2(L1,L2,64,192,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+  "ast:T2(L1,L2,8,24,comps=['ey_out'])|T2(L1,L2,8,24,comps=['ex_out'])",
+  "malformed:comp01.tile2d(l1,l2,8,32)+comp02.tile2d(l1,l2,8,32)9328cdffa740e5d9c4aa44af41524bc5fb34b46ba66c40057344615d4aaae69c",
+  "text:comp00.Fuse(comp01,L0)+comp01.Fuse(comp02,L0)+comp02.Fuse(comp03,L0)",
+  "text:comp00.Fuse(comp01,L0)+comp01.Fuse(comp02,L0)+comp02.Fuse(comp03,L0)+comp00.Parallelize(L0)",
+  "text:comp00.Fuse(comp01,L3)+comp00.Fuse(comp02,L3)+comp00.Fuse(comp03,L3)+comp00.Reverse(L4)",
+  "text:comp00.Interchange(L0,L1)",
+  "text:comp00.Parallelize(L0)+comp01.Fuse(comp02,L3)+comp01.Reverse(L4)+comp02.Reverse(L4)",
+  "text:comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,32,64)+comp02.Tile2D(L1,L2,32,64)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "text:comp00.Parallelize(L1)+comp01.Tile2D(L1,L3,4,16)+comp02.Tile2D(L1,L3,4,16)+comp03.Tile2D(L1,L2,8,32)",
+  "text:comp00.Tile2D(L0,L1,4,16)+comp01.Tile2D(L1,L2,4,16)+comp02.Tile2D(L1,L2,4,16)+comp03.Tile2D(L1,L2,4,16)",
+  "text:comp00.Tile2D(L0,L1,4,8)",
+  "text:comp01.Fuse(comp02,L0)",
+  "text:comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,32,64)+comp02.Tile2D(L1,L2,32,64)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "text:comp01.Parallelize(L0)",
+  "text:comp01.Tile2D(L1,L2,16,16)+comp02.Tile2D(L1,L2,16,16)",
+  "text:comp01.Tile2D(L1,L2,16,16)+comp02.Tile2D(L1,L2,16,16)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "text:comp01.Tile2D(L1,L2,32,32)+comp02.Tile2D(L1,L2,32,32)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "text:comp01.Tile2D(L1,L2,32,64)+comp02.Tile2D(L1,L2,32,64)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "text:comp01.Tile2D(L1,L2,4,16)+comp02.Tile2D(L1,L2,4,16)",
+  "text:comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)",
+  "text:comp01.Tile2D(L1,L2,64,128)",
+  "text:comp01.Tile2D(L1,L2,64,128)+comp02.Tile2D(L1,L2,64,128)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "text:comp01.Tile2D(L1,L2,64,192)+comp02.Tile2D(L1,L2,64,192)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+  "text:comp01.Tile2D(L1,L2,8,24)+comp02.Tile2D(L1,L2,8,24)",
+  "text:comp01.Tile2D(L1,L2,8,32)+comp02.Tile2D(L1,L2,8,32)+comp00.Parallelize(L0)",
+  "text:comp01.Tile2D(L1,L2,8,32)+comp02.Tile2D(L1,L2,8,32)+comp01.Parallelize(L3)+comp02.Parallelize(L3)",
+  "text:comp01.Tile3D(L0,L1,L2,4,16,4)+comp02.Tile3D(L0,L1,L2,4,16,4)+comp01.Reverse(L-1)+comp02.Reverse(L-1)",
+  "text:comp01.Tile3D(L0,L1,L2,4,32,4)+comp02.Tile3D(L0,L1,L2,4,32,4)+comp01.Reverse(L-1)+comp02.Reverse(L-1)"
+ ],
+ "history": [
+  [
+   "comp00.Fuse(comp01,L0)+comp01.Fuse(comp02,L0)+comp02.Fuse(comp03,L0)",
+   "ran",
+   5.333185,
+   0.9956637543981691
+  ],
+  [
+   "comp00.Fuse(comp01,L0)+comp01.Fuse(comp02,L0)+comp02.Fuse(comp03,L0)+comp00.Parallelize(L0)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp00.Interchange(L0,L1)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,8)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Fuse(comp02,L0)",
+   "ran",
+   5.375862,
+   1.0238159015242578
+  ],
+  [
+   "comp01.Tile2D(L1,L2,4,16)+comp02.Tile2D(L1,L2,4,16)",
+   "ran",
+   5.284071,
+   1.0052790736536281
+  ],
+  [
+   "comp01.Tile2D(L1,L2,8,32)+comp02.Tile2D(L1,L2,8,32)+comp00.Parallelize(L0)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp00.Parallelize(L1)+comp01.Tile2D(L1,L3,4,16)+comp02.Tile2D(L1,L3,4,16)+comp03.Tile2D(L1,L2,8,32)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Parallelize(L0)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp01.Parallelize(L0)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp00.Tile2D(L0,L1,4,16)+comp01.Tile2D(L1,L2,4,16)+comp02.Tile2D(L1,L2,4,16)+comp03.Tile2D(L1,L2,4,16)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,4,8)+comp02.Tile2D(L1,L2,4,8)",
+   "ran",
+   7.199049,
+   0.7422090056617201
+  ],
+  [
+   "comp01.Tile2D(L1,L2,8,32)+comp02.Tile2D(L1,L2,8,32) 9328cdffa740e5d9c4aa44af41524bc5fb34b46ba66c40057344615d4aaae69c",
+   "format_invalid",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,16,16)+comp02.Tile2D(L1,L2,16,16)",
+   "ran",
+   5.938053,
+   0.9712690082207093
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Fuse(comp02,L3)+comp01.Reverse(L4)+comp02.Reverse(L4)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,8,24)+comp02.Tile2D(L1,L2,8,24)",
+   "ran",
+   6.999969,
+   0.7629721049145771
+  ],
+  [
+   "comp01.Tile2D(L1,L2,16,16)+comp02.Tile2D(L1,L2,16,16)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+   "ran",
+   7.467985,
+   0.7142354999373994
+  ],
+  [
+   "comp01.Tile2D(L1,L2,8,32)+comp02.Tile2D(L1,L2,8,32)+comp01.Parallelize(L3)+comp02.Parallelize(L3)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,32,32)+comp02.Tile2D(L1,L2,32,32)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+   "ran",
+   5.397797,
+   1.0007977821210932
+  ],
+  [
+   "comp01.Tile3D(L0,L1,L2,4,16,4)+comp02.Tile3D(L0,L1,L2,4,16,4)+comp01.Reverse(L-1)+comp02.Reverse(L-1)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,32,64)+comp02.Tile2D(L1,L2,32,64)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+   "ran",
+   5.705118,
+   0.9899704090257204
+  ],
+  [
+   "comp00.Fuse(comp01,L3)+comp00.Fuse(comp02,L3)+comp00.Fuse(comp03,L3)+comp00.Reverse(L4)",
+   "rebind_required",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,64,128)",
+   "ran",
+   5.511045,
+   0.973923397292447
+  ],
+  [
+   "comp01.Interchange(L1,L2)+comp01.Tile2D(L1,L2,32,64)+comp02.Tile2D(L1,L2,32,64)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+   "ran",
+   7.451057,
+   0.7171358546436669
+  ],
+  [
+   "comp01.Tile2D(L1,L2,64,128)+comp02.Tile2D(L1,L2,64,128)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+   "ran",
+   5.475998,
+   0.9974420554715835
+  ],
+  [
+   "comp00.Parallelize(L0)+comp01.Tile2D(L1,L2,32,64)+comp02.Tile2D(L1,L2,32,64)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+   "illegal",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,32,32)+comp02.Tile2D(L1,L2,32,32)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+   "duplicate",
+   null,
+   null
+  ],
+  [
+   "comp01.Tile2D(L1,L2,64,192)+comp02.Tile2D(L1,L2,64,192)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+   "ran",
+   5.434036,
+   0.9889171362154462
+  ],
+  [
+   "comp01.Tile3D(L0,L1,L2,4,32,4)+comp02.Tile3D(L0,L1,L2,4,32,4)+comp01.Reverse(L-1)+comp02.Reverse(L-1)",
+   "rebind_required",
+   null,
+   null
+  ]
+ ],
+ "analysis": "Reasoning: Analyze the loop dependencies and identify potential opportunities for parallelization and tiling to minimize verified paired runtime on the specified target. Focus on maximizing data reuse and reducing memory hierarchy stalls.\n<schedule>STOP</schedule>",
+ "current": "comp01.Tile2D(L1,L2,64,192)+comp02.Tile2D(L1,L2,64,192)+comp01.Reverse(L3)+comp02.Reverse(L3)",
+ "current_skeleton": "4fa8c013e72ad681a048f75e125e2adc3831234518ab2a113f7ad7157f257de8",
+ "stop_attempts": [],
+ "continuation": null,
+ "feedback": "rebind_required at action 1 comp01.Tile3D(L0,L1,L2,4,32,4): ValueError: Tile3D: ex_out does not share the requested iterator on L1\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}",
+ "current_canonical": "T2(L1,L2,64,192,comps=['ey_out'])|T2(L1,L2,64,192,comps=['ex_out'])|R(L3,comps=['ey_out'])|R(L3,comps=['ex_out'])",
+ "T_native": 27,
+ "T_http": 30
+}

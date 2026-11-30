@@ -1,0 +1,46 @@
+Original loop nest:
+for(int a=0; a<180; a++){
+    for(int b=0; b<190; b++){
+        // comp_ID: comp00
+        buf_4[a][b] = 0.0;
+        for(int c=0; c<200; c++){
+            // comp_ID: comp01
+            buf_4[a][b] = buf_0[a][c]*buf_1[c][b] + buf_4[a][b];
+        }
+    }
+}
+for(int d=0; d<190; d++){
+    for(int e=0; e<210; e++){
+        // comp_ID: comp02
+        buf_5[d][e] = 0.0;
+        for(int f=0; f<220; f++){
+            // comp_ID: comp03
+            buf_5[d][e] = buf_2[d][f]*buf_3[f][e] + buf_5[d][e];
+        }
+    }
+}
+for(int g=0; g<180; g++){
+    for(int h=0; h<210; h++){
+        // comp_ID: comp04
+        buf_6[g][h] = 0.0;
+        for(int i=0; i<190; i++){
+            // comp_ID: comp05
+            buf_6[g][h] = buf_4[g][i]*buf_5[i][h] + buf_6[g][h];
+        }
+    }
+}
+Initial comp IDs, levels and roles: {"comp00": {"AB_init": {"levels": {"L0": "@i", "L1": "@l"}, "uncertainty": null}}, "comp01": {"AB": {"levels": {"L0": "@i", "L1": "@l", "L2": "@k"}, "uncertainty": null}}, "comp02": {"CD_init": {"levels": {"L0": "@l_1", "L1": "@m"}, "uncertainty": null}}, "comp03": {"CD": {"levels": {"L0": "@l_1", "L1": "@m", "L2": "@j"}, "uncertainty": null}}, "comp04": {"E_init": {"levels": {"L0": "@i_1", "L1": "@m_1"}, "uncertainty": null}}, "comp05": {"E": {"levels": {"L0": "@i_1", "L1": "@m_1", "L2": "@l_3"}, "uncertainty": null}}}
+Verified unscheduled median: 10.006189 ms.
+
+Initial loop tree and action scope
+L0 i[AB_init,L0] parent=forest shared=comp00,comp01
+L0 l_1[CD_init,L0] parent=forest shared=comp02,comp03
+L0 i_1[E_init,L0] parent=forest shared=comp04,comp05
+L1 l[AB_init,L1] parent=i[AB_init,L0] shared=comp00,comp01
+L1 m[CD_init,L1] parent=l_1[CD_init,L0] shared=comp02,comp03
+L1 m_1[E_init,L1] parent=i_1[E_init,L0] shared=comp04,comp05
+L2 k[AB,L2] parent=l[AB_init,L1] shared=comp01
+L2 j[CD,L2] parent=m[CD_init,L1] shared=comp03
+L2 l_3[E,L2] parent=m_1[E_init,L1] shared=comp05
+Mutually exclusive sibling branches under forest: i[AB_init,L0]=comp00,comp01 | l_1[CD_init,L0]=comp02,comp03 | i_1[E_init,L0]=comp04,comp05
+For Tile2D and Interchange, selecting a comp ID also selects every computation sharing the outermost targeted iterator. All affected computations must share the requested inner iterator. Equal depths in sibling branches denote distinct iterators. Tile2D permits a missing trailing level only when the native binding certifies padding. Re-evaluate scope after each transformation.

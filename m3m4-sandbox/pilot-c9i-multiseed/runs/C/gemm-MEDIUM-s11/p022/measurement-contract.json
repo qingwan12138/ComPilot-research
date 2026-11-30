@@ -1,0 +1,48 @@
+{
+ "key": {
+  "artifact": {
+   "so_sha256": "67499824d3000358fa09594cecd9a1743c9a80b3cc6a267210ab50f3d50a51e3"
+  },
+  "kernel": {
+   "symbol": "function_gemm_MEDIUM",
+   "machine_sha256": "9fc1b294c340e54c3ae30025aed315e0953aa079a04bef837d679854f3e4c7e6",
+   "normalized_sha256": "b09f9d3482242d80fb829c4b577e16c16b26136fae565442106e3afb9d4d17a7",
+   "scope_sha256": "b2bb41891d9c01b7fe33ca19a09cb8aa3793d550cd2e356777e23d28c7b8db53",
+   "architecture": "EM_X86_64",
+   "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0"
+  },
+  "workload": "gemm-MEDIUM",
+  "source": "964bf5b1719e7fb0bb49b26e3961596cbb6bb730ba96f7acb4169bcfd5588ab7",
+  "shape": [
+   200,
+   240,
+   240,
+   220,
+   200,
+   220
+  ],
+  "io_contract": "float64/b_A[200,240]/a_input;b_B[240,220]/a_input;b_C[200,220]/a_output",
+  "compiler": "6ec8696017adff8c66d9e4dadbd522243d38a6c00868bbbc73cd88efa9236ffd",
+  "llvm": "LLVM embedded in Halide DSO:9e603da7c362587168791341eb3fc7cea80fa571b0caa2aff19a065128cb5332",
+  "halide": "9e603da7c362587168791341eb3fc7cea80fa571b0caa2aff19a065128cb5332",
+  "tiralib": "7f02b11ee05975ab959b8d4f84632aae147f887b2c6d1248bf93da902545a1a2",
+  "compile_options": [
+   "7922958dba5983710f5336512ebff313eea5a040a53948f832eaacecd52a8440",
+   "c039c1c462652b918d1cf38aad632ae2b23001535360cd07f1b614e988e32f03"
+  ],
+  "target_profile": "8a7c8edf2d5df314b88fbbcee82c226b9e1cd63b8840d2b4ac55d46a2d243314",
+  "execution_profile": "cb3e3a86796a2e913e21429ba73ae294a0dd5230b55a4f69c15b501a77b515c9",
+  "threads": 4,
+  "cpu_affinity": [
+   4,
+   2,
+   6,
+   0
+  ],
+  "measurement_protocol": "7947710911fe164d07b34b8c85c22b39b02aebd08c3090adfd7faf614cc036f3",
+  "paired_baseline": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+  "verification_contract": "ce7148c0282144e27196c04e5aa73f11f382c8dd25b22fdf770fe535d590c95b"
+ },
+ "digest": "9820fe1db3e85920be719c18ecbeb297c849e39ab3d50708417d6a3d6db13084",
+ "execution_contract_fingerprint": "defa95d28c05eee37b4694593b4e8f120a78fc8e682d8643ab9a40132c4e423c"
+}

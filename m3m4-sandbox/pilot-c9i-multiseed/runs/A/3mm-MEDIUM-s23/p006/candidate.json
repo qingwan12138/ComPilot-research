@@ -1,0 +1,197 @@
+{
+ "canonical": "T2(L1,L2,5,5,comps=['AB_init', 'AB'])|T2(L1,L2,5,5,comps=['CD_init', 'CD'])|T2(L1,L2,5,5,comps=['E_init', 'E'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|P(L0,comps=['E_init', 'E'])",
+ "key": "ast:T2(L1,L2,5,5,comps=['AB_init', 'AB'])|T2(L1,L2,5,5,comps=['CD_init', 'CD'])|T2(L1,L2,5,5,comps=['E_init', 'E'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|P(L0,comps=['E_init', 'E'])",
+ "proposal": "comp01.Tile2D(L1,L2,5,5)+comp03.Tile2D(L1,L2,5,5)+comp05.Tile2D(L1,L2,5,5)+comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)+comp04.Parallelize(L0)+comp05.Parallelize(L0)",
+ "T": 1,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": true,
+ "legality_schedule": "T2(L1,L2,5,5,comps=['AB_init', 'AB'])|T2(L1,L2,5,5,comps=['CD_init', 'CD'])|T2(L1,L2,5,5,comps=['E_init', 'E'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|P(L0,comps=['E_init', 'E'])",
+ "solver_s": 0.28549379599962776,
+ "legality": true,
+ "compile_s": 1.2076568469997255,
+ "object_sha256": "2a71197ee477b046bb2d2d2c50f531a18dca7ac83b978d4430e5be9f89f04f66",
+ "object": "1936813904a4d3a82f2758930646c0f23653970c8047b3d730707d11372cf0a7",
+ "baseline_sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+ "verification": {
+  "status": "VALID",
+  "kernel": "3mm",
+  "size": "MEDIUM",
+  "seed": 23,
+  "input_mode": "generated",
+  "reference_sha256": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+  "reference_s": 0.012077878000127384,
+  "library_sha256": "1936813904a4d3a82f2758930646c0f23653970c8047b3d730707d11372cf0a7",
+  "buffer_order": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "input_sha256": [
+   "44f89b239be479359e49331394ead54fcbc171a163f6dc8323d727c330b09641",
+   "4a0edeecf1e270a745a63a470c9a90ccf634e3bdbc8c88296c3f5304282f0bd6",
+   "b79358f7589a1f54963288e7c307d6c9b83068b878fe87427daa7ce2881bc59e",
+   "57a84b4019cfd41df0e827294665161eacc04e60ae6f8a932aea438f6746537a",
+   "9f765e3d112283744ea92dfcc7515a9e061620e297e0f14f390e7c7c5cd7a0d0"
+  ],
+  "expected_sha256": [
+   "44f89b239be479359e49331394ead54fcbc171a163f6dc8323d727c330b09641",
+   "4a0edeecf1e270a745a63a470c9a90ccf634e3bdbc8c88296c3f5304282f0bd6",
+   "b79358f7589a1f54963288e7c307d6c9b83068b878fe87427daa7ce2881bc59e",
+   "57a84b4019cfd41df0e827294665161eacc04e60ae6f8a932aea438f6746537a",
+   "01c6207e9ba4dd82d32e12c4eb019c191f90e5217871e24f84add8d585433e6d"
+  ],
+  "output_sha256": [
+   [
+    "44f89b239be479359e49331394ead54fcbc171a163f6dc8323d727c330b09641",
+    "4a0edeecf1e270a745a63a470c9a90ccf634e3bdbc8c88296c3f5304282f0bd6",
+    "b79358f7589a1f54963288e7c307d6c9b83068b878fe87427daa7ce2881bc59e",
+    "57a84b4019cfd41df0e827294665161eacc04e60ae6f8a932aea438f6746537a",
+    "3bae8d2203e929d32f952e9fcdc524beac7f666d79331e021c8f283619d8861f"
+   ],
+   [
+    "44f89b239be479359e49331394ead54fcbc171a163f6dc8323d727c330b09641",
+    "4a0edeecf1e270a745a63a470c9a90ccf634e3bdbc8c88296c3f5304282f0bd6",
+    "b79358f7589a1f54963288e7c307d6c9b83068b878fe87427daa7ce2881bc59e",
+    "57a84b4019cfd41df0e827294665161eacc04e60ae6f8a932aea438f6746537a",
+    "3bae8d2203e929d32f952e9fcdc524beac7f666d79331e021c8f283619d8861f"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 4e-10,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_unchanged": true,
+     "D_finite": true,
+     "D_unchanged": true,
+     "E_finite": true,
+     "E_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "D": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "E": {
+      "role": "mutable",
+      "max_abs_error": 1.2079226507921703e-13
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_unchanged": true,
+     "D_finite": true,
+     "D_unchanged": true,
+     "E_finite": true,
+     "E_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "D": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "E": {
+      "role": "mutable",
+      "max_abs_error": 1.2079226507921703e-13
+     }
+    }
+   }
+  ],
+  "wall_s": 0.10442675400008739,
+  "verify_s": 0.13634496000031504,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "blocks": 3,
+ "raw_ms": [
+  1.797915,
+  1.769066,
+  1.784086
+ ],
+ "baseline_raw_ms": [
+  9.389877,
+  9.400129,
+  9.451866
+ ],
+ "latency_ms": 1.784086,
+ "baseline_median_ms": 9.400129,
+ "normalized_latency": 0.18875489771014528,
+ "paired_speedup": 5.297875775046719,
+ "median_paired_speedup": 5.297875775046719,
+ "scaled_MAD": 0.02332941550724794,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/3mm-MEDIUM-s23/p006/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 1.78409 ms (paired 5.298x).",
+ "wall_s": 1.7608340249998946,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "candidate.so",
+   "bytes": 116904
+  },
+  {
+   "file": "function_3mm_MEDIUM_pVbBD.o.h",
+   "bytes": 95898
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 177
+  }
+ ]
+}

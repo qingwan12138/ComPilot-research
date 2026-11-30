@@ -1,0 +1,99 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp01.Tile2D(L0,L1,8,8)+comp03.Tile2D(L0,L1,8,8)+comp05.Tile2D(L0,L1,8,8)+comp00.Unroll(L-1,2)+comp02.Unroll(L-1,2)+comp04.Unroll(L-1,2)+comp01.Interleave(L2,L5) + comp03.Interleave(L2,L5) + comp05.Interleave(L2,L5)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp01.Tile2D(L0,L1,10,10)+comp03.Tile2D(L0,L1,10,10)+comp05.Tile2D(L0,L1,10,10)+comp00.Unroll(L-1,2)+comp02.Unroll(L-1,2)+comp04.Unroll(L-1,2)",
+ "parent_skeleton_id": "1620dfcd0fb5bf5c5c99b1599cfc6d2e21c06c8a0c0bedc0337593a09c76178c",
+ "first_failure": "format",
+ "parser_error": "unknown operation Interleave",
+ "record": {
+  "proposal": "comp01.Tile2D(L0,L1,8,8)+comp03.Tile2D(L0,L1,8,8)+comp05.Tile2D(L0,L1,8,8)+comp00.Unroll(L-1,2)+comp02.Unroll(L-1,2)+comp04.Unroll(L-1,2)+comp01.Interleave(L2,L5) + comp03.Interleave(L2,L5) + comp05.Interleave(L2,L5)",
+  "outcome": "format_invalid",
+  "feedback": "unknown operation Interleave",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "unknown operation Interleave\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\",\"L2\":\"@l_3\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:comp01.tile2d(l0,l1,8,8)+comp03.tile2d(l0,l1,8,8)+comp05.tile2d(l0,l1,8,8)+comp00.unroll(l-1,2)+comp02.unroll(l-1,2)+comp04.unroll(l-1,2)+comp01.interleave(l2,l5)+comp03.interleave(l2,l5)+comp05.interleave(l2,l5)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "AB_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@l"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "AB": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@l",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "CD_init": {
+    "levels": {
+     "L0": "@l_1",
+     "L1": "@m"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "CD": {
+    "levels": {
+     "L0": "@l_1",
+     "L1": "@m",
+     "L2": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp04": {
+   "E_init": {
+    "levels": {
+     "L0": "@i_1",
+     "L1": "@m_1"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp05": {
+   "E": {
+    "levels": {
+     "L0": "@i_1",
+     "L1": "@m_1",
+     "L2": "@l_3"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 24,
+ "q_prior": 24,
+ "q_after": 25,
+ "delivered_feedback": "unknown operation Interleave\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\",\"L2\":\"@l_3\"},\"uncertainty\":null}}}"
+}

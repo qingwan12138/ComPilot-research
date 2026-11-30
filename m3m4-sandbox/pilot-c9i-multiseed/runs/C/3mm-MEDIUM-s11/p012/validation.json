@@ -1,0 +1,139 @@
+{
+ "status": "VALID",
+ "kernel": "3mm",
+ "size": "MEDIUM",
+ "seed": 11,
+ "input_mode": "generated",
+ "reference_sha256": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+ "reference_s": 0.01280681199978062,
+ "library_sha256": "8da3a74b3352baaf4644578fc8e9fec30c028081bf39f65d592b3d5ce0bff9bf",
+ "buffer_order": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E"
+ ],
+ "input_sha256": [
+  "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+  "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+  "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+  "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+  "198ea64787914e299cd700203cfeb16d48cfbf58ebc0783ec704cb4c97fdb7f2"
+ ],
+ "expected_sha256": [
+  "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+  "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+  "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+  "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+  "2f8bae4a8f8a90f3a68067ccac63ba9f1e15d51758f3e4200fcc1912eee697a0"
+ ],
+ "output_sha256": [
+  [
+   "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+   "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+   "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+   "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+   "2f8bae4a8f8a90f3a68067ccac63ba9f1e15d51758f3e4200fcc1912eee697a0"
+  ],
+  [
+   "769bffb7b04a7e3614f0a105eb49583dbead06db7e1c82261caff1173c817d83",
+   "98977d4fea0168de228e012a7a674adf7c1745b16eadb4e9aa74ca6d0fb50d63",
+   "95f66fe25ff85d2b6b197ced09d9cb0f4571918738f69a61b14028c0f1970b46",
+   "87b9503bb56b40bcf045d4d6b3cbd29fda8484f22f99dbef90f608b883bee3de",
+   "2f8bae4a8f8a90f3a68067ccac63ba9f1e15d51758f3e4200fcc1912eee697a0"
+  ]
+ ],
+ "deterministic": true,
+ "atol": 4e-10,
+ "rtol": 1e-11,
+ "residual_relative_limit": 2e-12,
+ "steps": 0,
+ "last_step_max_change": {},
+ "trials": [
+  {
+   "trial": 1,
+   "returncode": 0,
+   "checks": {
+    "A_finite": true,
+    "A_unchanged": true,
+    "B_finite": true,
+    "B_unchanged": true,
+    "C_finite": true,
+    "C_unchanged": true,
+    "D_finite": true,
+    "D_unchanged": true,
+    "E_finite": true,
+    "E_all_values": true,
+    "candidate_rc_zero": true
+   },
+   "residuals": {},
+   "buffers": {
+    "A": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "B": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "C": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "D": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "E": {
+     "role": "mutable",
+     "max_abs_error": 0.0
+    }
+   }
+  },
+  {
+   "trial": 2,
+   "returncode": 0,
+   "checks": {
+    "A_finite": true,
+    "A_unchanged": true,
+    "B_finite": true,
+    "B_unchanged": true,
+    "C_finite": true,
+    "C_unchanged": true,
+    "D_finite": true,
+    "D_unchanged": true,
+    "E_finite": true,
+    "E_all_values": true,
+    "candidate_rc_zero": true
+   },
+   "residuals": {},
+   "buffers": {
+    "A": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "B": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "C": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "D": {
+     "role": "immutable",
+     "byte_equal": true
+    },
+    "E": {
+     "role": "mutable",
+     "max_abs_error": 0.0
+    }
+   }
+  }
+ ],
+ "wall_s": 0.12103714800014131,
+ "verify_s": 0.1552846579998004,
+ "verify_rc": 0,
+ "configured_threads": 4
+}

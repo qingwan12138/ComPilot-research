@@ -1,0 +1,11 @@
+{
+ "proposal": "comp01.Tile3D(L1,L2,L-1,4,8,16)+comp01.Unroll(L-1,2)",
+ "outcome": "rebind_required",
+ "feedback": "rebind_required at action 1 comp01.Tile3D(L1,L2,L-1,4,8,16): InvalidScheduleError: Tiling needs adjacent loop levels (e.g. L1, L2), not \"comp01.Tile3D(L1,L2,L-1,4,8,16)\".\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

@@ -1,0 +1,97 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": null,
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": null,
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L0,L1,360,190)+comp03.Tile2D(L0,L1,380,210)+comp05.Tile2D(L0,L1,360,210)",
+ "parent_skeleton_id": "19b3448965e81f43c5d6a3f0bb5614b67c014d03b186e3249ee5f62ab2a8ae0a",
+ "first_failure": "format",
+ "parser_error": "unpaired, malformed or multiple schedule tags",
+ "record": {
+  "proposal": "",
+  "outcome": "no_proposal",
+  "feedback": "unpaired, malformed or multiple schedule tags",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "unpaired, malformed or multiple schedule tags\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\",\"L2\":\"@l_3\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "AB_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@l"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "AB": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@l",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "CD_init": {
+    "levels": {
+     "L0": "@l_1",
+     "L1": "@m"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "CD": {
+    "levels": {
+     "L0": "@l_1",
+     "L1": "@m",
+     "L2": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp04": {
+   "E_init": {
+    "levels": {
+     "L0": "@i_1",
+     "L1": "@m_1"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp05": {
+   "E": {
+    "levels": {
+     "L0": "@i_1",
+     "L1": "@m_1",
+     "L2": "@l_3"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 0,
+ "p": 9,
+ "q_prior": 9,
+ "q_after": 10,
+ "delivered_feedback": "unpaired, malformed or multiple schedule tags\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\",\"L2\":\"@l_3\"},\"uncertainty\":null}}}"
+}

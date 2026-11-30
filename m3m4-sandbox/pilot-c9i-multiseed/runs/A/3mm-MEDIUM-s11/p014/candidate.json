@@ -1,0 +1,11 @@
+{
+ "proposal": "\n    comp01.Tile3D(L0,L1,L2,4,8,16)\n    comp03.Tile3D(L0,L1,L2,4,8,16)\n    comp05.Tile3D(L0,L1,L2,8,16,32)\n    comp01.Unroll(L-1,4)\n    comp03.Unroll(L-1,4)\n    comp05.Unroll(L-1,4)\n",
+ "outcome": "format_invalid",
+ "feedback": "action 1 is incomplete or has unexpected text: comp01.Tile3D(L0,L1,L2,4,8,16)\n    comp03.Tile3D(L0,L1,L2,4,8,16)\n    comp05.Tile3D(L0,L1,L2,8,16,32",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

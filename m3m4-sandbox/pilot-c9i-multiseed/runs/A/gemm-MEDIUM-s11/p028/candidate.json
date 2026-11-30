@@ -1,0 +1,163 @@
+{
+ "canonical": "P(L0,comps=['C_init', 'C_out'])|U(L2,2,comps=['C_out'])",
+ "key": "ast:P(L0,comps=['C_init', 'C_out'])|U(L2,2,comps=['C_out'])",
+ "proposal": "comp00.Parallelize(L0)+comp01.Unroll(L2,2)",
+ "T": 1,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": true,
+ "legality_schedule": "P(L0,comps=['C_init', 'C_out'])|U(L2,2,comps=['C_out'])",
+ "solver_s": 0.0623079530000723,
+ "legality": true,
+ "compile_s": 0.886686133999774,
+ "object_sha256": "d4b6db39bb1048ae316613604609d5f290b7be410ebfcb85eaad70a78780bbe4",
+ "object": "9e26e41fbe9d757a86db6ab145df7e0c8402985b49e73a3ee620840e4d030864",
+ "baseline_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+ "verification": {
+  "status": "VALID",
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "input_mode": "generated",
+  "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+  "reference_s": 0.003072777999932441,
+  "library_sha256": "9e26e41fbe9d757a86db6ab145df7e0c8402985b49e73a3ee620840e4d030864",
+  "buffer_order": [
+   "A",
+   "B",
+   "C"
+  ],
+  "input_sha256": [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+   "bb1dcb18a6dd81cc91eaebc691f79a67111c193b07f332fb9e5f5aff798120b9"
+  ],
+  "expected_sha256": [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+   "c0528e79852c532a7643e618ffdee57193e4ed5b18f3e1a99cfe14d15b0686bf"
+  ],
+  "output_sha256": [
+   [
+    "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+    "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+    "3fe6f40313a0e920f2c08060908013d06285a45ec3b9aa7cda7df4cde3d3fa94"
+   ],
+   [
+    "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+    "a72c78c515abf793a21a527652ee1130f796720a9bda5090ad71581b564d36e9",
+    "3fe6f40313a0e920f2c08060908013d06285a45ec3b9aa7cda7df4cde3d3fa94"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 5e-12,
+  "residual_relative_limit": 2e-12,
+  "steps": 0,
+  "last_step_max_change": {},
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 3.552713678800501e-15
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "A_finite": true,
+     "A_unchanged": true,
+     "B_finite": true,
+     "B_unchanged": true,
+     "C_finite": true,
+     "C_all_values": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "A": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "B": {
+      "role": "immutable",
+      "byte_equal": true
+     },
+     "C": {
+      "role": "mutable",
+      "max_abs_error": 3.552713678800501e-15
+     }
+    }
+   }
+  ],
+  "wall_s": 0.09892827999965448,
+  "verify_s": 0.13309923099996013,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "blocks": 3,
+ "raw_ms": [
+  2.146959,
+  2.156019,
+  2.141953
+ ],
+ "baseline_raw_ms": [
+  2.249956,
+  2.263069,
+  2.252102
+ ],
+ "latency_ms": 2.146959,
+ "baseline_median_ms": 2.252102,
+ "normalized_latency": 0.9526969791906477,
+ "paired_speedup": 1.0496516960193765,
+ "median_paired_speedup": 1.0496516960193765,
+ "scaled_MAD": 0.0024881884298041885,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/gemm-MEDIUM-s11/p028/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 2.14696 ms (paired 1.05x).",
+ "wall_s": 1.1874005219997343,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "function_gemm_MEDIUM_l1zDY.o.h",
+   "bytes": 95586
+  },
+  {
+   "file": "candidate.so",
+   "bytes": 116792
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 147
+  }
+ ]
+}

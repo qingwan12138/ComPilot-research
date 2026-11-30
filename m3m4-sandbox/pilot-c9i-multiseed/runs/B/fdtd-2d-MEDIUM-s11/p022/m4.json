@@ -1,0 +1,21 @@
+{
+ "record": null,
+ "event_type": "ScopeConflict",
+ "event": {
+  "step": 1,
+  "comp_id": "comp00",
+  "computation": "ey_slice",
+  "requested": "L3",
+  "valid_levels": [
+   0,
+   1
+  ],
+  "nonshared": false
+ },
+ "feedback": "rebind_required at action 1 comp00.Fuse(comp01,L3): ValueError: comp00/ey_slice cannot bind L3 unambiguously\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}\nCompiler observation:\ncomp00/ey_slice could not bind L3.\nVisible levels: L0, L1.",
+ "suffix": "\nCompiler observation:\ncomp00/ey_slice could not bind L3.\nVisible levels: L0, L1.",
+ "suffix_tokens": 25,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

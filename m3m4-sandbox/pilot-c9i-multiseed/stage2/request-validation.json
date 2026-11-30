@@ -1,0 +1,299 @@
+{
+  "runs": [
+    {
+      "kernel": "3mm",
+      "group": "A",
+      "seed": 11,
+      "run_id": "A/3mm-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 27,
+        "length": 3
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "gemm",
+      "group": "B",
+      "seed": 11,
+      "run_id": "B/gemm-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "C",
+      "seed": 11,
+      "run_id": "C/fdtd-2d-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 29,
+        "length": 1
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": true
+    },
+    {
+      "kernel": "3mm",
+      "group": "B",
+      "seed": 11,
+      "run_id": "B/3mm-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "gemm",
+      "group": "C",
+      "seed": 11,
+      "run_id": "C/gemm-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "A",
+      "seed": 11,
+      "run_id": "A/fdtd-2d-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "3mm",
+      "group": "C",
+      "seed": 11,
+      "run_id": "C/3mm-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "gemm",
+      "group": "A",
+      "seed": 11,
+      "run_id": "A/gemm-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "B",
+      "seed": 11,
+      "run_id": "B/fdtd-2d-MEDIUM-s11",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "3mm",
+      "group": "B",
+      "seed": 23,
+      "run_id": "B/3mm-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "gemm",
+      "group": "C",
+      "seed": 23,
+      "run_id": "C/gemm-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "A",
+      "seed": 23,
+      "run_id": "A/fdtd-2d-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": true
+    },
+    {
+      "kernel": "3mm",
+      "group": "C",
+      "seed": 23,
+      "run_id": "C/3mm-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 28,
+        "length": 2
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "gemm",
+      "group": "A",
+      "seed": 23,
+      "run_id": "A/gemm-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "B",
+      "seed": 23,
+      "run_id": "B/fdtd-2d-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": true
+    },
+    {
+      "kernel": "3mm",
+      "group": "A",
+      "seed": 23,
+      "run_id": "A/3mm-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "gemm",
+      "group": "B",
+      "seed": 23,
+      "run_id": "B/gemm-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": false
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "C",
+      "seed": 23,
+      "run_id": "C/fdtd-2d-MEDIUM-s23",
+      "requests": 30,
+      "status": {
+        "200": 30
+      },
+      "finish": {
+        "stop": 30
+      },
+      "missing_request_ids": [],
+      "three_verdicts_valid": true,
+      "same_elf": true
+    }
+  ],
+  "request_ids": 540,
+  "total_http": 540,
+  "frozen_prompt_sha256": "5a0a6bc731392db65c0d1e5513931fec7a5da469d35127138b02bdd5c30ccf1b",
+  "seed_match_for_shared_logical_ids": true
+}

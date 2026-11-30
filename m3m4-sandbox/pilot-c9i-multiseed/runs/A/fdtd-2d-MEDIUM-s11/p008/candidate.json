@@ -1,0 +1,198 @@
+{
+ "canonical": "T2(L1,L2,8,16,comps=['ey_out'])",
+ "key": "ast:T2(L1,L2,8,16,comps=['ey_out'])",
+ "proposal": "comp01.Tile2D(L1,L2,8,16)",
+ "T": 1,
+ "S": 1,
+ "B": 1,
+ "V": 1,
+ "E": 1,
+ "parallel": false,
+ "legality_schedule": "T2(L1,L2,8,16,comps=['ey_out'])",
+ "solver_s": 0.15136431799965067,
+ "legality": true,
+ "compile_s": 1.039223794999998,
+ "object_sha256": "f43fac7d117c9fffb8d97ba85948e9cde5ce93640f6d8b3fb6a020474a84d4da",
+ "object": "06a4470723251b7cfbf975f27943c939741ea70da9951b1d3050e50e55d2a126",
+ "baseline_sha256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+ "verification": {
+  "status": "VALID",
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 11,
+  "input_mode": "generated",
+  "reference_sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+  "reference_s": 0.007236202000058256,
+  "library_sha256": "06a4470723251b7cfbf975f27943c939741ea70da9951b1d3050e50e55d2a126",
+  "buffer_order": [
+   "ex",
+   "ey",
+   "hz",
+   "fict"
+  ],
+  "input_sha256": [
+   "20d4f457dcf0d04c29d81496828d51b991f1cce2fed758685bee67b524254bc9",
+   "8377db78c403b08f7d1eeb9f16885f60843063343a2f4d947c8a36c994f40fe8",
+   "5d8434e183814c1c02e05883977f53f668a707d4ddda5e4f88e24c12bc8ede0f",
+   "808df1f2833c26e9a236d44162a0055f9c3c41a4ff84929b0e9586e7af6e40a0"
+  ],
+  "expected_sha256": [
+   "37e0c188698e4a44e6da5997772eb9250980f17b932621079d784583d30f0d8f",
+   "03e5acc88a35bca2384450e4984b266dc088c11b4a07d1c652c9382b3a7b227b",
+   "9c1742a8bd92477faa820af742e042c45ad87d8c938bdc15f56586df183a981b",
+   "808df1f2833c26e9a236d44162a0055f9c3c41a4ff84929b0e9586e7af6e40a0"
+  ],
+  "output_sha256": [
+   [
+    "ddd289c2e75770041848268dce8dfa6b95050ed883f3e71f89ef39390a68cdc6",
+    "d159805597bc4423f53d5dee19d0a5244e8bec11b8f793ff0d98047f9bbb6004",
+    "bb7b945c771ce7e6812b2c724bb42095329ab3f32c987d37c64f66e7a20713eb",
+    "808df1f2833c26e9a236d44162a0055f9c3c41a4ff84929b0e9586e7af6e40a0"
+   ],
+   [
+    "ddd289c2e75770041848268dce8dfa6b95050ed883f3e71f89ef39390a68cdc6",
+    "d159805597bc4423f53d5dee19d0a5244e8bec11b8f793ff0d98047f9bbb6004",
+    "bb7b945c771ce7e6812b2c724bb42095329ab3f32c987d37c64f66e7a20713eb",
+    "808df1f2833c26e9a236d44162a0055f9c3c41a4ff84929b0e9586e7af6e40a0"
+   ]
+  ],
+  "deterministic": true,
+  "atol": 2e-11,
+  "rtol": 1e-11,
+  "residual_relative_limit": 2e-12,
+  "steps": 100,
+  "last_step_max_change": {
+   "ex": 1.4842598537495797,
+   "ey": 1.546433131398421,
+   "hz": 2.309708552812217
+  },
+  "trials": [
+   {
+    "trial": 1,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 5.703770789011742e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   },
+   {
+    "trial": 2,
+    "returncode": 0,
+    "checks": {
+     "ex_finite": true,
+     "ex_all_values": true,
+     "ey_finite": true,
+     "ey_all_values": true,
+     "hz_finite": true,
+     "hz_all_values": true,
+     "fict_finite": true,
+     "fict_unchanged": true,
+     "ex_first_column": true,
+     "ey_first_row_final_forcing": true,
+     "hz_last_row": true,
+     "hz_last_column": true,
+     "ex_distinguish_one_short": true,
+     "ey_distinguish_one_short": true,
+     "hz_distinguish_one_short": true,
+     "candidate_rc_zero": true
+    },
+    "residuals": {},
+    "buffers": {
+     "ex": {
+      "role": "mutable",
+      "max_abs_error": 1.0658141036401503e-14
+     },
+     "ey": {
+      "role": "mutable",
+      "max_abs_error": 1.4210854715202004e-14
+     },
+     "hz": {
+      "role": "mutable",
+      "max_abs_error": 5.703770789011742e-15
+     },
+     "fict": {
+      "role": "immutable",
+      "byte_equal": true
+     }
+    }
+   }
+  ],
+  "wall_s": 0.10842429099966466,
+  "verify_s": 0.14275278500008426,
+  "verify_rc": 0,
+  "configured_threads": 4
+ },
+ "blocks": 3,
+ "raw_ms": [
+  5.461931,
+  5.807877,
+  6.531954
+ ],
+ "baseline_raw_ms": [
+  5.371094,
+  5.712986,
+  5.825996
+ ],
+ "latency_ms": 5.807877,
+ "baseline_median_ms": 5.712986,
+ "normalized_latency": 1.0169121970309958,
+ "paired_speedup": 0.9833690685583543,
+ "median_paired_speedup": 0.9833690685583543,
+ "scaled_MAD": 0.00043381371188437444,
+ "tier": "search",
+ "tier_reference_ms": null,
+ "terminal_reason": "fixed_search_median_of_3",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/fdtd-2d-MEDIUM-s11/p008/times.jsonl",
+ "warmups_per_arm": 1,
+ "outcome": "ran",
+ "feedback": "Verified, median 5.80788 ms (paired 0.9834x).",
+ "wall_s": 1.4659869370002525,
+ "retained_at_commit": true,
+ "gc_deleted": [
+  {
+   "file": "candidate.so",
+   "bytes": 116736
+  },
+  {
+   "file": "function_fdtd_2d_MEDIUM_QX25N.o.h",
+   "bytes": 95527
+  },
+  {
+   "file": "cpu.json",
+   "bytes": 147
+  }
+ ]
+}

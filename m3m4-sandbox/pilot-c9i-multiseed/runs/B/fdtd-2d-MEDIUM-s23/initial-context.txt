@@ -1,0 +1,39 @@
+Original loop nest:
+for(int a=0; a<100; a++){
+    for(int b=0; b<240; b++){
+        // comp_ID: comp00
+        buf_1[0][b] = buf_0[a];
+    }
+    for(int c=1; c<200; c++){
+        for(int d=0; d<240; d++){
+            // comp_ID: comp01
+            buf_1[c][d] = buf_1[c][d] - 0.5*buf_3[c][d] + 0.5*buf_3[c - 1][d];
+        }
+    }
+    for(int e=0; e<200; e++){
+        for(int f=1; f<240; f++){
+            // comp_ID: comp02
+            buf_2[e][f] = buf_2[e][f] - 0.5*buf_3[e][f] + 0.5*buf_3[e][f - 1];
+        }
+    }
+    for(int g=0; g<199; g++){
+        for(int h=0; h<239; h++){
+            // comp_ID: comp03
+            buf_3[g][h] = 0.7*buf_1[g][h] - 0.7*buf_1[g + 1][h] + 0.7*buf_2[g][h] - 0.7*buf_2[g][h + 1] + buf_3[g][h];
+        }
+    }
+}
+Initial comp IDs, levels and roles: {"comp00": {"ey_slice": {"levels": {"L0": "@t", "L1": "@j_f"}, "uncertainty": null}}, "comp01": {"ey_out": {"levels": {"L0": "@t", "L1": "@i", "L2": "@j_f_0"}, "uncertainty": null}}, "comp02": {"ex_out": {"levels": {"L0": "@t", "L1": "@i_f", "L2": "@j"}, "uncertainty": null}}, "comp03": {"hz_out": {"levels": {"L0": "@t", "L1": "@i_m", "L2": "@j_m"}, "uncertainty": null}}}
+Verified unscheduled median: 5.047083 ms.
+
+Initial loop tree and action scope
+L0 t[ey_slice,L0] parent=forest shared=comp00,comp01,comp02,comp03
+L1 j_f[ey_slice,L1] parent=t[ey_slice,L0] shared=comp00
+L1 i[ey_out,L1] parent=t[ey_slice,L0] shared=comp01
+L1 i_f[ex_out,L1] parent=t[ey_slice,L0] shared=comp02
+L1 i_m[hz_out,L1] parent=t[ey_slice,L0] shared=comp03
+L2 j_f_0[ey_out,L2] parent=i[ey_out,L1] shared=comp01
+L2 j[ex_out,L2] parent=i_f[ex_out,L1] shared=comp02
+L2 j_m[hz_out,L2] parent=i_m[hz_out,L1] shared=comp03
+Mutually exclusive sibling branches under t[ey_slice,L0]: j_f[ey_slice,L1]=comp00 | i[ey_out,L1]=comp01 | i_f[ex_out,L1]=comp02 | i_m[hz_out,L1]=comp03
+For Tile2D and Interchange, selecting a comp ID also selects every computation sharing the outermost targeted iterator. All affected computations must share the requested inner iterator. Equal depths in sibling branches denote distinct iterators. Tile2D permits a missing trailing level only when the native binding certifies padding. Re-evaluate scope after each transformation.

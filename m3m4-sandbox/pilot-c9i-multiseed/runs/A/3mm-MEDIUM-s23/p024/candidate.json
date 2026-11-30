@@ -1,0 +1,11 @@
+{
+ "proposal": "comp01.Tile2D(L0,L1,8,8)+comp03.Tile2D(L0,L1,8,8)+comp05.Tile2D(L0,L1,8,8)+comp00.Unroll(L-1,2)+comp02.Unroll(L-1,2)+comp04.Unroll(L-1,2)+comp01.Interleave(L2,L5) + comp03.Interleave(L2,L5) + comp05.Interleave(L2,L5)",
+ "outcome": "format_invalid",
+ "feedback": "unknown operation Interleave",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

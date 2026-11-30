@@ -1,0 +1,18 @@
+{
+ "record": null,
+ "event_type": "ScopeConflict",
+ "event": {
+  "step": 7,
+  "comp_id": "comp01",
+  "computation": "AB",
+  "requested": "L2",
+  "valid_levels": null,
+  "nonshared": false
+ },
+ "feedback": "rebind_required at action 7 comp01.Unroll(L2,3): ValueError: comp01/AB: L2 resolves to materialized L2 (c7, native schedule L3); the current TiraLib action would address a different coordinate\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@l.outer\",\"L1\":\"@i.inner\",\"L2\":\"@l.inner\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@l.outer\",\"L1\":\"@i.inner\",\"L2\":\"@l.inner\",\"L3\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@m.outer\",\"L1\":\"@l_1.inner\",\"L2\":\"@m.inner\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@m.outer\",\"L1\":\"@l_1.inner\",\"L2\":\"@m.inner\",\"L3\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@m_1.outer\",\"L1\":\"@i_1.inner\",\"L2\":\"@m_1.inner\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@m_1.outer\",\"L1\":\"@i_1.inner\",\"L2\":\"@m_1.inner\",\"L3\":\"@l_3\"},\"uncertainty\":null}}}\nCompiler observation:\ncomp01/AB could not bind L2.",
+ "suffix": "\nCompiler observation:\ncomp01/AB could not bind L2.",
+ "suffix_tokens": 15,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

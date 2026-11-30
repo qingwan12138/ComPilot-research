@@ -1,0 +1,97 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp00.Parallelize(L0); comp01.Parallelize(L0); comp02.Parallelize(L0); comp03.Parallelize(L0); comp04.Parallelize(L0); comp05.Parallelize(L0); comp01.Unroll(L2,2); comp02.Unroll(L2,2); comp03.Unroll(L2,2); comp05.Reverse(L2); comp05.Skew(L0,L1)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": null,
+ "parent_skeleton_id": null,
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0); comp01.Parallelize(L0); comp02.Parallelize(L0); comp03.Parallelize(L0); comp",
+ "record": {
+  "proposal": "comp00.Parallelize(L0); comp01.Parallelize(L0); comp02.Parallelize(L0); comp03.Parallelize(L0); comp04.Parallelize(L0); comp05.Parallelize(L0); comp01.Unroll(L2,2); comp02.Unroll(L2,2); comp03.Unroll(L2,2); comp05.Reverse(L2); comp05.Skew(L0,L1)",
+  "outcome": "duplicate",
+  "feedback": "Repeated invalid text. action 1 is incomplete or has unexpected text: comp00.Parallelize(L0); comp01.Parallelize(L0); comp02.Parallelize(L0); comp03.Parallelize(L0); comp",
+  "T": 0,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "Repeated invalid text. action 1 is incomplete or has unexpected text: comp00.Parallelize(L0); comp01.Parallelize(L0); comp02.Parallelize(L0); comp03.Parallelize(L0); comp\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\",\"L2\":\"@l_3\"},\"uncertainty\":null}}}",
+ "newkeys": [],
+ "state_visible": {
+  "comp00": {
+   "AB_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@l"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "AB": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@l",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "CD_init": {
+    "levels": {
+     "L0": "@l_1",
+     "L1": "@m"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "CD": {
+    "levels": {
+     "L0": "@l_1",
+     "L1": "@m",
+     "L2": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp04": {
+   "E_init": {
+    "levels": {
+     "L0": "@i_1",
+     "L1": "@m_1"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp05": {
+   "E": {
+    "levels": {
+     "L0": "@i_1",
+     "L1": "@m_1",
+     "L2": "@l_3"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 8,
+ "q_prior": 8,
+ "q_after": 9,
+ "delivered_feedback": "Repeated invalid text. action 1 is incomplete or has unexpected text: comp00.Parallelize(L0); comp01.Parallelize(L0); comp02.Parallelize(L0); comp03.Parallelize(L0); comp\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\",\"L2\":\"@l_3\"},\"uncertainty\":null}}}"
+}

@@ -1,0 +1,21 @@
+{
+ "record": null,
+ "event_type": "ScopeConflict",
+ "event": {
+  "step": 2,
+  "comp_id": "comp00",
+  "computation": "C_init",
+  "requested": "L2",
+  "valid_levels": [
+   0,
+   1
+  ],
+  "nonshared": false
+ },
+ "feedback": "rebind_required at action 2 comp00.Skew(L1,L2): ValueError: comp00/C_init cannot bind L2 unambiguously\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}\nCompiler observation:\ncomp00/C_init could not bind L2.\nVisible levels: L0, L1.",
+ "suffix": "\nCompiler observation:\ncomp00/C_init could not bind L2.\nVisible levels: L0, L1.",
+ "suffix_tokens": 24,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

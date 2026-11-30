@@ -1,0 +1,11 @@
+{
+ "record": null,
+ "event_type": null,
+ "event": null,
+ "feedback": "rebind_required at action 1 comp00.Interchange(L0,L1): ValueError: action computation scope differs from native iterator ownership\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}",
+ "suffix": "",
+ "suffix_tokens": 0,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

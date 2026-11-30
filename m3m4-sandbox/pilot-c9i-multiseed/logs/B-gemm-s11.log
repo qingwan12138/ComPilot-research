@@ -1,0 +1,55 @@
+B/gemm q2 p1 ran
+B/gemm q3 p2 rebind_required
+B/gemm q4 p3 rebind_required
+B/gemm q5 p4 illegal
+B/gemm q6 p5 rebind_required
+B/gemm q7 p6 rebind_required
+B/gemm q8 p7 rebind_required
+B/gemm q9 p8 rebind_required
+B/gemm q10 p9 rebind_required
+B/gemm q11 p10 rebind_required
+B/gemm q12 p11 stop
+B/gemm q13 p12 rebind_required
+B/gemm q14 p13 rebind_required
+B/gemm q15 p14 rebind_required
+B/gemm q16 p15 rebind_required
+B/gemm q17 p16 rebind_required
+B/gemm q18 p17 no_proposal
+B/gemm q19 p18 ran
+B/gemm q20 p19 rebind_required
+B/gemm q21 p20 duplicate
+B/gemm q22 p21 rebind_required
+B/gemm q23 p22 stop
+B/gemm q24 p23 rebind_required
+B/gemm q25 p24 rebind_required
+B/gemm q26 p25 rebind_required
+B/gemm q27 p26 ran
+B/gemm q28 p27 rebind_required
+B/gemm q29 p28 format_invalid
+B/gemm q30 p29 rebind_required
+{
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "selected_sha": "cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103",
+  "base_sha": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+  "selected_schedule": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])",
+  "tier": "short",
+  "tier_reference_ms": 2.254009,
+  "blocks": 11,
+  "warmups_per_arm": 1,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "scaled_MAD": 0.010344613914729137,
+  "median_ms": {
+    "unscheduled_1t": 2.255917,
+    "unscheduled_4t": 2.254963,
+    "optimized_4t": 1.542091
+  },
+  "paired_speedup": {
+    "optimized_vs_1t": 1.4586473839380072,
+    "optimized_vs_4t": 1.462698045561205,
+    "unscheduled_4t_vs_1t": 0.9987278801886349
+  },
+  "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/gemm-MEDIUM-s11/three-tier/verification.json",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/gemm-MEDIUM-s11/three-tier/times.jsonl"
+}

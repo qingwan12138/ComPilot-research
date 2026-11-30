@@ -1,0 +1,55 @@
+B/fdtd-2d q2 p1 illegal
+B/fdtd-2d q3 p2 rebind_required
+B/fdtd-2d q4 p3 illegal
+B/fdtd-2d q5 p4 illegal
+B/fdtd-2d q6 p5 rebind_required
+B/fdtd-2d q7 p6 illegal
+B/fdtd-2d q8 p7 illegal
+B/fdtd-2d q9 p8 illegal
+B/fdtd-2d q10 p9 illegal
+B/fdtd-2d q11 p10 illegal
+B/fdtd-2d q12 p11 illegal
+B/fdtd-2d q13 p12 no_proposal
+B/fdtd-2d q14 p13 duplicate
+B/fdtd-2d q15 p14 illegal
+B/fdtd-2d q16 p15 illegal
+B/fdtd-2d q17 p16 illegal
+B/fdtd-2d q18 p17 duplicate
+B/fdtd-2d q19 p18 duplicate
+B/fdtd-2d q20 p19 duplicate
+B/fdtd-2d q21 p20 illegal
+B/fdtd-2d q22 p21 rebind_required
+B/fdtd-2d q23 p22 illegal
+B/fdtd-2d q24 p23 duplicate
+B/fdtd-2d q25 p24 illegal
+B/fdtd-2d q26 p25 illegal
+B/fdtd-2d q27 p26 illegal
+B/fdtd-2d q28 p27 duplicate
+B/fdtd-2d q29 p28 duplicate
+B/fdtd-2d q30 p29 rebind_required
+{
+  "kernel": "fdtd-2d",
+  "size": "MEDIUM",
+  "seed": 23,
+  "selected_sha": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "base_sha": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+  "selected_schedule": "",
+  "tier": "short",
+  "tier_reference_ms": 5.047083,
+  "blocks": 11,
+  "warmups_per_arm": 1,
+  "terminal_reason": "same_binary_after_minimum_blocks",
+  "scaled_MAD": 0.011176715393804609,
+  "median_ms": {
+    "unscheduled_1t": 5.04303,
+    "unscheduled_4t": 5.065918,
+    "optimized_4t": 5.028009
+  },
+  "paired_speedup": {
+    "optimized_vs_1t": 1.0005646216482373,
+    "optimized_vs_4t": 1.0079188402407395,
+    "unscheduled_4t_vs_1t": 0.9925066277868134
+  },
+  "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/fdtd-2d-MEDIUM-s23/three-tier/verification.json",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/fdtd-2d-MEDIUM-s23/three-tier/times.jsonl"
+}

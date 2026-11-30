@@ -1,0 +1,56 @@
+{
+ "key": {
+  "artifact": {
+   "so_sha256": "fe097bd48bc0ada1988b41934a4948ecd42554229586b6943513780266540cb2"
+  },
+  "kernel": {
+   "symbol": "function_3mm_MEDIUM",
+   "machine_sha256": "4c7ff65d85f01366eb57831a8190c8ee5c5e8a972477ae6883c0a32ef4f936ac",
+   "normalized_sha256": "5226066f6984343dbc17ffe5a6658fa3abf8f666571ade9cbbd6db440cf4c457",
+   "scope_sha256": "6c2e68af2070a4fac56062e16a9cf1ee174325c950406e4be4f8f6e69faa6914",
+   "architecture": "EM_X86_64",
+   "abi": "ELF64-LE:ELFOSABI_SYSV:v0:flags=0x0"
+  },
+  "workload": "3mm-MEDIUM",
+  "source": "0c3563ac097f5d19f4a369ae485255689568a05c5caff94e047067fd3a46364b",
+  "shape": [
+   180,
+   200,
+   200,
+   190,
+   180,
+   190,
+   190,
+   220,
+   220,
+   210,
+   190,
+   210,
+   180,
+   210
+  ],
+  "io_contract": "float64/b_A[180,200]/a_input;b_B[200,190]/a_input;b_AB[180,190]/a_temporary;b_C[190,220]/a_input;b_D[220,210]/a_input;b_CD[190,210]/a_temporary;b_E[180,210]/a_output",
+  "compiler": "d912437ac8f07fab62800a36c234e818497ec5657a67598986d8e52fcef0ff2e",
+  "llvm": "LLVM embedded in Halide DSO:9e603da7c362587168791341eb3fc7cea80fa571b0caa2aff19a065128cb5332",
+  "halide": "9e603da7c362587168791341eb3fc7cea80fa571b0caa2aff19a065128cb5332",
+  "tiralib": "7f02b11ee05975ab959b8d4f84632aae147f887b2c6d1248bf93da902545a1a2",
+  "compile_options": [
+   "7922958dba5983710f5336512ebff313eea5a040a53948f832eaacecd52a8440",
+   "c039c1c462652b918d1cf38aad632ae2b23001535360cd07f1b614e988e32f03"
+  ],
+  "target_profile": "8a7c8edf2d5df314b88fbbcee82c226b9e1cd63b8840d2b4ac55d46a2d243314",
+  "execution_profile": "cb3e3a86796a2e913e21429ba73ae294a0dd5230b55a4f69c15b501a77b515c9",
+  "threads": 4,
+  "cpu_affinity": [
+   4,
+   2,
+   6,
+   0
+  ],
+  "measurement_protocol": "12142f65362659c6a1dc6daf88901f3adc964f103a89071d62eeac3dbaebed49",
+  "paired_baseline": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+  "verification_contract": "2ed86d7aff6677764f1ac0e272ea6aa12972f376f069309b0f5eb6e81be0a4fc"
+ },
+ "digest": "810b0affc2c187c106e4ac6d36986051d4617c783181ab85c258ee0c318a4b82",
+ "execution_contract_fingerprint": "ba56afabcd09d85ebe820e084de1f53c36cc48e4e3650d97e8780dff5a05cc1e"
+}

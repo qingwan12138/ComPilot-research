@@ -1,0 +1,35 @@
+{
+ "winners": [
+  {
+   "object": "e1a31d9254c8bb3f8c33ce7269abc70c74b9027095607d801772e8e634f1123a",
+   "canonical": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,16,32,comps=['AB_init', 'AB'])|T2(L1,L2,16,32,comps=['CD_init', 'CD'])|T2(L1,L2,16,32,comps=['E_init', 'E'])|R(L1,comps=['AB_init', 'AB'])|R(L1,comps=['CD_init', 'CD'])|R(L1,comps=['E_init', 'E'])",
+   "latency_ms": 1.132965,
+   "paired_speedup": 8.342804058377796,
+   "normalized_latency": 0.11986377637573853,
+   "parallel": true,
+   "folder": "p018",
+   "baseline": false
+  },
+  {
+   "object": "6f8cf38c0ab88c1e2507a246168b77d8aabd7b50f90f5f5753786285d73c3b02",
+   "canonical": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,4,8,comps=['AB_init', 'AB'])|T2(L1,L2,4,8,comps=['CD_init', 'CD'])|T2(L1,L2,4,8,comps=['E_init', 'E'])",
+   "latency_ms": 2.237082,
+   "paired_speedup": 4.226472699704347,
+   "normalized_latency": 0.23660391798341737,
+   "parallel": true,
+   "folder": "p004",
+   "baseline": false
+  },
+  {
+   "object": "74a12e029c7392bcb425150e4c142b83b5b2d739fbfb1d81514e3e530d88614d",
+   "canonical": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,8,16,comps=['AB_init', 'AB'])|T2(L1,L2,8,16,comps=['CD_init', 'CD'])|T2(L1,L2,8,16,comps=['E_init', 'E'])|R(L1,comps=['AB_init', 'AB'])|R(L1,comps=['CD_init', 'CD'])|R(L1,comps=['E_init', 'E'])",
+   "latency_ms": 2.321005,
+   "paired_speedup": 4.058962389137464,
+   "normalized_latency": 0.24636838288430202,
+   "parallel": true,
+   "folder": "p008",
+   "baseline": false
+  }
+ ],
+ "objects": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/337bdbdc6cda8578404d/objects"
+}

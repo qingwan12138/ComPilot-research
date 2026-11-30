@@ -1,0 +1,20 @@
+{
+ "run": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/B/fdtd-2d-MEDIUM-s23",
+ "kernel": "fdtd-2d",
+ "size": "MEDIUM",
+ "seed": 23,
+ "execution_profile_sha256": "db76937164c71a173faf0761004c65c4eed50d64cd52ad1a5cfae19d9b2729d1",
+ "scratch": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/0ec45fa05667b369ee70/scratch-odpkyuin",
+ "objects": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/0ec45fa05667b369ee70/objects",
+ "server": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/native-work/evaluator/0ec45fa05667b369ee70/scratch-odpkyuin/function_fdtd_2d_MEDIUM_Raalf_server",
+ "source": "/root/ComPilot-research/feasibility-v1.1/dependencies/polybench-tiramisu/stencils/fdtd_2d/function_fdtd_2d_MEDIUM_generator.cpp",
+ "generator_sha256": "502af8b2c1c606e98e18e2245a812e6823fa7bfd734c2cc9fcfc67727389f184",
+ "server_sha256": "e7982a7037a904e93b86872d576136c4833119d2c4331960a780991eaaac6979",
+ "cpus": [
+  4,
+  2,
+  6,
+  0
+ ],
+ "primary_cpu": 4
+}

@@ -1,0 +1,124 @@
+{
+  "manual_authorization": true,
+  "stage1_gate_retained": true,
+  "concurrency": 1,
+  "T_cap": 30,
+  "cpu_primary": 4,
+  "cpu_four": [
+    4,
+    2,
+    6,
+    0
+  ],
+  "commit": "13f7e9adfe78f91a63a8c8f48b0e64b4b50b7497",
+  "runs": [
+    {
+      "kernel": "3mm",
+      "group": "A",
+      "seed": 11,
+      "run_id": "A/3mm-MEDIUM-s11"
+    },
+    {
+      "kernel": "gemm",
+      "group": "B",
+      "seed": 11,
+      "run_id": "B/gemm-MEDIUM-s11"
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "C",
+      "seed": 11,
+      "run_id": "C/fdtd-2d-MEDIUM-s11"
+    },
+    {
+      "kernel": "3mm",
+      "group": "B",
+      "seed": 11,
+      "run_id": "B/3mm-MEDIUM-s11"
+    },
+    {
+      "kernel": "gemm",
+      "group": "C",
+      "seed": 11,
+      "run_id": "C/gemm-MEDIUM-s11"
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "A",
+      "seed": 11,
+      "run_id": "A/fdtd-2d-MEDIUM-s11"
+    },
+    {
+      "kernel": "3mm",
+      "group": "C",
+      "seed": 11,
+      "run_id": "C/3mm-MEDIUM-s11"
+    },
+    {
+      "kernel": "gemm",
+      "group": "A",
+      "seed": 11,
+      "run_id": "A/gemm-MEDIUM-s11"
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "B",
+      "seed": 11,
+      "run_id": "B/fdtd-2d-MEDIUM-s11"
+    },
+    {
+      "kernel": "3mm",
+      "group": "B",
+      "seed": 23,
+      "run_id": "B/3mm-MEDIUM-s23"
+    },
+    {
+      "kernel": "gemm",
+      "group": "C",
+      "seed": 23,
+      "run_id": "C/gemm-MEDIUM-s23"
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "A",
+      "seed": 23,
+      "run_id": "A/fdtd-2d-MEDIUM-s23"
+    },
+    {
+      "kernel": "3mm",
+      "group": "C",
+      "seed": 23,
+      "run_id": "C/3mm-MEDIUM-s23"
+    },
+    {
+      "kernel": "gemm",
+      "group": "A",
+      "seed": 23,
+      "run_id": "A/gemm-MEDIUM-s23"
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "B",
+      "seed": 23,
+      "run_id": "B/fdtd-2d-MEDIUM-s23"
+    },
+    {
+      "kernel": "3mm",
+      "group": "A",
+      "seed": 23,
+      "run_id": "A/3mm-MEDIUM-s23"
+    },
+    {
+      "kernel": "gemm",
+      "group": "B",
+      "seed": 23,
+      "run_id": "B/gemm-MEDIUM-s23"
+    },
+    {
+      "kernel": "fdtd-2d",
+      "group": "C",
+      "seed": 23,
+      "run_id": "C/fdtd-2d-MEDIUM-s23"
+    }
+  ]
+}

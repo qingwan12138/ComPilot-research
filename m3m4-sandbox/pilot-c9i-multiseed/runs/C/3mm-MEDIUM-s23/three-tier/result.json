@@ -1,0 +1,26 @@
+{
+ "kernel": "3mm",
+ "size": "MEDIUM",
+ "seed": 23,
+ "selected_sha": "e1a31d9254c8bb3f8c33ce7269abc70c74b9027095607d801772e8e634f1123a",
+ "base_sha": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+ "selected_schedule": "P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])|T2(L1,L2,16,32,comps=['AB_init', 'AB'])|T2(L1,L2,16,32,comps=['CD_init', 'CD'])|T2(L1,L2,16,32,comps=['E_init', 'E'])|R(L1,comps=['AB_init', 'AB'])|R(L1,comps=['CD_init', 'CD'])|R(L1,comps=['E_init', 'E'])",
+ "tier": "short",
+ "tier_reference_ms": 9.438038,
+ "blocks": 11,
+ "warmups_per_arm": 1,
+ "terminal_reason": "outside_prespecified_noise_band",
+ "scaled_MAD": 0.15128398322222938,
+ "median_ms": {
+  "unscheduled_1t": 9.331942,
+  "unscheduled_4t": 9.330034,
+  "optimized_4t": 1.142979
+ },
+ "paired_speedup": {
+  "optimized_vs_1t": 8.165865941367155,
+  "optimized_vs_4t": 8.15942449731132,
+  "unscheduled_4t_vs_1t": 1.00171341866174
+ },
+ "verification_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/three-tier/verification.json",
+ "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/three-tier/times.jsonl"
+}

@@ -1,0 +1,22 @@
+{
+ "record": null,
+ "event_type": "ScopeConflict",
+ "event": {
+  "step": 2,
+  "comp_id": "comp01",
+  "computation": "ey_out",
+  "requested": "L3",
+  "valid_levels": [
+   0,
+   1,
+   2
+  ],
+  "nonshared": false
+ },
+ "feedback": "rebind_required at action 2 comp01.Tile2D(L1,L3,4,16): ValueError: comp01/ey_out cannot bind L3 unambiguously\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@j_f\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_f\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}\nCompiler observation:\ncomp01/ey_out could not bind L3.\nVisible levels: L0, L1, L2.",
+ "suffix": "\nCompiler observation:\ncomp01/ey_out could not bind L3.\nVisible levels: L0, L1, L2.",
+ "suffix_tokens": 28,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

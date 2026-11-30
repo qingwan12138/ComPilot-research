@@ -1,0 +1,11 @@
+{
+ "proposal": "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Interchange(L1,L2)\n",
+ "outcome": "format_invalid",
+ "feedback": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Interchange(L1,L2)",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

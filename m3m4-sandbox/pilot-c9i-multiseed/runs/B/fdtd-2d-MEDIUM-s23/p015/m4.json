@@ -1,0 +1,20 @@
+{
+ "record": null,
+ "event_type": "LegalityFailure",
+ "event": {
+  "step": 3,
+  "canonical_prefix": "F(L1,comps=['ey_slice', 'ey_out'])|F(L1,comps=['ey_slice', 'ex_out'])|F(L1,comps=['ey_slice', 'hz_out'])",
+  "repeat": false,
+  "first_occurrence": "p015",
+  "extra_s": 0,
+  "extra_h": 0.0,
+  "illegal_in_isolation": [],
+  "all_legal_in_isolation": false
+ },
+ "feedback": "illegal at action 3 comp00.Fuse(comp03,L1): CannotApplyException: Cannot update the loop tree for an illegal schedule prefix.\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"ey_slice\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@fused2_axis1\"},\"uncertainty\":null}},\"comp01\":{\"ey_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@fused2_axis1\",\"L2\":\"@j_f_0\"},\"uncertainty\":null}},\"comp02\":{\"ex_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@fused2_axis1\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp03\":{\"hz_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i_m\",\"L2\":\"@j_m\"},\"uncertainty\":null}}}\nCompiler observation:\nFIRST_OBSERVED_ILLEGAL_PREFIX: step 3.",
+ "suffix": "\nCompiler observation:\nFIRST_OBSERVED_ILLEGAL_PREFIX: step 3.",
+ "suffix_tokens": 15,
+ "extra_S": 0,
+ "extra_B": 0,
+ "extra_E": 0
+}

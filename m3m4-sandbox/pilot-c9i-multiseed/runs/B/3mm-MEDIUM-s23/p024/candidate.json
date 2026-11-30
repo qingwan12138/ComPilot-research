@@ -1,0 +1,11 @@
+{
+ "proposal": "comp00.Parallelize(L0); comp02.Parallelize(L0); comp04.Parallelize(L0); comp01.Tile2D(L1,L2,16,8); comp03.Tile2D(L1,L2,16,8); comp05.Tile2D(L1,L2,16,8)",
+ "outcome": "format_invalid",
+ "feedback": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0); comp02.Parallelize(L0); comp04.Parallelize(L0); comp01.Tile2D(L1,L2,16,8); c",
+ "T": 1,
+ "S": 0,
+ "B": 0,
+ "V": 0,
+ "E": 0,
+ "gc_deleted": []
+}

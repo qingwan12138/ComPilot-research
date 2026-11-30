@@ -1,0 +1,61 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Tile2D(L1,L2,4,8)\ncomp01.Reverse(L-1)\n",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp01.Fuse(comp00,L0)",
+ "parent_skeleton_id": "2ae80650eeea927c564b8dd4c1f264ca7bb558dd3019657ee6de1233e83320ce",
+ "first_failure": "format",
+ "parser_error": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Tile2D(L1,L2,4,8)\ncomp01.Reverse(L-1)",
+ "record": {
+  "proposal": "\ncomp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Tile2D(L1,L2,4,8)\ncomp01.Reverse(L-1)\n",
+  "outcome": "format_invalid",
+  "feedback": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Tile2D(L1,L2,4,8)\ncomp01.Reverse(L-1)",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Tile2D(L1,L2,4,8)\ncomp01.Reverse(L-1)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:comp00.parallelize(l0)comp01.parallelize(l0)comp01.tile2d(l1,l2,4,8)comp01.reverse(l-1)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "C_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "C_out": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@k",
+     "L2": "@j_0"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 6,
+ "q_prior": 6,
+ "q_after": 7,
+ "delivered_feedback": "action 1 is incomplete or has unexpected text: comp00.Parallelize(L0)\ncomp01.Parallelize(L0)\ncomp01.Tile2D(L1,L2,4,8)\ncomp01.Reverse(L-1)\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}"
+}

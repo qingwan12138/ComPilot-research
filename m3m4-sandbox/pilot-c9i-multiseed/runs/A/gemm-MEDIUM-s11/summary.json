@@ -1,0 +1,308 @@
+{
+ "group": "A",
+ "kernel": "gemm",
+ "size": "MEDIUM",
+ "seed": 11,
+ "T": 30,
+ "T_native": 20,
+ "P": 29,
+ "A": 28,
+ "S": 30,
+ "B": 6,
+ "V": 6,
+ "E": 6,
+ "Q_init": 1,
+ "Q_opt": 29,
+ "unique_skeletons": 6,
+ "skeleton_keys": [
+  "183b8725f6ea82633580b66e733183815dadb802c091c039bf0270d6392bf06e",
+  "1bd0bb9e0162344aaace8efbbef3ef0e6ab1076f8a371f6274e42ee5d7408525",
+  "38545088b58a607aa88dcd2e374cd24ccc1a57c68b03d50da2a1486faeb12499",
+  "7d6b42d701ebf3b9d7c19a4859e6efc0132e387ff39c5defcba801397ef94c75",
+  "ba9465427e08c6f30a9a0fb2e5bd13225ac3313c4dbf5517c9ac2608fbc1162f",
+  "c63f159a9a35cab540977c7501a8ca9561c778506d1a3fa7c2ca60d453562a1e"
+ ],
+ "bprime_unique_skeletons": 6,
+ "repeat_prefix_recognized": 0,
+ "repeat_prefix_intercepted_pre_native": 0,
+ "native_legal_proposals": 6,
+ "native_legal_denominator": 29,
+ "native_legal_rate": 0.20689655172413793,
+ "stop": "HTTP_REQUEST_CAP",
+ "stop_attempts": [],
+ "outcomes": {
+  "format_invalid": 10,
+  "ran": 6,
+  "no_proposal": 1,
+  "duplicate": 8,
+  "rebind_required": 3,
+  "illegal": 1
+ },
+ "prompt_tokens": 115550,
+ "completion_tokens": 3328,
+ "retries": 0,
+ "truncated_http": 0,
+ "started_unix": 1796049817.8179753,
+ "finished_unix": 1796049901.6317866,
+ "baseline": 2.264977,
+ "confirmation": {
+  "kernel": "gemm",
+  "size": "MEDIUM",
+  "seed": 11,
+  "base_sha": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+  "selected_sha": "9261dcb783f2e0040a2a824d31e7cb13179fcfa2d0e839b4d99cf4dab8820143",
+  "selected_schedule": "P(L0,comps=['C_init', 'C_out'])|P(L0,comps=['C_init', 'C_out'])|I(L1,L2,comps=['C_out'])",
+  "selected_folder": "p012",
+  "base_verify": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "seed": 47011,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.0031302470001719485,
+   "library_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+    "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+    "88774ae574e7a7efafc6f209e4cfad3e60130cd0a20d08d8163a4175b27344ba"
+   ],
+   "expected_sha256": [
+    "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+    "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+    "5f24799ae8343e3b9fa996b99ed309a395a47341c14a6709e2fc710010fac795"
+   ],
+   "output_sha256": [
+    [
+     "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+     "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+     "86acbd7b4ae6a4a13a402f65020fb0d52c75dd1784653028e5c2305d68b4951b"
+    ],
+    [
+     "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+     "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+     "86acbd7b4ae6a4a13a402f65020fb0d52c75dd1784653028e5c2305d68b4951b"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 4.440892098500626e-15
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 4.440892098500626e-15
+      }
+     }
+    }
+   ],
+   "wall_s": 0.09807387399996514,
+   "verify_s": 0.1318562500000553,
+   "verify_rc": 0,
+   "configured_threads": 4
+  },
+  "selected_verify": {
+   "status": "VALID",
+   "kernel": "gemm",
+   "size": "MEDIUM",
+   "seed": 47011,
+   "input_mode": "generated",
+   "reference_sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+   "reference_s": 0.0031504369999311166,
+   "library_sha256": "9261dcb783f2e0040a2a824d31e7cb13179fcfa2d0e839b4d99cf4dab8820143",
+   "buffer_order": [
+    "A",
+    "B",
+    "C"
+   ],
+   "input_sha256": [
+    "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+    "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+    "88774ae574e7a7efafc6f209e4cfad3e60130cd0a20d08d8163a4175b27344ba"
+   ],
+   "expected_sha256": [
+    "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+    "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+    "5f24799ae8343e3b9fa996b99ed309a395a47341c14a6709e2fc710010fac795"
+   ],
+   "output_sha256": [
+    [
+     "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+     "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+     "86acbd7b4ae6a4a13a402f65020fb0d52c75dd1784653028e5c2305d68b4951b"
+    ],
+    [
+     "5d452cf500dc17e61c3220c7734c48e8ac743c2134b46973d1e6db4b33aa61ba",
+     "25117d950dea82d3812bdc9a9941f3fd38787ea5922c157ede27f92103afa5a3",
+     "86acbd7b4ae6a4a13a402f65020fb0d52c75dd1784653028e5c2305d68b4951b"
+    ]
+   ],
+   "deterministic": true,
+   "atol": 2e-11,
+   "rtol": 5e-12,
+   "residual_relative_limit": 2e-12,
+   "steps": 0,
+   "last_step_max_change": {},
+   "trials": [
+    {
+     "trial": 1,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 4.440892098500626e-15
+      }
+     }
+    },
+    {
+     "trial": 2,
+     "returncode": 0,
+     "checks": {
+      "A_finite": true,
+      "A_unchanged": true,
+      "B_finite": true,
+      "B_unchanged": true,
+      "C_finite": true,
+      "C_all_values": true,
+      "candidate_rc_zero": true
+     },
+     "residuals": {},
+     "buffers": {
+      "A": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "B": {
+       "role": "immutable",
+       "byte_equal": true
+      },
+      "C": {
+       "role": "mutable",
+       "max_abs_error": 4.440892098500626e-15
+      }
+     }
+    }
+   ],
+   "wall_s": 0.09682250800005932,
+   "verify_s": 0.13082865099977425,
+   "verify_rc": 0,
+   "configured_threads": 4
+  },
+  "blocks": 11,
+  "raw_ms": [
+   1.492023,
+   1.528025,
+   1.495123,
+   1.474857,
+   1.489162,
+   1.485825,
+   1.488209,
+   1.484871,
+   1.480818,
+   1.507998,
+   1.505136
+  ],
+  "baseline_raw_ms": [
+   2.326965,
+   2.265215,
+   2.279997,
+   2.267838,
+   2.254009,
+   2.258062,
+   2.256155,
+   2.255917,
+   2.264023,
+   2.264023,
+   2.271891
+  ],
+  "latency_ms": 1.489162,
+  "baseline_median_ms": 2.264023,
+  "normalized_latency": 0.6582117161225346,
+  "paired_speedup": 1.5192680037525146,
+  "median_paired_speedup": 1.5192680037525146,
+  "scaled_MAD": 0.014280757869501302,
+  "tier": "short",
+  "tier_reference_ms": 2.264977,
+  "terminal_reason": "outside_prespecified_noise_band",
+  "raw_file": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/runs/A/gemm-MEDIUM-s11/confirmation/times.jsonl",
+  "warmups_per_arm": 1,
+  "median_selected_ms": 1.489162
+ },
+ "final_speedup": 1.5192680037525146,
+ "m4_appends": 0
+}

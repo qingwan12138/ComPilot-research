@@ -1,0 +1,99 @@
+{
+ "raw_decision_tag": null,
+ "declared_decision": null,
+ "inferred_decision": null,
+ "decision_inferred": null,
+ "decision_reason": null,
+ "decision": null,
+ "parser_form": "tag",
+ "bindings": [],
+ "prefix_calls": [],
+ "candidate_text": "comp00.Tilte2D(L0, L1, 4, 8) + comp02.Tile2D(L0, L1, 4, 12) + comp04.Tile2D(L0, L1, 4, 10) + comp01.Tile3D(L1, L2, 5, 5, 5) + comp03.Tile3D(L1, L2, 5, 5, 5) + comp05.Tile3D(L1, L2, 5, 5, 5)",
+ "decision_audit": "unassessable",
+ "decision_phase": null,
+ "derived_decision": null,
+ "explicit_correct": null,
+ "active_before": "comp00.Parallelize(L0)+comp01.Parallelize(L0)+comp02.Parallelize(L0)+comp03.Parallelize(L0)+comp04.Parallelize(L0)+comp05.Parallelize(L0)+comp01.Tile2D(L1,L2,8,8)+comp03.Tile2D(L1,L2,8,8)+comp05.Tile2D(L1,L2,8,8)",
+ "parent_skeleton_id": "9943008ff2e4584d5084b63c49e98051f9291277aa4859f5e07545e029bddf37",
+ "first_failure": "format",
+ "parser_error": "unknown operation Tilte2D",
+ "record": {
+  "proposal": "comp00.Tilte2D(L0, L1, 4, 8) + comp02.Tile2D(L0, L1, 4, 12) + comp04.Tile2D(L0, L1, 4, 10) + comp01.Tile3D(L1, L2, 5, 5, 5) + comp03.Tile3D(L1, L2, 5, 5, 5) + comp05.Tile3D(L1, L2, 5, 5, 5)",
+  "outcome": "format_invalid",
+  "feedback": "unknown operation Tilte2D",
+  "T": 1,
+  "S": 0,
+  "B": 0,
+  "V": 0,
+  "E": 0,
+  "gc_deleted": []
+ },
+ "feedback": "unknown operation Tilte2D\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\",\"L2\":\"@l_3\"},\"uncertainty\":null}}}",
+ "newkeys": [
+  "malformed:comp00.tilte2d(l0,l1,4,8)+comp02.tile2d(l0,l1,4,12)+comp04.tile2d(l0,l1,4,10)+comp01.tile3d(l1,l2,5,5,5)+comp03.tile3d(l1,l2,5,5,5)+comp05.tile3d(l1,l2,5,5,5)"
+ ],
+ "state_visible": {
+  "comp00": {
+   "AB_init": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@l"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp01": {
+   "AB": {
+    "levels": {
+     "L0": "@i",
+     "L1": "@l",
+     "L2": "@k"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp02": {
+   "CD_init": {
+    "levels": {
+     "L0": "@l_1",
+     "L1": "@m"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp03": {
+   "CD": {
+    "levels": {
+     "L0": "@l_1",
+     "L1": "@m",
+     "L2": "@j"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp04": {
+   "E_init": {
+    "levels": {
+     "L0": "@i_1",
+     "L1": "@m_1"
+    },
+    "uncertainty": null
+   }
+  },
+  "comp05": {
+   "E": {
+    "levels": {
+     "L0": "@i_1",
+     "L1": "@m_1",
+     "L2": "@l_3"
+    },
+    "uncertainty": null
+   }
+  }
+ },
+ "A": 1,
+ "p": 12,
+ "q_prior": 12,
+ "q_after": 13,
+ "delivered_feedback": "unknown operation Tilte2D\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"AB_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\"},\"uncertainty\":null}},\"comp01\":{\"AB\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@l\",\"L2\":\"@k\"},\"uncertainty\":null}},\"comp02\":{\"CD_init\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\"},\"uncertainty\":null}},\"comp03\":{\"CD\":{\"levels\":{\"L0\":\"@l_1\",\"L1\":\"@m\",\"L2\":\"@j\"},\"uncertainty\":null}},\"comp04\":{\"E_init\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\"},\"uncertainty\":null}},\"comp05\":{\"E\":{\"levels\":{\"L0\":\"@i_1\",\"L1\":\"@m_1\",\"L2\":\"@l_3\"},\"uncertainty\":null}}}"
+}

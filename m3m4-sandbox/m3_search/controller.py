@@ -141,7 +141,7 @@ def derive_skeleton(parent, bound, proposal):
 
 
 class Controller:
-    def __init__(self, root, config=None, clock=time.monotonic):
+    def __init__(self, root, config=None, clock=time.monotonic, *, baseline_key=None):
         self.config = config or Config()
         self.tree = Tree.rooted(root)
         self.tree.global_best = None
@@ -153,9 +153,33 @@ class Controller:
         else:
             baseline.reward = None
         self.memo = ArtifactMemo(self.config.min_paired_blocks)
+        if baseline_key is not None:
+            self._seed_baseline(baseline, baseline_key)
         self.prefix_memory = IllegalPrefixMemory()
         self.ledger = {k: 0 for k in "TASBVEH"}
         self.clock = clock
+
+    def _seed_baseline(self, baseline, key):
+        if not isinstance(key, MeasurementCacheKey) or (
+                key.digest != baseline.measurement_key or key.artifact.digest != baseline.artifact_key):
+            raise ValueError("baseline measurement contract does not match root identities")
+        if baseline.reward is not None:
+            receipt = {name: copy.deepcopy(getattr(baseline, name)) for name in
+                       ("measurement_status", "validation_status", "measurement_ref",
+                        "validation_ref", "noise_flagged", "paired_blocks")}
+            self.memo.remember(key, baseline.node_id, receipt)
+
+    def _upgrade_measurement(self, node, attempt):
+        result = attempt.stages["RESULT"]
+        node.measurement_key = attempt.stages["COMPILE"]["measurement_key"]
+        for name in ("measurement_status", "measurement_ref", "validation_ref", "validation_status",
+                     "noise_flagged", "paired_blocks"):
+            setattr(node, name, copy.deepcopy(result[name]))
+        node.reward = paired_reward(result, self.config.min_paired_blocks)
+        if node.parent_id is not None:
+            backpropagate(self.tree, node)
+        for ancestor in self.tree.ancestors(self.tree.nodes[attempt.parent_id]):
+            ancestor.Q_stats.setdefault(node.measurement_key, node.reward)
 
     def save(self, directory):
         tree = asdict(self.tree)
@@ -187,6 +211,8 @@ class Controller:
         obj.tree, obj.ledger = tree, snapshot["ledger"]
         obj.memo = ArtifactMemo.from_dict(snapshot["cache"], obj.config.min_paired_blocks)
         # Rebuild every derived score from qualified receipts, including legacy snapshots.
+        baseline = next(n for n in tree.nodes.values() if n.parent_id is None)
+        tree.artifact_hits = {baseline.artifact_key: 1} if baseline.artifact_key else {}
         tree.global_best = None
         for node in tree.nodes.values():
             node.Q_stats.clear()
@@ -201,6 +227,8 @@ class Controller:
             child = tree.nodes.get(attempt.child_id)
             if child is not None:
                 receipt = attempt.stages.get("RESULT", {})
+                child.duplicate_artifact = bool(attempt.stages.get("COMPILE", {}).get("representative_node"))
+                child.measurement_key = attempt.stages.get("COMPILE", {}).get("measurement_key", child.measurement_key)
                 child.noise_flagged = receipt.get("noise_flagged")
                 if child.measurement_key and child.artifact_key:
                     child.reward = paired_reward(receipt, obj.config.min_paired_blocks)
@@ -208,6 +236,8 @@ class Controller:
                     attempt.stages["REWARD"] = "MISSING_MEASUREMENT_KEY"
                     attempt.status = "MISSING_MEASUREMENT_KEY"
                 backpropagate(tree, child)
+            if attempt.stages.get("UPGRADED_NODE"):
+                obj._upgrade_measurement(tree.nodes[attempt.stages["UPGRADED_NODE"]], attempt)
             record_expansion(tree, attempt)
         obj.prefix_memory = IllegalPrefixMemory.from_rows(snapshot.get("illegal_prefixes", []))
         return obj
@@ -439,10 +469,12 @@ class Controller:
             if not isinstance(key, MeasurementCacheKey):
                 key = None
                 attempt.stages["CACHE"] = "INCOMPLETE_IDENTITY"
+            if key:
+                attempt.stages["COMPILE"]["measurement_key"] = key.digest
             artifact = key.artifact if key else built.get("artifact_key")
-            artifact_digest = artifact.digest if isinstance(artifact, ArtifactCacheKey) else None
             if artifact is None and built.get("so_sha256"):
-                artifact_digest = ArtifactCacheKey(built["so_sha256"]).digest
+                artifact = ArtifactCacheKey(built["so_sha256"])
+            artifact_digest = artifact.digest if isinstance(artifact, ArtifactCacheKey) else None
             representative = None
             if artifact_digest:
                 representative = next((n for n in tree.nodes.values() if n.artifact_key == artifact_digest), None)
@@ -453,15 +485,17 @@ class Controller:
                     representative is not None or
                     any(a.stages.get("COMPILE", {}).get("artifact_key") == artifact_digest
                         for a in tree.attempts[:-1]))
-            kernel = key.kernel if key else None
+            static_key = key.kernel if key else artifact
             stage = "STATIC"
             m4_record, feedback = None, ""
             try:
-                static = self.memo.static_get(kernel) if key else None
+                static = self.memo.static_get(static_key) if static_key else None
                 if static is None:
                     static = run("STATIC", None, hooks.static, built)
-                    if key and static is not None:
-                        self.memo.static_put(kernel, static)
+                    if static_key and static is not None:
+                        self.memo.static_put(static_key, static)
+                if artifact_digest and static is not None and static_key != artifact:
+                    self.memo.static_put(artifact, static)
                 # Intrinsic kernel facts are reusable. Format comparisons against this parent.
                 m4_record = run("M4_EVENT", None, hooks.m4_event, parent, built, static)
                 canonical(m4_record)
@@ -476,7 +510,13 @@ class Controller:
                 m4_record, feedback = None, ""
                 # Missing optional static diagnostics must not gate independent V/E.
                 attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
+            # Older callers supply only root digests. The first exact contract
+            # from a build can authenticate and materialize that baseline entry.
+            baseline = next(n for n in tree.nodes.values() if n.parent_id is None)
             hit = self.memo.lookup(key)
+            if hit is None and key and key.digest == baseline.measurement_key:
+                self._seed_baseline(baseline, key)
+                hit = self.memo.lookup(key)
             if hit is not None:
                 result = copy.deepcopy(hit.result)
                 attempt.cache_source = hit.source
@@ -497,13 +537,21 @@ class Controller:
             reward = paired_reward(result, cfg.min_paired_blocks) if key else None
             if key is None:
                 attempt.stages["REWARD"] = "MISSING_MEASUREMENT_KEY"
-            if representative is not None:
-                return finish("DUPLICATE_ARTIFACT")
+
             stage = "STATE"
             nid = f"n{len(tree.nodes):06d}"
             bound_state = {name: copy.deepcopy(bound[name]) for name in (
                 "active_schedule", "iterator_lineage", "computation_scope", "parameter_instance",
                 "preconditions", "skeleton_key")}
+            if representative is not None:
+                existing = next((n for n in tree.nodes.values() if n.artifact_key == artifact_digest
+                                 and all(getattr(n, field) == value for field, value in bound_state.items())
+                                 and n.bound_actions == bound["skeleton_witness"]["actions"]), None)
+                if existing is not None:
+                    if reward is not None and (existing.reward is None or reward > existing.reward):
+                        attempt.stages["UPGRADED_NODE"] = existing.node_id
+                        self._upgrade_measurement(existing, attempt)
+                    return finish("DUPLICATE_ARTIFACT")
             witness_rows = bound["skeleton_witness"]["actions"]
             sides = [side for pair in witnesses for side in pair.values() if side]
             transform = action_parts(macro.edits[0].after or macro.edits[0].before)[1] if len(script) == 1 else "MACRO"
@@ -518,6 +566,7 @@ class Controller:
                                canonical_skeleton=copy.deepcopy(bound["canonical_skeleton"]),
                                m4_evidence=copy.deepcopy(m4_record),
                                action_history=copy.deepcopy(parent.action_history) + [action],
+                               duplicate_artifact=representative is not None,
                                artifact_key=artifact_digest, measurement_key=key.digest if key else None,
                                legality_status="LEGAL", validation_status=result["validation_status"],
                                validation_ref=result["validation_ref"], measurement_ref=result.get("measurement_ref"),

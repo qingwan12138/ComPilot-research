@@ -133,8 +133,8 @@ def test_run_resume_cache_branching_and_reward(tmp_path):
     assert hooks.nstatic == 1 and "Static SIMD delta" in hooks.context
     assert recovered.ledger == dict(T=2,A=2,S=2,B=2,V=1,E=1,H=0)
     assert len(recovered.tree.nodes["root"].Q_stats) == 1
-    assert not recovered.tree.nodes[a.child_id].Q_stats
-    assert len(recovered.tree.nodes) == 2
+    assert len(recovered.tree.nodes[a.child_id].Q_stats) == 1
+    assert len(recovered.tree.nodes) == 3
     assert recovered.tree.global_best["node_id"] == a.child_id
     assert asdict(second) == asdict(ctl.step(hooks))
     recovered.save(tmp_path)
@@ -305,15 +305,12 @@ def test_incomplete_identity_runs_every_unique_ve_and_suppresses_q(with_artifact
     for i in range(2):
         a = ctl.step(h)
         assert a.stages["REWARD"] == "MISSING_MEASUREMENT_KEY" and a.cache_source is None
-        if with_artifact and i:
-            assert a.status == "DUPLICATE_ARTIFACT" and a.child_id is None
-            continue
         assert a.status == "MISSING_MEASUREMENT_KEY" and not a.stages.get("ERROR")
         n = ctl.tree.nodes[a.child_id]
         assert n.artifact_key == (h.key.artifact.digest if with_artifact else None)
         assert n.measurement_key is None and not ctl.tree.nodes[a.parent_id].Q_stats
         h.schedule.append("C.Parallelize(L0)")
-    assert h.nstatic == 2 and ctl.ledger["V"] == ctl.ledger["E"] == 2
+    assert h.nstatic == (1 if with_artifact else 2) and ctl.ledger["V"] == ctl.ledger["E"] == 2
 
 
 @pytest.mark.parametrize("directory,method,expected", [
@@ -386,10 +383,9 @@ def test_derived_skeleton_uses_native_skew_and_parameter_slots():
 
 
 
-def test_same_elf_alias_never_creates_a_frontier_node():
-    ctl, h = engine(max_expand=1), Hooks()
+def test_same_elf_and_exact_state_keep_one_frontier_node():
+    ctl, h = engine(exploration=0), Hooks()
     first = ctl.step(h)
-    h.schedule = ["C.Parallelize(L0)"]
     alias = ctl.step(h)
     assert alias.status == "DUPLICATE_ARTIFACT" and alias.child_id is None
     assert alias.stages["COMPILE"]["representative_node"] == first.child_id
@@ -417,3 +413,80 @@ def test_ancestor_path_exposes_only_public_levels():
     path = distill(ctl.tree,r,4096).split("Ancestor path\n")[1].split("Global Top-2")[0]
     assert all(s in path for s in ["comp01","L0","L1","L2"])
     assert all(s not in path for s in ["i_f", '"i"', "j_f_0", "source"])
+
+
+def test_alias_states_share_receipt_and_can_both_expand(monkeypatch):
+    ctl, h = engine(), Hooks()
+    parent_id = "root"
+    monkeypatch.setattr("m3_search.controller.choose", lambda tree, *a, **kw: tree.nodes[parent_id])
+    bind = h.bind
+    def scoped(parent, schedule):
+        bound = bind(parent, schedule)
+        owner = schedule[0].split(".")[0]
+        bound.update(iterator_lineage={owner: [owner + "/i"]}, computation_scope={owner:[owner]})
+        return bound
+    h.bind = scoped
+    a = ctl.step(h)
+    h.schedule = ["D.Parallelize(L0)"]
+    b = ctl.step(h)
+    assert b.child_id and b.cache_source == a.attempt_id
+    left, right = [ctl.tree.nodes[x.child_id] for x in (a,b)]
+    assert left.artifact_key == right.artifact_key
+    assert left.skeleton_key != right.skeleton_key and left.iterator_lineage != right.iterator_lineage
+    assert left.computation_scope != right.computation_scope and right.duplicate_artifact
+    assert ctl.tree.artifact_hits[left.artifact_key] == 2
+    assert b.ledger_delta["V"] == b.ledger_delta["E"] == 0
+    # With equal Q, visits and caps, the novel ELF wins; the alias stays selectable.
+    ctl.tree.nodes["root"].status = "TERMINAL"
+    assert choose(ctl.tree, 1, 10, 11) is left
+    left.status = "TERMINAL"
+    assert choose(ctl.tree, 1, 10, 11) is right
+    left.status = "EXPANDABLE"
+    for parent, elf in [(left,"b"),(right,"c")]:
+        parent_id = parent.node_id
+        h.key = replace(h.key, artifact=ArtifactCacheKey(elf*64))
+        h.schedule = parent.active_schedule + ["D.Reverse(L0)"]
+        assert ctl.step(h).child_id in parent.children
+
+
+@pytest.mark.parametrize("supply_key", [False, True])
+def test_seed_confirmed_root_and_preserve_exact_contract(supply_key):
+    h, r = Hooks(), root()
+    for k,v in {**h.validate({}), **h.measure({})}.items():
+        setattr(r,k,v)
+    r.artifact_key, r.measurement_key = h.key.artifact.digest, h.key.digest
+    ctl = Controller(r, baseline_key=h.key if supply_key else None)
+    if supply_key:
+        assert ctl.memo.lookup(h.key).source == r.node_id
+    a = ctl.step(h)
+    assert a.child_id and a.cache_source == r.node_id and a.ledger_delta["V"] == a.ledger_delta["E"] == 0
+
+
+def test_duplicate_feedback_is_factual_and_levels_distinguish_unknown():
+    from m3_search.distiller import public_levels
+    ctl, h = engine(exploration=0), Hooks()
+    first = ctl.step(h)
+    h.schedule = ["D.Parallelize(L0)"]
+    ctl.step(h)
+    r = ctl.tree.nodes["root"]
+    text = distill(ctl.tree,r,4096)
+    fact = next(x for x in text.splitlines() if x.startswith("DUPLICATE_ARTIFACT:"))
+    assert fact == f"DUPLICATE_ARTIFACT: Current candidate produced the same binary as node {first.child_id}. No new machine code was generated."
+    r.computation_scope = {"comp00":["missing"], "comp01":["scalar"]}
+    r.iterator_lineage = {"scalar":[]}
+    assert json.loads(public_levels(r))["levels"] == {"comp00":"UNKNOWN", "comp01":[]}
+
+
+def test_same_state_upgrade_retains_reward_on_resume(tmp_path, monkeypatch):
+    ctl, h = engine(), Hooks()
+    monkeypatch.setattr("m3_search.controller.choose", lambda tree, *a, **kw: tree.nodes["root"])
+    h.confirmed = False
+    first = ctl.step(h)
+    h.confirmed = True
+    upgrade = ctl.step(h)
+    assert upgrade.child_id is None and upgrade.ledger_delta["E"] == 1
+    n = ctl.tree.nodes[first.child_id]
+    assert n.measurement_status == "CONFIRMED" and n.reward == pytest.approx(math.log(2))
+    assert ctl.tree.global_best["node_id"] == n.node_id
+    ctl.save(tmp_path)
+    assert asdict(Controller.load(tmp_path).tree) == asdict(ctl.tree)

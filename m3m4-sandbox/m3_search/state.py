@@ -51,6 +51,7 @@ class SearchNode:
     bound_actions: list = field(default_factory=list)
     duplicate_hits: int = 0
     consecutive_no_gain: int = 0
+    duplicate_artifact: bool = False
 
     @property
     def temporarily_saturated(self):
@@ -115,11 +116,13 @@ class Tree:
     prefix_environment: dict = field(default_factory=dict)
     skeleton_stats: dict = field(default_factory=dict)
 
+    artifact_hits: dict[str, int] = field(default_factory=dict)
+
     @classmethod
     def rooted(cls, root):
         if root.parent_id is not None or root.depth != 0:
             raise ValueError("invalid root")
-        return cls({root.node_id: copy.deepcopy(root)})
+        return cls({root.node_id: copy.deepcopy(root)}, artifact_hits={root.artifact_key: 1} if root.artifact_key else {})
 
     @classmethod
     def from_dict(cls, data):

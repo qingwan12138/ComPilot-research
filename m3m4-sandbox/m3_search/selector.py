@@ -48,13 +48,16 @@ def record_incumbent(tree, node):
 def record_expansion(tree, attempt):
     parent = tree.nodes[attempt.parent_id]
     stats = tree.skeleton_stats.setdefault(parent.skeleton_key, SkeletonStats())
+    artifact = attempt.stages.get("COMPILE", {}).get("artifact_key")
+    if artifact:
+        tree.artifact_hits[artifact] = tree.artifact_hits.get(artifact, 0) + 1
     stats.expansions += 1
     if (attempt.stages.get("CACHE") == "DUPLICATE_ARTIFACT"
             or attempt.stages.get("COMPILE", {}).get("identical_to_prior")):
         parent.duplicate_hits += 1
-    # Only a newly evaluated child can improve the global incumbent.
-    parent.consecutive_no_gain = 0 if attempt.child_id else parent.consecutive_no_gain + 1
-    child = tree.nodes.get(attempt.child_id)
+    gained = attempt.child_id or attempt.stages.get("UPGRADED_NODE")
+    parent.consecutive_no_gain = 0 if gained else parent.consecutive_no_gain + 1
+    child = tree.nodes.get(gained)
     if child is None or child.reward is None or not child.measurement_key:
         return
     if child.skeleton_key != parent.skeleton_key:
@@ -87,6 +90,8 @@ def choose(tree, exploration, max_expand, seed,
         stats = tree.skeleton_stats.get(node.skeleton_key)
         visits = stats.expansions if stats else 0
         bonus = math.sqrt(math.log1p(total) / (1 + node.N_expand + 0.5 * visits))
+        if node.duplicate_artifact:
+            bonus /= math.sqrt(max(2, tree.artifact_hits.get(node.artifact_key, 0)))
         score = mean + exploration * bonus - 0.35 * node.duplicate_hits
         tie = hashlib.sha256(f"{seed}/{node.node_id}".encode()).digest()
         return (score, tie, node.node_id)

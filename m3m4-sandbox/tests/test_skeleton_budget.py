@@ -46,7 +46,7 @@ def test_cache_hits_do_not_count_as_new_family_evaluations():
         attempt = ctl.step(hooks)
     stats = ctl.tree.skeleton_stats[ctl.tree.nodes[attempt.parent_id].skeleton_key]
     assert attempt.cache_source and stats.expansions == 1
-    assert attempt.child_id is None
+    assert ctl.tree.nodes[attempt.child_id].duplicate_artifact
     assert stats.valid_evals == stats.consecutive_no_improve == 0
 
 
@@ -169,5 +169,5 @@ def test_duplicate_saturation_switches_parent_and_delivers_feedback(tmp_path):
     ctl = Controller.load(tmp_path, clock=lambda: 0)
     assert ctl.tree.nodes["root"].duplicate_hits == 2
     assert ctl.step(hooks).parent_id != "root"
-    assert "byte-identical" in hooks.context
+    assert "No new machine code was generated." in hooks.context
     assert ctl.ledger["E"] == 1

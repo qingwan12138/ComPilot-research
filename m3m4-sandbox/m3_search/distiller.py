@@ -47,11 +47,14 @@ def public_levels(node):
     for comp, targets in node.computation_scope.items():
         paths = [node.iterator_lineage.get(target) for target in targets]
         shared = []
-        if paths and all(isinstance(path, (list, tuple)) for path in paths):
-            for index, iterators in enumerate(zip(*paths)):
-                if len(set(iterators)) != 1:
-                    break
-                shared.append(f"L{index}")
+        if not paths or not all(isinstance(path, (list, tuple)) and
+                                all(isinstance(it, str) and it for it in path) for path in paths):
+            levels[comp] = "UNKNOWN"
+            continue
+        for index, iterators in enumerate(zip(*paths)):
+            if len(set(iterators)) != 1:
+                break
+            shared.append(f"L{index}")
         levels[comp] = shared
     return canonical({"node": node.node_id, "levels": levels})
 
@@ -95,10 +98,11 @@ def distill(tree, node, cap, token_count=None, required_input=""):
         sections[3][1].append(canonical(fact))
     if count(render()) > cap:
         raise ContextOverflow("mandatory schedule, lineage, scope and current evidence exceed token cap")
-    if tree.attempts and (tree.attempts[-1].status == "DUPLICATE_ARTIFACT" or
-                          tree.attempts[-1].stages.get("CACHE") == "DUPLICATE_ARTIFACT"):
-        offer(4, "Last compiled binary was byte-identical to a prior schedule; try a different "
-                 "loop order, tiling factor, vectorization, or parallel loop.")
+    if tree.attempts:
+        prior = tree.attempts[-1].stages.get("COMPILE", {}).get("representative_node")
+        if prior is not None:
+            offer(4, f"DUPLICATE_ARTIFACT: Current candidate produced the same binary as node {prior}. "
+                     "No new machine code was generated.")
     for attempt in reversed(tree.attempts):
         if (attempt.parent_id != node.node_id or
                 attempt.stages.get("PARENT_SCOPE", scope_identity(node)) != scope_identity(node)):

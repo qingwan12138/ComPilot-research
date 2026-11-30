@@ -6,7 +6,7 @@ from .selector import paired_reward, DEFAULT_MIN_PAIRED_BLOCKS
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from .keys import KernelCodeKey, MeasurementCacheKey, canonical_json, require_identity
+from .keys import ArtifactCacheKey, KernelCodeKey, MeasurementCacheKey, canonical_json, require_identity
 
 
 @dataclass(frozen=True)
@@ -21,16 +21,16 @@ class ArtifactMemo:
         if type(min_paired_blocks) is not int or min_paired_blocks < 1:
             raise ValueError("min_paired_blocks must be a positive integer")
         self.min_paired_blocks = min_paired_blocks
-        self._static: dict[KernelCodeKey, dict[str, Any]] = {}
+        self._static: dict[KernelCodeKey | ArtifactCacheKey, dict[str, Any]] = {}
         self._verified: dict[MeasurementCacheKey, CacheHit] = {}
 
-    def static_get(self, key: KernelCodeKey) -> dict[str, Any] | None:
-        if not isinstance(key, KernelCodeKey):
-            raise TypeError("KernelCodeKey required for static reuse")
+    def static_get(self, key: KernelCodeKey | ArtifactCacheKey) -> dict[str, Any] | None:
+        if not isinstance(key, (KernelCodeKey, ArtifactCacheKey)):
+            raise TypeError("Kernel or artifact identity required for static reuse")
         return copy.deepcopy(self._static.get(key))
 
-    def static_put(self, key: KernelCodeKey, evidence: dict[str, Any]) -> None:
-        if not isinstance(key, KernelCodeKey) or not isinstance(evidence, dict):
+    def static_put(self, key: KernelCodeKey | ArtifactCacheKey, evidence: dict[str, Any]) -> None:
+        if not isinstance(key, (KernelCodeKey, ArtifactCacheKey)) or not isinstance(evidence, dict):
             raise TypeError("Expected kernel identity and static evidence")
         # An M4 compare() record also contains file identity, reference-relative
         # deltas and ratios. Those must be recomputed for each artifact/baseline.
@@ -82,6 +82,9 @@ class ArtifactMemo:
             raise ValueError("Unsupported memoization checkpoint")
         memo = cls(data.get("min_paired_blocks", DEFAULT_MIN_PAIRED_BLOCKS) if min_paired_blocks is None else min_paired_blocks)
         for row in data["static"]:
+            if set(row["key"]) == {"so_sha256"}:
+                memo.static_put(ArtifactCacheKey(**row["key"]), row["evidence"])
+                continue
             if not all(row["key"].get(k) for k in ("architecture", "abi")):
                 continue  # No cross-architecture identity proof in a v0.9 checkpoint.
             memo.static_put(KernelCodeKey(**row["key"]), row["evidence"])

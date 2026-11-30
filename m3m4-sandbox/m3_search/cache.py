@@ -10,6 +10,15 @@ from .keys import ArtifactCacheKey, KernelCodeKey, MeasurementCacheKey, canonica
 
 
 @dataclass(frozen=True)
+class ArtifactSymbolKey(ArtifactCacheKey):
+    symbol: str
+
+    def __post_init__(self):
+        super().__post_init__()
+        require_identity(self.symbol)
+
+
+@dataclass(frozen=True)
 class CacheHit:
     source: str
     result: dict[str, Any]
@@ -21,16 +30,16 @@ class ArtifactMemo:
         if type(min_paired_blocks) is not int or min_paired_blocks < 1:
             raise ValueError("min_paired_blocks must be a positive integer")
         self.min_paired_blocks = min_paired_blocks
-        self._static: dict[KernelCodeKey | ArtifactCacheKey, dict[str, Any]] = {}
+        self._static: dict[KernelCodeKey | ArtifactSymbolKey, dict[str, Any]] = {}
         self._verified: dict[MeasurementCacheKey, CacheHit] = {}
 
-    def static_get(self, key: KernelCodeKey | ArtifactCacheKey) -> dict[str, Any] | None:
-        if not isinstance(key, (KernelCodeKey, ArtifactCacheKey)):
+    def static_get(self, key: KernelCodeKey | ArtifactSymbolKey) -> dict[str, Any] | None:
+        if not isinstance(key, (KernelCodeKey, ArtifactSymbolKey)):
             raise TypeError("Kernel or artifact identity required for static reuse")
         return copy.deepcopy(self._static.get(key))
 
-    def static_put(self, key: KernelCodeKey | ArtifactCacheKey, evidence: dict[str, Any]) -> None:
-        if not isinstance(key, (KernelCodeKey, ArtifactCacheKey)) or not isinstance(evidence, dict):
+    def static_put(self, key: KernelCodeKey | ArtifactSymbolKey, evidence: dict[str, Any]) -> None:
+        if not isinstance(key, (KernelCodeKey, ArtifactSymbolKey)) or not isinstance(evidence, dict):
             raise TypeError("Expected kernel identity and static evidence")
         # An M4 compare() record also contains file identity, reference-relative
         # deltas and ratios. Those must be recomputed for each artifact/baseline.
@@ -82,8 +91,10 @@ class ArtifactMemo:
             raise ValueError("Unsupported memoization checkpoint")
         memo = cls(data.get("min_paired_blocks", DEFAULT_MIN_PAIRED_BLOCKS) if min_paired_blocks is None else min_paired_blocks)
         for row in data["static"]:
-            if set(row["key"]) == {"so_sha256"}:
-                memo.static_put(ArtifactCacheKey(**row["key"]), row["evidence"])
+            if "so_sha256" in row["key"]:
+                if "symbol" in row["key"]:
+                    memo.static_put(ArtifactSymbolKey(**row["key"]), row["evidence"])
+                # Legacy ELF-only records cannot identify the analyzed symbol.
                 continue
             if not all(row["key"].get(k) for k in ("architecture", "abi")):
                 continue  # No cross-architecture identity proof in a v0.9 checkpoint.

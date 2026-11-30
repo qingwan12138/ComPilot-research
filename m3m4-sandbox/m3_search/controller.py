@@ -6,14 +6,14 @@ import time
 from dataclasses import asdict, dataclass, field
 from uuid import uuid4
 
-from .cache import ArtifactMemo
+from .cache import ArtifactMemo, ArtifactSymbolKey
 from .keys import ArtifactCacheKey, MeasurementCacheKey, BoundAction, SkeletonKey, make_skeleton
 from m4_static.frontend_diag import IllegalPrefixMemory, LegalityAdapter, PrefixContext, VGScopeConflictAdapter, binding_result_receipt, consistent_rebind_state
 from m4_static.formatter import append_feedback
 from .diff_step import edit_witnesses, macro_diff, action_parts, PARAMS
 from .distiller import current_feedback, distill, format_m4, scope_identity
 from .selector import (backpropagate, best_snapshot, choose, paired_reward, record_expansion, record_incumbent,
-                       DEFAULT_MIN_PAIRED_BLOCKS, DEFAULT_MAX_SKELETON_EXPANSIONS,
+                       DEFAULT_DUPLICATE_ELF_PENALTY, DEFAULT_MIN_PAIRED_BLOCKS, DEFAULT_MAX_SKELETON_EXPANSIONS,
                        DEFAULT_MAX_SKELETON_NO_IMPROVE)
 from .state import ExpansionAttempt, SearchEdge, SearchNode, Tree, canonical, checkpoint, fingerprint, recover
 
@@ -40,12 +40,15 @@ class Config:
     max_skeleton_expansions: int = DEFAULT_MAX_SKELETON_EXPANSIONS
     max_skeleton_no_improve: int = DEFAULT_MAX_SKELETON_NO_IMPROVE
 
+    duplicate_elf_penalty: float = DEFAULT_DUPLICATE_ELF_PENALTY
+
     def __post_init__(self):
         if any(type(v) is not int or v < 1 for v in (self.min_paired_blocks,
                 self.max_skeleton_expansions, self.max_skeleton_no_improve)):
             raise ValueError("skeleton limits and min_paired_blocks must be positive integers")
         if (self.budget_axis not in {"T", "E", "H"} or not math.isfinite(self.budget_limit)
                 or self.budget_limit <= 0 or self.max_expand < 1 or self.exploration < 0
+                or not math.isfinite(self.duplicate_elf_penalty) or self.duplicate_elf_penalty < 0
                 or not math.isfinite(self.exploration) or self.context_cap <= 0):
             raise ValueError("invalid search configuration")
 
@@ -178,8 +181,6 @@ class Controller:
         node.reward = paired_reward(result, self.config.min_paired_blocks)
         if node.parent_id is not None:
             backpropagate(self.tree, node)
-        for ancestor in self.tree.ancestors(self.tree.nodes[attempt.parent_id]):
-            ancestor.Q_stats.setdefault(node.measurement_key, node.reward)
 
     def save(self, directory):
         tree = asdict(self.tree)
@@ -259,6 +260,7 @@ class Controller:
                                    "compiler": cfg.compiler, "target": cfg.target}
         parent = choose(tree, cfg.exploration, cfg.max_expand, cfg.seed,
                         cfg.max_skeleton_expansions, cfg.max_skeleton_no_improve,
+                        duplicate_elf_penalty=cfg.duplicate_elf_penalty,
                         request_budget=cfg.budget_limit if cfg.budget_axis == "T" else None)
         if parent is None:
             return None
@@ -485,17 +487,19 @@ class Controller:
                     representative is not None or
                     any(a.stages.get("COMPILE", {}).get("artifact_key") == artifact_digest
                         for a in tree.attempts[:-1]))
-            static_key = key.kernel if key else artifact
             stage = "STATIC"
             m4_record, feedback = None, ""
             try:
+                symbol = key.kernel.symbol if key else built.get("kernel_symbol")
+                elf_symbol = ArtifactSymbolKey(artifact.so_sha256, symbol) if artifact_digest and symbol else None
+                static_key = key.kernel if key else elf_symbol
                 static = self.memo.static_get(static_key) if static_key else None
                 if static is None:
                     static = run("STATIC", None, hooks.static, built)
                     if static_key and static is not None:
                         self.memo.static_put(static_key, static)
-                if artifact_digest and static is not None and static_key != artifact:
-                    self.memo.static_put(artifact, static)
+                if elf_symbol and static is not None and static_key != elf_symbol:
+                    self.memo.static_put(elf_symbol, static)
                 # Intrinsic kernel facts are reusable. Format comparisons against this parent.
                 m4_record = run("M4_EVENT", None, hooks.m4_event, parent, built, static)
                 canonical(m4_record)
@@ -544,7 +548,8 @@ class Controller:
                 "active_schedule", "iterator_lineage", "computation_scope", "parameter_instance",
                 "preconditions", "skeleton_key")}
             if representative is not None:
-                existing = next((n for n in tree.nodes.values() if n.artifact_key == artifact_digest
+                existing = next((n for n in tree.nodes.values() if n.parent_id == parent.node_id
+                                 and n.artifact_key == artifact_digest
                                  and all(getattr(n, field) == value for field, value in bound_state.items())
                                  and n.bound_actions == bound["skeleton_witness"]["actions"]), None)
                 if existing is not None:

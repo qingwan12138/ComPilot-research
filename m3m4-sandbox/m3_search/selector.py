@@ -8,6 +8,7 @@ from dataclasses import asdict
 from .keys import require_identity
 from .state import SkeletonStats
 
+DEFAULT_DUPLICATE_ELF_PENALTY = 0.35
 DEFAULT_MIN_PAIRED_BLOCKS = 3
 DEFAULT_MAX_SKELETON_EXPANSIONS = 12
 DEFAULT_MAX_SKELETON_NO_IMPROVE = 3
@@ -78,7 +79,8 @@ def record_expansion(tree, attempt):
 
 def choose(tree, exploration, max_expand, seed,
            max_skeleton_expansions=DEFAULT_MAX_SKELETON_EXPANSIONS,
-           max_skeleton_no_improve=DEFAULT_MAX_SKELETON_NO_IMPROVE, request_budget=None):
+           max_skeleton_no_improve=DEFAULT_MAX_SKELETON_NO_IMPROVE, request_budget=None,
+           duplicate_elf_penalty=DEFAULT_DUPLICATE_ELF_PENALTY):
     def available(node):
         stats = tree.skeleton_stats.get(node.skeleton_key)
         return stats is None or (stats.expansions < max_skeleton_expansions and
@@ -92,7 +94,7 @@ def choose(tree, exploration, max_expand, seed,
         bonus = math.sqrt(math.log1p(total) / (1 + node.N_expand + 0.5 * visits))
         if node.duplicate_artifact:
             bonus /= math.sqrt(max(2, tree.artifact_hits.get(node.artifact_key, 0)))
-        score = mean + exploration * bonus - 0.35 * node.duplicate_hits
+        score = mean + exploration * bonus - duplicate_elf_penalty * node.duplicate_hits
         tie = hashlib.sha256(f"{seed}/{node.node_id}".encode()).digest()
         return (score, tie, node.node_id)
     candidates = [n for n in tree.nodes.values() if n.status == "EXPANDABLE"

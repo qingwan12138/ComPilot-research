@@ -299,6 +299,7 @@ def test_incomplete_identity_runs_every_unique_ve_and_suppresses_q(with_artifact
     def build(bound):
         result = {"ok":True,"ref":"compiled"}
         if with_artifact:
+            result["kernel_symbol"] = h.key.kernel.symbol
             result["artifact_key"] = h.key.artifact
         return result
     h.build = build
@@ -490,3 +491,50 @@ def test_same_state_upgrade_retains_reward_on_resume(tmp_path, monkeypatch):
     assert ctl.tree.global_best["node_id"] == n.node_id
     ctl.save(tmp_path)
     assert asdict(Controller.load(tmp_path).tree) == asdict(ctl.tree)
+
+
+def test_same_state_via_two_parents_preserves_edges_and_reward_paths(monkeypatch, tmp_path):
+    ctl, h = engine(), Hooks()
+    parent = "root"
+    monkeypatch.setattr("m3_search.controller.choose", lambda tree, *args, **kw: tree.nodes[parent])
+
+    def step(action, elf):
+        h.schedule = [action]
+        h.key = replace(h.key, artifact=ArtifactCacheKey(elf * 64))
+        return ctl.step(h)
+
+    a = step("C.Reverse(L0)", "a").child_id
+    b = step("C.Parallelize(L0)", "b").child_id
+    parent = a
+    left = step(OP, "c")
+    key = h.key.digest
+    assert key in ctl.tree.nodes[a].Q_stats and key not in ctl.tree.nodes[b].Q_stats
+    parent = b
+    right = step(OP, "c")
+    assert right.child_id and right.child_id != left.child_id
+    assert right.cache_source == left.attempt_id
+    assert right.ledger_delta["V"] == right.ledger_delta["E"] == 0
+    assert {(a,left.child_id),(b,right.child_id)} <= {(e.parent_id,e.child_id) for e in ctl.tree.edges}
+    assert all(key in ctl.tree.nodes[n].Q_stats for n in ("root",a,b))
+    assert not step(OP, "c").child_id
+    ctl.save(tmp_path)
+    assert asdict(Controller.load(tmp_path).tree) == asdict(ctl.tree)
+
+
+def test_duplicate_fact_stays_at_parent_and_exact_scope(monkeypatch):
+    ctl, h = engine(), Hooks()
+    parent = "root"
+    monkeypatch.setattr("m3_search.controller.choose", lambda tree, *args, **kw: tree.nodes[parent])
+    a = ctl.step(h).child_id
+    h.schedule = ["C.Reverse(L0)"]
+    b = ctl.step(h).child_id
+    parent = a
+    h.schedule = ["C.Parallelize(L0)"]
+    attempt = ctl.step(h)
+    fact = "DUPLICATE_ARTIFACT:"
+    assert fact in distill(ctl.tree,ctl.tree.nodes[a],4096)
+    parent = b
+    ctl.step(h)
+    assert fact not in h.context
+    del attempt.stages["PARENT_SCOPE"]
+    assert fact not in distill(ctl.tree,ctl.tree.nodes[a],4096)

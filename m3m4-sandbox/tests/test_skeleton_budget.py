@@ -169,5 +169,5 @@ def test_duplicate_saturation_switches_parent_and_delivers_feedback(tmp_path):
     ctl = Controller.load(tmp_path, clock=lambda: 0)
     assert ctl.tree.nodes["root"].duplicate_hits == 2
     assert ctl.step(hooks).parent_id != "root"
-    assert "No new machine code was generated." in hooks.context
+    assert "No new machine code was generated." not in hooks.context
     assert ctl.ledger["E"] == 1

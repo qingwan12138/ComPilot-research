@@ -96,3 +96,18 @@ def test_kernel_only_reuse_projects_intrinsic_facts() -> None:
                                  "validation_status": "VALID", "paired_speedup": 8})
     assert memo.static_get(key.kernel) == {"YMM": 3}
     assert memo.lookup(key) is None
+
+
+def test_static_cache_separates_symbols_within_an_elf_and_drops_unscoped_legacy():
+    from m3_search.cache import ArtifactMemo, ArtifactSymbolKey
+    memo = ArtifactMemo()
+    left, right = [ArtifactSymbolKey("a" * 64, symbol) for symbol in ("compute", "reduce")]
+    memo.static_put(left, {"YMM": 2})
+    assert memo.static_get(right) is None
+    memo.static_put(right, {"YMM": 7})
+    saved = memo.to_dict()
+    saved["static"].append({"key": {"so_sha256": "a" * 64}, "evidence": {"YMM": 15}})
+    restored = ArtifactMemo.from_dict(saved)
+    assert restored.static_get(left) == {"YMM": 2}
+    assert restored.static_get(right) == {"YMM": 7}
+    assert len(restored.to_dict()["static"]) == 2

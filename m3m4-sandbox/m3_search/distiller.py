@@ -98,15 +98,14 @@ def distill(tree, node, cap, token_count=None, required_input=""):
         sections[3][1].append(canonical(fact))
     if count(render()) > cap:
         raise ContextOverflow("mandatory schedule, lineage, scope and current evidence exceed token cap")
-    if tree.attempts:
-        prior = tree.attempts[-1].stages.get("COMPILE", {}).get("representative_node")
+    scope = scope_identity(node)
+    for attempt in reversed(tree.attempts):
+        if attempt.parent_id != node.node_id or attempt.stages.get("PARENT_SCOPE") != scope:
+            continue
+        prior = attempt.stages.get("COMPILE", {}).get("representative_node")
         if prior is not None:
             offer(4, f"DUPLICATE_ARTIFACT: Current candidate produced the same binary as node {prior}. "
                      "No new machine code was generated.")
-    for attempt in reversed(tree.attempts):
-        if (attempt.parent_id != node.node_id or
-                attempt.stages.get("PARENT_SCOPE", scope_identity(node)) != scope_identity(node)):
-            continue
         row = {"id": attempt.attempt_id, "outcome": attempt.status}
         diff = attempt.stages.get("MACRO_DIFF")
         if diff:

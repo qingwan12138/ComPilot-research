@@ -164,6 +164,12 @@ class MeasurementCacheKey(Identity):
                 or any(type(i) is not int or i < 0 for i in cpus) or len(set(cpus)) != len(cpus)):
             raise ValueError("A concrete thread count and affinity are required")
 
+    @property
+    def execution_contract_fingerprint(self) -> str:
+        contract = {f.name: getattr(self, f.name) for f in fields(self)
+                    if f.name not in {"artifact", "kernel"}}
+        return hashlib.sha256(canonical_json(contract).encode("utf-8")).hexdigest()
+
     @classmethod
     def from_dict(cls, value: dict[str, Any]) -> MeasurementCacheKey:
         data = dict(value)

@@ -123,7 +123,7 @@ def test_cross_skeleton_macro_seeds_incumbent_and_charges_only_origin(tmp_path):
     baseline.measurement_key = hooks.key.digest
     for field, value in {**hooks.measure({}), **hooks.validate({})}.items():
         setattr(baseline, field, value)
-    ctl = Controller(baseline, Config(max_expand=1), clock=lambda: 0)
+    ctl = Controller(baseline, Config(max_expand=1), clock=lambda: 0, baseline_key=hooks.key)
     hooks.schedule = ["C.Reverse(L0)", "C.Unroll(L0,2)"]
     hooks.key = replace(hooks.key, artifact=ArtifactCacheKey("b" * 64))
     attempt = ctl.step(hooks)

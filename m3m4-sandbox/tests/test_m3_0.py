@@ -103,7 +103,7 @@ class Hooks:
 
 
 def engine(**kwargs):
-    return Controller(root(), Config(**kwargs), clock=lambda: 0)
+    return Controller(root(), Config(**kwargs), clock=lambda: 0, baseline_key=contract())
 
 
 @pytest.mark.parametrize("legacy_schema", [None, "v0.9"])
@@ -235,7 +235,7 @@ def test_static_hit_only_preserves_full_ve():
     ctl, h = engine(max_expand=1), Hooks()
     ctl.step(h)
     h.schedule.append("C.Parallelize(L0)")
-    h.key = replace(h.key,execution_profile="other")
+    h.key = replace(h.key,artifact=ArtifactCacheKey("e"*64))
     assert ctl.step(h).cache_source is None
     assert h.nstatic == 1 and ctl.ledger["V"] == ctl.ledger["E"] == 2
 
@@ -245,11 +245,12 @@ def test_confirmed_baseline_fallback_and_actual_native_checks():
     baseline.measurement_status = "CONFIRMED"
     baseline.measurement_ref = "baseline-time"
     baseline.validation_ref = "baseline-validation"
-    baseline.artifact_key = "base-artifact"
-    baseline.measurement_key = "base-key"
+    base_key = replace(contract(), artifact=ArtifactCacheKey("e"*64))
+    baseline.artifact_key = base_key.artifact.digest
+    baseline.measurement_key = base_key.digest
     baseline.noise_flagged = False
     baseline.paired_blocks = [[10,10]]*3
-    ctl = Controller(baseline,clock=lambda:0)
+    ctl = Controller(baseline,clock=lambda:0,baseline_key=base_key)
     assert ctl.tree.global_best["node_id"] == "root"
     h = Hooks()
     bind = h.bind
@@ -538,3 +539,28 @@ def test_duplicate_fact_stays_at_parent_and_exact_scope(monkeypatch):
     assert fact not in h.context
     del attempt.stages["PARENT_SCOPE"]
     assert fact not in distill(ctl.tree,ctl.tree.nodes[a],4096)
+
+
+def test_run_contract_rejects_same_state_other_threads_before_reuse(tmp_path, monkeypatch):
+    h, baseline = Hooks(), root()
+    h.key = replace(h.key, threads=4, cpu_affinity=(4,6,8,10))
+    base_key = replace(h.key, artifact=ArtifactCacheKey("e"*64))
+    baseline.measurement_key, baseline.artifact_key = base_key.digest, base_key.artifact.digest
+    ctl = Controller(baseline, baseline_key=base_key)
+    monkeypatch.setattr("m3_search.controller.choose", lambda tree, *a, **kw: tree.nodes["root"])
+    first = ctl.step(h)
+    assert first.status == "CONFIRMED"
+    ctl.save(tmp_path)
+    ctl = Controller.load(tmp_path)
+    node = ctl.tree.nodes[first.child_id]
+    original = (asdict(node), deepcopy(ctl.tree.global_best), dict(ctl.tree.nodes["root"].Q_stats))
+    h.key = replace(h.key, threads=1, cpu_affinity=(4,))
+    # Even a qualified exact entry for the foreign contract must never be consumed.
+    ctl.memo.remember(h.key, "foreign", {**h.validate({}), **h.measure({})})
+    rejected = ctl.step(h)
+    assert rejected.status == "EXECUTION_CONTRACT_MISMATCH"
+    assert rejected.cache_source is None and not rejected.child_id
+    assert rejected.ledger_delta["V"] == rejected.ledger_delta["E"] == 0
+    assert original == (asdict(node), ctl.tree.global_best, ctl.tree.nodes["root"].Q_stats)
+    assert base_key.execution_contract_fingerprint == node.execution_contract_fingerprint
+    assert h.key.execution_contract_fingerprint != node.execution_contract_fingerprint

@@ -91,7 +91,7 @@ def check_native_controller():
         parent.skeleton_key = parent_bound['skeleton_key']
         parent.canonical_skeleton = parent_bound['canonical_skeleton']
         initial_parent = deepcopy(parent)
-        ctl = Controller(parent, Config(context_cap=16384), clock=lambda: 0)
+        ctl = Controller(parent, Config(context_cap=16384), clock=lambda: 0, baseline_key=NativeHooks.key)
         hooks = NativeHooks()
         hooks.schedule = case['proposal'].split('+')
         attempt = ctl.step(hooks)
@@ -169,7 +169,7 @@ def check_native_controller():
                     corrupt = {"ok": False, "planner_receipt": {
                         "record": {"outcome": "rebind_required", "proposal": corrupt["proposal"]},
                         "bindings": corrupt["steps"], "prefix_calls": corrupt["calls"], "feedback": reason}}
-                rejected = Controller(deepcopy(initial_parent), Config(context_cap=16384), clock=lambda: 0)
+                rejected = Controller(deepcopy(initial_parent), Config(context_cap=16384), clock=lambda: 0, baseline_key=NativeHooks.key)
                 bad_hooks = NativeHooks()
                 bad_hooks.schedule = case["proposal"].split("+")
                 bad_hooks.bind = lambda *_: corrupt

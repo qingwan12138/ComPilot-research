@@ -52,6 +52,7 @@ class SearchNode:
     duplicate_hits: int = 0
     consecutive_no_gain: int = 0
     duplicate_artifact: bool = False
+    execution_contract_fingerprint: str | None = None
 
     @property
     def temporarily_saturated(self):

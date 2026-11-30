@@ -157,7 +157,10 @@ class Controller:
             baseline.reward = None
         self.memo = ArtifactMemo(self.config.min_paired_blocks)
         if baseline_key is not None:
-            self._seed_baseline(baseline, baseline_key)
+            if baseline.measurement_key or baseline.artifact_key:
+                self._seed_baseline(baseline, baseline_key)
+            baseline.execution_contract_fingerprint = baseline_key.execution_contract_fingerprint
+        self.execution_contract_fingerprint = baseline.execution_contract_fingerprint
         self.prefix_memory = IllegalPrefixMemory()
         self.ledger = {k: 0 for k in "TASBVEH"}
         self.clock = clock
@@ -173,6 +176,9 @@ class Controller:
             self.memo.remember(key, baseline.node_id, receipt)
 
     def _upgrade_measurement(self, node, attempt):
+        contract = attempt.stages["COMPILE"].get("execution_contract_fingerprint")
+        if not contract or contract != self.execution_contract_fingerprint or contract != node.execution_contract_fingerprint:
+            raise ValueError("upgrade execution contract mismatch")
         result = attempt.stages["RESULT"]
         node.measurement_key = attempt.stages["COMPILE"]["measurement_key"]
         for name in ("measurement_status", "measurement_ref", "validation_ref", "validation_status",
@@ -190,6 +196,7 @@ class Controller:
                 fingerprint([row["request_ref"], row["raw_request"], row["response_ref"],
                              row["raw_response"], receipt["parsed"], receipt["feedback"]]))
         checkpoint(directory, {"version": 1, "skeleton_key_schema_version": SkeletonKey.schema_version,
+                               "execution_contract_fingerprint": self.execution_contract_fingerprint,
                                "config": asdict(self.config), "ledger": self.ledger,
                                "tree": tree, "cache": self.memo.to_dict(),
                                "illegal_prefixes": self.prefix_memory.to_rows()})
@@ -213,6 +220,10 @@ class Controller:
         obj.memo = ArtifactMemo.from_dict(snapshot["cache"], obj.config.min_paired_blocks)
         # Rebuild every derived score from qualified receipts, including legacy snapshots.
         baseline = next(n for n in tree.nodes.values() if n.parent_id is None)
+        if snapshot.get("execution_contract_fingerprint") != obj.execution_contract_fingerprint:
+            raise ValueError("checkpoint execution contract differs from root")
+        if "execution_contract_fingerprint" not in snapshot and tree.attempts:
+            raise ValueError("legacy checkpoint lacks frozen execution contract")
         tree.artifact_hits = {baseline.artifact_key: 1} if baseline.artifact_key else {}
         tree.global_best = None
         for node in tree.nodes.values():
@@ -232,6 +243,9 @@ class Controller:
                 child.measurement_key = attempt.stages.get("COMPILE", {}).get("measurement_key", child.measurement_key)
                 child.noise_flagged = receipt.get("noise_flagged")
                 if child.measurement_key and child.artifact_key:
+                    contract = attempt.stages["COMPILE"].get("execution_contract_fingerprint")
+                    if not contract or contract != obj.execution_contract_fingerprint or contract != child.execution_contract_fingerprint:
+                        raise ValueError("checkpoint child execution contract mismatch")
                     child.reward = paired_reward(receipt, obj.config.min_paired_blocks)
                 else:
                     attempt.stages["REWARD"] = "MISSING_MEASUREMENT_KEY"
@@ -471,8 +485,16 @@ class Controller:
             if not isinstance(key, MeasurementCacheKey):
                 key = None
                 attempt.stages["CACHE"] = "INCOMPLETE_IDENTITY"
+            baseline = next(n for n in tree.nodes.values() if n.parent_id is None)
             if key:
-                attempt.stages["COMPILE"]["measurement_key"] = key.digest
+                contract = key.execution_contract_fingerprint
+                attempt.stages["COMPILE"].update(measurement_key=key.digest, execution_contract_fingerprint=contract)
+                if self.execution_contract_fingerprint is None and key.digest == baseline.measurement_key:
+                    self._seed_baseline(baseline, key)
+                    self.execution_contract_fingerprint = baseline.execution_contract_fingerprint = contract
+                if contract != self.execution_contract_fingerprint:
+                    attempt.stages["REWARD"] = "EXECUTION_CONTRACT_MISMATCH"
+                    return finish("EXECUTION_CONTRACT_MISMATCH")
             artifact = key.artifact if key else built.get("artifact_key")
             if artifact is None and built.get("so_sha256"):
                 artifact = ArtifactCacheKey(built["so_sha256"])
@@ -487,6 +509,18 @@ class Controller:
                     representative is not None or
                     any(a.stages.get("COMPILE", {}).get("artifact_key") == artifact_digest
                         for a in tree.attempts[:-1]))
+            bound_state = {name: copy.deepcopy(bound[name]) for name in (
+                "active_schedule", "iterator_lineage", "computation_scope", "parameter_instance",
+                "preconditions", "skeleton_key")}
+            existing = None
+            if representative is not None:
+                existing = next((n for n in tree.nodes.values() if n.parent_id == parent.node_id
+                                 and n.artifact_key == artifact_digest
+                                 and all(getattr(n, field) == value for field, value in bound_state.items())
+                                 and n.bound_actions == bound["skeleton_witness"]["actions"]), None)
+                if existing is not None and key and existing.execution_contract_fingerprint != key.execution_contract_fingerprint:
+                    attempt.stages["REWARD"] = "EXECUTION_CONTRACT_MISMATCH"
+                    return finish("EXECUTION_CONTRACT_MISMATCH")
             stage = "STATIC"
             m4_record, feedback = None, ""
             try:
@@ -516,7 +550,6 @@ class Controller:
                 attempt.stages["STATIC_DIAGNOSTIC"] = {"stage": stage, "message": str(exc)}
             # Older callers supply only root digests. The first exact contract
             # from a build can authenticate and materialize that baseline entry.
-            baseline = next(n for n in tree.nodes.values() if n.parent_id is None)
             hit = self.memo.lookup(key)
             if hit is None and key and key.digest == baseline.measurement_key:
                 self._seed_baseline(baseline, key)
@@ -544,19 +577,11 @@ class Controller:
 
             stage = "STATE"
             nid = f"n{len(tree.nodes):06d}"
-            bound_state = {name: copy.deepcopy(bound[name]) for name in (
-                "active_schedule", "iterator_lineage", "computation_scope", "parameter_instance",
-                "preconditions", "skeleton_key")}
-            if representative is not None:
-                existing = next((n for n in tree.nodes.values() if n.parent_id == parent.node_id
-                                 and n.artifact_key == artifact_digest
-                                 and all(getattr(n, field) == value for field, value in bound_state.items())
-                                 and n.bound_actions == bound["skeleton_witness"]["actions"]), None)
-                if existing is not None:
-                    if reward is not None and (existing.reward is None or reward > existing.reward):
-                        attempt.stages["UPGRADED_NODE"] = existing.node_id
-                        self._upgrade_measurement(existing, attempt)
-                    return finish("DUPLICATE_ARTIFACT")
+            if existing is not None:
+                if reward is not None and (existing.reward is None or reward > existing.reward):
+                    attempt.stages["UPGRADED_NODE"] = existing.node_id
+                    self._upgrade_measurement(existing, attempt)
+                return finish("DUPLICATE_ARTIFACT")
             witness_rows = bound["skeleton_witness"]["actions"]
             sides = [side for pair in witnesses for side in pair.values() if side]
             transform = action_parts(macro.edits[0].after or macro.edits[0].before)[1] if len(script) == 1 else "MACRO"
@@ -571,6 +596,7 @@ class Controller:
                                canonical_skeleton=copy.deepcopy(bound["canonical_skeleton"]),
                                m4_evidence=copy.deepcopy(m4_record),
                                action_history=copy.deepcopy(parent.action_history) + [action],
+                               execution_contract_fingerprint=key.execution_contract_fingerprint if key else None,
                                duplicate_artifact=representative is not None,
                                artifact_key=artifact_digest, measurement_key=key.digest if key else None,
                                legality_status="LEGAL", validation_status=result["validation_status"],

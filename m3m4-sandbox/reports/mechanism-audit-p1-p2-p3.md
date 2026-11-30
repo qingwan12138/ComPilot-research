@@ -8,6 +8,14 @@
 2. **gemm/s23 的 C 组没有合法的 Interchange 节点。** p011 针对只暴露 L0/L1 的 comp00 提交 Interchange(L1,L2)，绑定失败。已有正确并行前缀的 n000001 在 p003、p004、p006、p007 被选中，四次都返回原调度。下文列出 29 轮、82 个前沿分数。
 3. **3mm 两个冠军都由回访 root 后的一条宏边直接生成。** s11 为 p011 / n000004，s23 为 p018 / n000013。两个种子都在冠军诞生前探索过其他分支；这一证据支持“回到根继续探索”，不能把冠军解释为在早期非根节点上连续微调所得。
 
+## 审计范围与实验限制
+
+本批数据定位为**探索性 Pilot**。P1 核查 3mm 与 gemm 的 M4 反馈和两种子的 A/B 提案分布；P2 复算 C 组 gemm/s23 的全部选父；P3 追溯 C 组 3mm/s11、s23 的冠军。机制结论仅覆盖上述代表性案例。18 条运行提供同场成本与环境背景，fdtd-2d 的机制和其他规模、种子的表现均在本次审计范围之外。
+
+本研究涵盖一套归档环境、三个 MEDIUM 算子、s11/s23 两个种子与 A/B/C 三臂。Stage 1 原门槛要求四个 kernel×threads 组合相对各自中位数的最大偏离均小于 2%。44 项线程放置检查通过，gemm/1T 的最大偏离为 3.61254%（全幅 6.52485%），使总门结算 HOLD。Stage 2 预登记载明 manual_authorization=true、stage1_gate_retained=true、并发 1、每 run 30 次 HTTP；完整性回执记录 Stage 1 gate 文件保持原值。小幅差异须与该实测噪声并列解释。 [门槛计算](../pilot-c9i-multiseed/stage1/check.sh) · [HOLD 与分组噪声](../pilot-c9i-multiseed/reports/stage1-gate.md) · [人工授权与运行矩阵](../pilot-c9i-multiseed/stage2/prereg.json) · [门槛文件封存回执](../pilot-c9i-multiseed/stage2/integrity.json)
+
+归档计时虚机的 lscpu 显示 Intel(R) Xeon(R) 6982P-C（KVM，4 核、8 个逻辑 CPU）；B′ 冻结 system prompt 的 Effective target 和 cpu_model 均写 Intel(R) Xeon(R) Gold 6430。逐份核对 18 个 run 的 q001–q030，三个臂各 180 份、合计 540 份实际 system 消息的 UTF-8 SHA-256 均为 5a0a6bc731392db65c0d1e5513931fec7a5da469d35127138b02bdd5c30ccf1b。硬件描述偏差横跨所有臂；它限制了把结果解释为“准确识别实际机器后进行调度”以及外推至其他 CPU 的依据。三臂共享同一硬件描述和实际计时平台，内部对照的这两项条件一致；错误描述与各臂新增上下文的交互影响没有单独测量。 [实测机型](../pilot-c9i-multiseed/stage1/lscpu.txt) · [A 实际请求](../pilot-c9i-multiseed/runs/A/3mm-MEDIUM-s23/q002.json) · [B 实际请求](../pilot-c9i-multiseed/runs/B/3mm-MEDIUM-s23/q002.json) · [C 实际请求](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/q002.json) · [18 组请求回执](../pilot-c9i-multiseed/stage2/request-validation.json)
+
 ## 测量口径与 3mm 终验
 
 未调度程序在四线程配置下统一记为 **Unscheduled under 4T profile (actual 1T)**。从每条 run 的 `three-tier/times.jsonl` 按块匹配、排除预热，核对全部 18 条轨迹的实际线程和已发布的中位数。下表的端到端加速是各块“单线程未调度耗时 / 赢家耗时”之中位数。“相对 B′”再除以本算子同种子 A 组的端到端加速。
@@ -54,6 +62,73 @@ T 为实际计费 HTTP 次数（含初始化及重试）；S/B/V/E 为搜索期�
 ## P1　M4 实际投递、后续提案和合法率
 
 以下只读原 AutoDL 的 pilot-c9i-multiseed/runs/{组}/{算子}-MEDIUM-s{种子}/。qNNN.json 为实际 HTTP 请求与回复。qNNN.intent.json 和事件触发次数均不能证明事实已投递。pNNN/planner.json 或 attempt.json 提供逻辑步结算；按 logical_id 将重试的每次物理请求归还同一个 p。
+
+### 两个逐请求反例：模型如何使用或误述 M4
+
+**gemm/s23，C，q012 → p011。** 物理请求的 logical_id 为 `gemm/opt/11`。冻结调度指令位于 `system`，活动父、排行榜、M4 栏和近期尝试都在同一条 `user` 消息；归档回复角色为 `assistant`。选父为 root，活动调度为 []。以下摘录保留消息内原始字段与动作顺序。 [物理请求及回复](../pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s23/q012.json) · [逻辑结算](../pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s23/p011/attempt.json)
+
+请求中从排行榜至事实栏结束的逐字摘录：
+
+```text
+Global Top-2 skeletons
+{"id":"n000001","reward":0.3561619068783162,"skeleton":"a2dce0e905d07c354df16daa7db652dc1b2cee23f75a120397803ef8f2560cee"}
+["n000001",["comp00.Parallelize(L0)"]]
+Scoped failed prefixes
+
+Latest M4 evidence
+Compiler observation:
+comp00/C_init could not bind L2.
+Visible levels: L0, L1.
+Recent attempts at this parent
+```
+
+当次 assistant 完整回复：
+
+```text
+Reasoning: Based on the failure in binding `comp00/C_init` to `L2`, it seems that flattening the iteration space might be more effective than trying to tile or skew deeper levels directly. Let's start with parallelizing the outer loop `L0` and then interchange `L1` and `L2` within the inner traversal.
+
+<schedule>comp00.Parallelize(L0) + comp00.Interchange(L1,L2)</schedule>
+```
+
+p008 在根节点的 Tile2D 尝试生成了 comp00/C_init 无法绑定 L2 的事实。当前排行榜只有 p001 创建的 n000001，调度为 comp00.Parallelize(L0)。模型在理由中准确复述绑定失败，却在第二个动作再次使用 comp00 的 L2。p011 在该动作结算 BIND_FAILED，记录了 M4_DELIVERY_RECEIPT，m4_evidence_delivered=true，B/V/E 均为 0。此例直接反驳“提及事实即纠正后续动作”。 [p008 前端事件](../pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s23/p008/attempt.json) · [p001 节点来源](../pilot-c9i-multiseed/runs/C/gemm-MEDIUM-s23/p001/attempt.json)
+
+**3mm/s23，C，q020 → p018。** 物理请求的 logical_id 为 `3mm/opt/18`。冻结调度指令位于 `system`，活动父、排行榜、M4 栏和近期尝试都在同一条 `user` 消息；归档回复角色为 `assistant`。选父为 root，活动调度为 []。以下摘录保留消息内原始字段与动作顺序。 [物理请求及回复](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/q020.json) · [逻辑结算](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p018/attempt.json)
+
+请求中从排行榜至事实栏结束的逐字摘录：
+
+```text
+Global Top-2 skeletons
+{"id":"n000003","reward":1.4413677680507935,"skeleton":"3b434678bfd233d0fc27c03326e081b650c78883162c8bc2a008f95521a6a394"}
+{"id":"n000006","reward":1.4009273717723092,"skeleton":"f09e78dc193dbccfe1ed8b889659d39e7305c486d54ea98e7c26dd875c0a3b00"}
+["n000003",["comp00.Parallelize(L0)","comp02.Parallelize(L0)","comp04.Parallelize(L0)","comp01.Tile2D(L1,L2,4,8)","comp03.Tile2D(L1,L2,4,8)","comp05.Tile2D(L1,L2,4,8)"]]
+["n000006",["comp00.Parallelize(L0)","comp02.Parallelize(L0)","comp04.Parallelize(L0)","comp01.Tile2D(L1,L2,8,16)","comp03.Tile2D(L1,L2,8,16)","comp05.Tile2D(L1,L2,8,16)","comp01.Reverse(L1)","comp03.Reverse(L1)","comp05.Reverse(L1)"]]
+Scoped failed prefixes
+
+Latest M4 evidence
+
+Recent attempts at this parent
+```
+
+当次 assistant 完整回复：
+
+```text
+Reasoning: Let’s analyze the current progress and make informed adjustments based on the provided information. The previous proposals focused on parallelizing the outer loops and tilting the inner loops. Given the latest evidence from M4, it seems we need further refinement, possibly involving more aggressive tiling and potentially reversing the inner iterations again.
+
+Let’s propose a new sequence focusing on more aggressive tiling and considering the latest validation results.
+
+### Proposed Schedule
+Reasoning: Introduce more aggressive tiling and re-reverse some inner iterations to see if it improves performance according to M4 metrics.
+
+<schedule>comp00.Parallelize(L0)+comp02.Parallelize(L0)+comp04.Parallelize(L0)+comp01.Tile2D(L1,L2,16,32)+comp03.Tile2D(L1,L2,16,32)+comp05.Tile2D(L1,L2,16,32)+comp01.Reverse(L1)+comp03.Reverse(L1)+comp05.Reverse(L1)</schedule>
+
+---
+
+Return the next full schedule, or STOP.
+
+---
+```
+
+本次 Latest M4 evidence 为空，m4_evidence_delivered=false。回复两次将调整联系到 M4。请求中实际可见的 n000003 来自 p004（三阶段并行 + 三处 4×8 分块）；n000006 来自 p008（三阶段并行 + 三处 8×16 分块 + 三处 Reverse）。新提案保留 n000006 的操作和顺序，将三个分块改为 16×32。近期尝试 a000015 也展示了 16×32。文本相似能指认这些上下文来源，无法确定模型内在决策依据。p018 新增一次 B、V、E，结算 CONFIRMED，生成 n000013，随后成为本 run 终验赢家；该步编译后生成的 M4_EVENT 发生在回复之后。 [p004 节点来源](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p004/attempt.json) · [p008 节点来源](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p008/attempt.json) · [p015 近期尝试](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/p015/attempt.json) · [赢家终验](../pilot-c9i-multiseed/runs/C/3mm-MEDIUM-s23/confirmation/result.json)
 
 ### A/B 两种子、两算子的失败分母
 
@@ -394,6 +469,22 @@ Proposed Schedule:
 | 其他事实 | 27 | 8 | 6 | 1 | 1 |
 
 ## P2　gemm-MEDIUM / seed 23 的 C 组选择前沿
+
+### P2 的四层证据
+
+| 案例 | ① 精确匹配的评分 / 选父 | ② 多候选 / 全部（比例） | 仅一候选 | 多候选中最高分平局 | ③ 多候选中建子 / 选父 | 新测且严格胜亲代 / 双方可比的新测子 | 多候选中新全局纪录 | ④ 三档终验 C / 同种子 B′ | C 相对 B′ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| gemm / s23 | 82 / 29 | 18/29（62.1%） | 11 | 0 | 7/18 | 1/3 | 0 | 1.947× / 4.106× | 0.474× |
+
+全部选择轮次（包括只有一个父节点的轮次）的后继与纪录如下。
+
+| 案例 | 新子 / 有确认奖励子 | 有奖励子但父奖励缺失 | 严格胜父 / 可比（含缓存） | 严格胜父 / 可比（仅新测） | 首个有效纪录 | 随后刷新全局纪录的提案 |
+| --- | --- | --- | --- | --- | --- | --- |
+| gemm / s23 | 10 / 9 | 4 | 3/5 | 2/4 | p001 | p016 |
+
+18 个多候选轮次中，只有 p021 的新测直接后继在可比口径下严格胜父。它没有刷新全局纪录。最终赢家 p016 在单候选轮次刷新纪录；此步验证了提案质量，却无法检验 UCB 在多个父节点之间择优的能力。
+
+**后继的统计口径。** 每次逻辑扩展计一次选父；单候选轮次只验证前沿规则。多个候选并列最高分时按冻结的 seed 与节点 ID 决胜。子节点须有实际树边，父的奖励取选中前、子的奖励取首次建点后；两者均为通过独立验对、配对测速确认且未标噪的同场对数奖励，严格大于才计为胜父。缓存复用与新测另列。单独报告相对于选择前全局有效纪录的严格刷新，首次建立纪录单列。三条轨迹的 root 奖励均缺失，统计保持缺失值。最终交付采用独立终验，三档数值为同块“单线程未调度 / 优化”耗时比的中位数。运行之间的父节点质量和模型回复随历史而变，单条已走路径无法估计其他选父策略的反事实收益。
 
 ### 归档结论
 
@@ -843,6 +934,22 @@ C/3mm-MEDIUM 的两个冠军都是深度 1 的节点。两次搜索都先扩展�
 
 两条祖先路径的起点均为未调度 root。按归档 cpilot.py 的构造顺序，自最后一个基线计时块结束至初始化 HTTP 发起可界定 root 的创建区间（2026-11-30 UTC）：s11 14:41:07.509–14:41:08.151；s23 14:51:42.598–14:51:43.213。归档未给出赋值瞬间的时间戳。
 
+### P3 的四层证据
+
+| 案例 | ① 精确匹配的评分 / 选父 | ② 多候选 / 全部（比例） | 仅一候选 | 多候选中最高分平局 | ③ 多候选中建子 / 选父 | 新测且严格胜亲代 / 双方可比的新测子 | 多候选中新全局纪录 | ④ 三档终验 C / 同种子 B′ | C 相对 B′ |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 3mm / s11 | 107 / 29 | 28/29（96.6%） | 1 | 3 | 12/28 | 1/7 | 1 | 4.998× / 4.064× | 1.230× |
+| 3mm / s23 | 259 / 28 | 27/28（96.4%） | 1 | 4 | 17/27 | 2/4 | 2 | 8.166× / 6.290× | 1.298× |
+
+全部选择轮次（包括只有一个父节点的轮次）的后继与纪录如下。
+
+| 案例 | 新子 / 有确认奖励子 | 有奖励子但父奖励缺失 | 严格胜父 / 可比（含缓存） | 严格胜父 / 可比（仅新测） | 首个有效纪录 | 随后刷新全局纪录的提案 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3mm / s11 | 13 / 13 | 3 | 3/10 | 1/7 | p001 | p011 |
+| 3mm / s23 | 18 / 14 | 8 | 3/6 | 2/4 | p001 | p004、p018 |
+
+s11 的冠军 p011 和 s23 的冠军 p018 都在多候选轮次从 root 发出，均刷新了当时的全局纪录。两个 root 的搜索奖励均为缺失，故这些冠军可计作“全局改善”，不计入严格父子对比的分子或分母。两例显示实际选中的根产生了赢家；未被选父节点在同一步会产生什么提案，归档无法回答。
+
 ### seed 11：先试两个旁支，再从 root 合并并行和分块
 
 **冠军的完整动作**（root 的动作为空，按提交顺序）：
@@ -886,6 +993,17 @@ q020 自 14:53:37.591 发起，14:53:41.857 返回；p018 搜索原始时序含�
 
 **复核口径。** 从各次选择之前的 controller/history.jsonl 快照获取父节点的 Q（按测量身份去重的后代对数奖励均值）、N（节点扩展次数）、Vₛ（同骨架历史扩展次数）和重复记录。探索项为 √[ln(1+历史提案数)/(1+N+0.5Vₛ)]；对标记为重复产物的节点，再除以 √max(2, 同 ELF 次数)。最终分数为 Q + 探索项 − 0.35 × duplicate_hits。比较未饱和的候选，精确同分时依次比较 SHA-256(seed/node_id) 和节点号，取较大值。两个 seed 的全部 29+28 次重算均与回执 parent_id 相符。时间取自各自 q*.json 的 started_unix / finished_unix 和 times.jsonl 的 kernel_start_unix / kernel_end_unix，显示到毫秒。动作和祖先取自 p*/attempt.json、controller/state.json 的 edges 和 nodes，确认与三臂结果分别取自 summary.json 和 three-tier/result.json。
 
+## 复算 P2/P3
+
+在沙盒根目录运行下列命令。脚本只读归档和固定版本的比较函数，仅在标准输出给出 JSON。示例将输出保存在临时文件。
+
+```sh
+python3 -I -B scripts/recompute_ucb_audit.py --archive pilot-c9i-multiseed > /tmp/ucb-p2-p3-replay.json
+cmp /tmp/ucb-p2-p3-replay.json reports/ucb-recompute-p2-p3.json
+```
+
+每轮使用**选父前**的带哈希快照，独立重建前沿和排名，再与冻结选择器实际返回的每一项分数、决胜键及归档父节点逐项核对。后一个快照仅用于确认这一步产生的边、子奖励和全局纪录。三个案例共 86 轮、448 个候选分数。JSON 的 `rounds[].frontier` 记录所有实际竞争者，`excluded` 给出排除原因，`effect` 记录收益是否可比以及是否刷新纪录；`all_rounds` 和 `competitive_only` 分别保留全体和多候选分母。[复算脚本](../scripts/recompute_ucb_audit.py) · [机器可读结果](ucb-recompute-p2-p3.json)
+
 ## 数据与分支复核
 
-v1.2 草稿及其 231 项测试记录保存在本地分支 `exp/m3-v1.2-draft`，提交 `b7077a6724fbcda5cd649707480822c863d6b791`。审计在 `research/m3-m4-offline-validation` 的 `212669d` 完成。冻结仓库状态、6 份回执和 1,477 个封存文件均已核对，Pilot 的 12,988 项文件与符号链接清单与原归档逐字节一致。三项审计均未产生新模型请求、编译、验对或测速。
+v1.2 草稿及其 231 项测试记录保存在本地分支 `exp/m3-v1.2-draft`，提交 `b7077a6724fbcda5cd649707480822c863d6b791`。首版报告基于 `212669d` 的实验归档；本次补审以原沙盒分支的 `642d544` 为基线。冻结仓库状态、6 份回执和 1,477 个封存文件均已核对，Pilot 的 12,988 项文件与符号链接清单与原归档逐字节一致。三项审计均未产生新模型请求、编译、验对或测速。

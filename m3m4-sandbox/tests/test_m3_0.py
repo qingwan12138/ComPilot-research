@@ -564,3 +564,44 @@ def test_run_contract_rejects_same_state_other_threads_before_reuse(tmp_path, mo
     assert original == (asdict(node), ctl.tree.global_best, ctl.tree.nodes["root"].Q_stats)
     assert base_key.execution_contract_fingerprint == node.execution_contract_fingerprint
     assert h.key.execution_contract_fingerprint != node.execution_contract_fingerprint
+
+
+@pytest.mark.parametrize("field", ["artifact_key", "measurement_key"])
+def test_partial_root_declares_contract_without_seeding(field):
+    h, baseline = Hooks(), root()
+    digest = h.key.artifact.digest if field == "artifact_key" else h.key.digest
+    setattr(baseline, field, digest)
+    ctl = Controller(baseline, baseline_key=h.key)
+    stored = ctl.tree.nodes[baseline.node_id]
+    assert stored.execution_contract_fingerprint == h.key.execution_contract_fingerprint
+    assert (stored.artifact_key, stored.measurement_key) == (baseline.artifact_key, baseline.measurement_key)
+    assert ctl.memo.lookup(h.key) is None and stored.reward is None
+    attempt = ctl.step(h)
+    assert attempt.cache_source is None and attempt.ledger_delta["V"] == attempt.ledger_delta["E"] == 1
+    setattr(baseline, field, "f" * 64)
+    with pytest.raises(ValueError, match="baseline"):
+        Controller(baseline, baseline_key=h.key)
+
+
+@pytest.mark.parametrize("change,value", [("symbol","other"), ("scope_sha256","e"*64),
+                                         ("architecture","EM_RISCV"), ("abi","different-abi")])
+def test_same_elf_other_kernel_cannot_replace_measurement(change, value, monkeypatch):
+    ctl, h = engine(), Hooks()
+    monkeypatch.setattr("m3_search.controller.choose", lambda tree, *a, **kw: tree.nodes["root"])
+    first = ctl.step(h)
+    node = ctl.tree.nodes[first.child_id]
+    before = (asdict(node), deepcopy(ctl.tree.global_best), dict(ctl.tree.nodes["root"].Q_stats))
+    h.key = replace(h.key, kernel=replace(h.key.kernel, **{change:value}))
+    foreign = {**h.validate({}), **h.measure({}), "paired_blocks":[[100,1]]*3}
+    ctl.memo.remember(h.key, "foreign", foreign)
+    cross_arch = change in {"architecture","abi"}
+    rejected = ctl.step(h)
+    assert rejected.status == ("EXECUTION_CONTRACT_MISMATCH" if cross_arch else "MEASUREMENT_KEY_MISMATCH")
+    assert (h.key.execution_contract_fingerprint != node.execution_contract_fingerprint) == cross_arch
+    assert not rejected.cache_source and not rejected.child_id
+    assert rejected.ledger_delta["V"] == rejected.ledger_delta["E"] == 0
+    assert before == (asdict(node), ctl.tree.global_best, ctl.tree.nodes["root"].Q_stats)
+    rejected.stages["RESULT"] = foreign
+    with pytest.raises(ValueError, match="mismatch"):
+        ctl._upgrade_measurement(node, rejected)
+    assert before == (asdict(node), ctl.tree.global_best, ctl.tree.nodes["root"].Q_stats)

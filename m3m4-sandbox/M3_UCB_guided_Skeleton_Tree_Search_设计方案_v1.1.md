@@ -19,11 +19,11 @@
 
 ### 执行契约
 
-`execution_contract_fingerprint` 是 MeasurementCacheKey 的派生属性。取除 artifact 和 kernel 外的全部字段，以键名排序的紧凑 UTF-8 JSON 编码计算 SHA-256。字段包括 workload、source、shape、io_contract、compiler、llvm、halide、tiralib、compile_options、target_profile、execution_profile、threads、有序 cpu_affinity、measurement_protocol、paired_baseline、verification_contract。此派生值不改变既有键序列化及完整测量键摘要。
+`execution_contract_fingerprint` 是 MeasurementCacheKey 的派生属性。取除 artifact 和 kernel 外的全部字段，另取 kernel.architecture 和 kernel.abi，以键名排序的紧凑 UTF-8 JSON 编码计算 SHA-256。字段包括 workload、source、shape、io_contract、compiler、llvm、halide、tiralib、compile_options、target_profile、execution_profile、threads、有序 cpu_affinity、measurement_protocol、paired_baseline、verification_contract。此派生值不改变既有键序列化及完整测量键摘要。
 
-新 run 在构造 Controller 时传入完整 baseline_key。已有根测量必须与该键的产物和完整测量摘要相符；合格根测量同时预填缓存。根尚未测量时，该键只声明执行契约。仅保留根测量摘要的旧调用方，可以在取得与根摘要精确吻合的完整键后展开契约；在此之前，其他候选的完整键不能获得奖励。控制器不会用任意候选猜测根契约。
+新 run 在构造 Controller 时传入完整 baseline_key。已有根测量必须与该键的产物和完整测量摘要相符；合格根测量同时预填缓存。根仅有一个身份摘要时只核对已提供的摘要；两项摘要均无或仅有一项时，该键只声明执行契约，保留缺失身份且不预填测量。仅保留根测量摘要的旧调用方，可以在取得与根摘要精确吻合的完整键后展开契约；在此之前，其他候选的完整键不能获得奖励。控制器不会用任意候选猜测根契约。
 
-run、节点和提案编译回执均记录指纹。候选偏离 run 契约，或同一搜索状态与已有节点契约不符，均记录 EXECUTION_CONTRACT_MISMATCH，并在读取或写入测量缓存、验对、测速和回传之前退出。升级函数再次核验三方指纹。即使缓存中已有其他契约的有效读数也不会使用。若需比较不同线程数、绑核或协议，分别建立 run。保存时冻结 run 指纹，恢复时复核根、回执和节点；已有尝试但缺少 run 指纹的旧检查点不能按本版直接续跑，原始数据可继续用于历史审计。
+run、节点和提案编译回执均记录指纹。候选偏离 run 契约，或同一搜索状态与已有节点契约不符，均记录 EXECUTION_CONTRACT_MISMATCH，并在读取或写入测量缓存、验对、测速和回传之前退出。已有节点还须匹配完整测量键；相同 ELF 下更换符号或作用域时返回 MEASUREMENT_KEY_MISMATCH。升级函数在写入前再次核验三方指纹和完整测量键。即使缓存中已有其他契约的有效读数也不会使用。若需比较不同线程数、绑核或协议，分别建立 run。保存时冻结 run 指纹，恢复时复核根、回执和节点；已有尝试但缺少 run 指纹的旧检查点不能按本版直接续跑，原始数据可继续用于历史审计。
 
 ## 前沿选择
 

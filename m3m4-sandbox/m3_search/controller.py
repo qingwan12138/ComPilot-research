@@ -157,13 +157,23 @@ class Controller:
             baseline.reward = None
         self.memo = ArtifactMemo(self.config.min_paired_blocks)
         if baseline_key is not None:
-            if baseline.measurement_key or baseline.artifact_key:
-                self._seed_baseline(baseline, baseline_key)
-            baseline.execution_contract_fingerprint = baseline_key.execution_contract_fingerprint
+            self._declare_baseline_contract(baseline, baseline_key)
         self.execution_contract_fingerprint = baseline.execution_contract_fingerprint
         self.prefix_memory = IllegalPrefixMemory()
         self.ledger = {k: 0 for k in "TASBVEH"}
         self.clock = clock
+
+    def _declare_baseline_contract(self, baseline, key):
+        if not isinstance(key, MeasurementCacheKey):
+            raise ValueError("baseline requires a complete MeasurementCacheKey")
+        identities = ((baseline.artifact_key, key.artifact.digest),
+                      (baseline.measurement_key, key.digest),
+                      (baseline.execution_contract_fingerprint, key.execution_contract_fingerprint))
+        if any(stored is not None and stored != supplied for stored, supplied in identities):
+            raise ValueError("baseline identity mismatch")
+        if baseline.artifact_key is not None and baseline.measurement_key is not None:
+            self._seed_baseline(baseline, key)
+        baseline.execution_contract_fingerprint = key.execution_contract_fingerprint
 
     def _seed_baseline(self, baseline, key):
         if not isinstance(key, MeasurementCacheKey) or (
@@ -179,8 +189,9 @@ class Controller:
         contract = attempt.stages["COMPILE"].get("execution_contract_fingerprint")
         if not contract or contract != self.execution_contract_fingerprint or contract != node.execution_contract_fingerprint:
             raise ValueError("upgrade execution contract mismatch")
+        if not node.measurement_key or node.measurement_key != attempt.stages["COMPILE"].get("measurement_key"):
+            raise ValueError("upgrade measurement key mismatch")
         result = attempt.stages["RESULT"]
-        node.measurement_key = attempt.stages["COMPILE"]["measurement_key"]
         for name in ("measurement_status", "measurement_ref", "validation_ref", "validation_status",
                      "noise_flagged", "paired_blocks"):
             setattr(node, name, copy.deepcopy(result[name]))
@@ -240,7 +251,8 @@ class Controller:
             if child is not None:
                 receipt = attempt.stages.get("RESULT", {})
                 child.duplicate_artifact = bool(attempt.stages.get("COMPILE", {}).get("representative_node"))
-                child.measurement_key = attempt.stages.get("COMPILE", {}).get("measurement_key", child.measurement_key)
+                if child.measurement_key != attempt.stages.get("COMPILE", {}).get("measurement_key"):
+                    raise ValueError("checkpoint child measurement key mismatch")
                 child.noise_flagged = receipt.get("noise_flagged")
                 if child.measurement_key and child.artifact_key:
                     contract = attempt.stages["COMPILE"].get("execution_contract_fingerprint")
@@ -490,8 +502,8 @@ class Controller:
                 contract = key.execution_contract_fingerprint
                 attempt.stages["COMPILE"].update(measurement_key=key.digest, execution_contract_fingerprint=contract)
                 if self.execution_contract_fingerprint is None and key.digest == baseline.measurement_key:
-                    self._seed_baseline(baseline, key)
-                    self.execution_contract_fingerprint = baseline.execution_contract_fingerprint = contract
+                    self._declare_baseline_contract(baseline, key)
+                    self.execution_contract_fingerprint = contract
                 if contract != self.execution_contract_fingerprint:
                     attempt.stages["REWARD"] = "EXECUTION_CONTRACT_MISMATCH"
                     return finish("EXECUTION_CONTRACT_MISMATCH")
@@ -521,6 +533,9 @@ class Controller:
                 if existing is not None and key and existing.execution_contract_fingerprint != key.execution_contract_fingerprint:
                     attempt.stages["REWARD"] = "EXECUTION_CONTRACT_MISMATCH"
                     return finish("EXECUTION_CONTRACT_MISMATCH")
+                if existing is not None and key and existing.measurement_key != key.digest:
+                    attempt.stages["REWARD"] = "MEASUREMENT_KEY_MISMATCH"
+                    return finish("MEASUREMENT_KEY_MISMATCH")
             stage = "STATIC"
             m4_record, feedback = None, ""
             try:
@@ -551,7 +566,7 @@ class Controller:
             # Older callers supply only root digests. The first exact contract
             # from a build can authenticate and materialize that baseline entry.
             hit = self.memo.lookup(key)
-            if hit is None and key and key.digest == baseline.measurement_key:
+            if hit is None and key and baseline.artifact_key is not None and key.digest == baseline.measurement_key:
                 self._seed_baseline(baseline, key)
                 hit = self.memo.lookup(key)
             if hit is not None:

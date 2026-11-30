@@ -15,7 +15,7 @@
 ### v1.1 冻结契约
 
 - 不同父路径到达相同状态时分别保留 SearchNode 与 SearchEdge，沿实际祖先链按测量身份回传。同父节点上的完整重复状态可在契约一致时升级既有测量。
-- ArtifactSymbolKey 用 ELF SHA-256 和目标符号复用静态事实。完整 MeasurementCacheKey 匹配才能复用 V/E。其派生的 execution_contract_fingerprint 排除产物和 kernel 身份，保留线程、绑核、编译环境、输入输出及测速协议；偏离 run 或已有节点契约时记为 EXECUTION_CONTRACT_MISMATCH。
+- ArtifactSymbolKey 用 ELF SHA-256 和目标符号复用静态事实。完整 MeasurementCacheKey 匹配才能复用 V/E。其派生的 execution_contract_fingerprint 包含目标 kernel 的 architecture、abi，并保留线程、绑核、编译环境、输入输出及测速协议；偏离 run 或已有节点契约时记为 EXECUTION_CONTRACT_MISMATCH。已有节点升级还要求完整测量键相同；同 ELF、同执行契约下切换符号或作用域时记为 MEASUREMENT_KEY_MISMATCH。
 - Config.duplicate_elf_penalty 默认 0.35。重复 ELF 降低探索优先级，分支仍可扩展。根节点保留空前沿预算保底。
 - DUPLICATE_ARTIFACT 事实只交付给匹配父节点及 PARENT_SCOPE 的上下文。public_levels() 使用公开层级，已证实无公共层级显示 []，缺失血缘显示 UNKNOWN。
 

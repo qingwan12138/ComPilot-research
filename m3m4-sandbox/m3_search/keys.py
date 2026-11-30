@@ -168,6 +168,7 @@ class MeasurementCacheKey(Identity):
     def execution_contract_fingerprint(self) -> str:
         contract = {f.name: getattr(self, f.name) for f in fields(self)
                     if f.name not in {"artifact", "kernel"}}
+        contract.update(architecture=self.kernel.architecture, abi=self.kernel.abi)
         return hashlib.sha256(canonical_json(contract).encode("utf-8")).hexdigest()
 
     @classmethod

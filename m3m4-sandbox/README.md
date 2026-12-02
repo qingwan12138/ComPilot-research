@@ -1,5 +1,7 @@
 # M4-StaticOnly v1.0 · 离线验真沙盒
 
+Phase 2 的 CPU 环境恢复、4090 服务/隧道和 Stage 1D 一键编排见 [仓库首页](../README.md#phase-2cpu-与-rtx-4090-一键启动) 与 [多节点启动说明](docs/phase2-launcher.md)。以下内容保留 M4 历史说明。
+
 本目录实现编译期证据提取。冻结参考仓库为 `/root/ComPilot-research/feasibility-v1.1`，基准提交为 `6b23d5f306b4efbbc3afaaf0057af6e59a7ccefb`。沙盒没有挂接到 P1。设计原文保存在 [design-v1.0.md](reports/design-v1.0.md)，SHA-256 为 `790a72a51bf163d64bc004386298283fe4a76426d12b114dd324c910a14bd11e`。
 
 ## 已核实的接口

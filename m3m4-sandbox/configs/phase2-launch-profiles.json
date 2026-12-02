@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "profiles": {
+    "clone4090": {
+      "enabled": true,
+      "gpu": {
+        "ssh": {"host": "connect.bjb1.seetacloud.com", "user": "root", "port": 13275},
+        "bootstrap_python": "/root/miniconda3/bin/python",
+        "venv": "/root/autodl-tmp/rc_repro/env/vllm128",
+        "weights": "/root/autodl-tmp/ComPilot-research/models/c03e6d358207e414f1eca0bb1891e29f1db0e242",
+        "launch_root": "/root/autodl-tmp/compilot-launch",
+        "inference_cpuset": "10-15",
+        "vllm_version": "0.11.2"
+      },
+      "cpu": {"user": "root", "port": 22, "launch_root": "/root/compilot-launch"},
+      "environment": {
+        "archive": "/root/autodl-tmp/compilot-cpu-environments/20261202-b5a29ae/compilot-env-20261202.tar.gz",
+        "archive_sha256": "03502a2bb1cd02a1307ca93144f9c5866868c30049a81ad61c9f8acaa34c5871",
+        "manifest_sha256": "d39a752778a40a8e3c32fc605eb9be8e8982fb6c74dad433c61dee8063f27a08"
+      }
+    },
+    "gpu2": {"enabled": false, "copy_from": "clone4090", "instructions": "复制 clone4090 的完整对象，填写该节点 SSH host/port、Python/模型/环境包路径，核验后改 enabled=true。"},
+    "gpu3": {"enabled": false, "copy_from": "clone4090", "instructions": "复制 clone4090 的完整对象，填写第三节点真实配置；占位 profile 不会连接。"}
+  }
+}

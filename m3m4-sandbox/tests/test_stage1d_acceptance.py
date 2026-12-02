@@ -169,7 +169,7 @@ def test_manifest_has_exact_paired_cells_budgets_and_stable_order(tmp_path):
     mod = manifest_api()
     value = mod.make_manifest()
     assert value == mod.make_manifest()
-    assert value["version"] == "stage2a-v1"
+    assert value["version"] == "stage2a-v2-c9i16"
     assert value["initial_analysis_requests"] == 0
     assert value["total_http_post_cap"] == 900
     assert len(value["runs"]) == 30
@@ -210,11 +210,8 @@ def environment_api():
 
 def test_cpu_contract_distinguishes_actual_hardware_from_old_profile():
     mod = environment_api()
-    hardware = dict(cpu_models=["Intel(R) Xeon(R) 6982P-C"], arch="x86_64",
-                    driver_affinity=[1, 3, 5, 7], caches=[dict(level=1, size="48K", shared="0,1")],
-                    online_cpus=list(range(8)), machine_id="host", flags=["avx", "sse4_1"],
-                    physical_cores={str(i): [0, i // 2] for i in range(8)},
-                    l3_bytes=504 * 1024 * 1024)
+    from test_stage1d_hardware import hardware_fixture
+    hardware = hardware_fixture()
     result = mod.check_hardware(hardware, {"cpu_model": "Intel(R) Xeon(R) Gold 6430"})
     assert result["frozen_profile_differences"]["cpu_model"]["actual"] == hardware["cpu_models"]
     hardware["cpu_models"] = ["Intel(R) Xeon(R) Gold 6430"]

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import csv
+from collections import Counter
+from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -20,7 +22,7 @@ from urllib.request import ProxyHandler, build_opener
 import yaml
 
 from .stage1d_acceptance import Unavailable, _write
-from .stage1d_manifest import digest
+from .stage1d_manifest import digest, HARDWARE_CONTRACT, HARDWARE_CONTRACT_CHANGE
 
 TARGET = "x86-64-linux-avx-large_buffers-sse41"
 TOKENIZER_FILES = ("tokenizer.json", "tokenizer_config.json", "vocab.json", "merges.txt")
@@ -73,14 +75,30 @@ def hardware():
 
 
 def check_hardware(actual, frozen):
+    expected = HARDWARE_CONTRACT
     if not actual["cpu_models"] or any("6982P-C" not in model for model in actual["cpu_models"]):
         raise ValueError("actual CPU is not the expected Xeon 6982P-C: " + repr(actual["cpu_models"]))
-    if (actual["arch"] != "x86_64" or actual["driver_affinity"] != [1, 3, 5, 7]
-            or actual["online_cpus"] != list(range(8)) or not actual["caches"]
-            or actual["l3_bytes"] != 504 * 1024 * 1024):
-        raise ValueError("actual architecture, 8-vCPU affinity or visible 504 MiB L3 differs")
-    execution = {tuple(actual["physical_cores"][str(cpu)]) for cpu in (4, 2, 6, 0)}
-    controls = {tuple(actual["physical_cores"][str(cpu)]) for cpu in (1, 3, 5, 7)}
+    if (actual["arch"] != expected["arch"] or actual["driver_affinity"] != expected["control_cpus"]
+            or actual["online_cpus"] != list(range(expected["online_vcpus"]))
+            or actual["l3_bytes"] != expected["l3_bytes"]):
+        raise ValueError("actual architecture, 16-vCPU affinity or visible 504 MiB L3 differs")
+    if set(actual["physical_cores"]) != {str(cpu) for cpu in actual["online_cpus"]}:
+        raise ValueError("physical-core map does not cover exactly the online CPUs")
+    siblings = Counter(tuple(core) for core in actual["physical_cores"].values())
+    if len(siblings) != expected["physical_cores"] or set(siblings.values()) != {expected["threads_per_core"]}:
+        raise ValueError("expected eight physical cores with exactly two SMT threads each")
+    cache_sizes = {(1, "Data"): expected["l1d_bytes"], (1, "Instruction"): expected["l1i_bytes"],
+                   (2, "Unified"): expected["l2_bytes"], (3, "Unified"): expected["l3_bytes"]}
+    if {row["cpu"] for row in actual["caches"]} != set(actual["online_cpus"]):
+        raise ValueError("cache topology does not cover exactly the online CPUs")
+    for cpu in actual["online_cpus"]:
+        rows = [row for row in actual["caches"] if row["cpu"] == cpu]
+        observed = {(row["level"], row["type"]): int(row["size"].removesuffix("K")) * 1024 for row in rows}
+        if (len(rows) != len(cache_sizes) or observed != cache_sizes
+                or any(row["line_bytes"] != expected["cache_line_bytes"] for row in rows)):
+            raise ValueError("actual L1D/L1I/L2/L3 cache size or cache line differs")
+    execution = {tuple(actual["physical_cores"][str(cpu)]) for cpu in expected["timing_cpus"]}
+    controls = {tuple(actual["physical_cores"][str(cpu)]) for cpu in expected["control_cpus"]}
     if len(execution) != 4 or controls != execution:
         raise ValueError("expected four timing physical cores and their control SMT siblings")
     if not {"avx", "sse4_1"} <= set(actual["flags"]):
@@ -91,7 +109,9 @@ def check_hardware(actual, frozen):
         if prior != observed:
             differences[field] = dict(frozen=prior, actual=observed)
     return dict(actual=actual, frozen_profile_differences=differences,
-                timing_cpus=[4, 2, 6, 0], primary_cpu=4, control_cpus=[1, 3, 5, 7],
+                hardware_contract_change=deepcopy(HARDWARE_CONTRACT_CHANGE),
+                timing_cpus=expected["timing_cpus"][:], primary_cpu=expected["primary_cpu"],
+                control_cpus=expected["control_cpus"][:],
                 control_cores_are_timing_smt_siblings=True, effective_simd_bytes=32,
                 note="Visible L3 is not a claim of exclusive cache ownership.")
 

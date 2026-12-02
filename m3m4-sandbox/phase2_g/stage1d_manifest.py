@@ -1,5 +1,6 @@
 """Frozen Stage2A design only; deliberately contains no experiment launcher."""
 from hashlib import sha256
+from copy import deepcopy
 import json
 from pathlib import Path
 
@@ -7,6 +8,20 @@ ARMS = ("A+", "A+G", "D+G")
 WORKLOADS = ("gemm", "3mm")
 SEEDS = (11, 23, 37, 53, 71)
 ORDER_SALT = "compilot-stage2a-paired-order-v1"
+HARDWARE_CONTRACT = dict(
+    instance_type="ecs.c9i.4xlarge", approved_instance_id="i-bp1ehygoz2qfwwjbc5k1",
+    cpu_model="Xeon 6982P-C", arch="x86_64", online_vcpus=16, physical_cores=8,
+    threads_per_core=2, nominal_memory_gib=32, cache_line_bytes=64,
+    l1d_bytes=48 * 1024, l1i_bytes=64 * 1024, l2_bytes=2 * 1024 ** 2,
+    l3_bytes=504 * 1024 ** 2, primary_cpu=4, timing_cpus=[4, 2, 6, 0],
+    control_cpus=[1, 3, 5, 7])
+HARDWARE_CONTRACT_CHANGE = dict(
+    authorized_date="2026-12-02", based_on_commit="e01ea9555fa1c154aa428f630acd043d1b880642",
+    previous_manifest_sha256="badbf7991787cb07bf57a27771e41a06298081b7d4804255e584f7b7c3d2bb01",
+    previous_online_vcpus=8, current_online_vcpus=16,
+    previous_physical_cores=4, current_physical_cores=8,
+    timing_and_control_cpus_changed=False,
+    reason="User approved the measured c9i.4xlarge topology; all run order, budgets and noise limits retained.")
 
 
 def canonical(value):
@@ -29,7 +44,9 @@ def make_manifest():
             runs.append(dict(order=len(runs) + 1, paired_block=block, kernel=kernel,
                              size="MEDIUM", seed=seed, arm=arm, budget_axis="T", budget_limit=30,
                              initial_analysis_requests=0, optimization_http_post_cap=30))
-    payload = dict(version="stage2a-v1", order_algorithm="sha256-sorted-paired-blocks-v1",
+    payload = dict(version="stage2a-v2-c9i16", order_algorithm="sha256-sorted-paired-blocks-v1",
+                   expected_hardware=deepcopy(HARDWARE_CONTRACT),
+                   hardware_contract_change=deepcopy(HARDWARE_CONTRACT_CHANGE),
                    order_salt=ORDER_SALT, runs=runs, total_http_post_cap=900,
                    initial_analysis_requests=0, halt_on_any_gate_failure=True,
                    halt_on_hardware_anomaly=True, required_gate_file="stage1d-gate.json",

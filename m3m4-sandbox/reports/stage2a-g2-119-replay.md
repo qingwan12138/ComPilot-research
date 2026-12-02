@@ -1,6 +1,6 @@
 # Stage 2A：119 条角色写法提案的只读离线 G2 重放
 
-基线 `62ff655f15b7ba427270fea9f510526e2b7f47d7`；原始实验 `eed7d676a7389a9d9dce68df4ed4f1096a864c33`。仅重放封存证据；没有新模型请求、G3 调用、原生编译、数值验对或测速。
+冻结输入基线 `62ff655f15b7ba427270fea9f510526e2b7f47d7`；原始实验 `eed7d676a7389a9d9dce68df4ed4f1096a864c33`。基线标识输入版本，不要求当前 HEAD 等于该提交。仅重放封存证据；没有新模型请求、G3 调用、原生编译、数值验对或测速。
 
 ## 六层漏斗（按提案计数，层层包含）
 
@@ -107,14 +107,18 @@ G2=PASS，批次/前置条件=PASS；去重=HISTORICALLY_UNSEEN；原生状态=U
 原始 tar.gz SHA-256：`cd850fa1f363dc0d8a182f53bac85a01059526a8dcd9f06444fe9a5950a03ef3`。
 inventory SHA-256：`a11bbe8f5bb1a7b8ce3eb02c0ef39679407d9c4481205fff0d0b369c85646d96`。
 输入 postmortem JSON SHA-256：`5f31e253d5bd5c78596ec0835025ee3579905550c90b5afa25e2809a8e147ebd`。
-归档前后全量 2786 文件散列一致；9114 个已跟踪文件前后散列一致；41 个 accepted-source 文件与 eed7d67/62ff655 Git blob 一致。脚本只允许新增本脚本与两份新报告，旧 postmortem、冻结代码和原始归档均未修改。
+归档前后全量 2786 文件散列一致；52 个固定输入文件核验通过：41 个 accepted-source 文件、8 个前序审计文件和 3 个纯 Python 依赖。accepted-source 与依赖核对 eed7d67/62ff655 的 Git blob，前序审计文件核对 62ff655；当前 HEAD 中的对应 blob 和实际工作区内容也必须相符（文本允许 Git 的 CRLF 换行转换）。运行前后仍核验所有已跟踪文件的实际字节，但不把会随审计提交变化的文件集合或报告自身哈希写入报告。
+
+Stage 2B.0 修复了 HEAD 锁死、已跟踪报告自引用和本地绝对路径进入产物的问题。仅本脚本与两份输出报告允许修改；旧 postmortem、冻结实现和原始归档保持不变。未触发 Stage 2B.1。
 
 ```powershell
-python -B m3m4-sandbox/scripts/replay_g2_119_offline.py
+python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --replace
 python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --check
+python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --root ./moved/evidence --archive ./moved/sealed.tar.gz --check
+python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --self-test
 ```
 
-默认本地输入目录见脚本 CLI；可通过 --root / --archive 指定同一指纹的搬迁归档。已有报告默认拒绝覆盖；--check 只在内存重算并比较字节。
+默认输入位置相对于仓库上级目录；也可显式传 --root / --archive。输出仅登记相对证据路径、逻辑输入参数名和指纹，不保存运行机器的实际路径或当前 HEAD。路径搬迁、压缩包重命名或新增审计提交不改变报告字节。已有报告默认拒绝覆盖；--replace 显式更新两份报告，--check 只在内存重算并比较字节。
 
 ## 119 条逐提案审计索引
 

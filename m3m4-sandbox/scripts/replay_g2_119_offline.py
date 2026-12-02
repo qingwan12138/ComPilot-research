@@ -2,6 +2,7 @@
 
 No network, model, native binder, compilation, validation or timing is permitted.
 Only this audit's two reports may be written. --check regenerates in memory.
+--replace explicitly regenerates them; --self-test uses disposable local fixtures.
 Run from any directory with Python 3.11+ and the frozen code's PyYAML dependency.
 """
 from __future__ import annotations
@@ -20,7 +21,7 @@ import sys
 import tarfile
 
 sys.dont_write_bytecode = True
-HEAD = "62ff655f15b7ba427270fea9f510526e2b7f47d7"
+BASELINE = "62ff655f15b7ba427270fea9f510526e2b7f47d7"
 EXPERIMENT = "eed7d676a7389a9d9dce68df4ed4f1096a864c33"
 ARCHIVE_SHA = "cd850fa1f363dc0d8a182f53bac85a01059526a8dcd9f06444fe9a5950a03ef3"
 INVENTORY_SHA = "a11bbe8f5bb1a7b8ce3eb02c0ef39679407d9c4481205fff0d0b369c85646d96"
@@ -29,6 +30,17 @@ STAGES = {"AB": {"AB_init", "AB"}, "CD": {"CD_init", "CD"}, "E": {"E_init", "E"}
 REPORT_BASE = "m3m4-sandbox/reports/stage2a-g2-119-replay"
 SCRIPT_PATH = "m3m4-sandbox/scripts/replay_g2_119_offline.py"
 ALLOWED_NEW = {SCRIPT_PATH, REPORT_BASE + ".json", REPORT_BASE + ".md"}
+PRIOR_AUDIT_PATHS = (
+    "m3m4-sandbox/scripts/postmortem_stage2a.py",
+    "m3m4-sandbox/reports/stage2a-postmortem.json",
+    "m3m4-sandbox/reports/stage2a-postmortem.md",
+    "m3m4-sandbox/reports/stage2a-eed7d67/aggregate_stage2a.py",
+    "m3m4-sandbox/reports/stage2a-eed7d67/compilot-stage2a-eed7d67-20261202.tar.gz.sha256",
+    "m3m4-sandbox/reports/stage2a-eed7d67/local-archive-verification.json",
+    "m3m4-sandbox/reports/stage2a-eed7d67/stage2a-results.md",
+    "m3m4-sandbox/reports/stage2a-eed7d67/stage2a-summary.json",
+)
+PURE_DEPENDENCIES = ("P0.5/planner/protocol.py", "P0.6-final/vg/binding.py", "P0.6-final/vg/ownership.py")
 
 
 def canonical(value):
@@ -61,22 +73,44 @@ def git(repo, *args):
 
 
 def repository_check(repo, root):
-    require(git(repo, "rev-parse", "HEAD").decode().strip() == HEAD, "checkout must be 62ff655")
-    require(not git(repo, "diff", "HEAD", "--name-only"), "tracked worktree/index is dirty")
+    # Pin the inputs, not the moving audit commit. Only these three audit files
+    # may be dirty while regenerating; future clean audit commits are permitted.
+    dirty = set(filter(None, git(repo, "diff", "HEAD", "--name-only", "-z").decode().split("\0")))
+    staged = set(filter(None, git(repo, "diff", "--cached", "HEAD", "--name-only", "-z").decode().split("\0")))
+    require(dirty | staged <= ALLOWED_NEW, f"non-audit worktree/index changes: {(dirty | staged) - ALLOWED_NEW}")
     untracked = set(filter(None, git(repo, "ls-files", "--others", "--exclude-standard", "-z").decode().split("\0")))
     require(untracked <= ALLOWED_NEW, f"unexpected untracked files: {untracked - ALLOWED_NEW}")
     names = list(filter(None, git(repo, "ls-files", "-z").decode().split("\0")))
     tracked = {name: sha(repo / name) for name in names if (repo / name).is_file()}
     sources = {}
+
+    def verify_worktree(name, payload):
+        path = (repo / name).resolve()
+        require(path.is_relative_to(repo.resolve()) and path.is_file(), "missing/unsafe frozen file: " + name)
+        raw = path.read_bytes()
+        # Compare text checkout to Git blob, allowing only Git's CRLF conversion.
+        require(raw == payload or raw.replace(b"\r\n", b"\n") == payload, "frozen worktree differs: " + name)
+        require(git(repo, "show", f"HEAD:{name}") == payload, "frozen HEAD blob differs: " + name)
+
     with tarfile.open(root / "accepted-source.tar") as archive:
         for member in archive:
             if member.isfile():
                 payload = archive.extractfile(member).read()
                 require(payload == git(repo, "show", f"{EXPERIMENT}:{member.name}"), member.name)
-                require(payload == git(repo, "show", f"{HEAD}:{member.name}"), member.name)
+                require(payload == git(repo, "show", f"{BASELINE}:{member.name}"), member.name)
+                require(member.name not in sources, "duplicate accepted source: " + member.name)
+                verify_worktree(member.name, payload)
                 sources[member.name] = hashlib.sha256(payload).hexdigest()
     require(len(sources) == 41, "accepted source inventory differs")
-    return tracked, sources
+    protected = dict(sources)
+    for name in (*PRIOR_AUDIT_PATHS, *PURE_DEPENDENCIES):
+        payload = git(repo, "show", f"{BASELINE}:{name}")
+        if name in PURE_DEPENDENCIES:
+            require(payload == git(repo, "show", f"{EXPERIMENT}:{name}"), name)
+        verify_worktree(name, payload)
+        protected[name] = hashlib.sha256(payload).hexdigest()
+    require(not set(protected) & ALLOWED_NEW, "audit outputs cannot be frozen input fingerprints")
+    return tracked, sources, protected
 
 
 def archive_check(root, archive):
@@ -454,7 +488,8 @@ def markdown(data):
     s, rows = data["summary"], data["proposals"]
     f = s["funnel"]
     out = ["# Stage 2A：119 条角色写法提案的只读离线 G2 重放", "",
-        f"基线 `{HEAD}`；原始实验 `{EXPERIMENT}`。仅重放封存证据；没有新模型请求、G3 调用、原生编译、数值验对或测速。", "",
+        f"冻结输入基线 `{BASELINE}`；原始实验 `{EXPERIMENT}`。基线标识输入版本，不要求当前 HEAD 等于该提交。"
+        "仅重放封存证据；没有新模型请求、G3 调用、原生编译、数值验对或测速。", "",
         "## 六层漏斗（按提案计数，层层包含）", "",
         "| 层 | 条件 | 数量 |", "|---|---|---:|"]
     labels = [("mapped", "角色写法可唯一机械映射"), ("g2_pass", "全部单动作 G2 通过（含作用域、结构、参数前置条件）"),
@@ -537,12 +572,22 @@ def markdown(data):
         f"inventory SHA-256：`{INVENTORY_SHA}`。",
         f"输入 postmortem JSON SHA-256：`{POSTMORTEM_SHA}`。",
         f"归档前后全量 {data['integrity']['archive_before']['file_count']} 文件散列一致；"
-        f"{data['integrity']['tracked_files_checked']} 个已跟踪文件前后散列一致；41 个 accepted-source 文件与 eed7d67/62ff655 Git blob 一致。"
-        "脚本只允许新增本脚本与两份新报告，旧 postmortem、冻结代码和原始归档均未修改。", "",
-        "```powershell", "python -B m3m4-sandbox/scripts/replay_g2_119_offline.py",
-        "python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --check", "```", "",
-        "默认本地输入目录见脚本 CLI；可通过 --root / --archive 指定同一指纹的搬迁归档。"
-        "已有报告默认拒绝覆盖；--check 只在内存重算并比较字节。", "",
+        f"{len(data['integrity']['protected_input_sha256'])} 个固定输入文件核验通过："
+        "41 个 accepted-source 文件、8 个前序审计文件和 3 个纯 Python 依赖。"
+        "accepted-source 与依赖核对 eed7d67/62ff655 的 Git blob，前序审计文件核对 62ff655；"
+        "当前 HEAD 中的对应 blob 和实际工作区内容也必须相符（文本允许 Git 的 CRLF 换行转换）。"
+        "运行前后仍核验所有已跟踪文件的实际字节，但不把会随审计提交变化的文件集合或报告自身哈希写入报告。", "",
+        "Stage 2B.0 修复了 HEAD 锁死、已跟踪报告自引用和本地绝对路径进入产物的问题。"
+        "仅本脚本与两份输出报告允许修改；旧 postmortem、冻结实现和原始归档保持不变。"
+        "未触发 Stage 2B.1。", "",
+        "```powershell", "python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --replace",
+        "python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --check",
+        "python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --root ./moved/evidence --archive ./moved/sealed.tar.gz --check",
+        "python -B m3m4-sandbox/scripts/replay_g2_119_offline.py --self-test", "```", "",
+        "默认输入位置相对于仓库上级目录；也可显式传 --root / --archive。输出仅登记相对证据路径、"
+        "逻辑输入参数名和指纹，不保存运行机器的实际路径或当前 HEAD。"
+        "路径搬迁、压缩包重命名或新增审计提交不改变报告字节。"
+        "已有报告默认拒绝覆盖；--replace 显式更新两份报告，--check 只在内存重算并比较字节。", "",
         "## 119 条逐提案审计索引", "",
         "JSON proposals 保存每条原始请求/回复、原始文件指针/散列、轮前 journal 行号/封印、完整 ID、角色替换、"
         "逐动作 G2 判定、批次判定、历史匹配及 UNKNOWN；base_states 保存复原循环树与已签发角色表，"
@@ -555,17 +600,168 @@ def markdown(data):
     return "\n".join(out) + "\n"
 
 
+def regression_tests():
+    """Local regression fixtures only; never edit the real frozen checkout/archive."""
+    import io
+    import tempfile
+    import unittest
+    from unittest.mock import patch
+
+    class ReproducibilityTests(unittest.TestCase):
+        def setUp(self):
+            self.temp = tempfile.TemporaryDirectory(prefix="compilot-stage2b0-")
+            self.folder = Path(self.temp.name).resolve()
+            require(self.folder.is_relative_to(Path(tempfile.gettempdir()).resolve()), "unsafe temporary directory")
+            self.addCleanup(self.temp.cleanup)
+            self.repo, self.root = self.folder / "repo", self.folder / "archive"
+            self.repo.mkdir()
+            self.root.mkdir()
+            self.native_names = [f"core/source{i:02}.py" for i in range(41)]
+            self.prior = "reports/prior.md"
+            for name in [*self.native_names, self.prior]:
+                path = self.repo / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((name + "\n").encode())
+            self.git("init", "-q")
+            self.git("config", "core.autocrlf", "false")
+            self.git("config", "user.name", "Offline fixture")
+            self.git("config", "user.email", "offline@example.invalid")
+            self.git("config", "commit.gpgsign", "false")
+            self.git("add", ".")
+            self.git("commit", "-qm", "frozen fixture")
+            self.baseline = self.git("rev-parse", "HEAD").decode().strip()
+            self.pack()
+            self.audit_commit("audit-one.txt")
+            self.constants = patch.dict(globals(), dict(BASELINE=self.baseline, EXPERIMENT=self.baseline,
+                PRIOR_AUDIT_PATHS=(self.prior,), PURE_DEPENDENCIES=()))
+            self.constants.start()
+            self.addCleanup(self.constants.stop)
+
+        def git(self, *args):
+            return subprocess.run(["git", "-C", str(self.repo), *args], check=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
+
+        def pack(self, corrupt=False):
+            with tarfile.open(self.root / "accepted-source.tar", "w") as archive:
+                for i, name in enumerate(self.native_names):
+                    payload = (self.repo / name).read_bytes()
+                    if corrupt and i == 0:
+                        payload += b"changed\n"
+                    item = tarfile.TarInfo(name)
+                    item.size = len(payload)
+                    archive.addfile(item, io.BytesIO(payload))
+
+        def audit_commit(self, name):
+            (self.repo / name).write_text("audit only\n", encoding="utf8")
+            self.git("add", name)
+            self.git("commit", "-qm", name)
+
+        def test_later_audit_commits_keep_frozen_fingerprints_stable(self):
+            try:
+                first = repository_check(self.repo, self.root)
+                self.audit_commit("audit-two.txt")
+                second = repository_check(self.repo, self.root)
+            except ValueError as error:
+                self.fail("unchanged frozen inputs rejected at later audit HEAD: " + str(error))
+            self.assertEqual(first[1:], second[1:])
+            self.assertNotEqual(first[0], second[0])  # tracked guard is runtime-only
+
+        def test_dirty_audit_outputs_are_permitted_without_entering_input_fingerprints(self):
+            for name in ALLOWED_NEW:
+                path = self.repo / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("audit output\n", encoding="utf8")
+            self.git("add", ".")
+            self.git("commit", "-qm", "audit files")
+            (self.repo / (REPORT_BASE + ".json")).write_text("regenerated output\n", encoding="utf8")
+            try:
+                checked = repository_check(self.repo, self.root)
+            except ValueError as error:
+                self.fail("authorized audit edits rejected: " + str(error))
+            for fingerprint_map in checked[1:]:
+                self.assertFalse(set(fingerprint_map) & ALLOWED_NEW)
+
+        def test_uncommitted_core_change_is_rejected(self):
+            (self.repo / self.native_names[0]).write_text("changed\n", encoding="utf8")
+            with self.assertRaises(ValueError):
+                repository_check(self.repo, self.root)
+
+        def test_committed_core_change_is_rejected(self):
+            (self.repo / self.native_names[0]).write_text("changed\n", encoding="utf8")
+            self.git("add", ".")
+            self.git("commit", "-qm", "bad core change")
+            with self.assertRaises(ValueError):
+                repository_check(self.repo, self.root)
+
+        def test_prior_audit_change_is_rejected(self):
+            (self.repo / self.prior).write_text("changed\n", encoding="utf8")
+            self.git("add", ".")
+            self.git("commit", "-qm", "bad prior report change")
+            with self.assertRaises(ValueError):
+                repository_check(self.repo, self.root)
+
+        def test_modified_source_tar_is_rejected(self):
+            self.pack(corrupt=True)
+            with self.assertRaises(ValueError):
+                repository_check(self.repo, self.root)
+
+        def test_missing_core_file_is_rejected(self):
+            (self.repo / self.native_names[0]).unlink()
+            with self.assertRaises(ValueError):
+                repository_check(self.repo, self.root)
+
+    class ReportTests(unittest.TestCase):
+        def test_report_has_no_host_absolute_paths(self):
+            repo = Path(__file__).resolve().parents[2]
+            pattern = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:[\\/]|/(?:Users|home|root|tmp)/")
+
+            def strings(value):
+                if isinstance(value, dict):
+                    for item in value.values():
+                        yield from strings(item)
+                elif isinstance(value, list):
+                    for item in value:
+                        yield from strings(item)
+                elif isinstance(value, str):
+                    yield value
+
+            # Inspect decoded values: the JSON spelling 'nest:\\n' is not a T: drive.
+            self.assertIsNotNone(pattern.search("C:/example/evidence"))
+            self.assertIsNotNone(pattern.search("C:\\example\\evidence"))
+            self.assertIsNone(pattern.search("Annotated loop nest:\nfor(...)"))
+            for suffix in (".json", ".md"):
+                content = (repo / (REPORT_BASE + suffix)).read_text(encoding="utf8")
+                for value in strings(json.loads(content) if suffix == ".json" else content):
+                    self.assertIsNone(pattern.search(value))
+
+        def test_report_fingerprints_exclude_mutable_tracked_set(self):
+            repo = Path(__file__).resolve().parents[2]
+            data = read(repo / (REPORT_BASE + ".json"))
+            self.assertNotIn("tracked_files_digest", data["integrity"])
+            self.assertNotIn("tracked_files_checked", data["integrity"])
+            self.assertNotIn("checkout_commit", data)
+
+    suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(cls)
+                               for cls in (ReproducibilityTests, ReportTests))
+    return unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("C:/Users/2025111355/Downloads/CP2A-eed7d67"))
-    parser.add_argument("--archive", type=Path, default=Path("C:/Users/2025111355/Downloads/ComPilot-Stage2A-eed7d67-20261202/compilot-stage2a-eed7d67-20261202.tar.gz"))
-    parser.add_argument("--check", action="store_true", help="compare deterministic reports without writing")
-    args = parser.parse_args()
     repo = Path(__file__).resolve().parents[2]
+    parser.add_argument("--root", type=Path, default=repo.parent / "CP2A-eed7d67")
+    parser.add_argument("--archive", type=Path, default=repo.parent / "ComPilot-Stage2A-eed7d67-20261202" / "compilot-stage2a-eed7d67-20261202.tar.gz")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="compare deterministic reports without writing")
+    mode.add_argument("--replace", action="store_true", help="explicitly regenerate only the two audit reports")
+    mode.add_argument("--self-test", action="store_true", help="run local audit regression fixtures only")
+    args = parser.parse_args()
+    if args.self_test:
+        raise SystemExit(0 if regression_tests() else 1)
     outputs = [repo / (REPORT_BASE + suffix) for suffix in (".json", ".md")]
-    if not args.check:
-        require(not any(p.exists() for p in outputs), "report exists; use --check (no silent overwrite)")
-    tracked, sources = repository_check(repo, args.root)
+    if not args.check and not args.replace:
+        require(not any(p.exists() for p in outputs), "report exists; use --check or explicit --replace")
+    tracked, sources, protected = repository_check(repo, args.root)
     profile = install_guard([] if args.check else outputs)
     print("Verifying all sealed archive files before replay", flush=True)
     archive_before = archive_check(args.root, args.archive)
@@ -586,16 +782,20 @@ def main():
     archive_after = archive_check(args.root, args.archive)
     require(archive_before == archive_after, "archive changed")
     require(tracked == {name: sha(repo / name) for name in tracked}, "tracked files changed")
-    data = dict(schema="compilot-stage2a-g2-119-offline-v1", checkout_commit=HEAD, experiment_commit=EXPERIMENT,
-        script_sha256=sha(Path(__file__)), input_locations=dict(root=str(args.root.resolve()), archive=str(args.archive.resolve())),
+    data = dict(schema="compilot-stage2a-g2-119-offline-v2", frozen_input_baseline_commit=BASELINE, experiment_commit=EXPERIMENT,
+        script_sha256=sha(Path(__file__)), input_locations=dict(
+            root=dict(argument="--root", relative_path=".", inventory="archive-inventory.json", sha256=INVENTORY_SHA),
+            archive=dict(argument="--archive", sha256=ARCHIVE_SHA),
+            postmortem=dict(relative_to="repository", relative_path="m3m4-sandbox/reports/stage2a-postmortem.json", sha256=POSTMORTEM_SHA)),
         postmortem_sha256=POSTMORTEM_SHA, execution_mode="OFFLINE_PYTHON_G2_ONLY",
         prohibited_operations_executed=dict(network=0, model_requests=0, native_binder=0, native_compilation=0, validation=0, timing=0),
         methodology=dict(g2="frozen resolve_delta: scope + structure + parameters", batch="frozen _resolve_external / _scope_footprint / _independent",
             dedup="same-run exact ordered rendered DSL, all sealed history; prior-only count separate",
             native="UNKNOWN unless exact historical evidence; no counterfactual performance inference",
             funnel="proposal counts; six nested layers; native UNKNOWN side counts cover all G2-pass/unseen proposals"),
-        integrity=dict(archive_before=archive_before, archive_after=archive_after, tracked_files_checked=len(tracked),
-            tracked_files_digest=digest(tracked), tracked_files_unchanged=True, accepted_source_sha256=sources,
+        integrity=dict(archive_before=archive_before, archive_after=archive_after,
+            protected_input_sha256=protected, protected_inputs_digest=digest(protected),
+            tracked_files_unchanged=True, accepted_source_sha256=sources,
             archive_unchanged=True, mapper_self_checks=checks, journal_checks=journals),
         summary=summary, base_states=bases, proposals=rows)
     texts = [json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False) + "\n", markdown(data)]
@@ -604,10 +804,10 @@ def main():
         if args.check:
             require(path.read_bytes() == payload, "report differs: " + str(path))
         else:
-            with path.open("xb") as stream:
+            with path.open("wb" if args.replace else "xb") as stream:
                 stream.write(payload)
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
-    print("PASS: reports byte-identical" if args.check else "PASS: wrote only the two new reports", flush=True)
+    print("PASS: reports byte-identical" if args.check else "PASS: wrote only the two audit reports", flush=True)
 
 
 if __name__ == "__main__":

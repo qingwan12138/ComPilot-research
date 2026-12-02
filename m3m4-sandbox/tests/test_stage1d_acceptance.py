@@ -169,8 +169,8 @@ def test_manifest_has_exact_paired_cells_budgets_and_stable_order(tmp_path):
     mod = manifest_api()
     value = mod.make_manifest()
     assert value == mod.make_manifest()
-    assert value["version"] == "stage2a-v4-g-syntax"
-    assert value["request_protocol"]["grounded_prompt_revision"] == "short-role-syntax-v2"
+    assert value["version"] == "stage2a-v5-g-scope"
+    assert value["request_protocol"]["grounded_prompt_revision"] == "short-role-syntax-v3-scope"
     assert value["request_protocol"]["optimization_http_cap"] == 30
     assert value["initial_analysis_requests"] == 0
     assert value["total_http_post_cap"] == 900

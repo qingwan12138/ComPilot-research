@@ -173,6 +173,10 @@ def resolve_delta(base, dsl):
     if (max(levels) >= rank or len(set(levels)) != axes
             or (op == "Parallelize" and levels[0] > 1)
             or (other and levels[0] >= len(next(iter(tree[other].values()))["levels"]))):
+        if op == "Parallelize" and levels[0] > 1:
+            raise Rejection("STRUCTURE_CONFLICT",
+                            f"{comp}.Parallelize selected L{levels[0]}; Parallelize supports only L0 or L1. "
+                            "The role's level is shown in SCOPE_GROUPS; the state is unchanged.")
         raise Rejection("STRUCTURE_CONFLICT", "operation does not support the requested levels")
     try:
         action = base.candidate(comp, op, tuple(levels), other)

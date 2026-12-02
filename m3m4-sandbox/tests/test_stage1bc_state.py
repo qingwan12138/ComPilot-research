@@ -38,6 +38,18 @@ def test_menu_and_state_integrity():
     assert issued(1).enumerate_actions()[0].loop_ids != menu[0].loop_ids
 
 
+def test_parallel_rejection_reports_actual_and_supported_levels_without_native_call():
+    from phase2_g.transition import Engine
+    state = issued()
+    role = state.role_handle("comp00", "a", 2)
+    result = Engine(lambda *args: pytest.fail("unsupported axis must not reach native binder")).apply(
+        state, dict(base_state_id=state.state_id, state_version=state.version,
+                    deltas=[f"comp00.Parallelize({role})"]))
+    assert result.status == "STRUCTURE_CONFLICT"
+    assert "L2" in result.receipt["reason"] and "L0 or L1" in result.receipt["reason"]
+    assert result.state == state and result.actions_attempted == 0
+
+
 def test_unknown_is_reachable_and_nonadjacent_order_is_preserved():
     tree = issued().tree
     tree.pop("comp01")

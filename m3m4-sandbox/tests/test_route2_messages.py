@@ -58,7 +58,9 @@ def test_grounded_prompt_demonstrates_complete_json_and_receiver_role_syntax():
                     assert "@" + example["base_state_id"] + ".comp91." in action
         assert "Do not increment state_version" in prompt
         assert "Do not echo the input state" in prompt
-        assert messages.REQUEST_PROTOCOL["grounded_prompt_revision"] == "short-role-syntax-v2"
+        assert "numeric level must be 0 or 1" in prompt
+        assert "Shared ownership itself does not forbid a single action" in prompt
+        assert messages.REQUEST_PROTOCOL["grounded_prompt_revision"] == "short-role-syntax-v3-scope"
 
 
 def test_controller_window_refusal_is_durable_and_costs_no_post(driver):

@@ -45,7 +45,7 @@ def make_manifest():
             runs.append(dict(order=len(runs) + 1, paired_block=block, kernel=kernel,
                              size="MEDIUM", seed=seed, arm=arm, budget_axis="T", budget_limit=30,
                              initial_analysis_requests=0, optimization_http_post_cap=30))
-    payload = dict(version="stage2a-v4-g-syntax", order_algorithm="sha256-sorted-paired-blocks-v1",
+    payload = dict(version="stage2a-v5-g-scope", order_algorithm="sha256-sorted-paired-blocks-v1",
                    request_protocol=deepcopy(REQUEST_PROTOCOL),
                    expected_hardware=deepcopy(HARDWARE_CONTRACT),
                    hardware_contract_change=deepcopy(HARDWARE_CONTRACT_CHANGE),

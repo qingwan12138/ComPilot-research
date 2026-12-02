@@ -12,7 +12,7 @@ BDOUBLE_PATH = Path(__file__).with_name("B-double-prime.txt")
 B_SHA = "5af4c63d1ea61f9be9e3616a3ff82be3f80affb21b3eee54a5dfba59275f9ca1"
 ARMS = ("A+", "A+G", "D+G")
 ACTIONS = "APPLY_DELTA"
-REQUEST_PROTOCOL = dict(version=3, phase="Phase 2", grounded_prompt_revision="short-role-syntax-v2",
+REQUEST_PROTOCOL = dict(version=4, phase="Phase 2", grounded_prompt_revision="short-role-syntax-v3-scope",
                         initial_analysis_requests=0,
                         http_budget_scope="optimization_only_including_retries",
                         optimization_http_cap=30, total_stage2a_http_cap=900)
@@ -28,6 +28,7 @@ receiver.Tile3D(@axis1,@axis2,@axis3,size1,size2,size3)
 receiver.Unroll(@axis,factor)
 receiver.Fuse(otherReceiver,@axis)
 An @axis argument is the complete id string from SCOPE_GROUPS, including @S<number>, receiver and role suffix. Copy it exactly. L0/L1 describe loop levels, not accepted wire arguments. Bare loop names are not role IDs. Parallelize(comp00,i) and Parallelize(L0) are invalid; the receiver belongs before the dot.
+For Parallelize the selected role's numeric level must be 0 or 1; a role at level 2 or deeper cannot be parallelized by this interface even if its iterations appear independent. A shared SCOPE_GROUP contains aliases for one physical loop: one action on one receiver addresses all members of that subtree. Shared ownership itself does not forbid a single action. Multiple actions on aliases of the same shared loop are not an independent batch. Native verification remains required.
 Copy state_id and integer state_version from the current input for every reply. Do not increment state_version or invent a new state_id. A rejected proposal leaves the state unchanged. Submit only new delta actions; do not repeat active_prefix. Multiple dependent transformations require separate requests; a single batch may contain only independent Parallelize actions.
 Do not echo the input state, SCOPE_GROUPS, performance records or this guide. Return only the response JSON, without reasoning or Markdown fences.
 These are syntax-only toy input/output pairs for fictitious comp91. They do not recommend an action for the actual workload. Use the actual input's receiver, state and role IDs instead of copying toy IDs.

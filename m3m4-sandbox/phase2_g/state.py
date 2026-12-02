@@ -259,8 +259,8 @@ class State:
                             "Unroll: one axis then factor >=2 within static extent. Fuse(otherReceiver,@receiverAxis): "
                             "same level in both. Copy role IDs from this state and receiver. "
                             "All actions require native verification.",
-                    response=dict(control="APPLY_DELTA", base_state_id="<copy state_id>",
-                                  state_version="<copy integer state_version>", deltas=["<one action string>"]),
+                    response=dict(control="APPLY_DELTA", base_state_id=f"S{serial}",
+                                  state_version=serial, deltas=["<one action string>"]),
                     batch="1 action or 2-3 independent Parallelize actions in order")
 
     def candidate(self, comp, op, levels, other=None):

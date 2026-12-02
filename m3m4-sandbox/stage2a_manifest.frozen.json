@@ -1,6 +1,15 @@
 {
-  "version": "stage2a-v3-c9i8-replacement",
+  "version": "stage2a-v4-g-syntax",
   "order_algorithm": "sha256-sorted-paired-blocks-v1",
+  "request_protocol": {
+    "version": 3,
+    "phase": "Phase 2",
+    "grounded_prompt_revision": "short-role-syntax-v2",
+    "initial_analysis_requests": 0,
+    "http_budget_scope": "optimization_only_including_retries",
+    "optimization_http_cap": 30,
+    "total_stage2a_http_cap": 900
+  },
   "expected_hardware": {
     "instance_type": "ecs.c9i.2xlarge",
     "approved_instance_id": "i-bp1bcmvhtl3o3o39rrao",
@@ -411,5 +420,5 @@
   "gate_policy": "all ten gates PASS, real mode, identical code/environment provenance",
   "resume_policy": "preserve order, per-run POST journal and remaining budget",
   "automatic_start": false,
-  "sha256": "0dd20e6c4d5b79c10b7473d7dd33d5967da70a0a300cec8f50df570942571e54"
+  "sha256": "099ff1443486dc3a10cf3beb5a897a5e7e7be3d1ee8692a99a5744f9640315c2"
 }

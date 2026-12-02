@@ -34,6 +34,33 @@ def test_one_fence():
     assert messages.parse_g_reply(chr(96)*3+'json\n{"control":"STOP"}\n'+chr(96)*3,"D+G") == {"control":"STOP"}
 
 
+def test_grounded_response_header_copies_current_state_and_integer_version():
+    from test_stage1bc_state import issued
+    for serial in (0, 3, 17):
+        request = issued().prompt_contract(serial)
+        assert request["response"]["base_state_id"] == request["state_id"]
+        assert type(request["response"]["state_version"]) is int
+        assert request["response"]["state_version"] == request["state_version"]
+
+
+def test_grounded_prompt_demonstrates_complete_json_and_receiver_role_syntax():
+    for arm in ("A+G", "D+G"):
+        prompt = messages.make_messages(arm, "toy program", {}, messages.read_bdouble())[0]["content"]
+        examples = [json.loads(line.removeprefix("Toy output: ")) for line in prompt.splitlines()
+                    if line.startswith("Toy output: ")]
+        assert len(examples) >= 3
+        for example in examples:
+            assert messages.parse_g_reply(json.dumps(example), arm) == example
+            if example["control"] == "APPLY_DELTA":
+                assert type(example["state_version"]) is int
+                for action in example["deltas"]:
+                    assert action.startswith("comp91.")
+                    assert "@" + example["base_state_id"] + ".comp91." in action
+        assert "Do not increment state_version" in prompt
+        assert "Do not echo the input state" in prompt
+        assert messages.REQUEST_PROTOCOL["grounded_prompt_revision"] == "short-role-syntax-v2"
+
+
 def test_controller_window_refusal_is_durable_and_costs_no_post(driver):
     make, _, _ = driver
     c = make("D+G")

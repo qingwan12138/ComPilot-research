@@ -12,9 +12,33 @@ BDOUBLE_PATH = Path(__file__).with_name("B-double-prime.txt")
 B_SHA = "5af4c63d1ea61f9be9e3616a3ff82be3f80affb21b3eee54a5dfba59275f9ca1"
 ARMS = ("A+", "A+G", "D+G")
 ACTIONS = "APPLY_DELTA"
-REQUEST_PROTOCOL = dict(version=2, phase="Phase 2", initial_analysis_requests=0,
+REQUEST_PROTOCOL = dict(version=3, phase="Phase 2", grounded_prompt_revision="short-role-syntax-v2",
+                        initial_analysis_requests=0,
                         http_budget_scope="optimization_only_including_retries",
                         optimization_http_cap=30, total_stage2a_http_cap=900)
+
+GROUNDED_WIRE_GUIDE = """Action strings use receiver.Operation(arguments), with the receiver before the dot.
+Supported signatures (replace every placeholder with values from the current input):
+receiver.Parallelize(@axis)
+receiver.Reverse(@axis)
+receiver.Interchange(@axis1,@axis2)
+receiver.Skew(@axis1,@axis2)
+receiver.Tile2D(@axis1,@axis2,size1,size2)
+receiver.Tile3D(@axis1,@axis2,@axis3,size1,size2,size3)
+receiver.Unroll(@axis,factor)
+receiver.Fuse(otherReceiver,@axis)
+An @axis argument is the complete id string from SCOPE_GROUPS, including @S<number>, receiver and role suffix. Copy it exactly. L0/L1 describe loop levels, not accepted wire arguments. Bare loop names are not role IDs. Parallelize(comp00,i) and Parallelize(L0) are invalid; the receiver belongs before the dot.
+Copy state_id and integer state_version from the current input for every reply. Do not increment state_version or invent a new state_id. A rejected proposal leaves the state unchanged. Submit only new delta actions; do not repeat active_prefix. Multiple dependent transformations require separate requests; a single batch may contain only independent Parallelize actions.
+Do not echo the input state, SCOPE_GROUPS, performance records or this guide. Return only the response JSON, without reasoning or Markdown fences.
+These are syntax-only toy input/output pairs for fictitious comp91. They do not recommend an action for the actual workload. Use the actual input's receiver, state and role IDs instead of copying toy IDs.
+Toy input: state_id=S91, state_version=91. comp91 has an independent outer row role @S91.comp91.row. The proposed action is Parallelize on that role.
+Toy output: {"control":"APPLY_DELTA","base_state_id":"S91","state_version":91,"deltas":["comp91.Parallelize(@S91.comp91.row)"]}
+Toy input: state_id=S92, state_version=92. comp91 has consecutive private roles @S92.comp91.row and @S92.comp91.col. The proposed action is Tile2D with factors 4,8.
+Toy output: {"control":"APPLY_DELTA","base_state_id":"S92","state_version":92,"deltas":["comp91.Tile2D(@S92.comp91.row,@S92.comp91.col,4,8)"]}
+Toy input: state_id=S93, state_version=93. An earlier Parallelize is already active. The proposed new action is Reverse on comp91's inner role @S93.comp91.col. Keep the earlier prefix implicitly.
+Toy output: {"control":"APPLY_DELTA","base_state_id":"S93","state_version":93,"deltas":["comp91.Reverse(@S93.comp91.col)"]}
+Toy input: exploration is finished.
+Toy output: {"control":"STOP"}"""
 
 
 def read_bdouble(path=BDOUBLE_PATH):
@@ -85,6 +109,7 @@ def make_messages(arm: str, shared_program: str, request: dict, bdouble: str):
             'Send one delta or up to three independent Parallelize actions in the given order. '
             'A whole batch commits or rolls back. Minimize confirmed paired time.'
         )
+        system += "\n\n" + GROUNDED_WIRE_GUIDE
     # Program, computation identities and problem size are identical for all arms.
     wire_request = {key:value for key,value in request.items() if not (arm == "A+" and key == "scope_prompt")}
     user = shared_program + "\n\n" + _serialize_request(wire_request)

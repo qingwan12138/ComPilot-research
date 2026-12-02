@@ -129,7 +129,7 @@ def test_factorized_scope_groups_roundtrip_and_size_3mm(tmp_path):
         step = trace["steps"][i]
         call = trace["calls"][trace["steps"][i-1]["native_call_indices"][-1] if i else 0]
         state = State.issued(run, i, step["before"], call, prefix=[s["action"] for s in trace["steps"][:i]])
-        prompt = state.prompt_contract()
+        prompt = state.prompt_contract(i)
         roles = [r for g in prompt["SCOPE_GROUPS"] for r in g["roles"]]
         assert prompt["state_version"] == i and "menu" not in prompt
         handles = [r["id"] for r in roles]
@@ -141,7 +141,7 @@ def test_factorized_scope_groups_roundtrip_and_size_3mm(tmp_path):
                 assert group["members"] == sorted(spec["members"])
                 assert row["bounds"] == [spec.get("lower"), spec.get("upper")]
                 assert row["role"] == spec["role"]
-        assert state.prompt_contract() == prompt
+        assert state.prompt_contract(i) == prompt
         size = lambda v: len(json.dumps(v, separators=(",", ":")).encode())
         original = size({"contract": state.contract(), "menu": state.menu()})
         condensed = size(prompt)
@@ -176,10 +176,10 @@ def test_reference_constraints_and_unresolved_history():
         assert "UNKNOWN" in state.resolve(op, "comp00", axes).flags
 
 def test_factorized_prompt_and_scoped_lookup_do_not_enumerate(monkeypatch):
-    from phase2_g.transition import Engine
+    from phase2_g.transition import Engine, native_submission, Rejection
     state = issued()
     monkeypatch.setattr(State, "enumerate_actions", lambda self: pytest.fail("flat action enumeration"))
-    contract = state.prompt_contract()
+    contract = state.prompt_contract(0)
     groups = contract["SCOPE_GROUPS"]
     assert {tuple(g["members"]) for g in groups} == {("a",), ("a", "b")}
     roles = [r for g in groups for r in g["roles"] if r["receiver"] == "comp00"]
@@ -187,9 +187,12 @@ def test_factorized_prompt_and_scoped_lookup_do_not_enumerate(monkeypatch):
     r0, _, r2 = [r["id"] for r in roles]
     engine = Engine(lambda *args: pytest.fail("unexpected native call"))
     def request(s, dsl):
-        return dict(base_state_id=s.state_id, state_version=s.version, deltas=[dsl])
+        return native_submission(s, s.version, dict(base_state_id=f"S{s.version}", state_version=s.version, deltas=[dsl]))
     def outcome(s, dsl):
-        return engine.apply(s, request(s, dsl)).status
+        try:
+            return engine.apply(s, request(s, dsl)).status
+        except Rejection as exc:
+            return exc.status
     assert engine.preview(state, request(state, f"comp00.Reverse({r0})")) == ("comp00.Reverse(L0)",)
     assert outcome(issued(1), f"comp00.Reverse({r0})") == "STALE_ROLE"
     assert outcome(state, f"comp01.Reverse({r0})") == "STALE_ROLE"
@@ -217,3 +220,31 @@ def test_visible_shared_role_aliases_resolve_in_a_multi_computation_receiver():
         handle = state.role_handle("comp00", name, 0)
         action, _ = resolve_delta(state, f"comp00.Parallelize({handle})")
         assert action.affected == ("a", "b")
+
+
+def test_readable_role_ids_disambiguate_and_verify_digest():
+    tree = issued().tree
+    for n in tree["comp00"]["a"]["levels"]:
+        n["role"] = "k.inner"
+    state = State.issued("private program", 1, tree, NATIVE)
+    view = state.prompt_contract(3)
+    roles = [r["id"] for group in view["SCOPE_GROUPS"] for r in group["roles"] if r["receiver"]=="comp00"]
+    assert roles == ["@v3.comp00.k.inner","@v3.comp00.k.inner~2","@v3.comp00.k.inner~3"]
+    assert view["state_id"]=="S3" and view["state_version"]==3
+    assert "parent_state_id" not in view and "program" not in view
+    wire = dict(base_state_id="S3",state_version=3,deltas=[f"comp00.Reverse({roles[1]})"])
+    from phase2_g.transition import Rejection, native_submission
+    internal = native_submission(state, 3, wire)
+    assert internal == dict(base_state_id=state.state_id,state_version=1,
+                            deltas=[f"comp00.Reverse({state.role_handle('comp00','a',1)})"])
+    raw = state.to_dict()
+    assert raw["state_digest"] == state.state_id.removeprefix("state-") and len(raw["state_digest"]) == 64
+    assert State.from_dict(raw).prompt_contract(3) == view
+    with pytest.raises(ValueError):
+        State.from_dict(dict(raw,state_digest="0"*64))
+    for bad in ("@v2.comp00.k.inner", "@v3.comp00.madeup", state.role_handle("comp00","a",1)):
+        with pytest.raises(Rejection):
+            native_submission(state,3,dict(wire,deltas=[f"comp00.Reverse({bad})"]))
+    for bad in (state.state_id,"S03","S4"):
+        with pytest.raises(Rejection):
+            native_submission(state,3,dict(wire,base_state_id=bad))

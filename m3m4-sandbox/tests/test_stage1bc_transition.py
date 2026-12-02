@@ -154,11 +154,10 @@ def test_real_controller_from_root_with_compiler_owned_menu(data, tmp_path, mode
     engine = Engine(certify)
     for i in range(count):
         req = ctl.request()
-        selected_state = ctl.states[req["parent_id"]]
-        from scripts.verify_phase2_stage1bc import archived_delta
+        from scripts.verify_phase2_stage1bc import archived_wire_delta
         steps = record["steps"][i:i+1] if i < 3 else record["steps"][3:]
-        deltas = [archived_delta(selected_state, step) for step in steps]
-        chosen = dict(base_state_id=selected_state.state_id, state_version=selected_state.version, deltas=deltas)
+        deltas = [archived_wire_delta(req, step) for step in steps]
+        chosen = dict(base_state_id=req["state_id"], state_version=req["state_version"], deltas=deltas)
         result = ctl.step(dict(control="APPLY_DELTA", **chosen), engine=engine, build=build,
                           verify=lambda obj: {"validation_status":"VALID","validation_ref":"test/verified"},
                           measure=lambda obj,v: {"measurement_status":"CONFIRMED","noise_flagged":False,

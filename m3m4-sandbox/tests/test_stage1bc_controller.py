@@ -24,8 +24,12 @@ class FixtureState:
     def from_dict(cls, raw):
         return cls(raw["prefix"])
 
-    def prompt_contract(self):
-        return {"state_id":self.state_id, "state_version":self.version, "SCOPE_GROUPS":[{"roles":["@axis"]}]}
+    def wire_roles(self, serial):
+        return {f"@v{serial}.comp00.axis": "@axis"}
+
+    def prompt_contract(self, serial):
+        return {"state_id":f"S{serial}", "state_version":serial,
+                "SCOPE_GROUPS":[{"roles":list(self.wire_roles(serial))}]}
 
     def menu(self):
         return [{"action_id": "a"}]
@@ -57,7 +61,7 @@ def driver():
         req = c.request()
         return c.step({"control": control, "base_state_id": req["state_id"],
                        "state_version": req["state_version"],
-                       "deltas": ["comp00.Parallelize(@axis)"]},
+                       "deltas": [f"comp00.Parallelize({req['SCOPE_GROUPS'][0]['roles'][0]})"]},
                       engine=Engine(), build=lambda state: product or fixture.art,
                       verify=lambda b: verification or fixture.valid,
                       measure=lambda b,v: measurement or fixture.confirmed, bind_node=bind,
@@ -161,7 +165,7 @@ def test_failed_physical_build_is_billed(driver):
     c = make("A+G")
     req = c.request()
     wire = {"control":"APPLY_DELTA","base_state_id":req["state_id"],"state_version":req["state_version"],
-            "deltas":["comp00.Parallelize(@axis)"]}
+            "deltas":[f"comp00.Parallelize({req['SCOPE_GROUPS'][0]['roles'][0]})"]}
     def fail(state):
         raise OSError("fixture backend failure")
     row = c.step(wire,engine=Engine(),build=fail,verify=None,measure=None)
@@ -192,7 +196,7 @@ def test_batch_rollback_bills_submitted_atoms_but_only_attempted_native_calls(dr
     c = make("A+G")
     req = c.request()
     row = c.step({"control":"APPLY_DELTA","base_state_id":req["state_id"],"state_version":req["state_version"],
-                  "deltas":["comp00.Parallelize(@axis)"]*3}, engine=Rollback(), build=None, verify=None, measure=None)
+                  "deltas":[f"comp00.Parallelize({req['SCOPE_GROUPS'][0]['roles'][0]})"]*3}, engine=Rollback(), build=None, verify=None, measure=None)
     assert row["ledger_delta"]["atomic_action_attempt"] == 3
     assert row["ledger_delta"]["atomic_native_check"] == 2
     assert row["ledger_delta"]["independent_schedule_attempt"] == 1

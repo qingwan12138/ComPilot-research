@@ -11,7 +11,7 @@ import sys
 SANDBOX = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SANDBOX))
 from phase2_g.state import State
-from phase2_g.transition import Engine, Rejection, resolve_delta
+from phase2_g.transition import Engine, Rejection, native_submission, resolve_delta
 from phase2_stage1a.evidence import ARCHIVE_SHA256, extracted_runs
 
 ARCHIVE = SANDBOX / "phase1-45-20261202/phase1-45runs-evidence.tar"
@@ -59,13 +59,23 @@ def components(dsl):
     return comp, op, refs, other, factors
 
 
-def archived_delta(state, step):
+def archived_wire_delta(view, step):
     comp, op, refs, other, factors = components(step["action"])
+    public = {(row["receiver"], row["computation"], row["level"]): row["id"]
+              for group in view["SCOPE_GROUPS"] for row in group["roles"]}
     args = [other] if other else []
     for node in step["bindings"][:len(refs)]:
-        args.append(state.role_handle(comp, node["comp"], node["level"]))
+        args.append(public[(comp, node["comp"], node["level"])])
     args.extend(map(str, factors))
     return f"{comp}.{op}({','.join(args)})"
+
+
+def archived_delta(state, step):
+    view = state.prompt_contract(state.version)
+    wire = dict(base_state_id=view["state_id"], state_version=view["state_version"],
+                deltas=[archived_wire_delta(view, step)])
+    # Preserve the compiler-side replay log while testing the actual model-facing spelling.
+    return native_submission(state, state.version, wire)["deltas"][0]
 
 
 def issue(run, steps, calls, i):

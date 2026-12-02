@@ -137,6 +137,26 @@ def resolve_delta(base, dsl):
     return action, factors
 
 
+def native_submission(base, serial, request):
+    """Resolve only issued wire identifiers. Delegate all DSL/ownership checks to G2."""
+    if (request["base_state_id"] != f"S{serial}" or type(request["state_version"]) is not int
+            or request["state_version"] != serial):
+        raise Rejection("STALE_STATE", "state identity or version differs from selected base")
+    deltas = request["deltas"]
+    if not isinstance(deltas, list) or not 1 <= len(deltas) <= 3 or not all(isinstance(d, str) for d in deltas):
+        raise Rejection("INVALID_SUBMISSION", "expected 1 to 3 ordered delta strings")
+    roles = base.wire_roles(serial)
+
+    def lookup(match):
+        handle = roles.get(match.group())
+        if handle is None:
+            raise Rejection("STALE_ROLE", "role was not issued for the selected state")
+        return handle
+
+    return dict(base_state_id=base.state_id, state_version=base.version,
+                deltas=[re.sub(r"@[^,()\s]*", lookup, d) for d in deltas])
+
+
 def _resolve_external(base, request):
     if set(request) != {"base_state_id", "state_version", "deltas"}:
         raise Rejection("INVALID_SUBMISSION", "expected base_state_id, state_version and deltas")

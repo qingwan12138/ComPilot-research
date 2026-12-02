@@ -220,7 +220,11 @@ def request_at(controller, arm, folder, states, timings):
             ctl.active = child.node_id
             if timings[-1]["measurement_status"] == "CONFIRMED" and timings[-1]["paired_speedup"] > 1:
                 ctl.incumbent = child.node_id
-            ctl.history.append(dict(status=timings[-1]["measurement_status"],
+            # Reproduce the issuance order along this controlled history, including
+            # intermediate ancestors. The complete-schedule arm keeps its original history.
+            if controller is GroundedController:
+                ctl.history.extend(dict(child_state_id=s.state_id) for s in states[1:-1])
+            ctl.history.append(dict(status=timings[-1]["measurement_status"],child_state_id=selected.state_id,
                             canonical_schedule="+".join(selected.prefix),
                             measurement_status=timings[-1]["measurement_status"], measurement=timings[-1],
                             parent_state_id=states[-2].state_id,
@@ -283,8 +287,7 @@ def measure(path, archive):
                 data["arms"][arm] = row
                 if arm == "A+G" and depth == 3:
                     lines = messages[-1]["content"].splitlines()
-                    start = next(i for i,line in enumerate(lines) if '"SCOPE_GROUPS":' in line)
-                    start = max(0, start - 6)
+                    start = next(i for i,line in enumerate(lines) if line.startswith('"state_id":')) - 1
                     excerpt = dict(source=run+"/"+pick, arm=arm, start_line=start+1,
                                    lines=lines[start:start+18], messages_sha256=message_digest(messages))
             rows.append(data)

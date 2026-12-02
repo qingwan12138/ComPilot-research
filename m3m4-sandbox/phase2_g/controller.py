@@ -216,12 +216,19 @@ class GroundedController:
                       request_budget=cfg.budget_limit if cfg.budget_axis == "T" else None,
                       duplicate_elf_penalty=cfg.duplicate_elf_penalty)
 
-    def _state_summary(self, node_id):
+    def _state_numbers(self):
+        # Completed-round order survives JSON key sorting and root/branch revisits.
+        # Include certified transitions even when subsequent verification failed.
+        digests = dict.fromkeys([self.states[self.root].state_id] + [
+            row["child_state_id"] for row in self.history if row.get("child_state_id")])
+        return {digest: serial for serial, digest in enumerate(digests)}
+
+    def _state_summary(self, node_id, numbers):
         node = self.tree.nodes[node_id]
         evidence = {key:getattr(node, key) for key in
                     ("measurement_status", "measurement_ref", "validation_status", "validation_ref",
                      "paired_blocks", "noise_flagged")}
-        return dict(node_id=node_id, state_id=self.states[node_id].state_id,
+        return dict(node_id=node_id, state_id=f"S{numbers[self.states[node_id].state_id]}",
                     performance=performance(evidence, self.config.min_paired_blocks))
 
     def request(self):
@@ -230,16 +237,19 @@ class GroundedController:
             return None
         base = self.states[parent.node_id]
         controls = list(allowed_controls(self.mode))
-        request = dict(base.prompt_contract(), parent_id=parent.node_id, controls=controls)
-        request["active_state"] = self._state_summary(parent.node_id)
-        request["incumbent_state"] = self._state_summary(self.incumbent)
+        numbers = self._state_numbers()
+        request = dict(base.prompt_contract(numbers[base.state_id]), parent_id=parent.node_id, controls=controls)
+        request["active_state"] = self._state_summary(parent.node_id, numbers)
+        request["incumbent_state"] = self._state_summary(self.incumbent, numbers)
         if self.mode == "A+G":
-            request["root_state"] = {"node_id":self.root, "state_id":self.states[self.root].state_id}
+            request["root_state"] = {"node_id":self.root, "state_id":"S0"}
         if self.history:
             last = self.history[-1]
             transition = last.get("transition") or {}
-            outcome = dict(base_state_id=last["parent_state_id"], status=last["status"])
-            for name in ("transition_status","reason","rolled_back","new_state_id"):
+            outcome = dict(base_state_id=f"S{numbers[last['parent_state_id']]}", status=last["status"])
+            if transition.get("new_state_id") in numbers:
+                outcome["new_state_id"] = f"S{numbers[transition['new_state_id']]}"
+            for name in ("transition_status","reason","rolled_back"):
                 if name in transition:
                     outcome[name] = transition[name]
             # Keep the native rejection tied to its source computation and action.
@@ -455,6 +465,14 @@ class GroundedController:
         delta["atomic_action_attempt"] = len(actions) if isinstance(actions, list) else 0
         if isinstance(actions, list) and actions:
             row["candidate_origin"] = "single_delta" if len(actions) == 1 else "independent_delta_batch"
+        from .transition import Rejection, native_submission
+        try:
+            submission = native_submission(base, self._state_numbers()[base.state_id], submission)
+        except Rejection as error:
+            row.update(status=error.status, transition=dict(base_state_id=base.state_id,
+                       state_version=base.version, submission=submission, steps=[], rolled_back=True,
+                       transition_status=error.status, reason=str(error)))
+            return
         try:
             schedule = list(engine.preview(base, submission))
         except (ValueError, KeyError, TypeError):

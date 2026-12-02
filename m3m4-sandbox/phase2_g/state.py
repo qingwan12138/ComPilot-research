@@ -5,7 +5,8 @@ from functools import lru_cache
 from hashlib import sha256
 from itertools import permutations
 import json
-from types import SimpleNamespace
+import re
+from types import MappingProxyType, SimpleNamespace
 
 from .vg import binding
 
@@ -113,8 +114,12 @@ class State:
     def receipt(self):
         return json.loads(self._receipt)
 
+    @property
+    def state_digest(self):
+        return self.state_id.removeprefix("state-")
+
     def to_dict(self):
-        return dict(program=self.program, version=self.version, state_id=self.state_id,
+        return dict(program=self.program, version=self.version, state_id=self.state_id, state_digest=self.state_digest,
                     base_state_id=self.base_state_id, prefix=list(self.prefix),
                     tree=self.tree, receipt=self.receipt)
 
@@ -122,7 +127,8 @@ class State:
     def from_dict(cls, payload):
         result = cls.issued(payload["program"], payload["version"], payload["tree"], payload["receipt"],
                             prefix=payload["prefix"], base_state_id=payload["base_state_id"])
-        if payload["state_id"] != result.state_id:
+        if (payload["state_id"] != result.state_id
+                or payload.get("state_digest", result.state_digest) != result.state_digest):
             raise ValueError("checkpoint state identity mismatch")
         return result
 
@@ -195,7 +201,7 @@ class State:
     def certified_contract(self):
         roles = self.role_mapping()
         rows = [role for group in roles.values() for path in group.values() for role in path]
-        return dict(program=self.program, state_id=self.state_id, state_version=self.version,
+        return dict(program=self.program, state_id=self.state_id, state_digest=self.state_digest, state_version=self.version,
                     base_state_id=self.base_state_id, active_prefix=list(self.prefix),
                     computation_tree=self.tree, role_mapping=roles, compiler_receipt=self.receipt,
                     iterator_lineage={r["role_id"]: r["ancestor_role_ids"] for r in rows},
@@ -218,17 +224,32 @@ class State:
         return next(handle for handle, entry in self._role_index().items()
                     if entry[:3] == (receiver, name, level))
 
-    def prompt_contract(self):
+    @lru_cache(maxsize=8)
+    def wire_roles(self, serial):
+        """Map readable run-local spellings to the unchanged certified role handles."""
+        aliases = {}
+        counts = {}
+        for handle, (receiver, _, _, node) in self._role_index().items():
+            # The tree is in canonical computation/level order; ~ is reserved for ties.
+            role = re.sub(r"[^A-Za-z0-9_.-]+", "_", node.get("role") or "axis")
+            stem = f"@v{serial}.{receiver}.{role}"
+            counts[stem] = occurrence = counts.get(stem, 0) + 1
+            alias = stem if occurrence == 1 else f"{stem}~{occurrence}"
+            aliases[alias] = handle
+        return MappingProxyType(aliases)
+
+    def prompt_contract(self, serial):
         """One entry per compiler path role grouped by its actual native owners."""
         groups = {}
-        for handle, (receiver, name, level, node) in self._role_index().items():
+        index = self._role_index()
+        for alias, handle in self.wire_roles(serial).items():
+            receiver, name, level, node = index[handle]
             members = tuple(sorted(node["members"]))
             groups.setdefault(members, []).append(dict(
-                id=handle, receiver=receiver, computation=name, level=level,
+                id=alias, receiver=receiver, computation=name, level=level,
                 role=node["role"], bounds=[node.get("lower"), node.get("upper")],
                 schedule_level=node.get("schedule_level", level)))
-        return dict(state_id=self.state_id, state_version=self.version,
-                    parent_state_id=self.base_state_id, active_prefix=list(self.prefix), program=self.program,
+        return dict(state_id=f"S{serial}", state_version=serial, active_prefix=list(self.prefix),
                     SCOPE_GROUPS=[dict(kind="shared" if len(members) > 1 else "private",
                                        members=list(members), roles=roles) for members, roles in groups.items()],
                     operations=["Parallelize", "Reverse", "Interchange", "Skew", "Tile2D", "Tile3D", "Unroll", "Fuse"],

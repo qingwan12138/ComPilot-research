@@ -80,6 +80,11 @@ def test_five_posts_with_resume_and_physical_receipts(tmp_path, harness, record,
 
     def send(payload):
         req = json.loads(payload["messages"][1]["content"].split("\n\n",1)[1])
+        if arm != "A+":
+            import re
+            assert "program" not in req and "parent_state_id" not in req
+            assert not re.search(r"[a-f0-9]{64}", json.dumps(req))
+            assert req["state_id"] == f"S{req['state_version']}"
         posts.append(payload)
         number = len(posts)
         if number == 5:
@@ -274,3 +279,51 @@ def test_native_cache_guard_installed_on_fresh_and_resumed_controller(tmp_path,h
         controller = execute(args,runtime,Tokenizer(),round_limit=0)
         assert guards and controller.cache is guards[-1]
     assert len(guards) == 2
+
+
+def test_branch_state_numbers_survive_revisit_and_resume(tmp_path,harness):
+    from copy import deepcopy
+    from phase2_g.controller import GroundedController
+    from phase2_g.state import State
+    from m3_search.state import recover
+    rt,_ = harness
+    ctl = execute(options(tmp_path,"A+G"),rt,Tokenizer(),send=lambda _:pytest.fail("unexpected POST"),round_limit=0)
+    root = rt.root_state
+    assert ctl.request()["state_id"] == "S0"
+    siblings = [State.issued(root.program,1,root.tree,dict(root.receipt["calls"][0],test_id=i),
+                             base_state_id=root.state_id) for i in (1,2)]
+    for i,s in enumerate(siblings, 1):
+        node = deepcopy(ctl.tree.nodes[ctl.root])
+        node.node_id, node.parent_id, node.depth = f"r{i}",ctl.root,1
+        ctl.tree.nodes[node.node_id] = node
+        ctl.states[node.node_id] = s
+        ctl.history.append(dict(round_id=node.node_id,status="CONFIRMED",parent_state_id=root.state_id,
+                                child_state_id=s.state_id,transition=dict(new_state_id=s.state_id)))
+    ctl.active="r2"
+    req=ctl.request()
+    assert req["state_id"]=="S2" and req["state_version"]==2
+    assert req["active_state"]["state_id"]=="S2" and req["incumbent_state"]["state_id"]=="S0"
+    assert req["last_outcome"]["new_state_id"]=="S2" and req["last_outcome"]["base_state_id"]=="S0"
+    assert not any(s.state_id in json.dumps(req) for s in [root,*siblings])
+    ctl.active="r1"
+    left=ctl.request()
+    assert left["state_id"]=="S1" and left["state_version"]==1
+    stale=left["SCOPE_GROUPS"][0]["roles"][0]
+    from phase2_g.transition import Rejection, native_submission
+    with pytest.raises(Rejection):
+        native_submission(siblings[1],2,dict(base_state_id="S2",state_version=2,
+                          deltas=[f"{stale['receiver']}.Parallelize({stale['id']})"]))
+    ctl._save()
+    snap=recover(ctl.directory)
+    assert snap["states"]["r2"]["state_digest"] == siblings[1].state_id.removeprefix("state-")
+    restored=GroundedController.resume(ctl.directory)
+    assert restored.request()==left
+    axis=req["SCOPE_GROUPS"][0]["roles"][0]
+    for bad_id, role, status in [("S2",stale["id"],"STALE_STATE"),
+                                 ("S1",axis["id"],"STALE_ROLE"),
+                                 ("S1","@v1.comp00.invented","STALE_ROLE")]:
+        row=restored.step(dict(control="APPLY_DELTA",base_state_id=bad_id,state_version=1,
+                          deltas=[f"comp00.Reverse({role})"]),engine=None,build=None,verify=None,measure=None)
+        assert row["status"]==status and row["transition"]["rolled_back"]
+        assert row["parent_state_id"]==siblings[0].state_id and row["child_id"] is None
+        assert row["ledger_delta"]["atomic_native_check"]==0 and restored.active=="r1"

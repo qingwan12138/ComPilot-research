@@ -144,7 +144,10 @@ def derive_skeleton(parent, bound, proposal):
 
 
 class Controller:
-    def __init__(self, root, config=None, clock=time.monotonic, *, baseline_key=None):
+    def __init__(self, root, config=None, clock=time.monotonic, *, baseline_key=None, self_q=False):
+        if type(self_q) is not bool:
+            raise ValueError("self_q must be a boolean")
+        self.self_q = self_q
         self.config = config or Config()
         self.tree = Tree.rooted(root)
         self.tree.global_best = None
@@ -185,7 +188,14 @@ class Controller:
                         "validation_ref", "noise_flagged", "paired_blocks")}
             self.memo.remember(key, baseline.node_id, receipt)
 
-    def _upgrade_measurement(self, node, attempt):
+    def _credit_child(self, child, keys):
+        if self.self_q and child.reward is not None:
+            from phase2_stage1a.qfix import credit_self
+            credit_self(child, keys, self.execution_contract_fingerprint,
+                        self.config.min_paired_blocks)
+        backpropagate(self.tree, child)
+
+    def _upgrade_measurement(self, node, attempt, keys=None):
         contract = attempt.stages["COMPILE"].get("execution_contract_fingerprint")
         if not contract or contract != self.execution_contract_fingerprint or contract != node.execution_contract_fingerprint:
             raise ValueError("upgrade execution contract mismatch")
@@ -197,7 +207,7 @@ class Controller:
             setattr(node, name, copy.deepcopy(result[name]))
         node.reward = paired_reward(result, self.config.min_paired_blocks)
         if node.parent_id is not None:
-            backpropagate(self.tree, node)
+            self._credit_child(node, keys)
 
     def save(self, directory):
         tree = asdict(self.tree)
@@ -206,7 +216,7 @@ class Controller:
             row["m4_evidence_delivered"] = bool(receipt and receipt["exchange_sha256"] ==
                 fingerprint([row["request_ref"], row["raw_request"], row["response_ref"],
                              row["raw_response"], receipt["parsed"], receipt["feedback"]]))
-        checkpoint(directory, {"version": 1, "skeleton_key_schema_version": SkeletonKey.schema_version,
+        checkpoint(directory, {**({"self_q": True} if self.self_q else {}), "version": 1, "skeleton_key_schema_version": SkeletonKey.schema_version,
                                "execution_contract_fingerprint": self.execution_contract_fingerprint,
                                "config": asdict(self.config), "ledger": self.ledger,
                                "tree": tree, "cache": self.memo.to_dict(),
@@ -226,7 +236,7 @@ class Controller:
                              f"expected {SkeletonKey.schema_version!r}")
         tree = Tree.from_dict(snapshot["tree"])
         obj = cls(next(n for n in tree.nodes.values() if n.parent_id is None),
-                  Config(**snapshot["config"]), clock)
+                  Config(**snapshot["config"]), clock, self_q=snapshot.get("self_q", False))
         obj.tree, obj.ledger = tree, snapshot["ledger"]
         obj.memo = ArtifactMemo.from_dict(snapshot["cache"], obj.config.min_paired_blocks)
         # Rebuild every derived score from qualified receipts, including legacy snapshots.
@@ -246,6 +256,10 @@ class Controller:
                 if node.reward is not None:
                     tree.global_best = best_snapshot(node)
                     record_incumbent(tree, node)
+        keys = None
+        if obj.self_q:
+            from phase2_stage1a.qfix import verified_keys
+            keys = verified_keys(obj.memo.to_dict())
         for attempt in tree.attempts:
             child = tree.nodes.get(attempt.child_id)
             if child is not None:
@@ -262,9 +276,9 @@ class Controller:
                 else:
                     attempt.stages["REWARD"] = "MISSING_MEASUREMENT_KEY"
                     attempt.status = "MISSING_MEASUREMENT_KEY"
-                backpropagate(tree, child)
+                obj._credit_child(child, keys)
             if attempt.stages.get("UPGRADED_NODE"):
-                obj._upgrade_measurement(tree.nodes[attempt.stages["UPGRADED_NODE"]], attempt)
+                obj._upgrade_measurement(tree.nodes[attempt.stages["UPGRADED_NODE"]], attempt, keys)
             record_expansion(tree, attempt)
         obj.prefix_memory = IllegalPrefixMemory.from_rows(snapshot.get("illegal_prefixes", []))
         return obj
@@ -592,10 +606,11 @@ class Controller:
 
             stage = "STATE"
             nid = f"n{len(tree.nodes):06d}"
+            qualified_keys = {key.digest: key} if self.self_q and key else None
             if existing is not None:
                 if reward is not None and (existing.reward is None or reward > existing.reward):
                     attempt.stages["UPGRADED_NODE"] = existing.node_id
-                    self._upgrade_measurement(existing, attempt)
+                    self._upgrade_measurement(existing, attempt, qualified_keys)
                 return finish("DUPLICATE_ARTIFACT")
             witness_rows = bound["skeleton_witness"]["actions"]
             sides = [side for pair in witnesses for side in pair.values() if side]
@@ -630,7 +645,7 @@ class Controller:
             tree.nodes[nid] = child
             parent.children.append(nid)
             attempt.child_id = nid
-            backpropagate(tree, child)
+            self._credit_child(child, qualified_keys)
             if key is None:
                 return finish("MISSING_MEASUREMENT_KEY")
             return finish("CONFIRMED" if reward is not None else "UNCONFIRMED")

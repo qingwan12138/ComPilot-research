@@ -1,0 +1,1576 @@
+{
+  "case": "gemm-MEDIUM-s53-D",
+  "interpretation": "Independent conditional rankings on recorded frontiers; later proposals, timings and trajectories after divergence are unknown.",
+  "verified_original_rounds": 29,
+  "candidate_scores": 127,
+  "changed_rounds": 3,
+  "deep_chain_rounds": 12,
+  "changed_deep_chain": 2,
+  "changed_proposals": [
+    "p020",
+    "p021",
+    "p023"
+  ],
+  "rounds": [
+    {
+      "proposal": "p001",
+      "pre_sha256": "90c2ae8da46b632befdeb6442367e0707f9b9027c80d2d6b55c690ea6729a813",
+      "recorded_parent": "root",
+      "conditional_parent": "root",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "root",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.0,
+          "new_score": 0.0,
+          "old_q": 0.0,
+          "new_q": 0.0,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p002",
+      "pre_sha256": "fc6c5072546759b1a275a28cd462d3883f59313cc03a7f841a05762a3f9f04f0",
+      "recorded_parent": "root",
+      "conditional_parent": "root",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "root",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.5265537695468319,
+          "new_score": 0.5265537695468319,
+          "old_q": 0.0,
+          "new_q": 0.0,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p003",
+      "pre_sha256": "ad4297bdad15c6f1a4f764b4c78e7c37e9228d8b377fedda7dac96cf716ac049",
+      "recorded_parent": "root",
+      "conditional_parent": "root",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "root",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.5240735369841025,
+          "new_score": 0.5240735369841025,
+          "old_q": 0.0,
+          "new_q": 0.0,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p004",
+      "pre_sha256": "eed3c49e34fc574220ee72e0215ca9ae9e907a93b0caf188a24e4d9529fba45b",
+      "recorded_parent": "root",
+      "conditional_parent": "root",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "root",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.5020493204891492,
+          "new_score": 0.5020493204891492,
+          "old_q": 0.0,
+          "new_q": 0.0,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p005",
+      "pre_sha256": "165840dc8fe664ecd825c4370d5735a6bda130347243720a0f80d0c1cebfb526",
+      "recorded_parent": "root",
+      "conditional_parent": "root",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "root",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.479499428337824,
+          "new_score": 0.479499428337824,
+          "old_q": 0.0,
+          "new_q": 0.0,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p006",
+      "pre_sha256": "0f7b852a1bfc65001180648cae5d59f7e5c85c16846697cf0bbe6a09873ca56c",
+      "recorded_parent": "root",
+      "conditional_parent": "root",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "root",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.4591244185118984,
+          "new_score": 0.4591244185118984,
+          "old_q": 0.0,
+          "new_q": 0.0,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p007",
+      "pre_sha256": "fd682a76970c159a51286940e559b8d906d89b9ca838f31345165922458c6633",
+      "recorded_parent": "root",
+      "conditional_parent": "root",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "root",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.44112471581802276,
+          "new_score": 0.44112471581802276,
+          "old_q": 0.0,
+          "new_q": 0.0,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": "n000001"
+    },
+    {
+      "proposal": "p008",
+      "pre_sha256": "b2b997798157711ba3944ce0358dd706e788c940c8c36b1628917cc0ed25f7ca",
+      "recorded_parent": "n000001",
+      "conditional_parent": "n000001",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000001",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.442026886600883,
+          "new_score": 0.21664706117787103,
+          "old_q": 0.0,
+          "new_q": -1.225379825423012,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p009",
+      "pre_sha256": "d848766a663f44c7a49899415f3af96885b9b74fde56f1db3145f35d3e5918b9",
+      "recorded_parent": "n000001",
+      "conditional_parent": "n000001",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000001",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.9374912431241627,
+          "new_score": -0.2878885822988493,
+          "old_q": 0.0,
+          "new_q": -1.225379825423012,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.7882722794747766,
+          "new_score": -0.7882722794747766,
+          "old_q": -1.225379825423012,
+          "new_q": -1.225379825423012,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p010",
+      "pre_sha256": "35ce428cf3e366df3ea4180fd2ef7e840c4d9cbdf50932e7876805b3bc419317",
+      "recorded_parent": "n000001",
+      "conditional_parent": "n000001",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000001",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.7587135646925732,
+          "new_score": -0.4666662607304387,
+          "old_q": 0.0,
+          "new_q": -1.225379825423012,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.7779149768648996,
+          "new_score": -0.7779149768648996,
+          "old_q": -1.225379825423012,
+          "new_q": -1.225379825423012,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": "n000002"
+    },
+    {
+      "proposal": "p011",
+      "pre_sha256": "674180f6cc6e76ba05cac7da918ad083af44f164079fed04a343fb240f2566ee",
+      "recorded_parent": "n000002",
+      "conditional_parent": "n000002",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000002",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.5485138917033876,
+          "new_score": 0.31063452482027,
+          "old_q": 0.0,
+          "new_q": -1.2378793668831176,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.5775908248875649,
+          "new_score": -0.571341054157512,
+          "old_q": -1.2378793668831176,
+          "new_q": -1.2316295961530648,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p012",
+      "pre_sha256": "a8040e456c3fecd45110b04d48cffea4560696dc160c52564735a302f469e7c2",
+      "recorded_parent": "n000002",
+      "conditional_parent": "n000002",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000002",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.9969767599674528,
+          "new_score": -0.24090260691566479,
+          "old_q": 0.0,
+          "new_q": -1.2378793668831176,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.5657177724340121,
+          "new_score": -0.5594680017039593,
+          "old_q": -1.2378793668831176,
+          "new_q": -1.2316295961530648,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": -0.7667867849663152,
+          "new_score": -0.7667867849663152,
+          "old_q": -1.2316295961530648,
+          "new_q": -1.2316295961530648,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p013",
+      "pre_sha256": "02d5abe3d2acf5b9ea970ec0fba84f6b1c0e24a77e5bd253ab33cb704a31d6e6",
+      "recorded_parent": "n000002",
+      "conditional_parent": "n000002",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000002",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.8007729636828308,
+          "new_score": -0.4371064032002868,
+          "old_q": 0.0,
+          "new_q": -1.2378793668831176,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.5549778889015786,
+          "new_score": -0.5487281181715258,
+          "old_q": -1.2378793668831176,
+          "new_q": -1.2316295961530648,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": -0.7593594673476609,
+          "new_score": -0.7593594673476609,
+          "old_q": -1.2316295961530648,
+          "new_q": -1.2316295961530648,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": "n000003"
+    },
+    {
+      "proposal": "p014",
+      "pre_sha256": "3ac7113ab1e21a74a80bfc943768697b3cbdc6549ef347730ccaeb8cfd3e1e6b",
+      "recorded_parent": "n000003",
+      "conditional_parent": "n000003",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000003",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.027435122937747,
+          "new_score": -0.01954876436422537,
+          "old_q": 0.0,
+          "new_q": -1.0469838873019723,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.3542872687274391,
+          "new_score": -0.44973500851801174,
+          "old_q": -1.0469838873019723,
+          "new_q": -1.142431627092545,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": -0.44973500851801174,
+          "new_score": -0.4773844079615007,
+          "old_q": -1.142431627092545,
+          "new_q": -1.170081026536034,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 4,
+          "new_rank": 4,
+          "old_score": -0.6910369303888204,
+          "new_score": -0.6910369303888204,
+          "old_q": -1.170081026536034,
+          "new_q": -1.170081026536034,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p015",
+      "pre_sha256": "b38cb3653ac286704c510ed12eb51ff968ef993570ad59fb113b42c7ac2328de",
+      "recorded_parent": "n000003",
+      "conditional_parent": "n000003",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000003",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.8228077237578367,
+          "new_score": -0.2241761635441356,
+          "old_q": 0.0,
+          "new_q": -1.0469838873019723,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 2,
+          "new_rank": 3,
+          "old_score": -0.3751641940927738,
+          "new_score": -0.47061193388334643,
+          "old_q": -1.0469838873019723,
+          "new_q": -1.142431627092545,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 3,
+          "new_rank": 2,
+          "old_score": -0.44073884258014495,
+          "new_score": -0.46838824202363394,
+          "old_q": -1.142431627092545,
+          "new_q": -1.170081026536034,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 4,
+          "new_rank": 4,
+          "old_score": -0.6848155052151792,
+          "new_score": -0.6848155052151792,
+          "old_q": -1.170081026536034,
+          "new_q": -1.170081026536034,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": "n000004"
+    },
+    {
+      "proposal": "p016",
+      "pre_sha256": "d03d65e80efee45a0cfec7aa868a9b640c8f0f1b35b17d15ff2592469070a917",
+      "recorded_parent": "n000004",
+      "conditional_parent": "n000004",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000004",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.6651092223153954,
+          "new_score": 1.051107934382598,
+          "old_q": 0.0,
+          "new_q": -0.6140012879327974,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": 0.09600367008315402,
+          "new_score": -0.12048762960143344,
+          "old_q": -0.6140012879327974,
+          "new_q": -0.8304925876173849,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": -0.17738301709049964,
+          "new_score": -0.3131786101790771,
+          "old_q": -0.8304925876173849,
+          "new_q": -0.9662881807059623,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 4,
+          "new_rank": 4,
+          "old_score": -0.2562832226900109,
+          "new_score": -0.32105613386927334,
+          "old_q": -0.9662881807059623,
+          "new_q": -1.0310610918852248,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p017",
+      "pre_sha256": "4e7cd1a8e31e840b16be64c0a2aaba8f96e72f27f53551897b72c8a9eb909e2f",
+      "recorded_parent": "n000004",
+      "conditional_parent": "n000004",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000004",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.0645587525460896,
+          "new_score": 0.45055746461329216,
+          "old_q": 0.0,
+          "new_q": -0.6140012879327974,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": 0.1037240766178168,
+          "new_score": -0.11276722306677067,
+          "old_q": -0.6140012879327974,
+          "new_q": -0.8304925876173849,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": -0.17028127598401954,
+          "new_score": -0.306076869072597,
+          "old_q": -0.8304925876173849,
+          "new_q": -0.9662881807059623,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 4,
+          "new_rank": 4,
+          "old_score": -0.24856281615534814,
+          "new_score": -0.31333572733461057,
+          "old_q": -0.9662881807059623,
+          "new_q": -1.0310610918852248,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 5,
+          "new_rank": 5,
+          "old_score": -0.5347080141834553,
+          "new_score": -0.5347080141834553,
+          "old_q": -1.0310610918852248,
+          "new_q": -1.0310610918852248,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p018",
+      "pre_sha256": "66df72202a3bca3c0ab86b5edb524ddaefa7022a6c950511d5704445f96a8ba5",
+      "recorded_parent": "n000004",
+      "conditional_parent": "n000004",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000004",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 0.85005466852082,
+          "new_score": 0.2360533805880226,
+          "old_q": 0.0,
+          "new_q": -0.6140012879327974,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": 0.11092776914748181,
+          "new_score": -0.10556353053710565,
+          "old_q": -0.6140012879327974,
+          "new_q": -0.8304925876173849,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": -0.16365484263149144,
+          "new_score": -0.2994504357200689,
+          "old_q": -0.8304925876173849,
+          "new_q": -0.9662881807059623,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 4,
+          "new_rank": 4,
+          "old_score": -0.24135912362568313,
+          "new_score": -0.30613203480494555,
+          "old_q": -0.9662881807059623,
+          "new_q": -1.0310610918852248,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 5,
+          "new_rank": 5,
+          "old_score": -0.5297261992239753,
+          "new_score": -0.5297261992239753,
+          "old_q": -1.0310610918852248,
+          "new_q": -1.0310610918852248,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        }
+      ],
+      "child_id": "n000005"
+    },
+    {
+      "proposal": "p019",
+      "pre_sha256": "8b7868d17dc929cabc15d031c0d453beff0321039a0b833f2f154fad0cd9e323",
+      "recorded_parent": "n000005",
+      "conditional_parent": "n000005",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000005",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.71593676432625,
+          "new_score": -0.1574662890697882,
+          "old_q": 0.0,
+          "new_q": -1.8734030533960382,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 3,
+          "old_score": -0.46138900412791184,
+          "new_score": -0.46785158943681804,
+          "old_q": -1.1930668988784814,
+          "new_q": -1.1995294841873876,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 5,
+          "old_score": -0.5050836368212324,
+          "new_score": -0.5200211261561112,
+          "old_q": -1.1781294095436026,
+          "new_q": -1.1930668988784814,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 4,
+          "new_rank": 2,
+          "old_score": -0.5120242759138482,
+          "new_score": -0.446451514793033,
+          "old_q": -1.2437021706644178,
+          "new_q": -1.1781294095436026,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 5,
+          "new_rank": 4,
+          "old_score": -1.1417251586454686,
+          "new_score": -0.5120242759138482,
+          "old_q": -1.8734030533960382,
+          "new_q": -1.2437021706644178,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p020",
+      "pre_sha256": "28cbf5bae5956660cc17003ffcfde2a0e87c02e1b581a566caea2608773aefae",
+      "recorded_parent": "n000005",
+      "conditional_parent": "n000003",
+      "changed": true,
+      "candidates": [
+        {
+          "node_id": "n000005",
+          "old_rank": 1,
+          "new_rank": 6,
+          "old_score": 1.0946656610223948,
+          "new_score": -0.7787373923736434,
+          "old_q": 0.0,
+          "new_q": -1.8734030533960382,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.45504346077394886,
+          "new_score": -0.46150604608285506,
+          "old_q": -1.1930668988784814,
+          "new_q": -1.1995294841873876,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 4,
+          "old_score": -0.4992465858994368,
+          "new_score": -0.5141840752343156,
+          "old_q": -1.1781294095436026,
+          "new_q": -1.1930668988784814,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 4,
+          "new_rank": 1,
+          "old_score": -0.5056787325598853,
+          "new_score": -0.44010597143907004,
+          "old_q": -1.2437021706644178,
+          "new_q": -1.1781294095436026,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 5,
+          "new_rank": 5,
+          "old_score": -0.6891389880279153,
+          "new_score": -0.6891389880279153,
+          "old_q": -1.1995294841873876,
+          "new_q": -1.1995294841873876,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 6,
+          "new_rank": 3,
+          "old_score": -1.1353796152915057,
+          "new_score": -0.5056787325598853,
+          "old_q": -1.8734030533960382,
+          "new_q": -1.2437021706644178,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p021",
+      "pre_sha256": "6793fe2150c0bd1e6348692937fc73985aa23920d0de2be64f7a25ee392d1863",
+      "recorded_parent": "n000005",
+      "conditional_parent": "n000003",
+      "changed": true,
+      "candidates": [
+        {
+          "node_id": "n000005",
+          "old_rank": 1,
+          "new_rank": 6,
+          "old_score": 0.8724279967027971,
+          "new_score": -1.0009750566932412,
+          "old_q": 0.0,
+          "new_q": -1.8734030533960382,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.44905780341557555,
+          "new_score": -0.45552038872448175,
+          "old_q": -1.1930668988784814,
+          "new_q": -1.1995294841873876,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 4,
+          "old_score": -0.49374058194479886,
+          "new_score": -0.5086780712796777,
+          "old_q": -1.1781294095436026,
+          "new_q": -1.1930668988784814,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 4,
+          "new_rank": 1,
+          "old_score": -0.49969307520151196,
+          "new_score": -0.43412031408069673,
+          "old_q": -1.2437021706644178,
+          "new_q": -1.1781294095436026,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 5,
+          "new_rank": 5,
+          "old_score": -0.6849995224347534,
+          "new_score": -0.6849995224347534,
+          "old_q": -1.1995294841873876,
+          "new_q": -1.1995294841873876,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 6,
+          "new_rank": 3,
+          "old_score": -1.1293939579331322,
+          "new_score": -0.49969307520151196,
+          "old_q": -1.8734030533960382,
+          "new_q": -1.2437021706644178,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": "n000006"
+    },
+    {
+      "proposal": "p022",
+      "pre_sha256": "5b0b133aaf0a053d4f3244bec235602e59a98a0b71339e95daff538b4d6c4c9b",
+      "recorded_parent": "n000006",
+      "conditional_parent": "n000006",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000006",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.7581360736183977,
+          "new_score": -0.09124216413142228,
+          "old_q": 0.0,
+          "new_q": -1.84937823774982,
+          "tiebreak": "1f4a355eec7a8a20d5905022987bf11866143e3223dacf933a2acc7179a6abbe"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.5746574259605838,
+          "new_score": -0.5581658690889609,
+          "old_q": -1.324329166652749,
+          "new_q": -1.3078376097811262,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 4,
+          "old_score": -0.656343912985033,
+          "new_score": -0.6347314630426251,
+          "old_q": -1.345941616595157,
+          "new_q": -1.324329166652749,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 4,
+          "new_rank": 3,
+          "old_score": -0.6959224523340534,
+          "new_score": -0.5962698759029917,
+          "old_q": -1.4455941930262186,
+          "new_q": -1.345941616595157,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000005",
+          "old_rank": 5,
+          "new_rank": 6,
+          "old_score": -1.0997064970576549,
+          "new_score": -1.1117189048807639,
+          "old_q": -1.84937823774982,
+          "new_q": -1.861390645572929,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 6,
+          "new_rank": 5,
+          "old_score": -1.1117189048807639,
+          "new_score": -0.6959224523340534,
+          "old_q": -1.861390645572929,
+          "new_q": -1.4455941930262186,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p023",
+      "pre_sha256": "9ac61375b178d473ce6c63316bc544772d4bf3747dbc5840bb35a5285e5ba279",
+      "recorded_parent": "n000006",
+      "conditional_parent": "n000001",
+      "changed": true,
+      "candidates": [
+        {
+          "node_id": "n000006",
+          "old_rank": 1,
+          "new_rank": 5,
+          "old_score": 1.1199096777739086,
+          "new_score": -0.7294685599759114,
+          "old_q": 0.0,
+          "new_q": -1.84937823774982,
+          "tiebreak": "1f4a355eec7a8a20d5905022987bf11866143e3223dacf933a2acc7179a6abbe"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 1,
+          "old_score": -0.569286215926326,
+          "new_score": -0.5527946590547032,
+          "old_q": -1.324329166652749,
+          "new_q": -1.3078376097811262,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": -0.6514031183622934,
+          "new_score": -0.6297906684198854,
+          "old_q": -1.345941616595157,
+          "new_q": -1.324329166652749,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 4,
+          "new_rank": 2,
+          "old_score": -0.6905512422997956,
+          "new_score": -0.590898665868734,
+          "old_q": -1.4455941930262186,
+          "new_q": -1.345941616595157,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "root",
+          "old_rank": 5,
+          "new_rank": 6,
+          "old_score": -0.785677030121611,
+          "new_score": -0.785677030121611,
+          "old_q": -1.3078376097811262,
+          "new_q": -1.3078376097811262,
+          "tiebreak": "9e8a37556c46479770fed7727b1be587ec9e73713dc69612e2b8c679012a6852"
+        },
+        {
+          "node_id": "n000005",
+          "old_rank": 6,
+          "new_rank": 7,
+          "old_score": -1.094335287023397,
+          "new_score": -1.106347694846506,
+          "old_q": -1.84937823774982,
+          "new_q": -1.861390645572929,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 7,
+          "new_rank": 4,
+          "old_score": -1.106347694846506,
+          "new_score": -0.6905512422997956,
+          "old_q": -1.861390645572929,
+          "new_q": -1.4455941930262186,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": "n000007"
+    },
+    {
+      "proposal": "p024",
+      "pre_sha256": "ad055c793e0fef022c094fa50b60e4458f80b94b283d5bbfb523d529c7f4a24d",
+      "recorded_parent": "n000007",
+      "conditional_parent": "n000007",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000007",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.782709687623856,
+          "new_score": 0.00451027786663305,
+          "old_q": 0.0,
+          "new_q": -1.778199409757223,
+          "tiebreak": "c6d6262cb64cbcab3a666b8ffab5af09f00781c5531d97deb67d03e49527073a"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.6398242422591761,
+          "new_score": -0.6148821877238692,
+          "old_q": -1.3999742071701613,
+          "new_q": -1.3750321526348543,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 3,
+          "new_rank": 4,
+          "old_score": -0.7331569072071901,
+          "new_score": -0.7007379391497813,
+          "old_q": -1.43239317522757,
+          "new_q": -1.3999742071701613,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 4,
+          "new_rank": 3,
+          "old_score": -0.7685955322979844,
+          "new_score": -0.6722432103165848,
+          "old_q": -1.5287454972089696,
+          "new_q": -1.43239317522757,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000006",
+          "old_rank": 5,
+          "new_rank": 6,
+          "old_score": -0.8868445659452949,
+          "new_score": -0.9224339799415936,
+          "old_q": -1.778199409757223,
+          "new_q": -1.8137888237535216,
+          "tiebreak": "1f4a355eec7a8a20d5905022987bf11866143e3223dacf933a2acc7179a6abbe"
+        },
+        {
+          "node_id": "n000005",
+          "old_rank": 6,
+          "new_rank": 7,
+          "old_score": -1.0536388588425365,
+          "new_score": -1.0735102687233753,
+          "old_q": -1.8137888237535216,
+          "new_q": -1.8336602336343606,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 7,
+          "new_rank": 5,
+          "old_score": -1.0735102687233753,
+          "new_score": -0.7685955322979844,
+          "old_q": -1.8336602336343606,
+          "new_q": -1.5287454972089696,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": "n000008"
+    },
+    {
+      "proposal": "p025",
+      "pre_sha256": "1ac4ba6d8aad61857eb6a6f931977132d78aa9c207d1962b1bf02070b18e219c",
+      "recorded_parent": "n000008",
+      "conditional_parent": "n000008",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000008",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.7941225779941015,
+          "new_score": 0.6011677235884478,
+          "old_q": 0.0,
+          "new_q": -1.1929548544056536,
+          "tiebreak": "d6b3c1b6845653748262c52998055318e7c392f4cacb81d03fb647773b2c9b60"
+        },
+        {
+          "node_id": "n000007",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": -0.05825210480676413,
+          "new_score": -0.3508743824825489,
+          "old_q": -1.1929548544056536,
+          "new_q": -1.4855771320814384,
+          "tiebreak": "c6d6262cb64cbcab3a666b8ffab5af09f00781c5531d97deb67d03e49527073a"
+        },
+        {
+          "node_id": "n000006",
+          "old_rank": 3,
+          "new_rank": 7,
+          "old_score": -0.5885158430843876,
+          "new_score": -0.7097828783071815,
+          "old_q": -1.4855771320814384,
+          "new_q": -1.6068441673042322,
+          "tiebreak": "1f4a355eec7a8a20d5905022987bf11866143e3223dacf933a2acc7179a6abbe"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 4,
+          "new_rank": 3,
+          "old_score": -0.6053835762018548,
+          "new_score": -0.5872560526399703,
+          "old_q": -1.3704000139180887,
+          "new_q": -1.3522724903562042,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 5,
+          "new_rank": 5,
+          "old_score": -0.6887740165032008,
+          "new_score": -0.6666872419973722,
+          "old_q": -1.3924867884239174,
+          "new_q": -1.3704000139180887,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 6,
+          "new_rank": 4,
+          "old_score": -0.6965709309320726,
+          "new_score": -0.6274703507076834,
+          "old_q": -1.4615873686483065,
+          "new_q": -1.3924867884239174,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000005",
+          "old_rank": 7,
+          "new_rank": 8,
+          "old_score": -0.8418277295879982,
+          "new_score": -0.9084674511109497,
+          "old_q": -1.6068441673042322,
+          "new_q": -1.6734838888271837,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 8,
+          "new_rank": 6,
+          "old_score": -0.9084674511109497,
+          "new_score": -0.6965709309320726,
+          "old_q": -1.6734838888271837,
+          "new_q": -1.4615873686483065,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": "n000009"
+    },
+    {
+      "proposal": "p026",
+      "pre_sha256": "dc47d0e2489d7d9425b363d6c2f6fb8fec4bc3c9a723466e72a4efbe76318b31",
+      "recorded_parent": "n000009",
+      "conditional_parent": "n000009",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000009",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.4737925086934687,
+          "new_score": 0.487844609258128,
+          "old_q": 0.0,
+          "new_q": -0.9859478994353407,
+          "tiebreak": "bdd9d7b542584820a778747f83abfcb73bb2ecb69fe8a32f367f7b15257cbc1d"
+        },
+        {
+          "node_id": "n000008",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": 0.15564686895167024,
+          "new_score": 0.0521433914665137,
+          "old_q": -0.9859478994353407,
+          "new_q": -1.0894513769204972,
+          "tiebreak": "d6b3c1b6845653748262c52998055318e7c392f4cacb81d03fb647773b2c9b60"
+        },
+        {
+          "node_id": "n000007",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": 0.0521433914665137,
+          "new_score": -0.17743928614572813,
+          "old_q": -1.0894513769204972,
+          "new_q": -1.319034054532739,
+          "tiebreak": "c6d6262cb64cbcab3a666b8ffab5af09f00781c5531d97deb67d03e49527073a"
+        },
+        {
+          "node_id": "n000006",
+          "old_rank": 4,
+          "new_rank": 5,
+          "old_score": -0.4165241462739041,
+          "new_score": -0.5491101920781744,
+          "old_q": -1.319034054532739,
+          "new_q": -1.4516201003370093,
+          "tiebreak": "1f4a355eec7a8a20d5905022987bf11866143e3223dacf933a2acc7179a6abbe"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 5,
+          "new_rank": 4,
+          "old_score": -0.552680463772466,
+          "new_score": -0.5419067221963845,
+          "old_q": -1.3223434996077454,
+          "new_q": -1.3115697580316639,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 6,
+          "new_rank": 6,
+          "old_score": -0.6126510879441995,
+          "new_score": -0.5647467684474128,
+          "old_q": -1.382314123779479,
+          "new_q": -1.3344098042826922,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 7,
+          "new_rank": 8,
+          "old_score": -0.6264227837561333,
+          "new_score": -0.6143564790811865,
+          "old_q": -1.3344098042826922,
+          "new_q": -1.3223434996077454,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000005",
+          "old_rank": 8,
+          "new_rank": 9,
+          "old_score": -0.6819570645017299,
+          "new_score": -0.7663136551135357,
+          "old_q": -1.4516201003370093,
+          "new_q": -1.535976690948815,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 9,
+          "new_rank": 7,
+          "old_score": -0.7663136551135357,
+          "new_score": -0.6126510879441995,
+          "old_q": -1.535976690948815,
+          "new_q": -1.382314123779479,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": "n000010"
+    },
+    {
+      "proposal": "p027",
+      "pre_sha256": "b73009ef6fac846e6d81311318066ff3bd79b7d122d8461b503437f94a9acd62",
+      "recorded_parent": "n000010",
+      "conditional_parent": "n000010",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000010",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.815443985917585,
+          "new_score": 1.4484154573983243,
+          "old_q": 0.0,
+          "new_q": -0.3670285285192608,
+          "tiebreak": "6ac5b2e69765aefafbc8ddc20bce3943403578936fea62701e7ce3eaeb986a8e"
+        },
+        {
+          "node_id": "n000009",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": 0.6811185454489442,
+          "new_score": 0.3716588599909043,
+          "old_q": -0.3670285285192608,
+          "new_q": -0.6764882139773007,
+          "tiebreak": "bdd9d7b542584820a778747f83abfcb73bb2ecb69fe8a32f367f7b15257cbc1d"
+        },
+        {
+          "node_id": "n000008",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": 0.3716588599909043,
+          "new_score": 0.1995033131814533,
+          "old_q": -0.6764882139773007,
+          "new_q": -0.8486437607867517,
+          "tiebreak": "d6b3c1b6845653748262c52998055318e7c392f4cacb81d03fb647773b2c9b60"
+        },
+        {
+          "node_id": "n000007",
+          "old_rank": 4,
+          "new_rank": 4,
+          "old_score": 0.2995438312040918,
+          "new_score": 0.06715491896147396,
+          "old_q": -0.8486437607867517,
+          "new_q": -1.0810326730293696,
+          "tiebreak": "c6d6262cb64cbcab3a666b8ffab5af09f00781c5531d97deb67d03e49527073a"
+        },
+        {
+          "node_id": "n000006",
+          "old_rank": 5,
+          "new_rank": 5,
+          "old_score": -0.17331068007057704,
+          "new_score": -0.32697979301466695,
+          "old_q": -1.0810326730293696,
+          "new_q": -1.2347017859734595,
+          "tiebreak": "1f4a355eec7a8a20d5905022987bf11866143e3223dacf933a2acc7179a6abbe"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 6,
+          "new_rank": 7,
+          "old_score": -0.44208947510679697,
+          "new_score": -0.44300771847819576,
+          "old_q": -1.2161973917090247,
+          "new_q": -1.2171156350804235,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000005",
+          "old_rank": 7,
+          "new_rank": 10,
+          "old_score": -0.4605938693712317,
+          "new_score": -0.5670440806083281,
+          "old_q": -1.2347017859734595,
+          "new_q": -1.341151997210556,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 8,
+          "new_rank": 6,
+          "old_score": -0.46316540785436255,
+          "new_score": -0.4393792282100355,
+          "old_q": -1.2372733244565903,
+          "new_q": -1.2134871448122633,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 9,
+          "new_rank": 9,
+          "old_score": -0.5014114286562301,
+          "new_score": -0.5041216755529916,
+          "old_q": -1.2134871448122633,
+          "new_q": -1.2161973917090247,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 10,
+          "new_rank": 8,
+          "old_score": -0.5670440806083281,
+          "new_score": -0.46316540785436255,
+          "old_q": -1.341151997210556,
+          "new_q": -1.2372733244565903,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": null
+    },
+    {
+      "proposal": "p028",
+      "pre_sha256": "e1cd96804360af92f79309ec31f081fce2d35db088494e3ca954a25295266c2e",
+      "recorded_parent": "n000010",
+      "conditional_parent": "n000010",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000010",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.1545050039172986,
+          "new_score": 0.7874764753980378,
+          "old_q": 0.0,
+          "new_q": -0.3670285285192608,
+          "tiebreak": "6ac5b2e69765aefafbc8ddc20bce3943403578936fea62701e7ce3eaeb986a8e"
+        },
+        {
+          "node_id": "n000009",
+          "old_rank": 2,
+          "new_rank": 2,
+          "old_score": 0.6868855271442301,
+          "new_score": 0.3774258416861902,
+          "old_q": -0.3670285285192608,
+          "new_q": -0.6764882139773007,
+          "tiebreak": "bdd9d7b542584820a778747f83abfcb73bb2ecb69fe8a32f367f7b15257cbc1d"
+        },
+        {
+          "node_id": "n000008",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": 0.3774258416861902,
+          "new_score": 0.2052702948767392,
+          "old_q": -0.6764882139773007,
+          "new_q": -0.8486437607867517,
+          "tiebreak": "d6b3c1b6845653748262c52998055318e7c392f4cacb81d03fb647773b2c9b60"
+        },
+        {
+          "node_id": "n000007",
+          "old_rank": 4,
+          "new_rank": 4,
+          "old_score": 0.30586124313054686,
+          "new_score": 0.07347233088792904,
+          "old_q": -0.8486437607867517,
+          "new_q": -1.0810326730293696,
+          "tiebreak": "c6d6262cb64cbcab3a666b8ffab5af09f00781c5531d97deb67d03e49527073a"
+        },
+        {
+          "node_id": "n000006",
+          "old_rank": 5,
+          "new_rank": 5,
+          "old_score": -0.16831632741929947,
+          "new_score": -0.3219854403633894,
+          "old_q": -1.0810326730293696,
+          "new_q": -1.2347017859734595,
+          "tiebreak": "1f4a355eec7a8a20d5905022987bf11866143e3223dacf933a2acc7179a6abbe"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 6,
+          "new_rank": 7,
+          "old_score": -0.4378302768548573,
+          "new_score": -0.4387485202262561,
+          "old_q": -1.2161973917090247,
+          "new_q": -1.2171156350804235,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000005",
+          "old_rank": 7,
+          "new_rank": 10,
+          "old_score": -0.45633467111929205,
+          "new_score": -0.5627848823563885,
+          "old_q": -1.2347017859734595,
+          "new_q": -1.341151997210556,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 8,
+          "new_rank": 6,
+          "old_score": -0.4589062096024229,
+          "new_score": -0.43512002995809584,
+          "old_q": -1.2372733244565903,
+          "new_q": -1.2134871448122633,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 9,
+          "new_rank": 9,
+          "old_score": -0.4974935360982873,
+          "new_score": -0.5002037829950488,
+          "old_q": -1.2134871448122633,
+          "new_q": -1.2161973917090247,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 10,
+          "new_rank": 8,
+          "old_score": -0.5627848823563885,
+          "new_score": -0.4589062096024229,
+          "old_q": -1.341151997210556,
+          "new_q": -1.2372733244565903,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        }
+      ],
+      "child_id": "n000011"
+    },
+    {
+      "proposal": "p029",
+      "pre_sha256": "5a1bbb8765f2155eb6ab56612971a0b6a53c261a8afd84483c3d504ea0ebfbac",
+      "recorded_parent": "n000011",
+      "conditional_parent": "n000011",
+      "changed": false,
+      "candidates": [
+        {
+          "node_id": "n000011",
+          "old_rank": 1,
+          "new_rank": 1,
+          "old_score": 1.835019299622343,
+          "new_score": 0.13512662904343475,
+          "old_q": 0.0,
+          "new_q": -1.6998926705789081,
+          "tiebreak": "822c7ea14e18f217592d0710b40161a2e757245c8780690d807b340ffbb4a8d6"
+        },
+        {
+          "node_id": "n000007",
+          "old_rank": 2,
+          "new_rank": 4,
+          "old_score": 0.09911211919992136,
+          "new_score": -0.044236565104565084,
+          "old_q": -1.061455988234791,
+          "new_q": -1.2048046725392774,
+          "tiebreak": "c6d6262cb64cbcab3a666b8ffab5af09f00781c5531d97deb67d03e49527073a"
+        },
+        {
+          "node_id": "n000008",
+          "old_rank": 3,
+          "new_rank": 3,
+          "old_score": 0.041825853760615095,
+          "new_score": -0.0020071016296725475,
+          "old_q": -1.0176230328445033,
+          "new_q": -1.061455988234791,
+          "tiebreak": "d6b3c1b6845653748262c52998055318e7c392f4cacb81d03fb647773b2c9b60"
+        },
+        {
+          "node_id": "n000009",
+          "old_rank": 4,
+          "new_rank": 2,
+          "old_score": 0.025988287056033954,
+          "new_score": 0.041825853760615095,
+          "old_q": -1.0334605995490844,
+          "new_q": -1.0176230328445033,
+          "tiebreak": "bdd9d7b542584820a778747f83abfcb73bb2ecb69fe8a32f367f7b15257cbc1d"
+        },
+        {
+          "node_id": "n000006",
+          "old_rank": 5,
+          "new_rank": 6,
+          "old_score": -0.2872950227281059,
+          "new_score": -0.3947239502631963,
+          "old_q": -1.2048046725392774,
+          "new_q": -1.3122336000743677,
+          "tiebreak": "1f4a355eec7a8a20d5905022987bf11866143e3223dacf933a2acc7179a6abbe"
+        },
+        {
+          "node_id": "n000001",
+          "old_rank": 6,
+          "new_rank": 7,
+          "old_score": -0.48211206118430505,
+          "new_score": -0.4785495980776686,
+          "old_q": -1.2645669195960132,
+          "new_q": -1.2610044564893768,
+          "tiebreak": "8dbc167a63ec9f2305ec28c40424142342332c0ed27b38bd2fecf586438aa094"
+        },
+        {
+          "node_id": "n000003",
+          "old_rank": 7,
+          "new_rank": 8,
+          "old_score": -0.512645884310172,
+          "new_score": -0.4850773448190713,
+          "old_q": -1.2951007427218801,
+          "new_q": -1.2675322032307794,
+          "tiebreak": "809a16dec6891e15f4378cbbbb2e2a21fc7c25b8da292c00690eda20519c39f8"
+        },
+        {
+          "node_id": "n000005",
+          "old_rank": 8,
+          "new_rank": 11,
+          "old_score": -0.5297787416626596,
+          "new_score": -0.609945806422898,
+          "old_q": -1.3122336000743677,
+          "new_q": -1.3924006648346061,
+          "tiebreak": "27dd3c467188ac4d3b83902be83bd0432cff64a82be5283777b1cf327124983e"
+        },
+        {
+          "node_id": "n000002",
+          "old_rank": 9,
+          "new_rank": 10,
+          "old_score": -0.547778417338957,
+          "new_score": -0.5448131337041908,
+          "old_q": -1.2675322032307794,
+          "new_q": -1.2645669195960132,
+          "tiebreak": "668b2317d7e2a87217fabb29f41a5e141f5f3b28852450a3c37078454febd780"
+        },
+        {
+          "node_id": "n000004",
+          "old_rank": 10,
+          "new_rank": 9,
+          "old_score": -0.609945806422898,
+          "new_score": -0.512645884310172,
+          "old_q": -1.3924006648346061,
+          "new_q": -1.2951007427218801,
+          "tiebreak": "52e2cdf1be4a7ce6194b5bbe996cd31be38434732e6ab582868c0c313e6910f4"
+        },
+        {
+          "node_id": "n000010",
+          "old_rank": 11,
+          "new_rank": 5,
+          "old_score": -0.7823830207677367,
+          "new_score": -0.11595094973791298,
+          "old_q": -1.6998926705789081,
+          "new_q": -1.0334605995490844,
+          "tiebreak": "6ac5b2e69765aefafbc8ddc20bce3943403578936fea62701e7ce3eaeb986a8e"
+        }
+      ],
+      "child_id": "n000012"
+    }
+  ]
+}

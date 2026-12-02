@@ -64,3 +64,6 @@ python3 /root/compilot-cpu-deploy-20261202/cpu_environment_bundle.py check \
 - 源机完整环境检查 `/root/compilot-cpu-deploy-20261202/source-check.json` 为 **PASS**，8 项检查全部通过；`source_native_acceptance=FAIL`、`stage1d_status=NOT_RUN`、`eligible_for_stage2a=false`。
 
 **尚未验证全新 CPU 上 apt 安装与整包恢复。** 本次 PASS 证明实包对应的源环境依赖与文件一致，不表示新机已恢复成功，也不改变源机噪声闸门失败结论。释放旧 CPU 前，仍应确认 GPU 上的备份传输已完成且压缩包与清单摘要一致。
+# 2026-12-03 本地备份补记
+
+正式 Stage 2A 完成后，封存环境包已完整下载到 `C:/Users/2025111355/Downloads/ComPilot-CPU-Environment-20261202/compilot-env-20261202.tar.gz`（658,064,880 字节），实际 SHA-256 为 `03502a2bb1cd02a1307ca93144f9c5866868c30049a81ad61c9f8acaa34c5871`。同目录 JSON 清单 SHA-256 为 `d39a752778a40a8e3c32fc605eb9be8e8982fb6c74dad433c61dee8063f27a08`。释放云实例后可从这份本地备份向下一台已核验 GPU 节点同步；恢复仍须使用同一清单并重新进行目标机硬件/噪声验收。

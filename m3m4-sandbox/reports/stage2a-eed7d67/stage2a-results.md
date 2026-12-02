@@ -69,3 +69,5 @@ python aggregate_stage2a.py <解包根目录> <新的输出目录>
 脚本检查顺序、种子、T30/总预算、原始请求账本、token 累加、Finalizer、完整 ELF 及验证/测量文件哈希，再向新目录生成派生 JSON 与基础结果表；已有输出目录拒绝覆盖。静态归档说明和本段解读不由脚本生成。
 
 服务器没有自动启动 LARGE、SFT 或其他实验；释放操作留给用户在确认本地归档后执行。
+
+CPU 一键恢复源包也已另行备份至本地：`C:/Users/2025111355/Downloads/ComPilot-CPU-Environment-20261202/compilot-env-20261202.tar.gz`，658,064,880 字节，SHA-256 `03502a2bb1cd02a1307ca93144f9c5866868c30049a81ad61c9f8acaa34c5871`；配套 JSON 清单 SHA-256 `d39a752778a40a8e3c32fc605eb9be8e8982fb6c74dad433c61dee8063f27a08`。两项均实读校验通过，未来换 CPU 的恢复源不再只依赖本次云节点。

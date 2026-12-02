@@ -80,7 +80,7 @@ result=dict(commit=state['experiment_commit'],manifest_sha256=state['manifest_sh
     certification_rate_definition='sum certified_transition / sum independent_schedule_attempt; includes accepted certificate cache hits; physical calls reported separately',
     scope_definition='Exact SCOPE_CONFLICT round status; BATCH_NOT_INDEPENDENT and STALE_ROLE are separate counts.',
     speedup_definition='Geometric mean over all five final_confirmed_speedup values, including 1.0 no-improvement runs; not search speedup.')
-(out/'stage2a-summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+(out/'stage2a-summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8',newline='\n')
 start=datetime.fromisoformat(state['started_at']);end=datetime.fromisoformat(state['finished_at']);zone=timezone(timedelta(hours=8))
 lines=['# Stage 2A 正式 30-run 结果','',f"实机冻结提交 `{state['experiment_commit']}`。北京时间 {start.astimezone(zone):%Y-%m-%d %H:%M:%S} 至 {end.astimezone(zone):%Y-%m-%d %H:%M:%S}，用时 {(end-start).total_seconds()/60:.2f} 分钟。",'',
     f"全部 30 runs 按冻结 Manifest 完成，Finalizer 30/30 PASS；HTTP 共 {state['total_http_post']}/900。每条上限 30，模型提前 STOP 原样保留，没有补满预算。未混入 Smoke，未启动其他实验。",'',
@@ -103,5 +103,5 @@ for g in groups:
 lines+=['','Token 取真实服务 usage 并与逐条 transport receipt 核对；完整逐 run 账本、状态分布、搜索/终验分列及 ELF SHA 见 stage2a-summary.json。',
     '完整原始请求、响应、checkpoint、状态转移、缓存、认证证据、编译产物、独立数值验证和终验读数保留在归档中。',
     '归档及 SHA 核验完成后仍等待用户确认，再停机释放实例。']
-(out/'stage2a-results.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
+(out/'stage2a-results.md').write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
 print(json.dumps(dict(completed=30,total_http=state['total_http_post'],groups=groups),ensure_ascii=False,indent=2))

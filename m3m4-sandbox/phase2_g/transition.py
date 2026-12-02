@@ -165,8 +165,11 @@ def resolve_delta(base, dsl):
         if not re.fullmatch(r"@[A-Za-z0-9_-]+", handle):
             raise Rejection("INVALID_SUBMISSION", "expected a compiler-issued @role")
         entry = index.get(handle)
-        if entry is None or entry[0] != comp:
-            raise Rejection("STALE_ROLE", "role is absent from this state or belongs to another receiver")
+        if entry is None:
+            raise Rejection("STALE_ROLE", "role is absent from this state")
+        if entry[0] != comp:
+            raise Rejection("STALE_ROLE", f"role belongs to receiver {entry[0]}, but the action receiver is {comp}; "
+                            "copy a role from the selected receiver's SCOPE_GROUPS entry")
         names.append(entry[1])
         levels.append(entry[2])
     rank = min(len(spec["levels"]) for spec in tree[comp].values())
@@ -212,7 +215,11 @@ def native_submission(base, serial, request):
     def lookup(match):
         handle = roles.get(match.group())
         if handle is None:
-            raise Rejection("STALE_ROLE", "role was not issued for the selected state")
+            wire = match.group()
+            receiver = re.match(r"@S\d+\.(comp\d+)(?:\.|$)", wire)
+            issued = [name for name in roles if receiver and name.startswith(f"@S{serial}.{receiver[1]}.")]
+            raise Rejection("STALE_ROLE", f"role {wire!r} was not issued for selected state S{serial}; "
+                            f"exact current receiver role IDs: {issued}. Copy the full ID including suffixes.")
         return handle
 
     return dict(base_state_id=base.state_id, state_version=base.version,

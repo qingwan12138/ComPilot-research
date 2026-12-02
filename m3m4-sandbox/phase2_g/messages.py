@@ -12,7 +12,8 @@ BDOUBLE_PATH = Path(__file__).with_name("B-double-prime.txt")
 B_SHA = "5af4c63d1ea61f9be9e3616a3ff82be3f80affb21b3eee54a5dfba59275f9ca1"
 ARMS = ("A+", "A+G", "D+G")
 ACTIONS = "APPLY_DELTA"
-REQUEST_PROTOCOL = dict(version=4, phase="Phase 2", grounded_prompt_revision="short-role-syntax-v3-scope",
+REQUEST_PROTOCOL = dict(version=5, phase="Phase 2", grounded_prompt_revision="short-role-syntax-v3-scope",
+                        feedback_revision="rejected-delta-v1",
                         initial_analysis_requests=0,
                         http_budget_scope="optimization_only_including_retries",
                         optimization_http_cap=30, total_stage2a_http_cap=900)

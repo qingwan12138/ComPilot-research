@@ -34,6 +34,31 @@ def test_one_fence():
     assert messages.parse_g_reply(chr(96)*3+'json\n{"control":"STOP"}\n'+chr(96)*3,"D+G") == {"control":"STOP"}
 
 
+def test_pre_native_rejection_returns_exact_previous_action_to_stateless_model(driver):
+    make, _, _ = driver
+    c = make("A+G")
+    rejected = "comp01.Parallelize(@S0.comp01.j)"
+    c.history.append(dict(parent_state_id=c.states[c.root].state_id, status="STALE_ROLE",
+                          response=dict(control="APPLY_DELTA", deltas=[rejected]),
+                          transition=dict(rolled_back=True, reason="unknown role", steps=[])))
+    assert c.request()["last_outcome"]["rejected_deltas"] == [rejected]
+    assert c.history[-1]["response"]["deltas"] == [rejected]
+
+
+def test_unknown_wire_role_feedback_names_rejected_id_and_current_receiver_roles():
+    from test_stage1bc_state import issued
+    from phase2_g.transition import native_submission, Rejection
+    state = issued()
+    request = dict(base_state_id="S0", state_version=0,
+                   deltas=["comp00.Parallelize(@S0.comp00.missing)"])
+    with pytest.raises(Rejection) as error:
+        native_submission(state, 0, request)
+    assert error.value.status == "STALE_ROLE"
+    assert "@S0.comp00.missing" in str(error.value)
+    assert "@S0.comp00.i" in str(error.value)
+    assert "@S0.comp01.i" not in str(error.value)
+
+
 def test_grounded_response_header_copies_current_state_and_integer_version():
     from test_stage1bc_state import issued
     for serial in (0, 3, 17):

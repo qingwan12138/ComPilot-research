@@ -1,10 +1,11 @@
 {
-  "version": "stage2a-v5-g-scope",
+  "version": "stage2a-v6-g-feedback",
   "order_algorithm": "sha256-sorted-paired-blocks-v1",
   "request_protocol": {
-    "version": 4,
+    "version": 5,
     "phase": "Phase 2",
     "grounded_prompt_revision": "short-role-syntax-v3-scope",
+    "feedback_revision": "rejected-delta-v1",
     "initial_analysis_requests": 0,
     "http_budget_scope": "optimization_only_including_retries",
     "optimization_http_cap": 30,
@@ -420,5 +421,5 @@
   "gate_policy": "all ten gates PASS, real mode, identical code/environment provenance",
   "resume_policy": "preserve order, per-run POST journal and remaining budget",
   "automatic_start": false,
-  "sha256": "5ed84803b0d3c9a36c473eaf785f13e919fb2fc9fbaf1e4288d8e8011ed3ea63"
+  "sha256": "dd46fe81733976481f5250d2ca8714946b4372edc12701a1905a303fd65c3c81"
 }

@@ -299,6 +299,14 @@ class GroundedController:
             for name in ("transition_status","reason","rolled_back"):
                 if name in transition:
                     outcome[name] = transition[name]
+            # Requests are stateless. G1/G2 rejects have no native step, so retain
+            # the model's rejected wire delta as feedback without repairing it.
+            submitted = last.get("response")
+            if transition.get("rolled_back") and isinstance(submitted, dict):
+                deltas = submitted.get("deltas")
+                if isinstance(deltas, list):
+                    outcome["rejected_deltas"] = [bounded_error(value) for value in deltas[:3]
+                                                   if isinstance(value, str)]
             # Keep the native rejection tied to its source computation and action.
             steps = transition.get("steps") or []
             if steps and transition.get("rolled_back"):

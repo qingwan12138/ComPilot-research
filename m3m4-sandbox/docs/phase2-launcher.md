@@ -8,7 +8,7 @@
 2. GPU 已安装 profile 指定的 Python 与 vLLM 0.11.2，具有冻结 Qwen2.5-Coder-7B-Instruct 权重、Tokenizer 和 CPU 环境包。工具不会下载/替换权重或安装别的 vLLM。缺失或 SHA 不符立即失败。
 3. 本地到 GPU、GPU 到 CPU 的免密 SSH 与 known_hosts 均已核验。首次连接请人工核对服务商提供的主机公钥；工具使用 `StrictHostKeyChecking=yes`，不自动接受或刷新密钥。本地 SSH 的隐式转发禁用，专用隧道使用 `ssh -F /dev/null`。
 4. CPU 为 Ubuntu 22.04 x86_64、root 账户，具备 Python 3 与 SSH/SFTP。环境恢复会安装清单锁定的 apt 包版本；源仓库若已不提供准确版本则停止。CPU 的真实硬件、缓存、绑核、flock 和噪声由冻结 Stage 1D 检查，profile 不能改验收阈值。
-5. 运行前确认没有实验在目标 CPU 上执行。工具会检查活动的 `accept_phase2_stage1d.py`，遇到活动验收即拒绝恢复或启动。不要与手工测速、环境打包或其他不受此工具管理的程序并行。
+5. 运行前确认没有实验在目标 CPU 上执行。指定 CPU 后，第一步即检查活动的 `accept_phase2_stage1d.py`、`run_phase2_stage1d.py`、`orchestrate_stage2a.py` 或 `phase2_g.runner`；发现任何一项便停止后续恢复、服务准备和隧道操作。切卡的 `stop-tunnel` 使用同样检查。不要与手工测速、环境打包或其他不受此工具管理的程序并行；未指定 CPU 的 GPU 独立启动无法检查其他节点的活动。
 
 内置 `clone4090` 指向 `root@connect.bjb1.seetacloud.com:13275`。CPU 通过 `--cpu-host` 指定。环境包锁定为 `compilot-env-20261202.tar.gz`，archive SHA-256 为 `03502a2bb1cd02a1307ca93144f9c5866868c30049a81ad61c9f8acaa34c5871`，清单文件 SHA-256 为 `d39a752778a40a8e3c32fc605eb9be8e8982fb6c74dad433c61dee8063f27a08`。
 
@@ -40,6 +40,8 @@ python $launcher start --profile clone4090 --cpu-host 8.136.215.49 --commit $com
 这些命令是可选入口，不要求依次全执行；完整验收模式自行准备两端。重复恢复时校验并复用相同文件，但每次留下新的自检报告，不覆盖原文件。完整权重校验会读取约 15 GB 文件，应在实验开始前进行。
 
 Stage 0 的两个指定闸门通过时，启动器可返回 0；完整 `stage1d-gate.json` 仍保留其余八项 `UNKNOWN` 与 `eligible_for_stage2a=false`，不得将部分验收当成十项通过。`--stage all` 必须十项全 `PASS`、`provenance.mode=real` 且验收进程退出 0，启动器才成功。无论何种结果均不会启动 Stage 2A。
+
+正式 Stage 2A 需单独的人工授权，由运行窗口的外层编排按冻结 `stage2a_manifest.frozen.json` 调用已验收核心提交 `eed7d676a7389a9d9dce68df4ed4f1096a864c33` 的 `scripts/run_phase2_stage1d.py`。该脚本名称沿用 Stage 1D，实际单条正式 run 显式设置 `--budget-axis T --budget-limit 30`；三臂、两个 MEDIUM 程序、五种子共 30 runs 的顺序与停止条件由冻结 manifest 约束。新增启动器和文档提交不会替换正在执行的冻结核心提交。
 
 ## 切换两到三台 GPU
 

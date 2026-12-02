@@ -50,6 +50,32 @@ def test_cpu_mode_has_no_service_model_or_acceptance_steps():
     assert not {"model_receipt", "native_acceptance", "gpu_service"}.intersection(steps)
 
 
+@pytest.mark.parametrize("script", ["accept_phase2_stage1d.py", "run_phase2_stage1d.py", "orchestrate_stage2a.py", "phase2_g.runner"])
+def test_cpu_busy_blocks_native_and_formal_experiment_scripts(tmp_path, script):
+    process = tmp_path / "123"
+    process.mkdir()
+    (process / "cmdline").write_bytes(("python3\0/frozen/" + script + "\0").encode())
+    with pytest.raises(ValueError, match="experiment"):
+        launcher.cpu_busy(proc=tmp_path)
+    with pytest.raises(ValueError, match="experiment"):
+        exec(launcher.cpu_busy_probe(proc=tmp_path), {})
+
+
+def test_gpu_mode_checks_cpu_before_model_activity():
+    assert launcher.describe(job("gpu"))["steps"][0] == "cpu_idle"
+
+
+def test_formal_experiment_blocks_all_following_launcher_steps(tmp_path):
+    calls = []
+    def action(step):
+        calls.append(step)
+        if step == "cpu_idle":
+            raise ValueError("Stage2A experiment is active")
+        pytest.fail("must not restore environment, touch service, or open tunnel")
+    result = launcher.run_steps(job(), tmp_path, action)
+    assert result["status"] == "FAIL" and calls == ["cpu_idle"]
+
+
 def test_gpu_mode_does_not_restore_or_run_cpu():
     steps = launcher.describe(job("gpu"))["steps"]
     assert "gpu_service" in steps and "model_receipt" in steps

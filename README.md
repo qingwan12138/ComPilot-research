@@ -39,6 +39,8 @@ python $launcher start --profile clone4090 --cpu-host 8.136.215.49 --commit $com
 
 2026-12-02，核心提交 `eed7d676a7389a9d9dce68df4ed4f1096a864c33` 经原有手工编排完成真实 Stage 1D：十项 PASS、六条 Smoke/Finalizer 通过，Stage 2A 尚未启动。该记录属于核心实验验收，**不等同于新增一键启动器已经完成远端端到端验证**。
 
+正式 Stage 2A 经人工批准后，由外层编排按冻结 manifest 调用已验收提交的原生 runner，保持 30 runs、每条 T=30；不通过本启动器自动启动。启动器的 CPU 忙碌检查同时识别验收、原生 runner 和 `orchestrate_stage2a.py`，实验活动时拒绝恢复环境或关闭其模型隧道。
+
 ## P0 历史冻结记录
 
 feasibility-v1.1 已停在 **Gate A**，等待人工审阅。4 个 MEDIUM 程序各完成 2 个独立 T30 run，合计 240 个不同调度，41 个通过独立数值验证并完成测速。

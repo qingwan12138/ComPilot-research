@@ -30,6 +30,8 @@ TOKENIZER = "/root/compilot-stage1d-inputs/tokenizer"
 REVISION = "c03e6d358207e414f1eca0bb1891e29f1db0e242"
 ENDPOINT = "http://127.0.0.1:17604/v1"
 OPTIONS = ["-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=15"]
+CPU_EXPERIMENT_ENTRIES = ("accept_phase2_stage1d.py", "run_phase2_stage1d.py",
+                          "orchestrate_stage2a.py", "phase2_g.runner")
 HARD_GATES = (
     "environment_fingerprint", "real_model_post", "native_certification_all_arms",
     "real_bve_all_arms", "scope_conflict_preserves_state", "independent_batch",
@@ -109,7 +111,7 @@ def make_job(profiles, profile_name, cpu_host, commit, run_id, mode, stage):
 
 
 def describe(job):
-    steps = ["gpu_checkout"]
+    steps = (["cpu_idle"] if job["cpu"]["host"] else []) + ["gpu_checkout"]
     if job["mode"] != "gpu":
         steps += ["cpu_transport", "restore_cpu", "cpu_checkout"]
     if job["mode"] != "cpu":
@@ -272,14 +274,23 @@ def owned_process(record):
         return False
 
 
-def cpu_busy():
-    for path in Path("/proc").glob("[0-9]*/cmdline"):
+def cpu_busy(proc=Path("/proc")):
+    for path in proc.glob("[0-9]*/cmdline"):
         try:
             argv = path.read_bytes().decode(errors="replace").split("\0")
-            if any(Path(arg).name == "accept_phase2_stage1d.py" for arg in argv):
-                raise ValueError("CPU already has an active Stage1D acceptance process")
+            if any(Path(arg).name in CPU_EXPERIMENT_ENTRIES for arg in argv):
+                raise ValueError("CPU already has an active Phase2 experiment process")
         except FileNotFoundError:
             continue
+
+
+def cpu_busy_probe(proc=Path("/proc")):
+    # The GPU-only and stop paths cannot assume that the CPU has a deployed worker.
+    return ("from pathlib import Path\n"
+            f"for p in Path({str(proc)!r}).glob('[0-9]*/cmdline'):\n"
+            " try: args=p.read_bytes().decode(errors='replace').split('\\0')\n"
+            " except FileNotFoundError: continue\n"
+            f" if any(Path(a).name in {CPU_EXPERIMENT_ENTRIES!r} for a in args): raise ValueError('CPU has an active Phase2 experiment')\n")
 
 
 def cpu_action(job, action):
@@ -349,6 +360,10 @@ class Coordinator:
 
     def gpu_checkout(self):
         return checkout(self.work / "code.bundle", self.job["bundle_sha256"], self.job["shallow"], self.job["commit"], self.code)
+
+    def cpu_idle(self):
+        command(ssh_command(self.job["cpu"], ["python3", "-c", cpu_busy_probe()]))
+        return {"idle": True}
 
     def cpu_transport(self):
         env = self.job["environment"]
@@ -457,12 +472,7 @@ class Coordinator:
         record = json.loads(saved.read_text())
         if not owned_process(record):
             return {"status": "NOT_RUNNING", "process": record}
-        probe = ("from pathlib import Path\n"
-                 "for p in Path('/proc').glob('[0-9]*/cmdline'):\n"
-                 " try: args=p.read_bytes().decode(errors='replace').split('\\0')\n"
-                 " except FileNotFoundError: continue\n"
-                 " if any(Path(a).name=='accept_phase2_stage1d.py' for a in args): raise RuntimeError('CPU acceptance is active')\n")
-        command(ssh_command(self.job["cpu"], ["python3", "-c", probe]))
+        self.cpu_idle()
         # Recheck identity after the SSH round trip, guarding against PID reuse.
         if not owned_process(record):
             raise ValueError("tunnel PID identity changed; refusing to signal")

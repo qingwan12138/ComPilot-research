@@ -1,5 +1,7 @@
 # Phase 2 Stage 1D 开机前本地验收报告
 
+后续状态（2026-12-02 23:44）：`eed7d67` 已在新 8-vCPU 主机完整通过真实 Stage 1D 十项硬闸门，Stage 2A 未启动，等待人工核验；详见 [原生验收报告](phase2-stage1d-native-eed7d67.md)。最新本地启动器提交 `e263c7f` 全量测试为 539 passed、4 skipped、190 subtests passed。以下保留最初开机前报告，不改写历史结论。
+
 日期：2026-12-02。分支：`phase2/stage1b-g-v1`。实施基线：`252f1bc257887d830b6af35b02341bd1a5156df9`。本报告随工程保障提交一起冻结，提交号以 Git 历史为准。
 
 **本地工程验收通过：474 passed、4 skipped、190 subtests passed；退出码 0。原生 Stage 1D 尚未执行，Stage 2A 禁止启动。** 本次保留已批准的路线 2 架构，没有新增研究模块。所有 pytest 均在 Windows 本地执行；澄清测试位置期间仅对既有 GPU 主机做过只读主机名/目录/Python 环境检查，没有上传、服务器 pytest、云端开机或模型 POST。

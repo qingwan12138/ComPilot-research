@@ -25,7 +25,7 @@ class FixtureState:
         return cls(raw["prefix"])
 
     def prompt_contract(self):
-        return {"state_id":self.state_id, "state_version":self.version, "menu":[["a"]]}
+        return {"state_id":self.state_id, "state_version":self.version, "SCOPE_GROUPS":[{"roles":["@axis"]}]}
 
     def menu(self):
         return [{"action_id": "a"}]
@@ -33,7 +33,7 @@ class FixtureState:
 
 class Engine:
     def preview(self, base, submission):
-        assert submission["state_id"] == base.state_id
+        assert submission["base_state_id"] == base.state_id
         return (*base.prefix, "T")
 
     def apply(self, base, submission):
@@ -55,9 +55,9 @@ def driver():
                        active_schedule=list(state.prefix))
     def run(c, control, measurement=None, verification=None, product=None):
         req = c.request()
-        return c.step({"control": control, "state_id": req["state_id"],
+        return c.step({"control": control, "base_state_id": req["state_id"],
                        "state_version": req["state_version"],
-                       "actions": [{"affordance_id":"a", "parameters":[]}]},
+                       "deltas": ["comp00.Parallelize(@axis)"]},
                       engine=Engine(), build=lambda state: product or fixture.art,
                       verify=lambda b: verification or fixture.valid,
                       measure=lambda b,v: measurement or fixture.confirmed, bind_node=bind,
@@ -160,8 +160,8 @@ def test_failed_physical_build_is_billed(driver):
     make, _, _ = driver
     c = make("A+G")
     req = c.request()
-    wire = {"control":"APPLY_DELTA","state_id":req["state_id"],"state_version":req["state_version"],
-            "actions":[{"affordance_id":"a"}]}
+    wire = {"control":"APPLY_DELTA","base_state_id":req["state_id"],"state_version":req["state_version"],
+            "deltas":["comp00.Parallelize(@axis)"]}
     def fail(state):
         raise OSError("fixture backend failure")
     row = c.step(wire,engine=Engine(),build=fail,verify=None,measure=None)
@@ -191,8 +191,8 @@ def test_batch_rollback_bills_submitted_atoms_but_only_attempted_native_calls(dr
                                    receipt={"rolled_back":True,"steps":[{},{}]})
     c = make("A+G")
     req = c.request()
-    row = c.step({"control":"APPLY_DELTA","state_id":req["state_id"],"state_version":req["state_version"],
-                  "actions":[{"affordance_id":"a"}]*3}, engine=Rollback(), build=None, verify=None, measure=None)
+    row = c.step({"control":"APPLY_DELTA","base_state_id":req["state_id"],"state_version":req["state_version"],
+                  "deltas":["comp00.Parallelize(@axis)"]*3}, engine=Rollback(), build=None, verify=None, measure=None)
     assert row["ledger_delta"]["atomic_action_attempt"] == 3
     assert row["ledger_delta"]["atomic_native_check"] == 2
     assert row["ledger_delta"]["independent_schedule_attempt"] == 1
@@ -277,13 +277,13 @@ def test_model_request_has_grounded_grammar_pointers_and_last_outcome(driver):
     make, run, f = driver
     c = make("A+G")
     req = c.request()
-    assert req["menu"] == [["a"]] and req["control_grammar"]["APPLY_DELTA"]["state_id"] == req["state_id"]
-    assert set(req["pointers"]) == {"root", "active", "incumbent"}
+    assert req["SCOPE_GROUPS"] and "APPLY_DELTA" in req["controls"]
+    assert {"root_state","active_state","incumbent_state"} <= req.keys()
     row = run(c,"APPLY_DELTA", f.noisy)
     assert set(row["features"]) == {"top2","m4_in_prompt","prefix_recovery","stage_coverage"}
     later = c.request()
-    assert later["pointers"]["active"]["node_id"] == row["child_id"]
-    assert later["pointers"]["incumbent"]["node_id"] == c.root
+    assert later["active_state"]["node_id"] == row["child_id"]
+    assert later["incumbent_state"]["node_id"] == c.root
     assert later["last_outcome"]["status"] == "UNCONFIRMED"
     assert later["last_outcome"]["base_state_id"] == req["state_id"]
-    assert "REVERT_INCUMBENT" not in make("D+G").request()["control_grammar"]
+    assert "REVERT_INCUMBENT" not in make("D+G").request()["controls"]

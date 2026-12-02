@@ -1,10 +1,20 @@
 """Load exact pure VG functions without importing the Linux-only native stack."""
 import ast
 import hashlib
+import os
 from pathlib import Path
 from types import ModuleType
 
-ROOT = Path(__file__).resolve().parents[2] / "P0.6-final" / "vg"
+def frozen_root():
+    bundled = Path(__file__).resolve().parents[2]
+    if os.environ.get("PHASE2_FROZEN_ROOT"):
+        return Path(os.environ["PHASE2_FROZEN_ROOT"]).resolve(strict=True)
+    if (bundled / "P0.6-final" / "vg" / "binding.py").is_file():
+        return bundled
+    return (bundled / "feasibility-v1.1").resolve(strict=True)
+
+
+ROOT = frozen_root() / "P0.6-final" / "vg"
 binding = ModuleType("frozen_vg_binding")
 
 

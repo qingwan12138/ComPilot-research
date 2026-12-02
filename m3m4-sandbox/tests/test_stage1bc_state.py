@@ -84,6 +84,8 @@ def test_issuance_needs_compiler_evidence(invalid):
 def test_native_vg_accepted_cases_round_trip():
     from pathlib import Path
     from phase2_stage1a.lexical import protocol
+    from phase2_g.transition import resolve_delta
+    from scripts.verify_phase2_stage1bc import archived_delta
     cases = json.loads((Path(__file__).resolve().parents[2] / "P0.6-final/vg/native-test-raw.json").read_bytes())
     seen = set()
     for case in cases:
@@ -99,6 +101,8 @@ def test_native_vg_accepted_cases_round_trip():
             choice = state.resolve(cmd.op, cmd.comp, refs, other=other)
             assert set(choice.affected) == set(step["affected_computations"])
             assert choice.roles == tuple(b["role"] for b in step["bindings"])
+            external, factors = resolve_delta(state, archived_delta(state, step))
+            assert external == choice and external.render(factors) == choice.render(factors)
             seen.add(cmd.op)
     assert seen == {"Interchange", "Parallelize", "Reverse", "Skew", "Fuse", "Tile2D", "Tile3D", "Unroll"}
 
@@ -112,7 +116,7 @@ def test_unknown_never_overrides_proven_scope_conflict():
 
 
 
-def test_compact_menu_roundtrip_and_size_3mm(tmp_path):
+def test_factorized_scope_groups_roundtrip_and_size_3mm(tmp_path):
     from pathlib import Path
     from phase2_stage1a.evidence import extracted_runs
     sandbox = Path(__file__).resolve().parents[1]
@@ -126,29 +130,23 @@ def test_compact_menu_roundtrip_and_size_3mm(tmp_path):
         call = trace["calls"][trace["steps"][i-1]["native_call_indices"][-1] if i else 0]
         state = State.issued(run, i, step["before"], call, prefix=[s["action"] for s in trace["steps"][:i]])
         prompt = state.prompt_contract()
-        roles = prompt["roles"]
-        assert prompt["state_version"] == i
-        assert len(prompt["menu"]) == len(state.menu())
-        for old in last_handles:
-            with pytest.raises(ValueError):
-                state.lookup(old)
-        last_handles = []
-        for row, action in zip(prompt["menu"], state.enumerate_actions()):
-            handle, op, axes, scope, flags, unroll_max = row
-            last_handles.append(handle)
-            assert state.lookup(handle) == action
-            assert prompt["operations"][op] == action.op
-            assert [roles[n][2] for n in axes] == list(action.roles)
-            assert [roles[n][0] for n in axes] == [action.comp] * len(action.levels) + ([action.other] if action.other else [])
-            assert tuple(prompt["scopes"][scope]) == action.affected
-            assert tuple(prompt["qualifications"][flags]) == action.flags
-            assert unroll_max == action.unroll_extent
+        roles = [r for g in prompt["SCOPE_GROUPS"] for r in g["roles"]]
+        assert prompt["state_version"] == i and "menu" not in prompt
+        handles = [r["id"] for r in roles]
+        assert len(set(handles)) == len(roles) and not set(handles).intersection(last_handles)
+        last_handles = handles
+        for group in prompt["SCOPE_GROUPS"]:
+            for row in group["roles"]:
+                spec = state.tree[row["receiver"]][row["computation"]]["levels"][row["level"]]
+                assert group["members"] == sorted(spec["members"])
+                assert row["bounds"] == [spec.get("lower"), spec.get("upper")]
+                assert row["role"] == spec["role"]
         assert state.prompt_contract() == prompt
         size = lambda v: len(json.dumps(v, separators=(",", ":")).encode())
         original = size({"contract": state.contract(), "menu": state.menu()})
         condensed = size(prompt)
         assert condensed < original // 5
-        print(f"3mm prefix={i} actions={len(last_handles)} expanded={original} compact={condensed}")
+        print(f"3mm prefix={i} roles={len(last_handles)} expanded={original} compact={condensed}")
         audit = state.certified_contract()
         assert audit["compiler_receipt"] == call and audit["computation_tree"] == state.tree
         assert audit["role_mapping"] == state.role_mapping()
@@ -176,3 +174,46 @@ def test_reference_constraints_and_unresolved_history():
                                ("comp00.Parallelize(L1)", "Interchange", ("L0", "L1"))]:
         state = State.issued("p", 1, tree, NATIVE, prefix=(previous,))
         assert "UNKNOWN" in state.resolve(op, "comp00", axes).flags
+
+def test_factorized_prompt_and_scoped_lookup_do_not_enumerate(monkeypatch):
+    from phase2_g.transition import Engine
+    state = issued()
+    monkeypatch.setattr(State, "enumerate_actions", lambda self: pytest.fail("flat action enumeration"))
+    contract = state.prompt_contract()
+    groups = contract["SCOPE_GROUPS"]
+    assert {tuple(g["members"]) for g in groups} == {("a",), ("a", "b")}
+    roles = [r for g in groups for r in g["roles"] if r["receiver"] == "comp00"]
+    roles.sort(key=lambda r: r["level"])
+    r0, _, r2 = [r["id"] for r in roles]
+    engine = Engine(lambda *args: pytest.fail("unexpected native call"))
+    def request(s, dsl):
+        return dict(base_state_id=s.state_id, state_version=s.version, deltas=[dsl])
+    def outcome(s, dsl):
+        return engine.apply(s, request(s, dsl)).status
+    assert engine.preview(state, request(state, f"comp00.Reverse({r0})")) == ("comp00.Reverse(L0)",)
+    assert outcome(issued(1), f"comp00.Reverse({r0})") == "STALE_ROLE"
+    assert outcome(state, f"comp01.Reverse({r0})") == "STALE_ROLE"
+    assert outcome(state, f"comp00.Interchange({r0},{r2})") == "SCOPE_CONFLICT"
+    assert outcome(state, "comp00.Reverse(L0)") == "INVALID_SUBMISSION"
+
+
+def test_roles_from_sibling_branch_fail_with_current_envelope():
+    from phase2_g.transition import Engine
+    root = issued()
+    left, right = [State.issued(root.program, 1, root.tree, NATIVE, base_state_id=parent)
+                   for parent in ("left", "right")]
+    old = left.role_handle("comp00", "a", 0)
+    result = Engine(lambda *_: pytest.fail("cross-branch role reached VG")).apply(right, {
+        "base_state_id": right.state_id, "state_version": 1, "deltas": [f"comp00.Reverse({old})"]})
+    assert result.status == "STALE_ROLE" and result.actions_attempted == 0
+
+
+def test_visible_shared_role_aliases_resolve_in_a_multi_computation_receiver():
+    from phase2_g.transition import resolve_delta
+    tree = issued().tree
+    tree["comp00"].update(tree.pop("comp01"))
+    state = State.issued("shared block", 0, tree, NATIVE)
+    for name in ("a", "b"):
+        handle = state.role_handle("comp00", name, 0)
+        action, _ = resolve_delta(state, f"comp00.Parallelize({handle})")
+        assert action.affected == ("a", "b")

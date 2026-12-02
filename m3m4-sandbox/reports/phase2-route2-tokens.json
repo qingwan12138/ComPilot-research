@@ -1,0 +1,218 @@
+{
+  "archive_sha256": "63dcebde0f034ca0591b6a331e247724c0904f93221a6dc3b62c61701d0b6516",
+  "tokenizer_sha256": "bf17f5ba7b8776469e76db54cd2b07bd505ac4a7611505accbc43b6a58d9bf5d",
+  "archive_billing_exact": 1350,
+  "reference_revision": "c5e7d10cb276b2adc5ceec7ae66385a12a80428a",
+  "window": 8192,
+  "reserve": 512,
+  "cases": [
+    {
+      "run": "gemm-MEDIUM-s53-A",
+      "pick": "p027",
+      "depth": 0,
+      "program_sha256": "c2e2c6b5d0e34dde110ec845e3741caa1cbe84fe84213c1bbc984f05e7423d5b",
+      "timings": [
+        "gemm-MEDIUM-s53-A/unscheduled/times.jsonl"
+      ],
+      "arms": {
+        "A+": {
+          "input_tokens": 1315,
+          "reserve": 512,
+          "total": 1827,
+          "fits": true,
+          "messages_sha256": "0ed3260e57c48b70ef48f32cc531bc9738d0c1809bfb87cc26f4b3aa84cde184"
+        },
+        "A+G": {
+          "input_tokens": 1668,
+          "reserve": 512,
+          "total": 2180,
+          "fits": true,
+          "messages_sha256": "66ac409bb29cccd4ab6f3b5e866af28dcc30fa19ef8a0debda08f48144afb420",
+          "reference_input": 2575,
+          "reference_sha256": "18fd589ba583e5650488860befde2b459c94d027534e2a84eadd73b7c603efeb"
+        },
+        "D+G": {
+          "input_tokens": 1583,
+          "reserve": 512,
+          "total": 2095,
+          "fits": true,
+          "messages_sha256": "25486a30ead265eff89ebc576d80de3093fac8877c258ce5c7a94be036a468ef",
+          "reference_input": 2343,
+          "reference_sha256": "ae81ecef1240611359fab6cdeb52457e0f2d04711fb654e40052a3b198d8abb8"
+        }
+      }
+    },
+    {
+      "run": "3mm-MEDIUM-s11-D",
+      "pick": "p015",
+      "depth": 0,
+      "program_sha256": "b03c5a4e029a48126580c7e4c4b22a302acec1bdee544e649becc1735a8c61bc",
+      "timings": [
+        "3mm-MEDIUM-s11-D/unscheduled/times.jsonl"
+      ],
+      "arms": {
+        "A+": {
+          "input_tokens": 1708,
+          "reserve": 512,
+          "total": 2220,
+          "fits": true,
+          "messages_sha256": "de8130780ed39cde5e52b53e189d7f2f307af1896cfa1ec28605d0c5ba86e277"
+        },
+        "A+G": {
+          "input_tokens": 2476,
+          "reserve": 512,
+          "total": 2988,
+          "fits": true,
+          "messages_sha256": "8fb8489dc3268f8abb653e205d980888956a7617297a135a11ed8b932ce2ab16",
+          "reference_input": 6104,
+          "reference_sha256": "0ddcc032ccba51d52ccd7bdfb9bbb70eae42f553509277c5fbc39bc30219ffb7"
+        },
+        "D+G": {
+          "input_tokens": 2383,
+          "reserve": 512,
+          "total": 2895,
+          "fits": true,
+          "messages_sha256": "2b3749eba369da49c6d1859fc92d4fbf1254f43071012d2f70397b2e98dc7828",
+          "reference_input": 5848,
+          "reference_sha256": "aa1559186a3cf48b6da3ac61adedff9fa40e88145c42c8b5ba7f0e2667348a47"
+        }
+      }
+    },
+    {
+      "run": "3mm-MEDIUM-s11-D",
+      "pick": "p015",
+      "depth": 3,
+      "program_sha256": "b03c5a4e029a48126580c7e4c4b22a302acec1bdee544e649becc1735a8c61bc",
+      "timings": [
+        "3mm-MEDIUM-s11-D/unscheduled/times.jsonl",
+        "3mm-MEDIUM-s11-D/p020/times.jsonl"
+      ],
+      "arms": {
+        "A+": {
+          "input_tokens": 2030,
+          "reserve": 512,
+          "total": 2542,
+          "fits": true,
+          "messages_sha256": "97163ad821e8c124f57a3b04ac4f70fa04ca258d0268fe0d7e88dadac908f9a7"
+        },
+        "A+G": {
+          "input_tokens": 3526,
+          "reserve": 512,
+          "total": 4038,
+          "fits": true,
+          "messages_sha256": "bf0ae2c85e6d9e9d6a3e22828e6657fa6df1d60be8b69c918468ca935240d9ff",
+          "reference_input": 11435,
+          "reference_sha256": "6b310d1fa6b31d01a5b89bbb2e8bfc95a3468ad5347a1054369b00366adb5010"
+        },
+        "D+G": {
+          "input_tokens": 3433,
+          "reserve": 512,
+          "total": 3945,
+          "fits": true,
+          "messages_sha256": "3ffc2a37eed38f84b438ec6e5e3584cbe7ee7496040cd360c70c6c04b2eca885",
+          "reference_input": 11173,
+          "reference_sha256": "a38712d0d0c5387ea54a4f48dcbb263e411c4bcb0cd8a8af185e4b6c21f4c9ea"
+        }
+      }
+    },
+    {
+      "run": "fdtd-2d-MEDIUM-s11-D",
+      "pick": "p022",
+      "depth": 0,
+      "program_sha256": "99896e0d4f1de78764a42cde2037708c74964c7cf37a91befc2faa220ec78209",
+      "timings": [
+        "fdtd-2d-MEDIUM-s11-D/unscheduled/times.jsonl"
+      ],
+      "arms": {
+        "A+": {
+          "input_tokens": 1641,
+          "reserve": 512,
+          "total": 2153,
+          "fits": true,
+          "messages_sha256": "16f270a85ef611cb13d3409b410a15eb7cdd6cb5e87bc669f32fa23819629ee6"
+        },
+        "A+G": {
+          "input_tokens": 2232,
+          "reserve": 512,
+          "total": 2744,
+          "fits": true,
+          "messages_sha256": "1d72c878b8a23df1b9b99acae00f620bfe44b659aa807f9a842766da0e6fcb95",
+          "reference_input": 4243,
+          "reference_sha256": "c8f38570ff55c173d8422a91631b7124d7d1c16b08cd5d9c32165e63122b1eb8"
+        },
+        "D+G": {
+          "input_tokens": 2147,
+          "reserve": 512,
+          "total": 2659,
+          "fits": true,
+          "messages_sha256": "07466cb89a191c14d6c513a83097dab0e87b35d933153fa270536a4d49b3fb7d",
+          "reference_input": 4011,
+          "reference_sha256": "a5512f1dec7c763fe98c9251de6b74829079d4aefdf6ba7a600d4df37b16c026"
+        }
+      }
+    },
+    {
+      "run": "3mm-MEDIUM-s11-E",
+      "pick": "p004",
+      "depth": 6,
+      "program_sha256": "b03c5a4e029a48126580c7e4c4b22a302acec1bdee544e649becc1735a8c61bc",
+      "timings": [
+        "3mm-MEDIUM-s11-E/unscheduled/times.jsonl",
+        "3mm-MEDIUM-s11-E/p004/times.jsonl"
+      ],
+      "arms": {
+        "A+": {
+          "input_tokens": 2169,
+          "reserve": 512,
+          "total": 2681,
+          "fits": true,
+          "messages_sha256": "a51686796df3dd0ee092d5146e307e8032ed0f24ec5f692ca1fdb9c3d925e426"
+        },
+        "A+G": {
+          "input_tokens": 3865,
+          "reserve": 512,
+          "total": 4377,
+          "fits": true,
+          "messages_sha256": "0a6e0927adefa9c1df8b61b12167e319d78bd30f031fa0cf054082257d2fafbe",
+          "reference_input": 14513,
+          "reference_sha256": "961f93f085a91c11fb4f5ddec3393e5ee6bb65bd81c6a57649a1bf4b74dbdec7"
+        },
+        "D+G": {
+          "input_tokens": 3776,
+          "reserve": 512,
+          "total": 4288,
+          "fits": true,
+          "messages_sha256": "83271369bd3566fbc6add09280c991d66d24df10b8fa33e0451f1edf80e2481a",
+          "reference_input": 14257,
+          "reference_sha256": "f87c5c74092d1ffaa37f9f109cb909f7cf623b4bfc842b27cb2d840d5a8a0a4e"
+        }
+      }
+    }
+  ],
+  "model_visible_excerpt": {
+    "source": "3mm-MEDIUM-s11-D/p015",
+    "arm": "A+G",
+    "start_line": 35,
+    "lines": [
+      "{",
+      "\"state_id\":\"state-b812142524089f64317b70ddeb0d8e8f264b16d0da567d71c11c588e04bcc8dc\",",
+      "\"state_version\":3,",
+      "\"parent_state_id\":\"state-7b03e168071dc1fe4cf50a9ceac00d7b803e2aa3167255c248680fc0f03f75db\",",
+      "\"active_prefix\":[\"comp01.Tile2D(L1,L2,32,32)\",\"comp03.Tile2D(L1,L2,32,32)\",\"comp05.Tile2D(L1,L2,32,32)\"],",
+      "\"program\":\"30cf745b849e1157b85dc465c4767dfeffa2e278af78ee1b300ca4954f0400c5\",",
+      "\"SCOPE_GROUPS\":[",
+      "{\"kind\":\"shared\",\"members\":[\"AB\",\"AB_init\"],\"roles\":[",
+      "{\"id\":\"@XD73s5Yko3o-\",\"receiver\":\"comp00\",\"computation\":\"AB_init\",\"level\":0,\"role\":\"i\",\"bounds\":[0,180],\"schedule_level\":0},",
+      "{\"id\":\"@3WEnSNJg_0oN\",\"receiver\":\"comp00\",\"computation\":\"AB_init\",\"level\":1,\"role\":\"l.outer\",\"bounds\":[0,6],\"schedule_level\":1},",
+      "{\"id\":\"@7hNvzJVKTl4X\",\"receiver\":\"comp00\",\"computation\":\"AB_init\",\"level\":2,\"role\":\"k.outer.guard0\",\"bounds\":[0,7],\"schedule_level\":2},",
+      "{\"id\":\"@0pq_Tyc1rIE5\",\"receiver\":\"comp00\",\"computation\":\"AB_init\",\"level\":3,\"role\":\"l.inner\",\"bounds\":[0,\"min(31, -32 * c3 + 189)\"],\"schedule_level\":3},",
+      "{\"id\":\"@ZB01AitSg0IH\",\"receiver\":\"comp01\",\"computation\":\"AB\",\"level\":0,\"role\":\"i\",\"bounds\":[0,180],\"schedule_level\":0},",
+      "{\"id\":\"@9To3iAC9rxsA\",\"receiver\":\"comp01\",\"computation\":\"AB\",\"level\":1,\"role\":\"l.outer\",\"bounds\":[0,6],\"schedule_level\":1},",
+      "{\"id\":\"@9nBbKwIq8Ttq\",\"receiver\":\"comp01\",\"computation\":\"AB\",\"level\":2,\"role\":\"k.outer\",\"bounds\":[0,7],\"schedule_level\":2},",
+      "{\"id\":\"@XWs9-pv5QFNO\",\"receiver\":\"comp01\",\"computation\":\"AB\",\"level\":3,\"role\":\"l.inner\",\"bounds\":[0,\"min(31, -32 * c3 + 189)\"],\"schedule_level\":3}]},",
+      "{\"kind\":\"private\",\"members\":[\"AB\"],\"roles\":[",
+      "{\"id\":\"@Gdc_Mb7_DQw1\",\"receiver\":\"comp01\",\"computation\":\"AB\",\"level\":4,\"role\":\"k.inner\",\"bounds\":[0,\"min(31, -32 * c5 + 199)\"],\"schedule_level\":4}]},"
+    ],
+    "messages_sha256": "bf0ae2c85e6d9e9d6a3e22828e6657fa6df1d60be8b69c918468ca935240d9ff"
+  }
+}

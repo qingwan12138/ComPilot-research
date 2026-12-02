@@ -1,13 +1,14 @@
 """Atomic application of compiler-scoped selections. No transport or search policy."""
 from __future__ import annotations
 
+import re
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Callable
 from types import SimpleNamespace
 
 from phase2_stage1a.lexical import _bound_final, protocol
-from .state import Action, State
+from .state import Action, CandidateConflict, State
 from .vg import binding
 
 
@@ -80,7 +81,80 @@ def _independent(footprints):
         occupied_nodes.update(path)
 
 
+# External grammar is deliberately closed. Resolve one requested tuple, never an action catalog.
+_SIGNATURES = {"Parallelize": (1, 0), "Reverse": (1, 0), "Unroll": (1, 1),
+               "Interchange": (2, 0), "Skew": (2, 0), "Tile2D": (2, 2),
+               "Tile3D": (3, 3), "Fuse": (1, 0)}
+
+
+def resolve_delta(base, dsl):
+    match = re.fullmatch(r"(comp[0-9]+)\.([A-Za-z0-9]+)\(([^()]*)\)", dsl) if isinstance(dsl, str) else None
+    if not match or match[2] not in _SIGNATURES:
+        raise Rejection("INVALID_SUBMISSION", "expected receiver.Op(@role,...[,integer factors])")
+    comp, op, body = match.groups()
+    args = [token.strip() for token in body.split(",")]
+    other = args.pop(0) if op == "Fuse" else None
+    tree = base.tree
+    if comp not in tree or (op == "Fuse" and (other == comp or other not in tree
+            or len(tree[comp]) != 1 or len(tree[other]) != 1)):
+        raise Rejection("INVALID_SUBMISSION", "invalid computation or Fuse counterpart")
+    axes, integers = _SIGNATURES[op]
+    if len(args) != axes + integers:
+        raise Rejection("INVALID_SUBMISSION", "incorrect number of roles or factors")
+    levels, names = [], []
+    index = base._role_index()
+    for handle in args[:axes]:
+        if not re.fullmatch(r"@[A-Za-z0-9_-]+", handle):
+            raise Rejection("INVALID_SUBMISSION", "expected a compiler-issued @role")
+        entry = index.get(handle)
+        if entry is None or entry[0] != comp:
+            raise Rejection("STALE_ROLE", "role is absent from this state or belongs to another receiver")
+        names.append(entry[1])
+        levels.append(entry[2])
+    rank = min(len(spec["levels"]) for spec in tree[comp].values())
+    if (max(levels) >= rank or len(set(levels)) != axes
+            or (op == "Parallelize" and levels[0] > 1)
+            or (other and levels[0] >= len(next(iter(tree[other].values()))["levels"]))):
+        raise Rejection("STRUCTURE_CONFLICT", "operation does not support the requested levels")
+    try:
+        action = base.candidate(comp, op, tuple(levels), other)
+    except CandidateConflict as error:
+        raise Rejection(error.status, str(error)) from error
+    if (op.startswith("Tile") or op == "Skew") and levels != list(range(levels[0], levels[0]+axes)):
+        raise Rejection("STRUCTURE_CONFLICT", "operation requires consecutive axes in outer-to-inner order")
+    for level, name, lineage in zip(levels, names, action.lineage):
+        selected = tree[comp][name]["levels"][level]
+        bound = tree[comp][lineage[1]]["levels"][level]
+        if selected["node_id"] != bound["node_id"]:
+            raise Rejection("SCOPE_CONFLICT", "role differs from the compiler-bound iterator")
+    if any(not re.fullmatch(r"[1-9][0-9]{0,9}", token) for token in args[axes:]):
+        raise Rejection("INVALID_SUBMISSION", "factor must be a positive native integer")
+    factors = tuple(int(token) for token in args[axes:])
+    try:
+        action.render(factors)
+    except ValueError as error:
+        raise Rejection("INVALID_SUBMISSION", str(error)) from error
+    return action, factors
+
+
+def _resolve_external(base, request):
+    if set(request) != {"base_state_id", "state_version", "deltas"}:
+        raise Rejection("INVALID_SUBMISSION", "expected base_state_id, state_version and deltas")
+    if (request["base_state_id"] != base.state_id or type(request["state_version"]) is not int
+            or request["state_version"] != base.version):
+        raise Rejection("STALE_STATE", "state identity or version differs from selected base")
+    deltas = request["deltas"]
+    if not isinstance(deltas, list) or not 1 <= len(deltas) <= 3:
+        raise Rejection("INVALID_SUBMISSION", "expected 1 to 3 ordered delta strings")
+    selected = [resolve_delta(base, dsl) for dsl in deltas]
+    if len(selected) > 1:
+        _independent([_scope_footprint(base, action) for action, _ in selected])
+    return selected
+
+
 def _resolve(base, request):
+    if isinstance(request, dict) and ("deltas" in request or "base_state_id" in request):
+        return _resolve_external(base, request)
     if not isinstance(request, dict) or set(request) != {"state_id", "state_version", "actions"}:
         raise Rejection("INVALID_SUBMISSION", "expected state_id, state_version and ordered actions")
     if (request["state_id"] != base.state_id or type(request["state_version"]) is not int
@@ -183,7 +257,8 @@ class Engine:
                     previous.append(current_scopes[0])
                 dsl = action.render(factors)
                 fact = dict(action=dsl, requested_id=original.action_id, bound_id=action.action_id,
-                            input_state_id=current.state_id)
+                            input_state_id=current.state_id,
+                            scope_status="UNKNOWN" if "UNKNOWN" in action.flags else "SCOPE_COMPATIBLE")
                 log["steps"].append(fact)
                 raw = self.certify(current, dsl)
                 fact["compiler_receipt"] = deepcopy(raw)

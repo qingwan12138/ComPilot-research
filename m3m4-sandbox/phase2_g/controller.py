@@ -9,6 +9,8 @@ import time
 from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
+from statistics import median
+from .messages import WindowExceeded, allowed_controls
 
 from m3_search.controller import Config, Controller, derive_skeleton
 from m3_search.diff_step import PARAMS, action_parts
@@ -26,6 +28,33 @@ STOP = "STOP"
 COUNTERS = ("http_post", "logical_request", "independent_schedule_attempt", "atomic_action_attempt",
             "atomic_native_check", "certified_transition", "B", "V", "E", "H", "input_tokens", "output_tokens",
             "revert_count", "reset_count")
+
+
+class ResourceStop(RuntimeError):
+    """The native worker reached a physical resource limit; preserve its journal and halt."""
+
+
+def bounded_error(value, limit=240):
+    text = str(value)
+    return text if len(text) <= limit else text[:limit-1] + "…"
+
+
+def performance(receipt, min_blocks=3, status=None):
+    status = status or receipt.get("measurement_status") or "UNMEASURED"
+    noisy = receipt.get("noise_flagged") is True or status == "UNCONFIRMED"
+    confirmed = not noisy and paired_reward(receipt, min_blocks) is not None
+    if not confirmed and status == "CONFIRMED":
+        status = "INSUFFICIENT_EVIDENCE"
+    result = {"status":"UNCONFIRMED (noise_flagged)" if noisy else status}
+    blocks = receipt.get("paired_blocks", [])
+    if blocks and all(isinstance(pair,(list,tuple)) and len(pair)==2 and
+                      all(type(x) in (int,float) and math.isfinite(x) and x > 0 for x in pair)
+                      for pair in blocks):
+        result["baseline_ms"] = median(b for b,c in blocks)
+        result["candidate_ms"] = median(c for b,c in blocks)
+        if confirmed:
+            result["speedup"] = median(b/c for b,c in blocks)
+    return result
 
 
 def grounded_node(parent, state, key):
@@ -80,8 +109,10 @@ def grounded_node(parent, state, key):
 class GroundedController:
     """Single-writer completed-round journal. Transport reports every POST, including retries."""
 
+    modes = ("A+G", "D+G")
+
     def __init__(self, mode, root_node, root_state, scope, config, directory, *, baseline=None):
-        if mode not in ("A+G", "D+G") or not isinstance(config, Config):
+        if mode not in self.modes or not isinstance(config, Config):
             raise ValueError("expected A+G/D+G and a frozen M3 Config")
         if config.run_id != scope.run or config.seed != scope.seed:
             raise ValueError("M3 config and cache scope disagree")
@@ -178,28 +209,32 @@ class GroundedController:
         axis = "http_post" if cfg.budget_axis == "T" else cfg.budget_axis
         if self.stopped or self.remaining_http() == 0 or self.ledger[axis] >= cfg.budget_limit:
             return None
-        if self.mode == "A+G":
+        if self.mode != "D+G":
             return self.tree.nodes[self.active]
         return choose(self.tree, cfg.exploration, cfg.max_expand, cfg.seed,
                       cfg.max_skeleton_expansions, cfg.max_skeleton_no_improve,
                       request_budget=cfg.budget_limit if cfg.budget_axis == "T" else None,
                       duplicate_elf_penalty=cfg.duplicate_elf_penalty)
 
+    def _state_summary(self, node_id):
+        node = self.tree.nodes[node_id]
+        evidence = {key:getattr(node, key) for key in
+                    ("measurement_status", "measurement_ref", "validation_status", "validation_ref",
+                     "paired_blocks", "noise_flagged")}
+        return dict(node_id=node_id, state_id=self.states[node_id].state_id,
+                    performance=performance(evidence, self.config.min_paired_blocks))
+
     def request(self):
         parent = self._parent()
         if parent is None:
             return None
         base = self.states[parent.node_id]
-        controls = [APPLY, REVERT, RESET, STOP] if self.mode == "A+G" else [APPLY, STOP]
-        grammar = {name: {"control": name} for name in controls}
-        grammar[APPLY].update(state_id=base.state_id, state_version=base.version,
-                              actions=[{"affordance_id":"<menu handle>", "parameters":[]}])
-        request = dict(base.prompt_contract(), parent_id=parent.node_id, controls=controls,
-                       control_grammar=grammar)
+        controls = list(allowed_controls(self.mode))
+        request = dict(base.prompt_contract(), parent_id=parent.node_id, controls=controls)
+        request["active_state"] = self._state_summary(parent.node_id)
+        request["incumbent_state"] = self._state_summary(self.incumbent)
         if self.mode == "A+G":
-            request["pointers"] = {name:{"node_id":node, "state_id":self.states[node].state_id}
-                                   for name,node in (("root",self.root), ("active",self.active),
-                                                     ("incumbent",self.incumbent))}
+            request["root_state"] = {"node_id":self.root, "state_id":self.states[self.root].state_id}
         if self.history:
             last = self.history[-1]
             transition = last.get("transition") or {}
@@ -216,6 +251,15 @@ class GroundedController:
                 outcome["native_status"] = native.get("status")
                 if "reason" in native:
                     outcome["native_reason"] = native["reason"]
+            if last.get("measurement_status") is not None:
+                outcome["performance"] = performance(last.get("measurement") or {},
+                                                      self.config.min_paired_blocks,
+                                                      last.get("measurement_status"))
+            if last.get("error"):
+                outcome["error"] = last["error"]
+            for key in ("reason", "native_reason", "last_action", "error"):
+                if key in outcome:
+                    outcome[key] = bounded_error(outcome[key])
             request["last_outcome"] = outcome
         return request
 
@@ -253,10 +297,22 @@ class GroundedController:
         while record["status"] == "RETRY":
             if self._parent() is None or (available is not None and len(record["receipts"]) >= available):
                 raise ValueError("no budget for reserved transport retry")
+            prepared = None
+            if hasattr(post, "prepare"):
+                try:
+                    prepared = post.prepare(request, post_index=self.ledger["logical_request"])
+                except WindowExceeded as exc:
+                    failure = self.directory / "window_failure.json"
+                    tmp = failure.with_suffix(".tmp")
+                    tmp.write_text(canonical(dict(exc.evidence, round_id=record["round_id"],
+                                                  status="WINDOW_EXCEEDED", http_post=0)), encoding="utf8")
+                    os.replace(tmp, failure)
+                    raise
+                record["prepared"] = prepared
             record["status"] = "POST_STARTED"
             self._write_transport(record)
             start = clock()
-            raw = post(deepcopy(request))
+            raw = post.send_prepared(prepared) if prepared is not None else post(deepcopy(request))
             elapsed = max(0, clock()-start)
             if (not isinstance(raw, dict) or not {"response","retry","input_tokens","output_tokens"} <= raw.keys()
                     or type(raw["retry"]) is not bool
@@ -326,25 +382,22 @@ class GroundedController:
             stream.flush()
             os.fsync(stream.fileno())
         try:
-            if control not in req["controls"]:
-                row["status"] = "TRANSPORT_FAILURE" if response is None else "CONTROL_REJECTED"
-            elif control != APPLY:
-                if set(response) != {"control"}:
-                    row["status"] = "CONTROL_SCHEMA_REJECTED"
-                else:
-                    row["status"] = control
-                    if control == REVERT:
-                        self.active = self.incumbent
-                        delta["revert_count"] = 1
-                    elif control == RESET:
-                        self.active = self.root
-                        delta["reset_count"] = 1
-                    elif self.mode == "A+G":
-                        self.stopped = True
-                    else:
-                        parent.status = "TERMINAL"
+            if response is None and row.get("transport_receipts"):
+                receipt = row["transport_receipts"][-1]
+                row["status"] = receipt.get("status", "TRANSPORT_FAILURE")
+                if "error" in receipt:
+                    row["error"] = receipt["error"]
             else:
-                self._apply(row, attempt, base, parent, engine, build, verify, measure, bind_node)
+                self._consume(row, attempt, base, parent, engine, build, verify, measure, bind_node)
+        except ResourceStop as exc:
+            # The POST is complete. Physical callbacks may have partially finished.
+            # Keep in-flight.json and transport receipts for explicit reconciliation.
+            failure = self.directory / "resource-stop.json"
+            tmp = failure.with_suffix(".tmp")
+            tmp.write_text(canonical({"round_id":ref,"status":"RESOURCE_STOP","reason":str(exc),
+                                      "ledger_delta_before_stop":delta}),encoding="utf8")
+            os.replace(tmp, failure)
+            raise
         except Exception as exc:
             row["status"] = "HOOK_ERROR"
             row["error"] = f"{type(exc).__name__}: {exc}"
@@ -367,12 +420,38 @@ class GroundedController:
         transport.unlink(missing_ok=True)
         return deepcopy(row)
 
+    def _consume(self, row, attempt, base, parent, engine, build, verify, measure, bind_node):
+        req, response, control = row["request"], row["response"], row["control"]
+        delta = row["ledger_delta"]
+        if control not in req["controls"]:
+            row["status"] = "TRANSPORT_FAILURE" if response is None else "CONTROL_REJECTED"
+        elif control != APPLY:
+            if set(response) != {"control"}:
+                row["status"] = "CONTROL_SCHEMA_REJECTED"
+            else:
+                row["status"] = control
+                if control == REVERT:
+                    self.active = self.incumbent
+                    delta["revert_count"] = 1
+                elif control == RESET:
+                    self.active = self.root
+                    delta["reset_count"] = 1
+                elif self.mode != "D+G":
+                    self.stopped = True
+                else:
+                    parent.status = "TERMINAL"
+        else:
+            self._apply(row, attempt, base, parent, engine, build, verify, measure, bind_node)
+
     def _apply(self, row, attempt, base, parent, engine, build, verify, measure, bind_node):
         delta = row["ledger_delta"]
         submission = dict(row["response"])
         del submission["control"]
         delta["independent_schedule_attempt"] = 1
-        actions = submission.get("actions")
+        actions = submission.get("deltas")
+        if set(submission) != {"base_state_id","state_version","deltas"}:
+            row["status"] = "CONTROL_SCHEMA_REJECTED"
+            return
         delta["atomic_action_attempt"] = len(actions) if isinstance(actions, list) else 0
         if isinstance(actions, list) and actions:
             row["candidate_origin"] = "single_delta" if len(actions) == 1 else "independent_delta_batch"
@@ -454,7 +533,7 @@ class GroundedController:
                     setattr(existing, name, getattr(child,name))
                 attempt.stages["UPGRADED_NODE"] = existing.node_id
                 self._credit(existing,key)
-            if self.mode == "A+G":
+            if self.mode != "D+G":
                 self.active = existing.node_id
             return
         self.tree.nodes[child.node_id] = child
@@ -464,10 +543,10 @@ class GroundedController:
         attempt.cache_source = outcome.cache_source["L3"]
         self.tree.edges.append(SearchEdge(parent.node_id, child.node_id, APPLY, APPLY, [], [], {},
                                base.state_id, state.state_id, "CERTIFIED", attempt.request_ref,
-                               attempt.response_ref, edit_ops=deepcopy(submission["actions"]),
-                               edge_kind="GROUNDED_DELTA", edit_count=len(submission["actions"])))
+                               attempt.response_ref, edit_ops=deepcopy(submission["deltas"]),
+                               edge_kind="GROUNDED_DELTA", edit_count=len(submission["deltas"])))
         self._credit(child,key)
-        if self.mode == "A+G":
+        if self.mode != "D+G":
             self.active = child.node_id
 
     def _credit(self, child, key):

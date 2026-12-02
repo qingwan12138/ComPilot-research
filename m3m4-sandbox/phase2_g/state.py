@@ -201,39 +201,51 @@ class State:
                     iterator_lineage={r["role_id"]: r["ancestor_role_ids"] for r in rows},
                     scope_ownership={r["role_id"]: r["affected_computations"] for r in rows})
 
+    @lru_cache(maxsize=8)
+    def _role_index(self):
+        index = {}
+        for receiver, block in self.tree.items():
+            for name, spec in block.items():
+                for level, node in enumerate(spec["levels"]):
+                    digest = sha256(_json([self.state_id, receiver, name, level]).encode()).digest()
+                    handle = "@" + urlsafe_b64encode(digest[:9]).decode()
+                    if handle in index:
+                        raise ValueError("ambiguous role handle")
+                    index[handle] = (receiver, name, level, node)
+        return index
+
+    def role_handle(self, receiver, name, level):
+        return next(handle for handle, entry in self._role_index().items()
+                    if entry[:3] == (receiver, name, level))
+
     def prompt_contract(self):
-        """Lossless menu rows use indices into dictionaries local to this request."""
-        addresses = {a.action_id: key for key, a in self._addresses().items()}
-        scopes, roles, role_indices = {}, [], {}
-        operations, qualifications, menu = {}, {}, []
-        for cid, group in self.role_mapping().items():
-            for name, path in group.items():
-                for record in path:
-                    scope = tuple(record["affected_computations"])
-                    role_indices[record["role_id"]] = len(roles)
-                    roles.append([cid, name, record["role"], record["level"], record["schedule_level"],
-                                  scopes.setdefault(scope, len(scopes)),
-                                  [role_indices[ancestor] for ancestor in record["ancestor_role_ids"]]])
-        for action in self.enumerate_actions():
-            op = operations.setdefault(action.op, len(operations))
-            scope = scopes.setdefault(action.affected, len(scopes))
-            flags = qualifications.setdefault(action.flags, len(qualifications))
-            menu.append([addresses[action.action_id], op, [role_indices[k] for k in action.loop_ids],
-                         scope, flags, action.unroll_extent])
-        return dict(state_id=self.state_id, state_version=self.version, base_state_id=self.base_state_id,
-                    active_prefix=list(self.prefix), program=self.program,
-                    role_columns=["receiver", "computation", "role", "level", "schedule_level", "scope", "ancestors"],
-                    roles=roles, scopes=[list(s) for s in scopes],
-                    operations=list(operations), qualifications=[list(q) for q in qualifications],
-                    menu_columns=["affordance_id", "operation", "axes", "scope", "qualifications", "unroll_max"],
-                    menu=menu, parameters="Tile2D/3D: one tile size per ordered axis. Unroll: one factor, "
-                    "minimum 2, bounded by unroll_max when present. Others: []. Integers in [1,2147483647].",
-                    response={"apply": {"control": "APPLY_DELTA", "state_id": "<copy state_id>",
-                                        "state_version": "<copy integer state_version>",
-                                        "actions": [{"affordance_id": "<copy menu handle>", "parameters": []}]},
-                              "other_controls": {"control": "<one of the offered controls>"},
-                              "limits": "1 action, or 2–3 independent Parallelize actions in order. "
-                                        "Menu indices start at 0. Fuse uses receiver of second axis as counterpart."})
+        """One entry per compiler path role grouped by its actual native owners."""
+        groups = {}
+        for handle, (receiver, name, level, node) in self._role_index().items():
+            members = tuple(sorted(node["members"]))
+            groups.setdefault(members, []).append(dict(
+                id=handle, receiver=receiver, computation=name, level=level,
+                role=node["role"], bounds=[node.get("lower"), node.get("upper")],
+                schedule_level=node.get("schedule_level", level)))
+        return dict(state_id=self.state_id, state_version=self.version,
+                    parent_state_id=self.base_state_id, active_prefix=list(self.prefix), program=self.program,
+                    SCOPE_GROUPS=[dict(kind="shared" if len(members) > 1 else "private",
+                                       members=list(members), roles=roles) for members, roles in groups.items()],
+                    operations=["Parallelize", "Reverse", "Interchange", "Skew", "Tile2D", "Tile3D", "Unroll", "Fuse"],
+                    grammar="receiver.Op(@axis,...). Parallelize/Reverse: one axis (Parallelize L0/L1 only). "
+                            "Interchange: two distinct axes. Skew: two consecutive axes. Tile2D/Tile3D: "
+                            "two/three consecutive axes then one positive integer size per axis. "
+                            "Unroll: one axis then factor >=2 within static extent. Fuse(otherReceiver,@receiverAxis): "
+                            "same level in both. Copy role IDs from this state and receiver. "
+                            "All actions require native verification.",
+                    response=dict(control="APPLY_DELTA", base_state_id="<copy state_id>",
+                                  state_version="<copy integer state_version>", deltas=["<one action string>"]),
+                    batch="1 action or 2-3 independent Parallelize actions in order")
+
+    def candidate(self, comp, op, levels, other=None):
+        tree = self.tree
+        return _candidate(self.state_id, self.version, tree, _subtrees(tree), comp,
+                          op, levels, other, self._history_constraints(), explain=True)
 
     def menu(self):
         return [action.to_dict() for action in self.enumerate_actions()]
@@ -255,12 +267,17 @@ class State:
         raise ValueError("requested operation is outside the certified structural menu")
 
     def rebind(self, original):
-        hits = [a for a in self.enumerate_actions() if
-                (a.comp, a.op, a.other, a.lineage, a.affected) ==
-                (original.comp, original.op, original.other, original.lineage, original.affected)]
-        if len(hits) != 1:
+        # Only independent Parallelize actions can remain pending after a batch step.
+        # A lineage includes its complete ancestor path, fixing its depth uniquely.
+        if original.op != "Parallelize" or original.comp not in self.tree:
+            raise ValueError("only independent Parallelize can be rebound")
+        level = original.levels[0]
+        if any(len(spec["levels"]) <= level for spec in self.tree[original.comp].values()):
+            raise ValueError("pending parallel role no longer exists")
+        action = self.candidate(original.comp, original.op, original.levels)
+        if (action.lineage, action.affected) != (original.lineage, original.affected):
             raise ValueError("lineage no longer binds uniquely")
-        return hits[0]
+        return action
 
 
 def _shapes(tree, comp, rank):
@@ -287,13 +304,18 @@ def _identity(state_id, cid, name, path, i):
     return (cid, name, ancestors), _id("loop", state_id, cid, name, path[i]["node_id"], ancestors)
 
 
-def _enumerate(state_id, version, tree, history):
+def _subtrees(tree):
     # Reconstruct subtree membership independently by traversing certified computation paths.
     subtrees = {}
     for group in tree.values():
         for name, spec in group.items():
             for entry in spec["levels"]:
                 subtrees.setdefault(tuple(entry["node_id"]), set()).add(name)
+    return subtrees
+
+
+def _enumerate(state_id, version, tree, history):
+    subtrees = _subtrees(tree)
     for comp, block in tree.items():
         if not block:
             continue
@@ -304,7 +326,18 @@ def _enumerate(state_id, version, tree, history):
                 yield action
 
 
-def _candidate(state_id, version, tree, subtrees, comp, op, levels, other, history):
+class CandidateConflict(ValueError):
+    def __init__(self, status, reason):
+        super().__init__(reason)
+        self.status = status
+
+
+def _candidate(state_id, version, tree, subtrees, comp, op, levels, other, history, *, explain=False):
+    def reject(status, reason):
+        if explain:
+            raise CandidateConflict(status, reason)
+        return None
+
     locations = [(comp, i) for i in levels]
     if other:
         locations.append((other, levels[0]))
@@ -321,7 +354,7 @@ def _candidate(state_id, version, tree, subtrees, comp, op, levels, other, histo
             node = spec["levels"][i]
             uncertain = True
         if op != "Parallelize" and node.get("schedule_level", i) != i:
-            return None
+            return reject("STRUCTURE_CONFLICT", "visible loop differs from native schedule slot")
         nodes.append(dict(node, comp=name))
         role = node.get("role")
         roles.append(role)
@@ -331,7 +364,7 @@ def _candidate(state_id, version, tree, subtrees, comp, op, levels, other, histo
         uncertain |= role is None or bool(block[name].get("pieces"))
     if other:
         if nodes[0]["comp"] == nodes[1]["comp"]:
-            return None
+            return reject("SCOPE_CONFLICT", "fusion requires distinct computations")
         affected = subtrees[tuple(nodes[0]["node_id"])] | subtrees[tuple(nodes[1]["node_id"])]
         # Distinct single-computation receivers can have additional shared ancestors.
         # The exact native fusion scope then requires constructor evidence.
@@ -343,8 +376,8 @@ def _candidate(state_id, version, tree, subtrees, comp, op, levels, other, histo
         affected = subtrees[tuple(nodes[idx]["node_id"])]
     try:
         binding.ensure_scope(tree, SimpleNamespace(comps=sorted(affected)), op, list(levels), nodes)
-    except (KeyError, ValueError):
-        return None
+    except (KeyError, ValueError) as error:
+        return reject("SCOPE_CONFLICT", str(error))
     if op in ("Interchange", "Skew"):
         outer, inner = sorted(nodes, key=lambda n: n["level"])
         # An archived direct-child edge and empty statement list witness the
@@ -358,7 +391,7 @@ def _candidate(state_id, version, tree, subtrees, comp, op, levels, other, histo
                               or (op.startswith("Tile") and (parallel_level is None or levels[0] < parallel_level)))
         if potential_conflict:
             if owners is not None and (previous == "Unroll" or parallel_level is not None):
-                return None
+                return reject("STRUCTURE_CONFLICT", "conflicts with a previously certified operation")
             uncertain = True
     flags = ("UNKNOWN", "REQUIRES_NATIVE_CHECK") if uncertain else (
         "SCOPE_COMPATIBLE", "STRUCTURALLY_ELIGIBLE", "REQUIRES_NATIVE_CHECK")
@@ -366,7 +399,7 @@ def _candidate(state_id, version, tree, subtrees, comp, op, levels, other, histo
     lo, hi = nodes[0].get("lower"), nodes[0].get("upper")
     extent = hi - lo if op == "Unroll" and type(lo) is int and type(hi) is int else None
     if extent is not None and extent < 2:
-        return None
+        return reject("STRUCTURE_CONFLICT", "no unroll factor fits this extent")
     return Action(state_id, version, _id("action", state_id, comp, op, loop_ids, other),
                   comp, op, levels, tuple(loop_ids), tuple(roles), tuple(sorted(affected)),
                   other, flags, tuple(lineage), factor_count, extent)

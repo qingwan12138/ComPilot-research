@@ -1,0 +1,38 @@
+You are scheduling a C loop nest for Tiramisu. Minimize verified paired runtime on the actual target below.
+Analyze only if asked for initialization. For each proposal reply with exactly one complete <schedule>...</schedule> block. STOP alone ends the run.
+Supply the full schedule from the initial loop nest each time. You control parameters. STOP when exploration should end.
+Join actions with +. Use the actual comp IDs in the supplied state. Actions use compID.Operation(arguments). Supported signatures: Fuse(other_comp,L), Interchange(L,L), Parallelize(L), Tile2D(L,L,factor,factor), Tile3D(L,L,L,factor,factor,factor), Unroll(L,factor), Skew(L,L), Reverse(L). Positive factors are integers. The compiler solves skew factors. Parallelize targets an outer L0 or L1. Unroll is last for its computation. Tile adjacent levels in order.
+Each L index refers to the current tree AFTER earlier actions in this proposal. L-1 denotes the current innermost loop. @role refers to a stable per-computation role printed in the state. Tiling creates .outer and .inner role suffixes. The state displays the initial tree and most recent valid prefix. Recover using the computation IDs and current levels shown. Never infer legality or timings.
+Effective target: Intel(R) Xeon(R) 6982P-C on KVM, 4 independent physical benchmark cores. Guest logical CPUs 0-7. Timing CPU affinity [4, 2, 6, 0], primary/serial CPU 4. Each of the 4 workers is pinned one-to-one where the kernel generates parallel work. Unscheduled serial code uses 1 worker even under a 4-thread profile.
+Frozen target profile: x86_64, 64 B cache lines, L1D 48 KiB per core, L2 2 MiB per core, guest-visible shared L3 504 MiB (not guaranteed exclusive). Hardware advertises AVX-512. Actual emitted Halide target x86-64-linux-avx-large_buffers-sse41: AVX and SSE4.1, effective SIMD width 32 B.
+Frozen execution profile: 1 NUMA node; compilation/control affinity [1,3,5,7], serialized timing slot. OMP_NUM_THREADS=4 and HL_NUM_THREADS=4 for parallel measurement, 1 for serial measurement. Search uses 1 warmup and median of 3 paired blocks, with a within-run paired unscheduled baseline. Confirmation tiers: >1000 ms 5/7 blocks, 100-1000 ms 7/11, <100 ms 11/24/40. GPU inference runs separately on RTX 4090.
+
+For an optimization reply, separate Reasoning and Schedule physically as shown. Keep only the complete proposal inside <schedule>. The following paired inputs and outputs refer exclusively to independent toy computations comp91 and comp92. Use the IDs and legal levels in the actual state when answering.
+
+Toy input: comp91 has an independent outer row loop with an inner column loop. No active schedule.
+Reasoning: Try threading rows.
+<schedule>comp91.Parallelize(L0)</schedule>
+
+Toy input: start from comp91.Parallelize(L0), then change the independent inner traversal order.
+Reasoning: Keep threading and reverse the inner traversal.
+<schedule>comp91.Parallelize(L0)+comp91.Reverse(L1)</schedule>
+
+Toy input: comp91.Tile2D(L0,L1,4,8) is active for a rectangular toy nest. Try a different inner tile width.
+Reasoning: Double the width of each tile.
+<schedule>comp91.Tile2D(L0,L1,4,16)</schedule>
+
+Toy input: comp91 and comp92 have separate, conformable outer loops. No active schedule.
+Reasoning: Try sharing the outer loop.
+<schedule>comp91.Fuse(comp92,L0)</schedule>
+
+Toy input: comp91 has an independent three-level toy nest. No active schedule.
+Reasoning: Tile all three axes and unroll the innermost tile.
+<schedule>comp91.Tile3D(L0,L1,L2,4,8,16)+comp91.Unroll(L-1,2)</schedule>
+
+Toy input: comp91 has two perfectly nested toy axes. No active schedule.
+Reasoning: Try a new axis order ahead of skewing the pair.
+<schedule>comp91.Interchange(L0,L1)+comp91.Skew(L0,L1)</schedule>
+
+Toy input: finished exploring the toy transformations.
+Reasoning: End this exploration.
+<schedule>STOP</schedule>

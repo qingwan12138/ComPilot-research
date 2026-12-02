@@ -155,14 +155,10 @@ def test_real_controller_from_root_with_compiler_owned_menu(data, tmp_path, mode
     for i in range(count):
         req = ctl.request()
         selected_state = ctl.states[req["parent_id"]]
-        if i < 3:
-            from phase2_stage1a.lexical import protocol
-            dsl = protocol.commands(record["steps"][i]["action"])[0]
-            target = selected_state.resolve(dsl.op, dsl.comp, dsl.args[:2])
-            chosen = submit(selected_state,[target])
-            chosen["actions"][0]["parameters"] = list(map(int, dsl.args[2:]))
-        else:
-            chosen = submit(selected_state, [parallel(selected_state,c) for c in ("comp00","comp02","comp04")])
+        from scripts.verify_phase2_stage1bc import archived_delta
+        steps = record["steps"][i:i+1] if i < 3 else record["steps"][3:]
+        deltas = [archived_delta(selected_state, step) for step in steps]
+        chosen = dict(base_state_id=selected_state.state_id, state_version=selected_state.version, deltas=deltas)
         result = ctl.step(dict(control="APPLY_DELTA", **chosen), engine=engine, build=build,
                           verify=lambda obj: {"validation_status":"VALID","validation_ref":"test/verified"},
                           measure=lambda obj,v: {"measurement_status":"CONFIRMED","noise_flagged":False,
@@ -240,3 +236,29 @@ def test_root_is_issued_from_full_empty_schedule_binder_output(data):
     root = native.root()
     assert root.version == 0 and root.base_state_id is None and root.prefix == ()
     assert root.tree == tree and root.receipt["calls"] == record["calls"][:1]
+
+
+@pytest.mark.parametrize("fault", ["foreign_receiver", "bad_factor", "too_large", "extra_axis",
+                                   "four", "duplicate", "mixed", "extra_key", "version_bool"])
+def test_bad_external_delta_rejects_before_native(data, fault):
+    state = base(data[0], 3)
+    axis = state.role_handle("comp00", "AB_init", 0)
+    parallel = f"comp00.Parallelize({axis})"
+    submission = dict(base_state_id=state.state_id, state_version=state.version, deltas=[parallel])
+    if fault == "foreign_receiver":
+        submission["deltas"] = [f"comp02.Parallelize({axis})"]
+    elif fault in {"bad_factor", "too_large"}:
+        factor = "true" if fault == "bad_factor" else "2147483648"
+        submission["deltas"] = [f"comp00.Unroll({axis},{factor})"]
+    elif fault == "extra_axis":
+        submission["deltas"] = [f"comp00.Parallelize({axis},{axis})"]
+    elif fault in {"four", "duplicate"}:
+        submission["deltas"] *= 4 if fault == "four" else 2
+    elif fault == "mixed":
+        submission["deltas"].append(f"comp00.Reverse({axis})")
+    elif fault == "extra_key":
+        submission["actions"] = []
+    else:
+        submission["state_version"] = True
+    result = Engine(lambda *_: pytest.fail("invalid delta reached VG")).apply(state, submission)
+    assert result.status != "CERTIFIED" and result.state is state and result.actions_attempted == 0

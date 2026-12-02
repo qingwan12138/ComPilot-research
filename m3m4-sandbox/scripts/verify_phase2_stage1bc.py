@@ -11,12 +11,12 @@ import sys
 SANDBOX = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SANDBOX))
 from phase2_g.state import State
-from phase2_g.transition import Engine
+from phase2_g.transition import Engine, Rejection, resolve_delta
 from phase2_stage1a.evidence import ARCHIVE_SHA256, extracted_runs
 
 ARCHIVE = SANDBOX / "phase1-45-20261202/phase1-45runs-evidence.tar"
 AUDIT = SANDBOX / "phase1-45-20261202/reports/phase2-stage0-rootcause-audit.json"
-OUTPUT = SANDBOX / "reports/phase2-stage1bc-replay.json"
+OUTPUT = SANDBOX / "reports/phase2-route2-replay.json"
 CASES = (
     ("gemm-MEDIUM-s53-A", "p027", "confirmed_winner"),
     ("3mm-MEDIUM-s11-D", "p015", "confirmed_winner"),
@@ -57,6 +57,15 @@ def components(dsl):
     other = next((v for v in operands if v.startswith("comp")), None)
     factors = tuple(int(v) for v in operands if v.lstrip("-").isdigit())
     return comp, op, refs, other, factors
+
+
+def archived_delta(state, step):
+    comp, op, refs, other, factors = components(step["action"])
+    args = [other] if other else []
+    for node in step["bindings"][:len(refs)]:
+        args.append(state.role_handle(comp, node["comp"], node["level"]))
+    args.extend(map(str, factors))
+    return f"{comp}.{op}({','.join(args)})"
 
 
 def issue(run, steps, calls, i):
@@ -114,22 +123,21 @@ def sequence(runs, run, pick, purpose):
     out = []
     for i, step in enumerate(steps):
         comp, op, refs, other, factors = components(step["action"])
-        action = state.resolve(op, comp, refs, other=other)
-        rendered = state.lookup(action.action_id).render(factors)
+        delta = archived_delta(state, step)
+        action, resolved_factors = resolve_delta(state, delta)
+        rendered = action.render(resolved_factors)
         _, _, rendered_refs, _, _ = components(rendered)
         require(tuple(int(r[1:]) for r in rendered_refs) == tuple(b["level"] for b in step["bindings"][:len(refs)]),
                 "rendered levels disagree with archived operand bindings")
         require(set(action.affected) == set(step["affected_computations"]) and
                 list(action.roles) == [b["role"] for b in step["bindings"]], "scope or role mismatch")
         index = prove_transition(step, calls)
-        submission = {"state_id": state.state_id, "state_version": state.version,
-                      "actions": [{"affordance_id": action.action_id, "axes": list(action.loop_ids),
-                                   "parameters": list(factors)}]}
+        submission = {"base_state_id": state.state_id, "state_version": state.version, "deltas": [delta]}
         result = engine.apply(state, submission)
         require(result.status == "CERTIFIED", f"{run}/{pick}/{i+1}: {result.receipt}")
         child = result.state
         require(child.tree == step["after"] and child.base_state_id == state.state_id, "wrong child state")
-        out.append(dict(step=i+1, action=step["action"], rendered=rendered, flags=list(action.flags),
+        out.append(dict(step=i+1, action=step["action"], role_delta=delta, rendered=rendered, flags=list(action.flags),
                         recall="UNKNOWN_CERTIFIED" if "UNKNOWN" in action.flags else "DIRECT",
                         roles=list(action.roles), affected=list(action.affected),
                         native_call_index=index, transition_status=result.status, before=describe(state.tree), after=describe(child.tree)))
@@ -154,14 +162,14 @@ def ownership_conflict(runs, row):
             if level < len(leaf_levels[name]) and leaf_levels[name][level]["node_id"] != node["node_id"]:
                 differences.append([name, level, node["node_id"], leaf_levels[name][level]["node_id"]])
     require(differences, "missing independent ownership counterexample")
-    # Compare the entire executable menu, including UNKNOWN possibilities.
-    menu = state.enumerate_actions()
-    same = [a for a in menu if (a.comp, a.op, a.other, a.levels) ==
-            (comp, op, other, tuple(b["level"] for b in nodes))]
-    flags = sorted({flag for a in same for flag in a.flags})
-    outcome = ("SCOPE_COMPATIBLE" if "SCOPE_COMPATIBLE" in flags else "UNKNOWN") if same else "NOT_OFFERED"
+    delta = archived_delta(state, step)
+    try:
+        action, _ = resolve_delta(state, delta)
+        outcome, flags = "ACCEPTED_FOR_NATIVE", list(action.flags)
+    except Rejection as error:
+        outcome, flags = error.status, []
     return dict(source=f"{run}/{pick}/{filename}", step=i+1, action=step["action"],
-                scope=scope, differences=differences, outcome=outcome, flags=flags)
+                role_delta=delta, scope=scope, differences=differences, outcome=outcome, flags=flags)
 
 
 def confirmed_winner(folder, pick):

@@ -1,0 +1,452 @@
+{
+  "version": "Phase1-45",
+  "preregistered_utc": "2026-12-02T06:03:51.183825+00:00",
+  "prompt_sha256": "5af4c63d1ea61f9be9e3616a3ff82be3f80affb21b3eee54a5dfba59275f9ca1",
+  "m4_enabled": false,
+  "request_cap": 30,
+  "physical_post_cap": 30,
+  "model": "p0-qwen",
+  "endpoint": "http://127.0.0.1:17604/v1",
+  "timing_cpus": [
+    4,
+    2,
+    6,
+    0
+  ],
+  "primary": 4,
+  "size": "MEDIUM",
+  "target": "x86-64-linux-avx-large_buffers-sse41",
+  "hostname": "iZbp1cc2p7u8wphy8pfmheZ",
+  "boot_id": "d5748f2b-a280-4e65-a6ba-1f0910c4bbd5",
+  "machine_id": "d737b862e20a407cb061d1f6961c57c0",
+  "randomization_seed": 20261202,
+  "arms": {
+    "A": "linear",
+    "D": "UCB+Top-2",
+    "E": "root-only Top-2"
+  },
+  "pairs": {
+    "3mm-MEDIUM-s11": "PENDING",
+    "gemm-MEDIUM-s11": "PENDING",
+    "3mm-MEDIUM-s23": "PENDING",
+    "gemm-MEDIUM-s23": "PENDING",
+    "fdtd-2d-MEDIUM-s11": "PENDING",
+    "fdtd-2d-MEDIUM-s23": "PENDING",
+    "3mm-MEDIUM-s37": "PENDING",
+    "gemm-MEDIUM-s37": "PENDING",
+    "fdtd-2d-MEDIUM-s37": "PENDING",
+    "3mm-MEDIUM-s53": "PENDING",
+    "gemm-MEDIUM-s53": "PENDING",
+    "fdtd-2d-MEDIUM-s53": "PENDING",
+    "3mm-MEDIUM-s71": "PENDING",
+    "gemm-MEDIUM-s71": "PENDING",
+    "fdtd-2d-MEDIUM-s71": "PENDING"
+  },
+  "runs": [
+    {
+      "number": 1,
+      "pair": "3mm-MEDIUM-s11",
+      "arm": "E",
+      "kernel": "3mm",
+      "seed": 11,
+      "id": "3mm-MEDIUM-s11-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 2,
+      "pair": "3mm-MEDIUM-s11",
+      "arm": "D",
+      "kernel": "3mm",
+      "seed": 11,
+      "id": "3mm-MEDIUM-s11-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 3,
+      "pair": "3mm-MEDIUM-s11",
+      "arm": "A",
+      "kernel": "3mm",
+      "seed": 11,
+      "id": "3mm-MEDIUM-s11-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 4,
+      "pair": "gemm-MEDIUM-s11",
+      "arm": "D",
+      "kernel": "gemm",
+      "seed": 11,
+      "id": "gemm-MEDIUM-s11-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 5,
+      "pair": "gemm-MEDIUM-s11",
+      "arm": "E",
+      "kernel": "gemm",
+      "seed": 11,
+      "id": "gemm-MEDIUM-s11-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 6,
+      "pair": "gemm-MEDIUM-s11",
+      "arm": "A",
+      "kernel": "gemm",
+      "seed": 11,
+      "id": "gemm-MEDIUM-s11-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 7,
+      "pair": "3mm-MEDIUM-s23",
+      "arm": "D",
+      "kernel": "3mm",
+      "seed": 23,
+      "id": "3mm-MEDIUM-s23-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 8,
+      "pair": "3mm-MEDIUM-s23",
+      "arm": "A",
+      "kernel": "3mm",
+      "seed": 23,
+      "id": "3mm-MEDIUM-s23-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 9,
+      "pair": "3mm-MEDIUM-s23",
+      "arm": "E",
+      "kernel": "3mm",
+      "seed": 23,
+      "id": "3mm-MEDIUM-s23-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 10,
+      "pair": "gemm-MEDIUM-s23",
+      "arm": "D",
+      "kernel": "gemm",
+      "seed": 23,
+      "id": "gemm-MEDIUM-s23-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 11,
+      "pair": "gemm-MEDIUM-s23",
+      "arm": "A",
+      "kernel": "gemm",
+      "seed": 23,
+      "id": "gemm-MEDIUM-s23-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 12,
+      "pair": "gemm-MEDIUM-s23",
+      "arm": "E",
+      "kernel": "gemm",
+      "seed": 23,
+      "id": "gemm-MEDIUM-s23-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 13,
+      "pair": "fdtd-2d-MEDIUM-s11",
+      "arm": "E",
+      "kernel": "fdtd-2d",
+      "seed": 11,
+      "id": "fdtd-2d-MEDIUM-s11-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 14,
+      "pair": "fdtd-2d-MEDIUM-s11",
+      "arm": "D",
+      "kernel": "fdtd-2d",
+      "seed": 11,
+      "id": "fdtd-2d-MEDIUM-s11-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 15,
+      "pair": "fdtd-2d-MEDIUM-s11",
+      "arm": "A",
+      "kernel": "fdtd-2d",
+      "seed": 11,
+      "id": "fdtd-2d-MEDIUM-s11-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 16,
+      "pair": "fdtd-2d-MEDIUM-s23",
+      "arm": "E",
+      "kernel": "fdtd-2d",
+      "seed": 23,
+      "id": "fdtd-2d-MEDIUM-s23-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 17,
+      "pair": "fdtd-2d-MEDIUM-s23",
+      "arm": "A",
+      "kernel": "fdtd-2d",
+      "seed": 23,
+      "id": "fdtd-2d-MEDIUM-s23-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 18,
+      "pair": "fdtd-2d-MEDIUM-s23",
+      "arm": "D",
+      "kernel": "fdtd-2d",
+      "seed": 23,
+      "id": "fdtd-2d-MEDIUM-s23-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 19,
+      "pair": "3mm-MEDIUM-s37",
+      "arm": "E",
+      "kernel": "3mm",
+      "seed": 37,
+      "id": "3mm-MEDIUM-s37-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 20,
+      "pair": "3mm-MEDIUM-s37",
+      "arm": "A",
+      "kernel": "3mm",
+      "seed": 37,
+      "id": "3mm-MEDIUM-s37-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 21,
+      "pair": "3mm-MEDIUM-s37",
+      "arm": "D",
+      "kernel": "3mm",
+      "seed": 37,
+      "id": "3mm-MEDIUM-s37-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 22,
+      "pair": "gemm-MEDIUM-s37",
+      "arm": "D",
+      "kernel": "gemm",
+      "seed": 37,
+      "id": "gemm-MEDIUM-s37-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 23,
+      "pair": "gemm-MEDIUM-s37",
+      "arm": "E",
+      "kernel": "gemm",
+      "seed": 37,
+      "id": "gemm-MEDIUM-s37-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 24,
+      "pair": "gemm-MEDIUM-s37",
+      "arm": "A",
+      "kernel": "gemm",
+      "seed": 37,
+      "id": "gemm-MEDIUM-s37-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 25,
+      "pair": "fdtd-2d-MEDIUM-s37",
+      "arm": "D",
+      "kernel": "fdtd-2d",
+      "seed": 37,
+      "id": "fdtd-2d-MEDIUM-s37-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 26,
+      "pair": "fdtd-2d-MEDIUM-s37",
+      "arm": "A",
+      "kernel": "fdtd-2d",
+      "seed": 37,
+      "id": "fdtd-2d-MEDIUM-s37-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 27,
+      "pair": "fdtd-2d-MEDIUM-s37",
+      "arm": "E",
+      "kernel": "fdtd-2d",
+      "seed": 37,
+      "id": "fdtd-2d-MEDIUM-s37-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 28,
+      "pair": "3mm-MEDIUM-s53",
+      "arm": "A",
+      "kernel": "3mm",
+      "seed": 53,
+      "id": "3mm-MEDIUM-s53-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 29,
+      "pair": "3mm-MEDIUM-s53",
+      "arm": "D",
+      "kernel": "3mm",
+      "seed": 53,
+      "id": "3mm-MEDIUM-s53-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 30,
+      "pair": "3mm-MEDIUM-s53",
+      "arm": "E",
+      "kernel": "3mm",
+      "seed": 53,
+      "id": "3mm-MEDIUM-s53-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 31,
+      "pair": "gemm-MEDIUM-s53",
+      "arm": "A",
+      "kernel": "gemm",
+      "seed": 53,
+      "id": "gemm-MEDIUM-s53-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 32,
+      "pair": "gemm-MEDIUM-s53",
+      "arm": "E",
+      "kernel": "gemm",
+      "seed": 53,
+      "id": "gemm-MEDIUM-s53-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 33,
+      "pair": "gemm-MEDIUM-s53",
+      "arm": "D",
+      "kernel": "gemm",
+      "seed": 53,
+      "id": "gemm-MEDIUM-s53-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 34,
+      "pair": "fdtd-2d-MEDIUM-s53",
+      "arm": "A",
+      "kernel": "fdtd-2d",
+      "seed": 53,
+      "id": "fdtd-2d-MEDIUM-s53-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 35,
+      "pair": "fdtd-2d-MEDIUM-s53",
+      "arm": "E",
+      "kernel": "fdtd-2d",
+      "seed": 53,
+      "id": "fdtd-2d-MEDIUM-s53-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 36,
+      "pair": "fdtd-2d-MEDIUM-s53",
+      "arm": "D",
+      "kernel": "fdtd-2d",
+      "seed": 53,
+      "id": "fdtd-2d-MEDIUM-s53-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 37,
+      "pair": "3mm-MEDIUM-s71",
+      "arm": "E",
+      "kernel": "3mm",
+      "seed": 71,
+      "id": "3mm-MEDIUM-s71-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 38,
+      "pair": "3mm-MEDIUM-s71",
+      "arm": "D",
+      "kernel": "3mm",
+      "seed": 71,
+      "id": "3mm-MEDIUM-s71-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 39,
+      "pair": "3mm-MEDIUM-s71",
+      "arm": "A",
+      "kernel": "3mm",
+      "seed": 71,
+      "id": "3mm-MEDIUM-s71-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 40,
+      "pair": "gemm-MEDIUM-s71",
+      "arm": "A",
+      "kernel": "gemm",
+      "seed": 71,
+      "id": "gemm-MEDIUM-s71-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 41,
+      "pair": "gemm-MEDIUM-s71",
+      "arm": "D",
+      "kernel": "gemm",
+      "seed": 71,
+      "id": "gemm-MEDIUM-s71-D",
+      "status": "PENDING"
+    },
+    {
+      "number": 42,
+      "pair": "gemm-MEDIUM-s71",
+      "arm": "E",
+      "kernel": "gemm",
+      "seed": 71,
+      "id": "gemm-MEDIUM-s71-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 43,
+      "pair": "fdtd-2d-MEDIUM-s71",
+      "arm": "E",
+      "kernel": "fdtd-2d",
+      "seed": 71,
+      "id": "fdtd-2d-MEDIUM-s71-E",
+      "status": "PENDING"
+    },
+    {
+      "number": 44,
+      "pair": "fdtd-2d-MEDIUM-s71",
+      "arm": "A",
+      "kernel": "fdtd-2d",
+      "seed": 71,
+      "id": "fdtd-2d-MEDIUM-s71-A",
+      "status": "PENDING"
+    },
+    {
+      "number": 45,
+      "pair": "fdtd-2d-MEDIUM-s71",
+      "arm": "D",
+      "kernel": "fdtd-2d",
+      "seed": 71,
+      "id": "fdtd-2d-MEDIUM-s71-D",
+      "status": "PENDING"
+    }
+  ]
+}

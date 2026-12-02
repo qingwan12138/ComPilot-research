@@ -1,0 +1,200 @@
+"""Atomic application of compiler-scoped selections. No transport or search policy."""
+from __future__ import annotations
+
+from copy import deepcopy
+from dataclasses import dataclass
+from typing import Callable
+from types import SimpleNamespace
+
+from phase2_stage1a.lexical import _bound_final, protocol
+from .state import Action, State
+from .vg import binding
+
+
+class Rejection(ValueError):
+    def __init__(self, status: str, reason: str):
+        super().__init__(reason)
+        self.status = status
+
+
+@dataclass(frozen=True)
+class Transition:
+    status: str
+    state: State
+    actions_attempted: int
+    receipt: dict
+
+
+class FrozenBinder:
+    """Adapt the provisioned P0.6 binder. Only a trusted driver supplies the module and program."""
+    def __init__(self, native_module, program, computation_ids, program_identity: str):
+        self.native = native_module
+        self.program = program
+        self.ids = computation_ids
+        self.program_identity = program_identity
+
+    def root(self) -> State:
+        """Issue the initial state from the frozen binder's own empty-schedule verdict."""
+        proposal = protocol.Proposal(None, (), "root")
+        schedule, tree, steps, calls, _ = self.native.bind(self.program, self.ids, proposal)
+        receipt = dict(status="CERTIFIED", canonical=str(schedule), steps=steps, calls=calls, state=tree)
+        return State.issued(self.program_identity, 0, tree, receipt)
+
+    def __call__(self, state: State, dsl: str) -> dict:
+        if state.program != self.program_identity:
+            raise ValueError("compiler workload or execution contract mismatch")
+        proposal = protocol.parse_reply("+".join((*state.prefix, dsl)))
+        try:
+            schedule, tree, steps, calls, _ = self.native.bind(self.program, self.ids, proposal)
+        except self.native.BindingError as exc:
+            return dict(status=exc.outcome, reason=str(exc), state=exc.state, steps=exc.steps, calls=exc.calls)
+        return dict(status="CERTIFIED", canonical=str(schedule), state=tree, steps=steps, calls=calls)
+
+
+def _scope_footprint(state: State, action: Action):
+    """Certify disjoint Parallelize subtrees from the actual path of every native owner."""
+    if action.op != "Parallelize" or "SCOPE_COMPATIBLE" not in action.flags:
+        raise Rejection("BATCH_NOT_INDEPENDENT", "batch needs proven native parallel scopes")
+    tree = state.tree
+    owner, axis = binding.level_of(tree, action.comp, f"L{action.levels[0]}")
+    affected = frozenset(axis["members"])
+    if not affected or owner not in affected or affected != frozenset(action.affected):
+        raise Rejection("BATCH_NOT_INDEPENDENT", "parallel ownership mismatch")
+    specs = {name: spec for block in tree.values() for name, spec in block.items()}
+    path = set()
+    for name in affected:
+        nodes = specs[name]["levels"][:axis["level"] + 1]
+        if (not nodes or nodes[-1]["node_id"] != axis["node_id"]
+                or frozenset(nodes[-1]["members"]) != affected):
+            raise Rejection("BATCH_NOT_INDEPENDENT", "parallel target is not common to its certified owners")
+        path.update(tuple(n["node_id"]) for n in nodes)
+    return affected, frozenset(path)
+
+
+def _independent(footprints):
+    occupied_comps, occupied_nodes = set(), set()
+    for owners, path in footprints:
+        if occupied_comps.intersection(owners) or occupied_nodes.intersection(path):
+            raise Rejection("BATCH_NOT_INDEPENDENT", "parallel actions overlap in computations or native loop ancestry")
+        occupied_comps.update(owners)
+        occupied_nodes.update(path)
+
+
+def _resolve(base, request):
+    if not isinstance(request, dict) or set(request) != {"state_id", "state_version", "actions"}:
+        raise Rejection("INVALID_SUBMISSION", "expected state_id, state_version and ordered actions")
+    if (request["state_id"] != base.state_id or type(request["state_version"]) is not int
+            or request["state_version"] != base.version):
+        raise Rejection("STALE_STATE", "state identity or version differs from selected base")
+    actions = request["actions"]
+    if not isinstance(actions, list) or not 1 <= len(actions) <= 3:
+        raise Rejection("INVALID_SUBMISSION", "a delta contains 1 to 3 actions")
+    selected = []
+    for row in actions:
+        if (not isinstance(row, dict) or "affordance_id" not in row
+                or not row.keys() <= {"affordance_id", "parameters", "axes"}):
+            raise Rejection("INVALID_SUBMISSION", "expected a compiler-issued affordance reference")
+        action = base.lookup(row["affordance_id"])
+        if "axes" in row and row["axes"] != list(action.loop_ids):
+            raise Rejection("STALE_ROLE", "axis references differ from the selected state's role mapping")
+        factors = row.get("parameters", [])
+        if not isinstance(factors, list):
+            raise Rejection("INVALID_SUBMISSION", "parameters must be an ordered list")
+        action.render(factors)
+        selected.append((action, tuple(factors)))
+    if len(selected) > 1:
+        _independent([_scope_footprint(base, action) for action, _ in selected])
+    return selected
+
+
+def _certified_tree(current, action, dsl, raw):
+    if not isinstance(raw, dict) or raw.get("status") != "CERTIFIED":
+        reason = raw.get("reason", "native binder rejected the delta") if isinstance(raw, dict) else "no native receipt"
+        raise Rejection("CERTIFICATION_REJECTED", reason)
+    full = (*current.prefix, dsl)
+    proposal = protocol.parse_reply("+".join(full))
+    proof = dict(raw, proposal_dsl=proposal.dsl)
+    if (any(c.get("legality") is False or c.get("exception") for c in proof["calls"])
+            or not _bound_final(SimpleNamespace(proposal=proposal), proof)):
+        raise Rejection("INVALID_COMPILER_RECEIPT", "incomplete or rejected native prefix witness")
+    step = proof["steps"][-1]
+    before, after = step["before"], step["after"]
+    if before != current.tree or raw.get("state", after) != after:
+        raise Rejection("INVALID_COMPILER_RECEIPT", "native receipt does not extend the selected state")
+    proofs = step["coordinate_proofs"]
+    if (not step["native_maps"] or set(proofs) != set(step["native_maps"])
+            or any(p.get("verified") is not True for p in proofs.values())):
+        raise Rejection("INVALID_COMPILER_RECEIPT", "missing native coordinate proof")
+    affected = step["affected_computations"]
+    levels = list(action.levels)
+    bindings = step["bindings"]
+    if "UNKNOWN" not in action.flags and set(affected) != set(action.affected):
+        raise Rejection("INVALID_COMPILER_RECEIPT", "native computations differ from the selected scope")
+    locations = [(action.comp, level) for level in levels]
+    if action.other:
+        locations.append((action.other, levels[0]))
+    if len(locations) != len(bindings):
+        raise Rejection("INVALID_COMPILER_RECEIPT", "native operand count differs")
+    for (comp, level), witnessed in zip(locations, bindings):
+        name, node = binding.level_of(before, comp, f"L{level}")
+        if (witnessed["comp"] != name or witnessed["role"] != node["role"]
+                or witnessed["node_id"] != node["node_id"]
+                or set(witnessed["members"]) != set(node["members"])):
+            raise Rejection("INVALID_COMPILER_RECEIPT", "native binding differs from issued axis")
+    binding.ensure_scope(before, SimpleNamespace(comps=affected), action.op, levels, bindings)
+    old_roles = binding.role_table(before)
+    roles = binding.projected_roles(before, action.op, levels, affected, len(full))
+    # Match the guarded padding projection in frozen binding.bind (used by ownership).
+    if action.op.startswith("Tile"):
+        for comp in affected:
+            prior = old_roles[comp]
+            if len(prior) == levels[-1]:
+                tail = prior[levels[0]:]
+                roles[comp] = (prior[:levels[0]] + [r+".outer" for r in tail]
+                               + [bindings[-1]["role"]+".outer.guard0"] + [r+".inner" for r in tail])
+    expected = binding.expected_ownership(before, action.op, levels, affected, bindings, roles, len(full))
+    binding.verify_ownership(after, expected, old_roles, levels)
+    return after
+
+
+class Engine:
+    """No durable mutation occurs before the caller receives a certified whole transition."""
+    def __init__(self, certify: Callable[[State, str], dict]):
+        self.certify = certify
+
+    def preview(self, base: State, submission: dict) -> tuple[str, ...]:
+        selected = _resolve(base, submission)
+        return (*base.prefix, *(action.render(factors) for action, factors in selected))
+
+    def apply(self, base: State, submission: dict) -> Transition:
+        log = dict(base_state_id=base.state_id, state_version=base.version,
+                   submission=deepcopy(submission), steps=[], rolled_back=False)
+        current = base
+        try:
+            selected = _resolve(base, submission)
+            batch = len(selected) > 1
+            previous = []
+            for index, (original, factors) in enumerate(selected):
+                action = current.rebind(original) if index else original
+                if batch:
+                    current_scopes = [_scope_footprint(current, current.rebind(a) if index else a)
+                                      for a, _ in selected[index:]]
+                    _independent([*previous, *current_scopes])
+                    previous.append(current_scopes[0])
+                dsl = action.render(factors)
+                fact = dict(action=dsl, requested_id=original.action_id, bound_id=action.action_id,
+                            input_state_id=current.state_id)
+                log["steps"].append(fact)
+                raw = self.certify(current, dsl)
+                fact["compiler_receipt"] = deepcopy(raw)
+                tree = _certified_tree(current, action, dsl, raw)
+                current = State.issued(base.program, base.version + 1, tree, raw,
+                                       prefix=(*current.prefix, dsl), base_state_id=base.state_id)
+            status = "CERTIFIED"
+            log["new_state_id"] = current.state_id
+        except (ValueError, KeyError, TypeError, IndexError, OSError, RuntimeError) as error:
+            status = error.status if isinstance(error, Rejection) else "TRANSITION_REJECTED"
+            log.update(rolled_back=True, reason=str(error))
+            current = base
+        log["transition_status"] = status
+        return Transition(status, current, len(log["steps"]), log)

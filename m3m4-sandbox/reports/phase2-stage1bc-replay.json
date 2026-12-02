@@ -1,0 +1,6192 @@
+{
+  "archive_sha256": "63dcebde0f034ca0591b6a331e247724c0904f93221a6dc3b62c61701d0b6516",
+  "audit_sha256": "fdcb086a7e947ddc848a93d72772361cd546288a83a90049e6a6d199e43efcc5",
+  "ownership_conflicts": [
+    {
+      "source": "gemm-MEDIUM-s11-A/p002/planner.json",
+      "step": 3,
+      "action": "comp01.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p006/planner.json",
+      "step": 3,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p007/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p008/planner.json",
+      "step": 3,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p012/planner.json",
+      "step": 2,
+      "action": "comp01.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p013/planner.json",
+      "step": 3,
+      "action": "comp01.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p014/planner.json",
+      "step": 3,
+      "action": "comp01.Tile2D(L0,L1,4,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p016/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p017/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p019/planner.json",
+      "step": 3,
+      "action": "comp00.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p022/planner.json",
+      "step": 2,
+      "action": "comp01.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p023/planner.json",
+      "step": 2,
+      "action": "comp00.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-A/p029/planner.json",
+      "step": 2,
+      "action": "comp00.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p005/attempt.json",
+      "step": 1,
+      "action": "comp01.Tile3D(L0,L1,L2,4,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p007/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p010/attempt.json",
+      "step": 3,
+      "action": "comp00.Tile2D(L0,L1,10,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p011/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p013/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p018/attempt.json",
+      "step": 1,
+      "action": "comp01.Tile2D(L1,L0,120,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p019/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,100,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p023/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,22)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-D/p027/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s11-E/p006/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-A/p003/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,2,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-A/p005/planner.json",
+      "step": 1,
+      "action": "comp00.Interchange(L0,L1)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-A/p017/planner.json",
+      "step": 2,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-A/p022/planner.json",
+      "step": 1,
+      "action": "comp01.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-A/p023/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-D/p006/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L1,L0,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-D/p007/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-D/p008/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-D/p018/attempt.json",
+      "step": 2,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-E/p001/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-E/p006/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-E/p012/attempt.json",
+      "step": 2,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-E/p015/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s23-E/p017/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-A/p003/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,11)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-A/p004/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-A/p005/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-A/p006/planner.json",
+      "step": 1,
+      "action": "comp01.Tile2D(L0,L1,4,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-A/p012/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-A/p013/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,16,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-A/p027/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,10)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p003/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p008/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p017/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p018/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,20,10)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p019/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,20,10)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p020/attempt.json",
+      "step": 2,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p023/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p024/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p026/attempt.json",
+      "step": 1,
+      "action": "comp00.Interchange(L0,L1)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p027/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s37-D/p028/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,10,20)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s53-D/p002/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L1,L0,4,5)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s53-D/p014/attempt.json",
+      "step": 3,
+      "action": "comp01.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s53-E/p009/attempt.json",
+      "step": 3,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s53-E/p011/attempt.json",
+      "step": 2,
+      "action": "comp01.Skew(L0,L1)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s53-E/p020/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s53-E/p024/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s53-E/p027/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,32)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p001/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p002/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p003/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p006/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p007/planner.json",
+      "step": 1,
+      "action": "comp00.Interchange(L0,L1)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p008/planner.json",
+      "step": 2,
+      "action": "comp01.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p009/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p010/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p011/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p012/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p013/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p015/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p016/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p020/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p021/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p022/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p024/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p026/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,5,10)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p027/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p028/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-A/p029/planner.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,10)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p002/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p003/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,128)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p004/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p005/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,2,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p006/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,2,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p010/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p011/attempt.json",
+      "step": 1,
+      "action": "comp01.Tile2D(L0,L1,4,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_init",
+          1,
+          [
+            "C_out",
+            1
+          ],
+          [
+            "C_init",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p012/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p013/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p014/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,2,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p016/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p017/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,2,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p018/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,2,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p020/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,5,10)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p021/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p022/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p023/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p024/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p025/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p026/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-D/p028/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p002/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p003/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,2,4)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p005/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p006/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p007/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p008/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p009/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p010/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p011/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p012/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p016/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p018/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p020/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,5,9)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p021/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,5,10)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p022/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,8,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p023/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,5,10)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p024/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p027/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p028/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,8)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    },
+    {
+      "source": "gemm-MEDIUM-s71-E/p029/attempt.json",
+      "step": 1,
+      "action": "comp00.Tile2D(L0,L1,4,16)",
+      "scope": [
+        "C_init",
+        "C_out"
+      ],
+      "differences": [
+        [
+          "C_out",
+          1,
+          [
+            "C_init",
+            1
+          ],
+          [
+            "C_out",
+            1
+          ]
+        ]
+      ],
+      "outcome": "NOT_OFFERED",
+      "flags": []
+    }
+  ],
+  "ownership_outcomes": {
+    "NOT_OFFERED": 124
+  },
+  "sequences": [
+    {
+      "source": "gemm-MEDIUM-s53-A/p027/planner.json",
+      "purpose": "confirmed_winner",
+      "steps": [
+        {
+          "step": 1,
+          "action": "comp01.Tile2D(L1,L2,32,16)",
+          "rendered": "comp01.Tile2D(L1,L2,32,16)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "k",
+            "j_0"
+          ],
+          "affected": [
+            "C_out"
+          ],
+          "native_call_index": 1,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "j",
+              "j_0",
+              "k"
+            ],
+            "ownership_scopes": [
+              [
+                "C_init"
+              ],
+              [
+                "C_init",
+                "C_out"
+              ],
+              [
+                "C_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "j",
+              "j_0.inner",
+              "j_0.outer",
+              "k.inner",
+              "k.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "C_init"
+              ],
+              [
+                "C_init",
+                "C_out"
+              ],
+              [
+                "C_out"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "comp01.Interchange(L2,L1)",
+          "rendered": "comp01.Interchange(L2,L1)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "j_0.outer",
+            "k.outer"
+          ],
+          "affected": [
+            "C_out"
+          ],
+          "native_call_index": 2,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "j",
+              "j_0.inner",
+              "j_0.outer",
+              "k.inner",
+              "k.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "C_init"
+              ],
+              [
+                "C_init",
+                "C_out"
+              ],
+              [
+                "C_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "j",
+              "j_0.inner",
+              "j_0.outer",
+              "k.inner",
+              "k.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "C_init"
+              ],
+              [
+                "C_init",
+                "C_out"
+              ],
+              [
+                "C_out"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "action": "comp01.Parallelize(L0)",
+          "rendered": "comp01.Parallelize(L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i"
+          ],
+          "affected": [
+            "C_init",
+            "C_out"
+          ],
+          "native_call_index": 3,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "j",
+              "j_0.inner",
+              "j_0.outer",
+              "k.inner",
+              "k.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "C_init"
+              ],
+              [
+                "C_init",
+                "C_out"
+              ],
+              [
+                "C_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "j",
+              "j_0.inner",
+              "j_0.outer",
+              "k.inner",
+              "k.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "C_init"
+              ],
+              [
+                "C_init",
+                "C_out"
+              ],
+              [
+                "C_out"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "3mm-MEDIUM-s11-D/p015/vg.json",
+      "purpose": "confirmed_winner",
+      "steps": [
+        {
+          "step": 1,
+          "action": "comp01.Tile2D(L1,L2,32,32)",
+          "rendered": "comp01.Tile2D(L1,L2,32,32)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "l",
+            "k"
+          ],
+          "affected": [
+            "AB",
+            "AB_init"
+          ],
+          "native_call_index": 1,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "comp03.Tile2D(L1,L2,32,32)",
+          "rendered": "comp03.Tile2D(L1,L2,32,32)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "m",
+            "j"
+          ],
+          "affected": [
+            "CD",
+            "CD_init"
+          ],
+          "native_call_index": 2,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3",
+              "m.inner",
+              "m.outer",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "action": "comp05.Tile2D(L1,L2,32,32)",
+          "rendered": "comp05.Tile2D(L1,L2,32,32)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "m_1",
+            "l_3"
+          ],
+          "affected": [
+            "E",
+            "E_init"
+          ],
+          "native_call_index": 3,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3",
+              "m.inner",
+              "m.outer",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3.inner",
+              "l_3.outer",
+              "l_3.outer.guard0",
+              "m.inner",
+              "m.outer",
+              "m_1.inner",
+              "m_1.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 4,
+          "action": "comp00.Parallelize(L0)",
+          "rendered": "comp00.Parallelize(L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i"
+          ],
+          "affected": [
+            "AB",
+            "AB_init"
+          ],
+          "native_call_index": 4,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3.inner",
+              "l_3.outer",
+              "l_3.outer.guard0",
+              "m.inner",
+              "m.outer",
+              "m_1.inner",
+              "m_1.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3.inner",
+              "l_3.outer",
+              "l_3.outer.guard0",
+              "m.inner",
+              "m.outer",
+              "m_1.inner",
+              "m_1.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 5,
+          "action": "comp02.Parallelize(L0)",
+          "rendered": "comp02.Parallelize(L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "l_1"
+          ],
+          "affected": [
+            "CD",
+            "CD_init"
+          ],
+          "native_call_index": 5,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3.inner",
+              "l_3.outer",
+              "l_3.outer.guard0",
+              "m.inner",
+              "m.outer",
+              "m_1.inner",
+              "m_1.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3.inner",
+              "l_3.outer",
+              "l_3.outer.guard0",
+              "m.inner",
+              "m.outer",
+              "m_1.inner",
+              "m_1.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 6,
+          "action": "comp04.Parallelize(L0)",
+          "rendered": "comp04.Parallelize(L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i_1"
+          ],
+          "affected": [
+            "E",
+            "E_init"
+          ],
+          "native_call_index": 6,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3.inner",
+              "l_3.outer",
+              "l_3.outer.guard0",
+              "m.inner",
+              "m.outer",
+              "m_1.inner",
+              "m_1.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j.inner",
+              "j.outer",
+              "j.outer.guard0",
+              "k.inner",
+              "k.outer",
+              "k.outer.guard0",
+              "l.inner",
+              "l.outer",
+              "l_1",
+              "l_3.inner",
+              "l_3.outer",
+              "l_3.outer.guard0",
+              "m.inner",
+              "m.outer",
+              "m_1.inner",
+              "m_1.outer"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "3mm-MEDIUM-s11-D/p009/vg.json",
+      "purpose": "Fuse",
+      "steps": [
+        {
+          "step": 1,
+          "action": "comp00.Fuse(comp01,L0)",
+          "rendered": "comp00.Fuse(comp01,L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i",
+            "i"
+          ],
+          "affected": [
+            "AB",
+            "AB_init"
+          ],
+          "native_call_index": 1,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "comp02.Fuse(comp03,L0)",
+          "rendered": "comp02.Fuse(comp03,L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "l_1",
+            "l_1"
+          ],
+          "affected": [
+            "CD",
+            "CD_init"
+          ],
+          "native_call_index": 2,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "action": "comp04.Fuse(comp05,L0)",
+          "rendered": "comp04.Fuse(comp05,L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i_1",
+            "i_1"
+          ],
+          "affected": [
+            "E",
+            "E_init"
+          ],
+          "native_call_index": 3,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "3mm-MEDIUM-s37-D/p012/vg.json",
+      "purpose": "Reverse",
+      "steps": [
+        {
+          "step": 1,
+          "action": "comp01.Parallelize(L0)",
+          "rendered": "comp01.Parallelize(L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i"
+          ],
+          "affected": [
+            "AB",
+            "AB_init"
+          ],
+          "native_call_index": 1,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "comp01.Reverse(L1)",
+          "rendered": "comp01.Reverse(L1)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "l"
+          ],
+          "affected": [
+            "AB",
+            "AB_init"
+          ],
+          "native_call_index": 2,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "action": "comp03.Parallelize(L0)",
+          "rendered": "comp03.Parallelize(L0)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "l_1"
+          ],
+          "affected": [
+            "CD",
+            "CD_init"
+          ],
+          "native_call_index": 3,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 4,
+          "action": "comp03.Reverse(L1)",
+          "rendered": "comp03.Reverse(L1)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "m"
+          ],
+          "affected": [
+            "CD",
+            "CD_init"
+          ],
+          "native_call_index": 4,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_1",
+              "j",
+              "k",
+              "l",
+              "l_1",
+              "l_3",
+              "m",
+              "m_1"
+            ],
+            "ownership_scopes": [
+              [
+                "AB"
+              ],
+              [
+                "AB",
+                "AB_init"
+              ],
+              [
+                "CD"
+              ],
+              [
+                "CD",
+                "CD_init"
+              ],
+              [
+                "E"
+              ],
+              [
+                "E",
+                "E_init"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "fdtd-2d-MEDIUM-s23-E/p021/vg.json",
+      "purpose": "Unroll",
+      "steps": [
+        {
+          "step": 1,
+          "action": "comp01.Tile2D(L1,L2,4,8)",
+          "rendered": "comp01.Tile2D(L1,L2,4,8)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i",
+            "j_f_0"
+          ],
+          "affected": [
+            "ey_out"
+          ],
+          "native_call_index": 1,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_f",
+              "i_m",
+              "j",
+              "j_f",
+              "j_f_0",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i.inner",
+              "i.outer",
+              "i_f",
+              "i_m",
+              "j",
+              "j_f",
+              "j_f_0.inner",
+              "j_f_0.outer",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "comp02.Tile2D(L1,L2,4,8)",
+          "rendered": "comp02.Tile2D(L1,L2,4,8)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i_f",
+            "j"
+          ],
+          "affected": [
+            "ex_out"
+          ],
+          "native_call_index": 2,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i.inner",
+              "i.outer",
+              "i_f",
+              "i_m",
+              "j",
+              "j_f",
+              "j_f_0.inner",
+              "j_f_0.outer",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i.inner",
+              "i.outer",
+              "i_f.inner",
+              "i_f.outer",
+              "i_m",
+              "j.inner",
+              "j.outer",
+              "j_f",
+              "j_f_0.inner",
+              "j_f_0.outer",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "action": "comp01.Unroll(L2,2)",
+          "rendered": "comp01.Unroll(L2,2)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "j_f_0.outer"
+          ],
+          "affected": [
+            "ey_out"
+          ],
+          "native_call_index": 3,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i.inner",
+              "i.outer",
+              "i_f.inner",
+              "i_f.outer",
+              "i_m",
+              "j.inner",
+              "j.outer",
+              "j_f",
+              "j_f_0.inner",
+              "j_f_0.outer",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i.inner",
+              "i.outer",
+              "i_f.inner",
+              "i_f.outer",
+              "i_m",
+              "j.inner",
+              "j.outer",
+              "j_f",
+              "j_f_0.inner",
+              "j_f_0.outer.inner",
+              "j_f_0.outer.outer",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 4,
+          "action": "comp02.Unroll(L2,2)",
+          "rendered": "comp02.Unroll(L2,2)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "j.outer"
+          ],
+          "affected": [
+            "ex_out"
+          ],
+          "native_call_index": 4,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i.inner",
+              "i.outer",
+              "i_f.inner",
+              "i_f.outer",
+              "i_m",
+              "j.inner",
+              "j.outer",
+              "j_f",
+              "j_f_0.inner",
+              "j_f_0.outer.inner",
+              "j_f_0.outer.outer",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i.inner",
+              "i.outer",
+              "i_f.inner",
+              "i_f.outer",
+              "i_m",
+              "j.inner",
+              "j.outer.inner",
+              "j.outer.outer",
+              "j_f",
+              "j_f_0.inner",
+              "j_f_0.outer.inner",
+              "j_f_0.outer.outer",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "source": "fdtd-2d-MEDIUM-s11-D/p022/vg.json",
+      "purpose": "FDTD_Fuse_Interchange",
+      "steps": [
+        {
+          "step": 1,
+          "action": "comp01.Fuse(comp00,L0)",
+          "rendered": "comp01.Fuse(comp00,L0)",
+          "flags": [
+            "UNKNOWN",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "UNKNOWN_CERTIFIED",
+          "roles": [
+            "t",
+            "t"
+          ],
+          "affected": [
+            "ex_out",
+            "ey_out",
+            "ey_slice",
+            "hz_out"
+          ],
+          "native_call_index": 1,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_f",
+              "i_m",
+              "j",
+              "j_f",
+              "j_f_0",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_f",
+              "i_m",
+              "j",
+              "j_f",
+              "j_f_0",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "comp01.Interchange(L1,L2)",
+          "rendered": "comp01.Interchange(L1,L2)",
+          "flags": [
+            "SCOPE_COMPATIBLE",
+            "STRUCTURALLY_ELIGIBLE",
+            "REQUIRES_NATIVE_CHECK"
+          ],
+          "recall": "DIRECT",
+          "roles": [
+            "i",
+            "j_f_0"
+          ],
+          "affected": [
+            "ey_out"
+          ],
+          "native_call_index": 2,
+          "transition_status": "CERTIFIED",
+          "before": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_f",
+              "i_m",
+              "j",
+              "j_f",
+              "j_f_0",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          },
+          "after": {
+            "leaf_fields": [
+              "elided",
+              "levels",
+              "schedule_members",
+              "schedule_roles",
+              "uncertainty"
+            ],
+            "loop_fields": [
+              "ast_line",
+              "ast_name",
+              "children",
+              "condition",
+              "direct",
+              "level",
+              "lower",
+              "members",
+              "name",
+              "node_id",
+              "parent",
+              "role",
+              "schedule_level",
+              "upper"
+            ],
+            "roles": [
+              "i",
+              "i_f",
+              "i_m",
+              "j",
+              "j_f",
+              "j_f_0",
+              "j_m",
+              "t"
+            ],
+            "ownership_scopes": [
+              [
+                "ex_out"
+              ],
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              [
+                "ey_out"
+              ],
+              [
+                "ey_slice"
+              ],
+              [
+                "hz_out"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "recall": {
+    "DIRECT": 21,
+    "UNKNOWN_CERTIFIED": 1
+  },
+  "winners": {
+    "gemm-MEDIUM-s53-A": {
+      "folder": "p027",
+      "selected_sha": "3eeb3ba1520b9bd5b6e50cc29e09b9ab5825058f5ead0ed68b58b8ec944d8f8b",
+      "confirmed_blocks": 11,
+      "paired_speedup": 2.452034387834561,
+      "exploratory_paired_speedup": 2.4333436166383877,
+      "confirmation_source": "gemm-MEDIUM-s53-A/confirmation/result.json",
+      "raw_times_source": "gemm-MEDIUM-s53-A/confirmation/times.jsonl"
+    },
+    "3mm-MEDIUM-s11-D": {
+      "folder": "p015",
+      "selected_sha": "a7a147dcf464049cd9d056dd053a0293dbd22ba1ab15636b4c2b2dd831972f9f",
+      "confirmed_blocks": 11,
+      "paired_speedup": 5.574158508865722,
+      "exploratory_paired_speedup": 5.5795725474514075,
+      "confirmation_source": "3mm-MEDIUM-s11-D/confirmation/result.json",
+      "raw_times_source": "3mm-MEDIUM-s11-D/confirmation/times.jsonl"
+    }
+  },
+  "scope": "124 Stage 0 gemm ownership failures and six selected successful trajectories. Each failed action has a pre-action snapshot only; subsequent actions were never reached.",
+  "new_model_requests": 0,
+  "new_native_calls": 0,
+  "new_timing_blocks": 0
+}

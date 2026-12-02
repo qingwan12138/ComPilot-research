@@ -122,9 +122,14 @@ class BoundSchedules:
             if server is not None:
                 stack.enter_context(patch.object(program,"server",_CountedServer(server,self._count_native_call)))
             result = self.module.bind(program, ids, proposal)
-        schedule, _, steps, calls, _ = result
+        schedule, tree, steps, calls, shape = result
+        # The frozen binder emits tuple node IDs, while State owns JSON data.
+        # Normalize at this native boundary so live and restored receipts have
+        # the same representation; preserve the exact live compiler schedule.
+        tree, steps, calls, shape = json.loads(json.dumps(
+            [tree, steps, calls, shape], allow_nan=False))
         self.last = fingerprint([str(schedule),steps,calls]), schedule
-        return result
+        return schedule, tree, steps, calls, shape
 
     def compiler_input(self, state):
         expected = CertifiedSchedule.from_state(state)

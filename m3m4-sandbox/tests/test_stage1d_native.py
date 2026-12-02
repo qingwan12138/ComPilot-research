@@ -171,7 +171,8 @@ class NativeAdapterTests(unittest.TestCase):
             self.assertIs(subprocess.run,process)
             subprocess.run([str(self.root/"coordinate_witness"),"--prove"])
         self.assertEqual(registry.native_call_count,2)
-        self.assertIs(result[3],calls)
+        self.assertEqual(result[3],calls)
+        self.assertIsNot(result[3],calls)  # Native receipts cross a JSON ownership boundary.
         self.assertIs(program.server,server)
 
     def test_failed_witness_and_server_calls_count_and_restore_after_binding_error(self):

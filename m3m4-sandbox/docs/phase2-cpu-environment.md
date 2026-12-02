@@ -24,16 +24,17 @@ python3 scripts/cpu_environment_bundle.py pack \
 
 ## 后续新机一条命令恢复
 
-在新机准备好 `python3`、这两个工具文件、环境包和清单后，运行：
+本次实包源目录为 `/root/compilot-cpu-deploy-20261202/`；GPU 长期保存目标为 `/root/autodl-tmp/compilot-cpu-environments/20261202-b5a29ae/`。将两个工具文件、环境包和清单复制到新机同名源目录，准备好 `python3` 后，运行以下固定摘要命令：
 
 ```bash
-bash scripts/restore_cpu_environment.sh /root/compilot-env-20261202.tar.gz \
-  --manifest-sha256 '填入打包结果中另行保存的 manifest_sha256' \
+bash /root/compilot-cpu-deploy-20261202/restore_cpu_environment.sh \
+  /root/compilot-cpu-deploy-20261202/compilot-env-20261202.tar.gz \
+  --manifest-sha256 d39a752778a40a8e3c32fc605eb9be8e8982fb6c74dad433c61dee8063f27a08 \
   --install-system-packages \
   --report /root/cpu-environment-check-001.json
 ```
 
-这是实际执行命令，唯一每包变化的值是校验摘要。`--install-system-packages` 授权按清单的精确 apt 版本安装系统依赖；不写此参数时，缺少/版本不同的系统包只报告并停止。apt 仓库不再供应指定版本时停止，**不静默换新版或自动降级**。需要长期脱离 apt 仓库供应时，应另外保留阿里云系统镜像；本工具尚不包含 apt `.deb` 离线仓库。
+上述摘要只对应本次环境包，重新打包后必须使用新的可信清单摘要。`--install-system-packages` 授权按清单的精确 apt 版本安装系统依赖；不写此参数时，缺少/版本不同的系统包只报告并停止。apt 仓库不再供应指定版本时停止，**不静默换新版或自动降级**。需要长期脱离 apt 仓库供应时，应另外保留阿里云系统镜像；本工具尚不包含 apt `.deb` 离线仓库。
 
 恢复顺序为：OS/架构 → 可信清单 SHA-256 → 整包与逐文件 SHA-256 → 全部目标冲突检查 → 磁盘余量（有效载荷加 4 GiB）→ 精确系统包 → 文件恢复 → 完整环境自检。首次大包传输仍受网络影响；后续不再重新解决 Python 依赖或编译冻结原生库。
 
@@ -42,9 +43,9 @@ bash scripts/restore_cpu_environment.sh /root/compilot-env-20261202.tar.gz \
 ## 仅检查现有 CPU
 
 ```bash
-python3 scripts/cpu_environment_bundle.py check \
-  --manifest /root/compilot-env-20261202.tar.gz.json \
-  --manifest-sha256 '同一份清单的可信 SHA-256' \
+python3 /root/compilot-cpu-deploy-20261202/cpu_environment_bundle.py check \
+  --manifest /root/compilot-cpu-deploy-20261202/compilot-env-20261202.tar.gz.json \
+  --manifest-sha256 d39a752778a40a8e3c32fc605eb9be8e8982fb6c74dad433c61dee8063f27a08 \
   --report /root/cpu-environment-check-002.json
 ```
 
@@ -56,4 +57,10 @@ python3 scripts/cpu_environment_bundle.py check \
 
 自动测试覆盖字节保真恢复、重复运行、冲突原样保留、清单/压缩包篡改、缺输入、空间不足、路径穿越、链接逃逸、tar hardlink、父链接穿越和报告保留。Windows 上使用临时微型文件树；Linux 上另做真实软链接与执行权限恢复验证。完整新机恢复尚需一次真正的干净 Ubuntu 22.04 实例验收，不把本地夹具测试冒充新机实测。
 
-2026-12-02 实际核查：本地 **20 项测试通过**；c9i 临时目录的相对目录链接、绝对文件链接、0755 执行权限、重复恢复实测通过；源机 `--inventory-only` 完整通过，收集 **25,409 项 / 1,786,321,764 字节未压缩内容**与 21 个精确系统包版本。为不延长实验故障报告，本轮没有制作/传输完整环境压缩包，也未验证全新 CPU 上 apt 安装与整包恢复。
+2026-12-02 实际核查：本地 **20 项测试通过**；c9i 临时目录的相对目录链接、绝对文件链接、0755 执行权限、重复恢复实测通过。已制作完整环境包，包含 **25,409 项 / 1,786,321,764 字节未压缩内容**与 21 个精确系统包版本；压缩包大小 **658,064,880 字节**。
+
+- 压缩包 SHA-256：`03502a2bb1cd02a1307ca93144f9c5866868c30049a81ad61c9f8acaa34c5871`。
+- 清单文件 SHA-256：`d39a752778a40a8e3c32fc605eb9be8e8982fb6c74dad433c61dee8063f27a08`。
+- 源机完整环境检查 `/root/compilot-cpu-deploy-20261202/source-check.json` 为 **PASS**，8 项检查全部通过；`source_native_acceptance=FAIL`、`stage1d_status=NOT_RUN`、`eligible_for_stage2a=false`。
+
+**尚未验证全新 CPU 上 apt 安装与整包恢复。** 本次 PASS 证明实包对应的源环境依赖与文件一致，不表示新机已恢复成功，也不改变源机噪声闸门失败结论。释放旧 CPU 前，仍应确认 GPU 上的备份传输已完成且压缩包与清单摘要一致。

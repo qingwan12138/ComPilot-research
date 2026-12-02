@@ -81,12 +81,12 @@ def check_hardware(actual, frozen):
     if (actual["arch"] != expected["arch"] or actual["driver_affinity"] != expected["control_cpus"]
             or actual["online_cpus"] != list(range(expected["online_vcpus"]))
             or actual["l3_bytes"] != expected["l3_bytes"]):
-        raise ValueError("actual architecture, 16-vCPU affinity or visible 504 MiB L3 differs")
+        raise ValueError(f"actual architecture, {expected['online_vcpus']}-vCPU affinity or visible 504 MiB L3 differs")
     if set(actual["physical_cores"]) != {str(cpu) for cpu in actual["online_cpus"]}:
         raise ValueError("physical-core map does not cover exactly the online CPUs")
     siblings = Counter(tuple(core) for core in actual["physical_cores"].values())
     if len(siblings) != expected["physical_cores"] or set(siblings.values()) != {expected["threads_per_core"]}:
-        raise ValueError("expected eight physical cores with exactly two SMT threads each")
+        raise ValueError(f"expected {expected['physical_cores']} physical cores with exactly two SMT threads each")
     cache_sizes = {(1, "Data"): expected["l1d_bytes"], (1, "Instruction"): expected["l1i_bytes"],
                    (2, "Unified"): expected["l2_bytes"], (3, "Unified"): expected["l3_bytes"]}
     if {row["cpu"] for row in actual["caches"]} != set(actual["online_cpus"]):

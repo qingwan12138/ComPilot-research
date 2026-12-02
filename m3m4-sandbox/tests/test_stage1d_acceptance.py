@@ -169,7 +169,7 @@ def test_manifest_has_exact_paired_cells_budgets_and_stable_order(tmp_path):
     mod = manifest_api()
     value = mod.make_manifest()
     assert value == mod.make_manifest()
-    assert value["version"] == "stage2a-v2-c9i16"
+    assert value["version"] == "stage2a-v3-c9i8-replacement"
     assert value["initial_analysis_requests"] == 0
     assert value["total_http_post_cap"] == 900
     assert len(value["runs"]) == 30

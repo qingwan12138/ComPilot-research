@@ -1,15 +1,15 @@
 {
-  "version": "stage2a-v2-c9i16",
+  "version": "stage2a-v3-c9i8-replacement",
   "order_algorithm": "sha256-sorted-paired-blocks-v1",
   "expected_hardware": {
-    "instance_type": "ecs.c9i.4xlarge",
-    "approved_instance_id": "i-bp1ehygoz2qfwwjbc5k1",
+    "instance_type": "ecs.c9i.2xlarge",
+    "approved_instance_id": "i-bp1bcmvhtl3o3o39rrao",
     "cpu_model": "Xeon 6982P-C",
     "arch": "x86_64",
-    "online_vcpus": 16,
-    "physical_cores": 8,
+    "online_vcpus": 8,
+    "physical_cores": 4,
     "threads_per_core": 2,
-    "nominal_memory_gib": 32,
+    "nominal_memory_gib": 16,
     "cache_line_bytes": 64,
     "l1d_bytes": 49152,
     "l1i_bytes": 65536,
@@ -31,14 +31,14 @@
   },
   "hardware_contract_change": {
     "authorized_date": "2026-12-02",
-    "based_on_commit": "e01ea9555fa1c154aa428f630acd043d1b880642",
-    "previous_manifest_sha256": "badbf7991787cb07bf57a27771e41a06298081b7d4804255e584f7b7c3d2bb01",
-    "previous_online_vcpus": 8,
-    "current_online_vcpus": 16,
-    "previous_physical_cores": 4,
-    "current_physical_cores": 8,
+    "based_on_commit": "e906b09c70fbf53e6ea2f8722970f00d5bb05e94",
+    "previous_manifest_sha256": "a212254251d8a072a9b243ac5e2b4850ea23f86a4401272e9f6b18f4324513de",
+    "previous_online_vcpus": 16,
+    "current_online_vcpus": 8,
+    "previous_physical_cores": 8,
+    "current_physical_cores": 4,
     "timing_and_control_cpus_changed": false,
-    "reason": "User approved the measured c9i.4xlarge topology; all run order, budgets and noise limits retained."
+    "reason": "User selected replacement c9i.2xlarge at 8.136.215.49 after the prior host failed noise; all run order, budgets and noise limits retained."
   },
   "order_salt": "compilot-stage2a-paired-order-v1",
   "runs": [
@@ -411,5 +411,5 @@
   "gate_policy": "all ten gates PASS, real mode, identical code/environment provenance",
   "resume_policy": "preserve order, per-run POST journal and remaining budget",
   "automatic_start": false,
-  "sha256": "a212254251d8a072a9b243ac5e2b4850ea23f86a4401272e9f6b18f4324513de"
+  "sha256": "0dd20e6c4d5b79c10b7473d7dd33d5967da70a0a300cec8f50df570942571e54"
 }

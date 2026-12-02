@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import re
+import math
+import time
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Callable
@@ -10,6 +12,30 @@ from types import SimpleNamespace
 from phase2_stage1a.lexical import _bound_final, protocol
 from .state import Action, CandidateConflict, State
 from .vg import binding
+
+
+PHYSICAL_COUNTERS = ("g3_binder_calls", "native_legality_calls", "native_prefix_replay_steps", "state_cert_seconds")
+
+
+def physical_cost_snapshot(provider):
+    """Read cumulative physical costs; offline adapters without instrumentation report zero."""
+    reader = getattr(provider, "cost_snapshot", None)
+    if reader is None:
+        return dict.fromkeys(PHYSICAL_COUNTERS, 0)
+    result = reader()
+    if (not isinstance(result, dict) or not set(PHYSICAL_COUNTERS) <= result.keys()
+            or any(type(result[k]) not in (int, float) or not math.isfinite(result[k]) or result[k] < 0
+                   for k in PHYSICAL_COUNTERS)
+            or any(type(result[k]) is not int for k in PHYSICAL_COUNTERS[:-1])):
+        raise ValueError("invalid physical certification cost snapshot")
+    return {key: result[key] for key in PHYSICAL_COUNTERS}
+
+
+def physical_cost_delta(before, after):
+    result = {key: after[key] - before[key] for key in PHYSICAL_COUNTERS}
+    if any(value < 0 for value in result.values()):
+        raise ValueError("physical certification counters moved backwards")
+    return result
 
 
 class Rejection(ValueError):
@@ -28,16 +54,48 @@ class Transition:
 
 class FrozenBinder:
     """Adapt the provisioned P0.6 binder. Only a trusted driver supplies the module and program."""
-    def __init__(self, native_module, program, computation_ids, program_identity: str):
+    def __init__(self, native_module, program, computation_ids, program_identity: str, *, clock=time.monotonic):
         self.native = native_module
         self.program = program
         self.ids = computation_ids
         self.program_identity = program_identity
+        self.clock = clock
+        self._costs = dict.fromkeys(PHYSICAL_COUNTERS, 0)
+
+    def cost_snapshot(self):
+        return dict(self._costs)
+
+    def bind(self, proposal):
+        """Account the unchanged frozen binder result, including partial BindingError evidence.
+
+        Calls count native invocation records (legality, solver, and auxiliary witnesses).
+        Replay steps count traces actually entered, including a failed step, not requested
+        schedule length. Empty-schedule certification has zero replay steps. Root costs
+        remain in this cumulative snapshot so drivers can separate setup from rounds.
+        """
+        start = self.clock()
+        steps, calls = (), ()
+        observed_before = getattr(self.native, "native_call_count", None)
+        try:
+            result = self.native.bind(self.program, self.ids, proposal)
+            _, _, steps, calls, _ = result
+            return result
+        except self.native.BindingError as error:
+            steps, calls = error.steps, error.calls
+            raise
+        finally:
+            # The live adapter observes server and coordinate-witness boundaries.
+            # Legacy/offline modules expose only archived native call receipts.
+            observed_after = getattr(self.native, "native_call_count", None)
+            self._costs["native_legality_calls"] += (observed_after-observed_before
+                if observed_before is not None and observed_after is not None else len(calls))
+            self._costs["native_prefix_replay_steps"] += len(steps)
+            self._costs["state_cert_seconds"] += max(0, self.clock() - start)
 
     def root(self) -> State:
         """Issue the initial state from the frozen binder's own empty-schedule verdict."""
         proposal = protocol.Proposal(None, (), "root")
-        schedule, tree, steps, calls, _ = self.native.bind(self.program, self.ids, proposal)
+        schedule, tree, steps, calls, _ = self.bind(proposal)
         receipt = dict(status="CERTIFIED", canonical=str(schedule), steps=steps, calls=calls, state=tree)
         return State.issued(self.program_identity, 0, tree, receipt)
 
@@ -46,7 +104,7 @@ class FrozenBinder:
             raise ValueError("compiler workload or execution contract mismatch")
         proposal = protocol.parse_reply("+".join((*state.prefix, dsl)))
         try:
-            schedule, tree, steps, calls, _ = self.native.bind(self.program, self.ids, proposal)
+            schedule, tree, steps, calls, _ = self.bind(proposal)
         except self.native.BindingError as exc:
             return dict(status=exc.outcome, reason=str(exc), state=exc.state, steps=exc.steps, calls=exc.calls)
         return dict(status="CERTIFIED", canonical=str(schedule), state=tree, steps=steps, calls=calls)
@@ -255,12 +313,19 @@ class Engine:
     """No durable mutation occurs before the caller receives a certified whole transition."""
     def __init__(self, certify: Callable[[State, str], dict]):
         self.certify = certify
+        self._binder_calls = 0
+
+    def cost_snapshot(self):
+        costs = physical_cost_snapshot(self.certify)
+        costs["g3_binder_calls"] = self._binder_calls
+        return costs
 
     def preview(self, base: State, submission: dict) -> tuple[str, ...]:
         selected = _resolve(base, submission)
         return (*base.prefix, *(action.render(factors) for action, factors in selected))
 
     def apply(self, base: State, submission: dict) -> Transition:
+        before = self.cost_snapshot()
         log = dict(base_state_id=base.state_id, state_version=base.version,
                    submission=deepcopy(submission), steps=[], rolled_back=False)
         current = base
@@ -280,6 +345,7 @@ class Engine:
                             input_state_id=current.state_id,
                             scope_status="UNKNOWN" if "UNKNOWN" in action.flags else "SCOPE_COMPATIBLE")
                 log["steps"].append(fact)
+                self._binder_calls += 1
                 raw = self.certify(current, dsl)
                 fact["compiler_receipt"] = deepcopy(raw)
                 tree = _certified_tree(current, action, dsl, raw)
@@ -292,4 +358,5 @@ class Engine:
             log.update(rolled_back=True, reason=str(error))
             current = base
         log["transition_status"] = status
+        log["physical_cost"] = physical_cost_delta(before, self.cost_snapshot())
         return Transition(status, current, len(log["steps"]), log)

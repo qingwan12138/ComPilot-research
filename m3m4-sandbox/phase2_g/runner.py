@@ -9,6 +9,7 @@ import hashlib
 import json
 import math
 import os
+import time
 import yaml
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -19,6 +20,8 @@ from m3_search.state import canonical, fingerprint
 from phase2_stage1a.lexical import LexicalError, parse_reply, protocol
 from .controller import GroundedController, bounded_error, performance
 from .vg import ROOT as FROZEN_VG
+from .messages import REQUEST_PROTOCOL
+from .transition import PHYSICAL_COUNTERS, physical_cost_snapshot
 
 
 def complete_context(state):
@@ -38,7 +41,8 @@ class CompleteController(GroundedController):
             return None
         state = self.states[parent.node_id]
         last = self.history[-1] if self.history else {}
-        return dict(parent_id=parent.node_id, active_schedule=list(state.prefix),
+        return dict(parent_id=parent.node_id, scope_prompt=self.runtime.scope_prompt,
+                    active_schedule=list(state.prefix),
                     active_skeleton=parent.skeleton_key if state.prefix else None,
                     active_tree=complete_context(state), recent_results=[
                         [r.get("canonical_schedule"), r["status"],
@@ -105,8 +109,8 @@ class CompleteController(GroundedController):
         child.node_id, child.parent_id, child.depth = attempt.attempt_id, parent.node_id, parent.depth+1
         child.active_schedule, child.raw_schedule, child.skeleton_key = schedule, schedule, skeleton
         parent.children.append(child.node_id)
-        self.active = row["child_id"] = attempt.child_id = child.node_id
-        self.states[self.active], self.tree.nodes[self.active] = state, child
+        row["child_id"] = attempt.child_id = child.node_id
+        self.states[child.node_id], self.tree.nodes[child.node_id] = state, child
 
         def counted(counter, callback, *args):
             delta[counter] += 1
@@ -125,6 +129,9 @@ class CompleteController(GroundedController):
         if result.validation:
             child.validation_status = result.validation.get("validation_status")
             child.validation_ref = result.validation.get("validation_ref")
+        if (child.validation_status == "VALID" and result.status not in
+                ("ARTIFACT_UNAVAILABLE", "INVALID_VALIDATION_RECEIPT")):
+            self.active = child.node_id
         child.measurement_status = result.measurement_status
         if result.measurement:
             for key in ("measurement_ref","paired_blocks","noise_flagged"):
@@ -173,6 +180,8 @@ def _seal(args, runtime, bdouble, tokenizer):
                        if p.is_file() and (p.name.startswith(("tokenizer","vocab","merges","special_tokens",
                        "added_tokens","chat_template","sentencepiece")) or p.suffix in (".jinja",".model"))}
     return dict(version=1, settings=settings, scope=asdict(runtime.scope), config=asdict(runtime.config),
+                request_protocol=REQUEST_PROTOCOL,
+                initial_scope_sha256=fingerprint(getattr(runtime,"scope_prompt",None)),
                 root_state=runtime.root_state.state_id, program_sha256=fingerprint(runtime.program_description),
                 computation_ids=list(runtime.computation_ids), bdouble_sha256=hashlib.sha256(bdouble.encode()).hexdigest(),
                 tokenizer_type=type(tokenizer).__qualname__, tokenizer_files=tokenizer_files,
@@ -180,14 +189,16 @@ def _seal(args, runtime, bdouble, tokenizer):
                 interfaces={p.name:_sha(p) for p in folder.glob("*.py")})
 
 
-def execute(args, runtime, tokenizer, *, send=None, round_limit=None):
+def execute(args, runtime, tokenizer, *, send=None, round_limit=None, process_started=None):
     """Drive all arms through the same transport and physical-operation journal."""
     from .messages import WindowedPost, read_bdouble
+    started = time.monotonic() if process_started is None else process_started
     bdouble = read_bdouble()
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = args.out / "run-config.json"
     seal = _seal(args,runtime,bdouble,tokenizer)
     run_dir = args.out / "controller"
+    setup_file = args.out / "setup-costs.json"
     cls = CompleteController if args.arm == "A+" else GroundedController
     if args.resume:
         if json.loads(manifest.read_bytes()) != seal:
@@ -196,6 +207,11 @@ def execute(args, runtime, tokenizer, *, send=None, round_limit=None):
         if (controller.mode != args.arm or controller.config != runtime.config
                 or controller.scope != runtime.scope or controller.states[controller.root] != runtime.root_state):
             raise ValueError("checkpoint differs from frozen native runtime")
+        setup_envelope = json.loads(setup_file.read_bytes())
+        if (setup_envelope.get("sha256") != fingerprint(setup_envelope.get("payload"))
+                or setup_envelope["payload"].get("scope") != asdict(runtime.scope)):
+            raise ValueError("root certification cost record differs from run contract")
+        setup_costs = setup_envelope["payload"]["costs"]
     else:
         with manifest.open("x",encoding="utf8") as stream:
             stream.write(canonical(seal))
@@ -203,6 +219,9 @@ def execute(args, runtime, tokenizer, *, send=None, round_limit=None):
             os.fsync(stream.fileno())
         controller = cls(args.arm,runtime.root_node,runtime.root_state,runtime.scope,runtime.config,
                          run_dir,baseline=runtime.baseline)
+        setup_costs = physical_cost_snapshot(getattr(runtime,"binder",None))
+        setup_payload = dict(scope=asdict(runtime.scope), costs=setup_costs)
+        _write_json(setup_file,dict(payload=setup_payload,sha256=fingerprint(setup_payload)))
     if args.arm == "A+":
         controller.runtime = runtime
     post = WindowedPost(arm=args.arm,program=runtime.program_description,bdouble=bdouble,
@@ -216,13 +235,73 @@ def execute(args, runtime, tokenizer, *, send=None, round_limit=None):
     if audit_evidence is not None:
         audit_evidence(controller)
     rounds = 0
-    while (round_limit is None or rounds < round_limit) and controller.request() is not None:
-        controller.run_round(post, engine=runtime.engine, build=runtime.build, verify=runtime.verify,
-                             measure=runtime.measure,bind_node=getattr(runtime,"bind_node",None))
-        if audit_evidence is not None:
-            audit_evidence(controller)
-        rounds += 1
+    controller.final_result = None
+    terminal = False
+    try:
+        while (round_limit is None or rounds < round_limit) and controller.request() is not None:
+            controller.run_round(post, engine=runtime.engine, build=runtime.build, verify=runtime.verify,
+                                 measure=runtime.measure,bind_node=getattr(runtime,"bind_node",None))
+            if audit_evidence is not None:
+                audit_evidence(controller)
+            rounds += 1
+        terminal = controller.request() is None
+        if terminal:
+            try:
+                finalize = getattr(runtime,"finalize",None)
+                if not callable(finalize):
+                    raise RuntimeError("missing independent Finalizer adapter")
+                controller.final_result = finalize(controller)
+                if (not isinstance(controller.final_result,dict)
+                        or controller.final_result.get("status") != "PASS"):
+                    raise RuntimeError("independent confirmation did not PASS")
+            except Exception as exc:
+                if not isinstance(controller.final_result,dict):
+                    controller.final_result = dict(status="FAIL", reason=str(exc), final_confirmed_speedup=None)
+                raise RuntimeError("Finalizer failed: " + str(exc)) from exc
+    finally:
+        # Sum actual process lifetimes across restarts; offline time between processes is excluded.
+        controller._process_accounted_until = time.monotonic()
+        controller.ledger["process_wall_seconds"] = controller.ledger.get("process_wall_seconds",0) + max(0,controller._process_accounted_until-started)
+        # A pending physical transaction must retain the last completed-round checkpoint.
+        if not (controller.directory/"in-flight.json").exists():
+            controller._save()
+        final = controller.final_result or {}
+        summary = dict(arm=controller.mode, rounds=len(controller.history), ledger=controller.ledger,
+                       setup_certification_costs=setup_costs,
+                       total_certification_costs={key:setup_costs[key]+controller.ledger[key] for key in PHYSICAL_COUNTERS},
+                       incumbent=controller.incumbent, checkpoint=str(controller.directory),
+                       search_finished=terminal, request_protocol=REQUEST_PROTOCOL,
+                       search_incumbent_speedup=final.get("search_incumbent_speedup",
+                           math.exp(controller.tree.nodes[controller.incumbent].reward or 0)),
+                       final_confirmed_speedup=final.get("final_confirmed_speedup"), finalization=controller.final_result)
+        _write_run_summary(args.out, summary)
     return controller
+
+
+def _write_json(path, payload):
+    temporary = path.with_suffix(".tmp")
+    with temporary.open("w",encoding="utf8") as stream:
+        stream.write(canonical(payload))
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(temporary,path)
+
+
+def _write_run_summary(directory, summary):
+    _write_json(directory/"run-summary.json", summary)
+    final = summary.get("finalization") or {}
+    confirmed = summary.get("final_confirmed_speedup")
+    lines = ["# Phase 2 run summary", "", f"Arm: {summary['arm']}; rounds: {summary['rounds']}; "
+             f"Finalizer: {final.get('status', 'PENDING')}", "",
+             "| search_incumbent_speedup | final_confirmed_speedup |",
+             "|---:|---:|", f"| {summary['search_incumbent_speedup']} | {confirmed if confirmed is not None else 'UNCONFIRMED'} |", "",
+             "Independent initial analysis requests: 0. All HTTP budget is for optimization, including retries.", "",
+             "| Physical metric | Count / seconds |", "|---|---:|"]
+    lines += [f"| {key} | {value} |" for key,value in summary["ledger"].items()]
+    path = directory/"run-summary.md"
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text("\n".join(lines)+"\n",encoding="utf8")
+    os.replace(temporary,path)
 
 
 @contextmanager
@@ -279,6 +358,7 @@ def _check_output(args):
 
 
 def main(argv=None):
+    process_started = time.monotonic()
     from .messages import load_tokenizer
     from .native_runner import open_native
     args = parser().parse_args(argv)
@@ -296,6 +376,11 @@ def main(argv=None):
     tokenizer = load_tokenizer(args.tokenizer)
     _verify_service(args)
     with _exclusive_native_run(args.out), open_native(args) as runtime:
-        c = execute(args,runtime,tokenizer)
-    print(json.dumps(dict(arm=c.mode, rounds=len(c.history), ledger=c.ledger,
-                          incumbent=c.incumbent,checkpoint=str(c.directory)),ensure_ascii=False))
+        controller = execute(args,runtime,tokenizer,process_started=process_started)
+    # Include native worker shutdown and scratch cleanup, which occur on context exit.
+    controller.ledger["process_wall_seconds"] += max(0,time.monotonic()-controller._process_accounted_until)
+    controller._save()
+    summary = json.loads((args.out/"run-summary.json").read_bytes())
+    summary["ledger"] = controller.ledger
+    _write_run_summary(args.out,summary)
+    print((args.out/"run-summary.json").read_text(encoding="utf8"))

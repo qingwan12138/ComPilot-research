@@ -60,6 +60,8 @@ def harness(record):
     runtime = SimpleNamespace(root_state=root,root_node=node,scope=fixture.scope,
         config=Config(run_id="run",seed=11,budget_limit=5),baseline=None,
         program_description="3mm annotated loop nest",computation_ids=tuple(root.tree),
+        scope_prompt="Initial loop tree and action scope\nMock initial scope from frozen fixture",
+        finalize=lambda c: dict(status="PASS", evidence_kind="MOCK", search_incumbent_speedup=1., final_confirmed_speedup=1.),
         engine=Engine(native),certify_complete=certified,
         build=counted("build",fixture.art),verify=counted("verify",fixture.valid),
         measure=counted("measure",fixture.confirmed))
@@ -186,7 +188,7 @@ def test_cli_size_and_frozen_output_preflight(tmp_path):
         _check_output(args)
 
 def test_normal_cli_entry_point_uses_one_transport_and_native_runtime(tmp_path,harness,monkeypatch,capsys):
-    from contextlib import nullcontext
+    from contextlib import nullcontext, contextmanager
     from phase2_g import messages,native_runner,runner
     from io import BytesIO
     runtime,_ = harness
@@ -211,14 +213,25 @@ def test_normal_cli_entry_point_uses_one_transport_and_native_runtime(tmp_path,h
     monkeypatch.setattr(runner,"_exclusive_native_run",lambda path:nullcontext())
     monkeypatch.setattr(messages,"load_tokenizer",lambda path:Tokenizer())
     monkeypatch.setattr(messages.WindowedPost,"_http",emit_stop)
-    monkeypatch.setattr(native_runner,"open_native",lambda args:nullcontext(runtime))
+    wall_clock = [0.]
+    @contextmanager
+    def opened(args):
+        try:
+            yield runtime
+        finally:
+            wall_clock[0] += 4.  # NativeBackend.close scratch cleanup belongs to process wall time.
+    monkeypatch.setattr(runner.time,"monotonic",lambda:wall_clock[0])
+    monkeypatch.setattr(native_runner,"open_native",opened)
     argv = ["--arm","A+","--seed","11","--kernel","3mm","--size","LARGE","--out",str(tmp_path/"run"),
             "--tokenizer",str(tokenizer_dir),"--budget-limit","5","--run-id","run"]
     runner.main(argv)
     result = json.loads(capsys.readouterr().out)
+    assert result["ledger"]["process_wall_seconds"] >= 4.
     assert result["rounds"] == result["ledger"]["http_post"] == len(calls) == 1
     runner.main([*argv,"--resume"])
-    assert json.loads(capsys.readouterr().out) == result
+    resumed = json.loads(capsys.readouterr().out)
+    assert resumed["ledger"].pop("process_wall_seconds") >= result["ledger"].pop("process_wall_seconds")
+    assert resumed == result
     assert len(calls) == 1
 @pytest.mark.parametrize("custom",[False,True])
 def test_standalone_launcher_resolves_sibling_or_custom_frozen_snapshot(tmp_path,custom):

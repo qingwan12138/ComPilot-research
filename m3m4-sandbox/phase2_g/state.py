@@ -232,7 +232,7 @@ class State:
         for handle, (receiver, _, _, node) in self._role_index().items():
             # The tree is in canonical computation/level order; ~ is reserved for ties.
             role = re.sub(r"[^A-Za-z0-9_.-]+", "_", node.get("role") or "axis")
-            stem = f"@v{serial}.{receiver}.{role}"
+            stem = f"@S{serial}.{receiver}.{role}"
             counts[stem] = occurrence = counts.get(stem, 0) + 1
             alias = stem if occurrence == 1 else f"{stem}~{occurrence}"
             aliases[alias] = handle

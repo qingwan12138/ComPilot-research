@@ -319,7 +319,7 @@ def test_incomplete_identity_runs_every_unique_ve_and_suppresses_q(with_artifact
     ("p021","bind","Visible levels"),("p026","legal","FIRST_OBSERVED_ILLEGAL_PREFIX")])
 def test_archived_frontend_failure(directory,method,expected):
     from pathlib import Path
-    archive = Path("/root/ComPilot-research/feasibility-v1.1/P1-Batch1/runs/fdtd-2d-MEDIUM-s23")
+    archive = Path(__file__).resolve().parents[1]/"pilot-c9i-multiseed/runs/B/fdtd-2d-MEDIUM-s23"
     row = json.loads((archive/directory/"planner.json").read_text())
     h = Hooks()
     h.schedule = row["record"]["proposal"].split("+")

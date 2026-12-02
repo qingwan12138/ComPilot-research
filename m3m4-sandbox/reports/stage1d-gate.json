@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "status": "FAIL",
+  "provenance": {
+    "mode": "offline-not-executed"
+  },
+  "eligible_for_stage2a": false,
+  "stage2a_started": false,
+  "gates": {
+    "environment_fingerprint": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "real_model_post": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "native_certification_all_arms": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "real_bve_all_arms": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "scope_conflict_preserves_state": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "independent_batch": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "cache_ledger": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "checkpoint_resume": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "linux_flock": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    },
+    "finalizer": {
+      "status": "UNKNOWN",
+      "evidence": {
+        "reason": "Native Stage 1D not executed; local Mock tests do not satisfy physical gates"
+      },
+      "evidence_sha256": "371eb90a9cead794e954d88f1c17f903eb45183d9e1533368766279061a1e8d5"
+    }
+  }
+}

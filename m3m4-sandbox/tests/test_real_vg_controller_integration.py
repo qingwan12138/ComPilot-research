@@ -2,10 +2,14 @@
 from pathlib import Path
 import subprocess
 import sys
+import os
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
+@pytest.mark.skipif(os.environ.get("COMPILOT_NATIVE_TESTS") != "1",
+                    reason="requires explicitly enabled provisioned Linux native compiler (COMPILOT_NATIVE_TESTS=1)")
 def test_live_vg_controller():
     # Native dependencies belong to the frozen interpreter. Keep its cwd, imports,
     # scratch files and environment isolated from the ordinary pytest process.

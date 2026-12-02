@@ -1,14 +1,21 @@
 """Read-only cross-module checks on a retained ELF. No native code is executed."""
 from pathlib import Path
+import base64
+import gzip
+import hashlib
+import json
 
 from m4_static.binary_e1 import analyze, compare
 from m4_static.formatter import CodegenEvent, append_feedback
 from m4_static.llvm_remarks_e4 import feedback, map_remarks, parse_text
 
 
-def test_unattributable_remarks_leave_codegen_evidence_available() -> None:
-    frozen = Path(__file__).resolve().parents[2] / "feasibility-v1.1"
-    path = frozen / "P0.5/verify/bin/function_3mm_MEDIUM.so"
+def test_unattributable_remarks_leave_codegen_evidence_available(tmp_path) -> None:
+    fixture = json.loads((Path(__file__).parent/"fixtures/phase1-3mm-baseline-elf.json").read_text())
+    raw = gzip.decompress(base64.b64decode(fixture["gzip_b64"]))
+    assert hashlib.sha256(raw).hexdigest() == fixture["sha256"]
+    path = tmp_path / "function_3mm_MEDIUM.so"
+    path.write_bytes(raw)
     record = analyze(path, target="frozen-x86-avx", config="sealed/3mm-MEDIUM/baseline")
     result = compare(record, record)
     metadata = feedback(map_remarks(parse_text("remark: <unknown>:0:0: loop not vectorized"), record["symbol"]))

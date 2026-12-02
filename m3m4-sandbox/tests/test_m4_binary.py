@@ -57,7 +57,7 @@ example_metadata:
 .data
 .byte {noise}
 .section .note.GNU-stack,"",@progbits
-""")
+""", newline="\n")
     path = root / "kernel.so"
     # Replay the exact source-matched ELF built in the original M4-A1 unit test.
     fixtures = json.loads((Path(__file__).parent / "fixtures/m4-elf-v1.json").read_text())

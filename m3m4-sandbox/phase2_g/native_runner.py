@@ -19,7 +19,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from m3_search.controller import Config
-from m3_search.keys import ArtifactCacheKey, KernelCodeKey, MeasurementCacheKey
+from m3_search.keys import ArtifactCacheKey, KernelCodeKey, MeasurementCacheKey, canonical_json
+from m3_search.selector import paired_reward
 from m3_search.state import SearchNode, fingerprint
 from phase2_stage1a.cache import Build, BuildFailure, Scope
 from phase2_stage1a.lexical import _bound_final
@@ -38,6 +39,7 @@ PINNED_NATIVE_SOURCES = {
     "P0.6-final/vg/split_proof.py": "ba80312f3c348494113044f885f6dd35899a0d16a7f66c3eed5be45e631eb226",
     "P0.6-final/vg/ownership.py": "7867beb1473b0f0ddddd8cf3f9df88faa7a8adc6f73458fa9dd53da2cabb9a47",
     "P0.6-final/vg/coordinate_witness.cpp.in": "2ef1b221cde471cc1f791a5041feab4f53ccecc33f030be82dd858ded981060e",
+    "P0.6.1/scope/scope_summary.py": "8ba35067c6fcb94b8965c5710fa9de347fd7f4df849ff6442705cb7af8115cbb",
 }
 
 
@@ -89,10 +91,37 @@ class BoundSchedules:
         self.module = module
         self.BindingError = module.BindingError
         self.last = None
+        self._native_call_count = 0
+
+    @property
+    def native_call_count(self):
+        """Cumulative physical native invocations, independent of frozen receipt coverage."""
+        return self._native_call_count
+
+    def _count_native_call(self):
+        self._native_call_count += 1
 
     def bind(self, program, ids, proposal):
         self.last = None
-        result = self.module.bind(program, ids, proposal)
+        # Frozen calls omit capture/prove/extrema processes; count at their
+        # actual invocation boundaries without changing receipt/state identity.
+        # NativeRuntime owns one dedicated serial process, so this patch cannot
+        # overlap another bind, compiler, verifier, or timer operation.
+        original_run = subprocess.run
+        def counted_run(*args, **kwargs):
+            command = args[0] if args else kwargs.get("args")
+            if (isinstance(command,(list,tuple)) and command
+                    and isinstance(command[0],(str,bytes,os.PathLike))
+                    and Path(os.fsdecode(command[0])).name == "coordinate_witness"):
+                self._count_native_call()
+            return original_run(*args,**kwargs)
+
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(subprocess,"run",counted_run))
+            server = getattr(program,"server",None)
+            if server is not None:
+                stack.enter_context(patch.object(program,"server",_CountedServer(server,self._count_native_call)))
+            result = self.module.bind(program, ids, proposal)
         schedule, _, steps, calls, _ = result
         self.last = fingerprint([str(schedule),steps,calls]), schedule
         return result
@@ -109,10 +138,40 @@ class BoundSchedules:
         return expected
 
 
+class _CountedServer:
+    """Transparent server proxy; count attempts before entering the native implementation."""
+    __slots__ = ("_server", "_count")
+
+    def __init__(self, server, count):
+        object.__setattr__(self,"_server",server)
+        object.__setattr__(self,"_count",count)
+
+    def __getattr__(self, name):
+        return getattr(self._server,name)
+
+    def __setattr__(self, name, value):
+        setattr(self._server,name,value)
+
+    def run(self, *args, **kwargs):
+        self._count()
+        return self._server.run(*args,**kwargs)
+
+
 def shared_program(nest, ids, renamed_loops):
     return ("Annotated loop nest:\n" + str(nest)
             + "\nComputation IDs: " + json.dumps(ids, sort_keys=True)
             + "\nRenamed loops: " + json.dumps(renamed_loops, sort_keys=True))
+
+
+def initial_scope_prompt(snapshot, tree, ids):
+    """Execute the exact pinned Phase 1 scope formatter against the untouched tree."""
+    relative = "P0.6.1/scope/scope_summary.py"
+    path = Path(snapshot)/relative
+    if sha(path) != PINNED_NATIVE_SOURCES[relative]:
+        raise ValueError("initial scope formatter differs from frozen Phase 1")
+    namespace = {}
+    exec(compile(path.read_bytes(),str(path),"exec"),namespace)
+    return namespace["scope_prompt"](tree,ids)
 
 
 TIMER_VERIFY = Path("/root/ComPilot-research/feasibility-v1.1/P0.5/verify")
@@ -252,6 +311,7 @@ class NativeRuntime:
         self.disk_guard = measure.DiskGuard
         self.computation_ids = tuple(sorted(b.ids))
         self.program_description = shared_program(b.nest, b.ids, b.loop_names)
+        self.scope_prompt = initial_scope_prompt(snapshot, b.p.tree, b.ids)
         row = case["row"]
         source = sha(b.src)
         if source != row["generator_sha256"]:
@@ -335,7 +395,7 @@ class NativeRuntime:
 
     def certify_complete(self, proposal):
         try:
-            schedule, tree, steps, calls, shape = self.binder.native.bind(self.b.p, self.b.ids, proposal)
+            schedule, tree, steps, calls, shape = self.binder.bind(proposal)
         except self.binder.native.BindingError as error:
             path = self._folder("binding-rejection")/"vg.json"
             rejection = NativeBindingRejected(error,path)
@@ -430,6 +490,55 @@ class NativeRuntime:
 
     def guard_cache(self, cache):
         return EvidenceCheckedCache(cache,self._check_before_use)
+
+    def finalize(self, controller):
+        """Resolve the already selected persisted ELF, then independently confirm it."""
+        from .finalizer import Finalizer, _write
+        from statistics import median
+        result = dict(status="FAIL",finalization_status="FINALIZATION_FAILED",
+                      search_incumbent_speedup=None,final_confirmed_speedup=None)
+        try:
+            self.audit_evidence(controller)
+            node = controller.tree.nodes[controller.incumbent]
+            state = controller.states[controller.incumbent]
+            schedule = list(state.prefix)
+            if schedule != list(node.active_schedule):
+                raise ValueError("selected node and certified full schedule disagree")
+            if controller.incumbent == controller.root:
+                selected = self.baseline[0]
+                if schedule or node.measurement_key != selected.key.digest:
+                    raise ValueError("baseline selection differs from the native root")
+                speedup = 1.0
+            else:
+                envelope = json.loads(controller.cache_path.read_bytes())
+                cache = envelope["payload"]
+                scope = canonical_json(asdict(self.scope))
+                if (envelope["sha256"] != hashlib.sha256(canonical_json(cache).encode()).hexdigest()
+                        or cache["scope"] != scope):
+                    raise ValueError("selected artifact cache checksum or scope changed")
+                _, path, digest, evidence = cache["builds"][canonical_json([scope,schedule])]
+                key = MeasurementCacheKey.from_dict(cache["keys"][digest])
+                if (key.digest != digest or digest != node.measurement_key
+                        or key.execution_contract_fingerprint != self.scope.contract):
+                    raise ValueError("selected artifact differs from incumbent measurement identity")
+                selected = Build(Path(path),key,evidence)
+                if selected.path.resolve() != (self.b.artifact_dir/key.artifact.so_sha256).resolve():
+                    raise ValueError("selected artifact is outside its persistent native store")
+                search = cache["measurements"][digest][1]
+                if paired_reward(search) is None:
+                    raise ValueError("selected incumbent lacks valid search measurement evidence")
+                speedup = median(b/c for b,c in search["paired_blocks"])
+            result["search_incumbent_speedup"] = speedup
+            finalizer = Finalizer(folder=self.b.run/"finalization", baseline=self.baseline[0],
+                selected=selected, selected_schedule=schedule, selected_canonical=state.receipt["canonical"],
+                search_seed=self.b.seed, search_incumbent_speedup=speedup,
+                baseline_latency_ms=self.baseline[2]["latency_ms"], measurement=self.b.measure,
+                timing_lock=lambda:timing_lock(self.lock))
+            return finalizer.run()
+        except Exception as error:
+            result["error"] = str(error)
+            _write(self.b.run/"finalization-failure.json",result)
+            return result
 
     def _check_before_use(self, *receipts):
         checked = {}

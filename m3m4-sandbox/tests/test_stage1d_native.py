@@ -3,6 +3,7 @@ from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -129,6 +130,81 @@ class NativeAdapterTests(unittest.TestCase):
         self.assertEqual(module.bind.call_count,1)
         self.assertIn('comp00', shared_program("for i", {"comp00":["prod"]}, {}))
 
+    def test_root_cost_counts_server_and_all_coordinate_witnesses_at_call_boundary(self):
+        from phase2_g.transition import FrozenBinder
+        server = SimpleNamespace(run=Mock(return_value={}),endpoint="unchanged")
+        program = SimpleNamespace(server=server)
+        calls = [dict(operation="legality")]
+        def bind(p, ids, proposal):
+            self.assertEqual(p.server.endpoint,"unchanged")
+            p.server.endpoint = "forwarded"
+            p.server.run("legality", "")
+            for flag in ("", "--prove", "--extrema"):
+                subprocess.run([str(self.root/"coordinate_witness"),flag],check=True)
+            return CertifiedSchedule("", "empty"),{},[],calls,[]
+        registry = BoundSchedules(SimpleNamespace(BindingError=ValueError,bind=bind))
+        binder = FrozenBinder(registry,program,{},self.scope.contract)
+        with patch("subprocess.run") as process, patch("phase2_g.transition.State.issued") as issued:
+            self.assertIs(binder.root(),issued.return_value)
+            self.assertIs(subprocess.run,process)
+        self.assertEqual(registry.native_call_count,4)
+        self.assertEqual(binder.cost_snapshot()["native_legality_calls"],4)
+        self.assertEqual(binder.cost_snapshot()["native_prefix_replay_steps"],0)
+        self.assertEqual(binder.cost_snapshot()["g3_binder_calls"],0)
+        self.assertIs(program.server,server)
+        self.assertEqual(server.endpoint,"forwarded")
+        self.assertEqual(calls,[dict(operation="legality")])
+
+    def test_parallel_witness_not_double_counted_and_build_or_timing_not_counted(self):
+        server = SimpleNamespace(run=Mock(return_value={}))
+        program = SimpleNamespace(server=server)
+        calls = [dict(operation="legality"),dict(operation="materialized_parallel_legality")]
+        def bind(p, ids, proposal):
+            p.server.run("legality", "P(0)")
+            subprocess.run([str(self.root/"coordinate_witness"),"--parallel","P(0)"])
+            subprocess.run(["c++","coordinate_witness.cpp","-o","coordinate_witness"])
+            subprocess.run(["time_kernel","gemm","MEDIUM"])
+            return CertifiedSchedule("P(0)","P(0,L)"),{},[],calls,[]
+        registry = BoundSchedules(SimpleNamespace(BindingError=ValueError,bind=bind))
+        with patch("subprocess.run") as process:
+            result = registry.bind(program,{},object())
+            self.assertIs(subprocess.run,process)
+            subprocess.run([str(self.root/"coordinate_witness"),"--prove"])
+        self.assertEqual(registry.native_call_count,2)
+        self.assertIs(result[3],calls)
+        self.assertIs(program.server,server)
+
+    def test_failed_witness_and_server_calls_count_and_restore_after_binding_error(self):
+        from phase2_g.transition import FrozenBinder
+        class BindingFailure(Exception):
+            outcome = "rebind_required"
+        for failing in ("witness", "server"):
+            with self.subTest(failing=failing):
+                server = SimpleNamespace(run=Mock(return_value={}))
+                program = SimpleNamespace(server=server)
+                error = BindingFailure("native attempt failed")
+                error.state,error.steps,error.calls = {},[],[]
+                if failing == "server":
+                    server.run.side_effect = RuntimeError("native server failed")
+                def bind(p, ids, proposal):
+                    try:
+                        p.server.run("legality", "")
+                        error.calls.append(dict(operation="legality"))
+                        subprocess.run([str(self.root/"coordinate_witness"),"--prove"])
+                    except Exception as cause:
+                        raise error from cause
+                registry = BoundSchedules(SimpleNamespace(BindingError=BindingFailure,bind=bind))
+                binder = FrozenBinder(registry,program,{},self.scope.contract)
+                with patch("subprocess.run",side_effect=subprocess.TimeoutExpired("coordinate_witness",10)) as process:
+                    with self.assertRaises(BindingFailure):
+                        binder.bind(object())
+                    self.assertIs(subprocess.run,process)
+                expected = 2 if failing == "witness" else 1
+                self.assertEqual(registry.native_call_count,expected)
+                self.assertEqual(binder.cost_snapshot()["native_legality_calls"],expected)
+                self.assertIs(program.server,server)
+                self.assertIsNone(registry.last)
+
 
     def test_complete_binding_keeps_ordered_native_skeleton_and_rejection_evidence(self):
         from phase2_stage1a.lexical import protocol
@@ -143,24 +219,73 @@ class NativeAdapterTests(unittest.TestCase):
         schedule = CertifiedSchedule("P(0)", "P(0,L)")
         class BindingFailure(Exception):
             outcome = "illegal"
-        module = SimpleNamespace(BindingError=BindingFailure,
-            bind=Mock(return_value=(schedule,tree,steps,self.calls,shape)))
+        def bind(program, ids, request):
+            for call in self.calls:
+                program.server.run(call["operation"],call["schedule"])
+            return schedule,tree,steps,self.calls,shape
+        module = SimpleNamespace(BindingError=BindingFailure,bind=Mock(side_effect=bind))
         runtime = NativeRuntime.__new__(NativeRuntime)
-        runtime.binder = SimpleNamespace(native=BoundSchedules(module))
+        from phase2_g.transition import FrozenBinder
+        program = SimpleNamespace(server=SimpleNamespace(run=Mock()))
+        runtime.binder = FrozenBinder(BoundSchedules(module),program,{"comp00":["A"]},self.scope.contract)
         runtime.b = SimpleNamespace(p=object(),ids={"comp00":["A"]})
         runtime.root_state = SimpleNamespace(state_id="root")
         runtime.scope = self.scope
         state = runtime.certify_complete(proposal)
         self.assertEqual(state.receipt["skeleton_shape"],shape)
         self.assertIs(runtime.binder.native.compiler_input(state),schedule)
+        self.assertEqual(runtime.binder.cost_snapshot()["native_legality_calls"],2)
+        self.assertEqual(runtime.binder.cost_snapshot()["native_prefix_replay_steps"],1)
         err = BindingFailure("stopped at native solver")
         err.steps,err.calls,err.state = steps,self.calls,tree
-        module.bind.side_effect = err
+        def failed_bind(program, ids, request):
+            bind(program,ids,request)
+            raise err
+        module.bind.side_effect = failed_bind
         runtime._folder = lambda kind:self.root
         runtime.write = lambda path, data:path.write_text(json.dumps(data))
         with self.assertRaises(NativeBindingRejected) as captured:
             runtime.certify_complete(proposal)
         self.assertEqual(json.loads((self.root/"vg.json").read_text()),captured.exception.receipt)
+        costs = runtime.binder.cost_snapshot()
+        self.assertEqual(costs["native_legality_calls"],4)
+        self.assertEqual(costs["native_prefix_replay_steps"],2)
+        self.assertEqual(costs["g3_binder_calls"],0)
+        self.assertGreaterEqual(costs["state_cert_seconds"],0)
+
+    def test_static_initial_scope_is_exact_frozen_phase1_function_output(self):
+        from phase2_g.native_runner import initial_scope_prompt
+        tree = SimpleNamespace(computations=["A"],roots=[("i",0)],iterators={
+            ("i",0):SimpleNamespace(name="i",level=0,parent_iterator=None,
+                computations_list=["A"],child_iterators=[])})
+        source = REPO.parent/"P0.6.1/scope/scope_summary.py"
+        namespace = {}
+        exec(compile(source.read_bytes(),str(source),"exec"),namespace)
+        self.assertEqual(initial_scope_prompt(REPO.parent,tree,{"comp00":["A"]}),
+                         namespace["scope_prompt"](tree,{"comp00":["A"]}))
+
+    def test_native_finalize_uses_persisted_incumbent_and_shared_finalizer(self):
+        from phase2_g.finalizer import Finalizer
+        from phase2_stage1a.cache import RunCache
+        runtime = NativeRuntime.__new__(NativeRuntime)
+        runtime.b = SimpleNamespace(run=self.root,seed=23)
+        runtime.baseline = self.build,{},dict(latency_ms=4)
+        runtime.scope = self.scope
+        runtime.audit_evidence = Mock()
+        root_state = SimpleNamespace(prefix=(),receipt=dict(canonical=""))
+        node = SimpleNamespace(active_schedule=[],measurement_key=self.build.key.digest)
+        cache = self.root/"final-cache.json"
+        RunCache(self.scope,state_path=cache)
+        controller = SimpleNamespace(root="root",incumbent="root",states={"root":root_state},
+            tree=SimpleNamespace(nodes={"root":node}),cache_path=cache)
+        runtime.lock = self.root/"lock"
+        runtime.b.measure = Mock()
+        expected = dict(status="PASS",final_confirmed_speedup=1.0,search_incumbent_speedup=1.0)
+        with patch.object(Finalizer,"run",return_value=expected) as final:
+            result = runtime.finalize(controller)
+        self.assertEqual(result,expected)
+        final.assert_called_once()
+        runtime.audit_evidence.assert_called_once_with(controller)
 
     def test_preflight_accepts_both_sizes_and_checks_official_heavy_inputs(self):
         from phase2_g.native_runner import provisioned_case

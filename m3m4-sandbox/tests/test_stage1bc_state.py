@@ -229,7 +229,7 @@ def test_readable_role_ids_disambiguate_and_verify_digest():
     state = State.issued("private program", 1, tree, NATIVE)
     view = state.prompt_contract(3)
     roles = [r["id"] for group in view["SCOPE_GROUPS"] for r in group["roles"] if r["receiver"]=="comp00"]
-    assert roles == ["@v3.comp00.k.inner","@v3.comp00.k.inner~2","@v3.comp00.k.inner~3"]
+    assert roles == ["@S3.comp00.k.inner","@S3.comp00.k.inner~2","@S3.comp00.k.inner~3"]
     assert view["state_id"]=="S3" and view["state_version"]==3
     assert "parent_state_id" not in view and "program" not in view
     wire = dict(base_state_id="S3",state_version=3,deltas=[f"comp00.Reverse({roles[1]})"])
@@ -240,9 +240,13 @@ def test_readable_role_ids_disambiguate_and_verify_digest():
     raw = state.to_dict()
     assert raw["state_digest"] == state.state_id.removeprefix("state-") and len(raw["state_digest"]) == 64
     assert State.from_dict(raw).prompt_contract(3) == view
+    for level in (1, 2):
+        replay = native_submission(State.from_dict(raw), 3,
+            dict(wire, deltas=[f"comp00.Reverse({roles[level]})"]))
+        assert replay["deltas"] == [f"comp00.Reverse({state.role_handle('comp00','a',level)})"]
     with pytest.raises(ValueError):
         State.from_dict(dict(raw,state_digest="0"*64))
-    for bad in ("@v2.comp00.k.inner", "@v3.comp00.madeup", state.role_handle("comp00","a",1)):
+    for bad in ("@S2.comp00.k.inner", "@S3.comp00.madeup", state.role_handle("comp00","a",1)):
         with pytest.raises(Rejection):
             native_submission(state,3,dict(wire,deltas=[f"comp00.Reverse({bad})"]))
     for bad in (state.state_id,"S03","S4"):

@@ -7,7 +7,9 @@ from m4_static.frontend_diag import (PrefixContext, IllegalPrefixMemory, Legalit
                                      VGScopeConflictAdapter)
 from m4_static.formatter import append_feedback, CodegenEvent
 
-RUN = Path("/root/ComPilot-research/feasibility-v1.1/P1-Batch1/runs/fdtd-2d-MEDIUM-s23")
+# The checked-in Pilot B receipts exercise the same native scope/legality
+# outcomes without depending on an unavailable P1 host's absolute directory.
+RUN = Path(__file__).resolve().parents[1] / "pilot-c9i-multiseed/runs/B/fdtd-2d-MEDIUM-s23"
 
 
 def receipt(n):

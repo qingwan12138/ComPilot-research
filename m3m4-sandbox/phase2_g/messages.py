@@ -12,6 +12,9 @@ BDOUBLE_PATH = Path(__file__).with_name("B-double-prime.txt")
 B_SHA = "5af4c63d1ea61f9be9e3616a3ff82be3f80affb21b3eee54a5dfba59275f9ca1"
 ARMS = ("A+", "A+G", "D+G")
 ACTIONS = "APPLY_DELTA"
+REQUEST_PROTOCOL = dict(version=2, phase="Phase 2", initial_analysis_requests=0,
+                        http_budget_scope="optimization_only_including_retries",
+                        optimization_http_cap=30, total_stage2a_http_cap=900)
 
 
 def read_bdouble(path=BDOUBLE_PATH):
@@ -67,6 +70,9 @@ def make_messages(arm: str, shared_program: str, request: dict, bdouble: str):
         linear = [lines[1], lines[2], lines[3].split(" Positive factors", 1)[0], lines[4]]
         examples = bdouble.split("\n\n", 1)[1]
         system = common + "\n" + "\n".join(linear) + "\n\n" + examples
+        # This is the frozen *initial* scope, never the currently transformed tree.
+        if request.get("scope_prompt"):
+            system += "\n\n" + request["scope_prompt"]
     else:
         system = common + "\nReturn exactly one JSON object. Allowed controls: " + ", ".join(allowed_controls(arm)) + "."
         system += (
@@ -80,7 +86,8 @@ def make_messages(arm: str, shared_program: str, request: dict, bdouble: str):
             'A whole batch commits or rolls back. Minimize confirmed paired time.'
         )
     # Program, computation identities and problem size are identical for all arms.
-    user = shared_program + "\n\n" + _serialize_request(request)
+    wire_request = {key:value for key,value in request.items() if not (arm == "A+" and key == "scope_prompt")}
+    user = shared_program + "\n\n" + _serialize_request(wire_request)
     return [{"role":"system", "content":system}, {"role":"user", "content":user}]
 
 

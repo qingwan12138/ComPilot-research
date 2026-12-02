@@ -11,6 +11,7 @@ from dataclasses import asdict
 from pathlib import Path
 from statistics import median
 from .messages import WindowExceeded, allowed_controls
+from .transition import PHYSICAL_COUNTERS, physical_cost_delta, physical_cost_snapshot
 
 from m3_search.controller import Config, Controller, derive_skeleton
 from m3_search.diff_step import PARAMS, action_parts
@@ -27,7 +28,7 @@ RESET = "RESET_ROOT"
 STOP = "STOP"
 COUNTERS = ("http_post", "logical_request", "independent_schedule_attempt", "atomic_action_attempt",
             "atomic_native_check", "certified_transition", "B", "V", "E", "H", "input_tokens", "output_tokens",
-            "revert_count", "reset_count")
+            "revert_count", "reset_count", *PHYSICAL_COUNTERS)
 
 
 class ResourceStop(RuntimeError):
@@ -143,19 +144,25 @@ class GroundedController:
         self.root = self.active = self.incumbent = root_node.node_id
         self.states = {self.root: root_state}
         self.history = []
+        self.state_serials = {root_state.state_id: 0}
+        self.serial_states = {"0": root_state.state_id}
+        self.next_state_serial = 1
         self.certificates = {}
         self.ledger = dict.fromkeys(COUNTERS, 0)
         self.stopped = False
         self._save()
 
     def _save(self):
+        self._state_numbers()
         checkpoint(self.directory, {
-            "version": 1, "mode": self.mode, "scope": asdict(self.scope), "config": asdict(self.config),
+            "version": 2, "mode": self.mode, "scope": asdict(self.scope), "config": asdict(self.config),
             "tree": asdict(self.tree), "states": {k:v.to_dict() for k,v in self.states.items()},
             "run_cache": json.loads(self.cache_path.read_text(encoding="utf8")),
             "root": self.root, "active": self.active, "incumbent": self.incumbent,
             "history": self.history, "ledger": self.ledger, "stopped": self.stopped,
-            "certificates": self.certificates})
+            "certificates": self.certificates,
+            "state_serials": self.state_serials, "serial_states": self.serial_states,
+            "next_state_serial": self.next_state_serial})
 
     @classmethod
     def resume(cls, directory, *, state_loader=None):
@@ -165,7 +172,7 @@ class GroundedController:
         self = cls.__new__(cls)
         self.directory = Path(directory)
         snap = recover(self.directory)
-        if snap["version"] != 1:
+        if snap["version"] not in (1, 2):
             raise ValueError("unsupported grounded checkpoint")
         self.scope, self.config = Scope(**snap["scope"]), Config(**snap["config"])
         self.cache_path = self.directory / "run-cache.json"
@@ -196,6 +203,20 @@ class GroundedController:
         self.states = {k:state_loader(v) for k,v in snap["states"].items()}
         for field in ("mode","root","active","incumbent","history","ledger","stopped","certificates"):
             setattr(self, field, snap[field])
+        for field in PHYSICAL_COUNTERS:
+            self.ledger.setdefault(field, 0)
+        fields = ("state_serials", "serial_states", "next_state_serial")
+        if snap["version"] == 1 and not any(field in snap for field in fields):
+            self.state_serials = {}
+            self.serial_states = {}
+            self.next_state_serial = 0
+            self._state_numbers()
+        else:
+            if not all(field in snap for field in fields):
+                raise ValueError("incomplete state serial mapping")
+            for field in fields:
+                setattr(self, field, snap[field])
+            self._validate_state_numbers(self._committed_state_numbers())
         return self
 
     def remaining_http(self):
@@ -216,12 +237,38 @@ class GroundedController:
                       request_budget=cfg.budget_limit if cfg.budget_axis == "T" else None,
                       duplicate_elf_penalty=cfg.duplicate_elf_penalty)
 
-    def _state_numbers(self):
-        # Completed-round order survives JSON key sorting and root/branch revisits.
-        # Include certified transitions even when subsequent verification failed.
+    def _committed_state_numbers(self):
+        # Only complete transitions enter history. Batch-local intermediate states
+        # and rolled-back attempts never receive run-local identities.
         digests = dict.fromkeys([self.states[self.root].state_id] + [
             row["child_state_id"] for row in self.history if row.get("child_state_id")])
         return {digest: serial for serial, digest in enumerate(digests)}
+
+    def _validate_state_numbers(self, expected):
+        if (not isinstance(self.state_serials, dict) or not isinstance(self.serial_states, dict)
+                or type(self.next_state_serial) is not int
+                or any(type(serial) is not int for serial in self.state_serials.values())
+                or self.state_serials != expected
+                or self.serial_states != {str(serial): identity for identity, serial in expected.items()}
+                or self.next_state_serial != len(expected)
+                or any(state.state_id not in expected for state in self.states.values())):
+            raise ValueError("inconsistent state serial mapping or next allocator")
+
+    def _state_numbers(self):
+        expected = self._committed_state_numbers()
+        prior = {identity: serial for identity, serial in expected.items() if serial < self.next_state_serial}
+        # Validate existing identities before extending; never silently renumber.
+        if (self.state_serials != prior or self.serial_states != {
+                str(serial): identity for identity, serial in prior.items()}
+                or len(prior) != self.next_state_serial):
+            raise ValueError("inconsistent state serial allocator")
+        for identity, serial in expected.items():
+            if identity not in self.state_serials:
+                self.state_serials[identity] = serial
+                self.serial_states[str(serial)] = identity
+                self.next_state_serial += 1
+        self._validate_state_numbers(expected)
+        return dict(self.state_serials)
 
     def _state_summary(self, node_id, numbers):
         node = self.tree.nodes[node_id]
@@ -353,6 +400,8 @@ class GroundedController:
         build(state) -> Build/BuildFailure; verify(build), measure(build, validation) use
         RunCache contracts. bind_node(parent_node, certified_state) returns a SearchNode
         carrying its bound full-schedule skeleton, lineage and instance.
+        A deterministic local driver may pass http=0 only without a transport journal;
+        run_round always consumes one or more actual POST receipts.
         """
         start = clock()
         req = self.request()
@@ -361,7 +410,8 @@ class GroundedController:
         if (any(type(i) is not int or i < 0 for i in (http, input_tokens, output_tokens))
                 or not math.isfinite(h) or h < 0):
             raise ValueError("invalid transport receipt")
-        if http < 1 or (self.remaining_http() is not None and http > self.remaining_http()):
+        if ((http == 0 and (self.directory / "transport.json").exists())
+                or (self.remaining_http() is not None and http > self.remaining_http())):
             raise ValueError("transport receipt exceeds available POSTs or lacks a POST")
         parent = self.tree.nodes[req["parent_id"]]
         base = self.states[parent.node_id]
@@ -391,14 +441,19 @@ class GroundedController:
                                     "input_tokens":input_tokens, "output_tokens":output_tokens, "H":h}))
             stream.flush()
             os.fsync(stream.fileno())
+        provider = getattr(getattr(self, "runtime", None), "binder", None) if self.mode == "A+" else engine
+        physical_before = physical_cost_snapshot(provider)
         try:
-            if response is None and row.get("transport_receipts"):
-                receipt = row["transport_receipts"][-1]
-                row["status"] = receipt.get("status", "TRANSPORT_FAILURE")
-                if "error" in receipt:
-                    row["error"] = receipt["error"]
-            else:
-                self._consume(row, attempt, base, parent, engine, build, verify, measure, bind_node)
+            try:
+                if response is None and row.get("transport_receipts"):
+                    receipt = row["transport_receipts"][-1]
+                    row["status"] = receipt.get("status", "TRANSPORT_FAILURE")
+                    if "error" in receipt:
+                        row["error"] = receipt["error"]
+                else:
+                    self._consume(row, attempt, base, parent, engine, build, verify, measure, bind_node)
+            finally:
+                delta.update(physical_cost_delta(physical_before, physical_cost_snapshot(provider)))
         except ResourceStop as exc:
             # The POST is complete. Physical callbacks may have partially finished.
             # Keep in-flight.json and transport receipts for explicit reconciliation.

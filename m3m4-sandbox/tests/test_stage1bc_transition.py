@@ -167,6 +167,14 @@ def test_real_controller_from_root_with_compiler_owned_menu(data, tmp_path, mode
         restored = GroundedController.resume(ctl.directory)
         assert restored.request() == ctl.request()
         assert restored.tree == ctl.tree and restored.ledger == ctl.ledger
+        assert restored.next_state_serial == i + 2
+        assert restored.serial_states == {str(serial): identity for identity, serial in restored.state_serials.items()}
+        # The three-action batch commits only its final state; temporary per-action
+        # State.issued identities remain in the receipt, never the wire allocator.
+        if len(steps) > 1:
+            assert len(restored.state_serials) == count + 1
+            assert all(step["input_state_id"] not in restored.state_serials
+                       for step in result["transition"]["steps"][1:])
     assert ctl.ledger["independent_schedule_attempt"] == count
     assert ctl.ledger["atomic_action_attempt"] == (6 if mode=="A+G" else 1)
     assert ctl.ledger["certified_transition"] == count

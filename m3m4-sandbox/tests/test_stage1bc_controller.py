@@ -25,7 +25,7 @@ class FixtureState:
         return cls(raw["prefix"])
 
     def wire_roles(self, serial):
-        return {f"@v{serial}.comp00.axis": "@axis"}
+        return {f"@S{serial}.comp00.axis": "@axis"}
 
     def prompt_contract(self, serial):
         return {"state_id":f"S{serial}", "state_version":serial,
@@ -130,16 +130,34 @@ def test_resume_never_rolls_back_cache_ahead_of_committed_round(driver):
         GroundedController.resume(c.directory, state_loader=FixtureState.from_dict)
 
 
-def test_http_budget_and_zero_post_rejected_before_action(driver):
+def test_http_budget_and_negative_post_rejected_before_action(driver):
     make, _, _ = driver
     c = make("D+G")
     kwargs = dict(engine=None, build=None, verify=None, measure=None, bind_node=None)
     assert c.remaining_http() == 30
     with pytest.raises(ValueError):
-        c.step({"control":"STOP"}, http=0, **kwargs)
+        c.step({"control":"STOP"}, http=-1, **kwargs)
     with pytest.raises(ValueError):
         c.step({"control":"STOP"}, http=31, **kwargs)
     assert c.request() is not None and c.history == []
+
+
+def test_deterministic_direct_step_has_zero_real_posts(driver):
+    make, _, _ = driver
+    c = make("A+G")
+    row = c.step({"control":"RESET_ROOT"}, http=0, engine=None, build=None, verify=None, measure=None)
+    assert row["ledger_delta"]["http_post"] == c.ledger["http_post"] == 0
+    assert row["ledger_delta"]["logical_request"] == 1
+    assert c.remaining_http() == 30
+    assert not (c.directory / "transport.json").exists()
+
+
+def test_transport_journal_cannot_be_consumed_as_zero_posts(driver):
+    make, _, _ = driver
+    c = make("A+G")
+    c._write_transport(dict(round_id="r1", request=c.request(), status="READY", receipts=[{}], H=0), initial=True)
+    with pytest.raises(ValueError, match="POST"):
+        c.step({"control":"RESET_ROOT"}, http=0, engine=None, build=None, verify=None, measure=None)
 
 
 def test_linear_distinct_elf_slow_and_invalid_preserve_incumbent(driver):

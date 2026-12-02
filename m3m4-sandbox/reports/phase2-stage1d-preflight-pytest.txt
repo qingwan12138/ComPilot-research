@@ -1,0 +1,14 @@
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+....................................s..s................................ [ 45%]
+............................... [ 51%]
+........................................................................ [ 66%]
+........................................................................ [ 81%]
+..............s..................................................s. [ 95%]
+....................                                                     [100%]
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_real_vg_controller_integration.py:11: requires explicitly enabled provisioned Linux native compiler (COMPILOT_NATIVE_TESTS=1)
+SKIPPED [1] tests\test_real_vg_macro_edge.py:63: historical /tmp native binaries are not bundled; requires original Linux evidence host
+SKIPPED [1] tests\test_stage1d_acceptance.py:274: physical independent-process flock requires Linux
+SKIPPED [1] tests\test_stage1d_native.py:47: Linux flock
+474 passed, 4 skipped, 190 subtests passed in 81.22s (0:01:21)

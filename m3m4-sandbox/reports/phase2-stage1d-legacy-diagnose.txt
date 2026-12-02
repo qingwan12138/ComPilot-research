@@ -1,0 +1,252 @@
+F..FFF.............FFFFFFFF.FFFF.F.F                                     [100%]
+================================== FAILURES ===================================
+_____________________ test_elf_scope_identity_and_deltas ______________________
+tests\test_m4_binary.py:73: in test_elf_scope_identity_and_deltas
+    a = analyze(fixture_elf(tmp_path / "a"), **opts)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_m4_binary.py:64: in fixture_elf
+    row = fixtures[hashlib.sha256(source.read_bytes()).hexdigest()]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: '2212c84f4eb157658fcb70876ed424246fec092173beda389146c1ea17b26fa3'
+____________________ test_frozen_binding_receipt_and_error ____________________
+tests\test_m4_frontend.py:18: in test_frozen_binding_receipt_and_error
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+___________________ test_frozen_negative_receipt_and_memory ___________________
+tests\test_m4_frontend.py:31: in test_frozen_negative_receipt_and_memory
+    row = receipt("p026")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p026\\planner.json'
+______________ test_insufficient_receipt_does_not_invent_prefix _______________
+tests\test_m4_frontend.py:48: in test_insufficient_receipt_does_not_invent_prefix
+    row = receipt("p026")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p026\\planner.json'
+_ test_unlisted_rebind_failure_has_no_scope_diagnosis[ValueError: unknown computation ID comp99] _
+tests\test_m4_frontend.py:144: in test_unlisted_rebind_failure_has_no_scope_diagnosis
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+_ test_unlisted_rebind_failure_has_no_scope_diagnosis[ValueError: unsupported transform parameter] _
+tests\test_m4_frontend.py:144: in test_unlisted_rebind_failure_has_no_scope_diagnosis
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+_ test_unlisted_rebind_failure_has_no_scope_diagnosis[ValueError: reference structural precondition rejected action] _
+tests\test_m4_frontend.py:144: in test_unlisted_rebind_failure_has_no_scope_diagnosis
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+_ test_unlisted_rebind_failure_has_no_scope_diagnosis[ValueError: native skew solver did not return usable factors] _
+tests\test_m4_frontend.py:144: in test_unlisted_rebind_failure_has_no_scope_diagnosis
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+________ test_scope_diagnosis_requires_explicit_native_success[call0] _________
+tests\test_m4_frontend.py:151: in test_scope_diagnosis_requires_explicit_native_success
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+________ test_scope_diagnosis_requires_explicit_native_success[call1] _________
+tests\test_m4_frontend.py:151: in test_scope_diagnosis_requires_explicit_native_success
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+________ test_scope_diagnosis_requires_explicit_native_success[call2] _________
+tests\test_m4_frontend.py:151: in test_scope_diagnosis_requires_explicit_native_success
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+________ test_scope_diagnosis_requires_explicit_native_success[call3] _________
+tests\test_m4_frontend.py:151: in test_scope_diagnosis_requires_explicit_native_success
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+_______________ test_empty_prefix_calls[True-RECEIPT_REJECTED] ________________
+tests\test_m4_frontend.py:170: in test_empty_prefix_calls
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+___________ test_empty_prefix_calls[False-UNKNOWN_BINDING_FAILURE] ____________
+tests\test_m4_frontend.py:170: in test_empty_prefix_calls
+    row = receipt("p021")
+          ^^^^^^^^^^^^^^^
+tests\test_m4_frontend.py:14: in receipt
+    return json.loads((RUN / n / "planner.json").read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:787: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P1-Batch1\\runs\\fdtd-2d-MEDIUM-s23\\p021\\planner.json'
+________ test_unattributable_remarks_leave_codegen_evidence_available _________
+tests\test_static_only_integration.py:16: in test_unattributable_remarks_leave_codegen_evidence_available
+    assert result["KERNEL_SYMBOL"] == "function_3mm_MEDIUM"
+E   AssertionError: assert 'UNKNOWN' == 'function_3mm_MEDIUM'
+E
+E     - function_3mm_MEDIUM
+E     + UNKNOWN
+__________________ test_frozen_full_schedule_native_results ___________________
+tests\test_real_vg_macro_edge.py:16: in test_frozen_full_schedule_native_results
+    assert hashlib.sha256(Path(data['source']).read_bytes()).hexdigest() == data['vg_sha256']
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:777: in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\root\\ComPilot-research\\feasibility-v1.1\\P0.6-final\\vg\\binding.py'
+____________ test_report_identifies_prebuilt_binaries_and_sources _____________
+tests\test_real_vg_macro_edge.py:67: in test_report_identifies_prebuilt_binaries_and_sources
+    assert binary.read_bytes()[:4] == b'\x7fELF'
+           ^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:777: in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\pathlib\__init__.py:771: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '\\tmp\\m3m4-vg-verify\\2mm-MEDIUM\\function_2mm_MEDIUM_8dXcH_server'
+___________________________ test_live_vg_controller ___________________________
+tests\test_real_vg_controller_integration.py:12: in test_live_vg_controller
+    subprocess.run(
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\subprocess.py:555: in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\subprocess.py:1039: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+..\..\..\AppData\Local\Programs\Python\Python314\Lib\subprocess.py:1553: in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+E   FileNotFoundError: [WinError 2] ϵͳ�Ҳ���ָ�����ļ���
+=========================== short test summary info ===========================
+FAILED tests/test_m4_binary.py::test_elf_scope_identity_and_deltas - KeyError...
+FAILED tests/test_m4_frontend.py::test_frozen_binding_receipt_and_error - Fil...
+FAILED tests/test_m4_frontend.py::test_frozen_negative_receipt_and_memory - F...
+FAILED tests/test_m4_frontend.py::test_insufficient_receipt_does_not_invent_prefix
+FAILED tests/test_m4_frontend.py::test_unlisted_rebind_failure_has_no_scope_diagnosis[ValueError: unknown computation ID comp99]
+FAILED tests/test_m4_frontend.py::test_unlisted_rebind_failure_has_no_scope_diagnosis[ValueError: unsupported transform parameter]
+FAILED tests/test_m4_frontend.py::test_unlisted_rebind_failure_has_no_scope_diagnosis[ValueError: reference structural precondition rejected action]
+FAILED tests/test_m4_frontend.py::test_unlisted_rebind_failure_has_no_scope_diagnosis[ValueError: native skew solver did not return usable factors]
+FAILED tests/test_m4_frontend.py::test_scope_diagnosis_requires_explicit_native_success[call0]
+FAILED tests/test_m4_frontend.py::test_scope_diagnosis_requires_explicit_native_success[call1]
+FAILED tests/test_m4_frontend.py::test_scope_diagnosis_requires_explicit_native_success[call2]
+FAILED tests/test_m4_frontend.py::test_scope_diagnosis_requires_explicit_native_success[call3]
+FAILED tests/test_m4_frontend.py::test_empty_prefix_calls[True-RECEIPT_REJECTED]
+FAILED tests/test_m4_frontend.py::test_empty_prefix_calls[False-UNKNOWN_BINDING_FAILURE]
+FAILED tests/test_static_only_integration.py::test_unattributable_remarks_leave_codegen_evidence_available
+FAILED tests/test_real_vg_macro_edge.py::test_frozen_full_schedule_native_results
+FAILED tests/test_real_vg_macro_edge.py::test_report_identifies_prebuilt_binaries_and_sources
+FAILED tests/test_real_vg_controller_integration.py::test_live_vg_controller
+18 failed, 18 passed in 1.57s

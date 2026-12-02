@@ -1,5 +1,9 @@
 # ComPilot 研究
 
+## Phase 2 正式 30-run 结果
+
+2026-12-03，冻结实机提交 `eed7d676a7389a9d9dce68df4ed4f1096a864c33` 按 `stage2a-v6-g-feedback` 完成 30 runs，Finalizer 30/30 PASS，715/900 次 HTTP。完整五种子结果、认证/冲突/物理成本与 Token 统计见 [正式实验报告](m3m4-sandbox/reports/stage2a-eed7d67/stage2a-results.md)；[逐 run JSON](m3m4-sandbox/reports/stage2a-eed7d67/stage2a-summary.json) 和 [归档核验](m3m4-sandbox/reports/stage2a-eed7d67/local-archive-verification.json) 已保存。实验包为 78,593,854 字节，2,786 个登记文件 SHA-256 全部匹配。本次使用冻结 runner 和独立 Manifest 顺序编排，未使用下述新启动器，未启动 LARGE/SFT。
+
 ## Phase 2：CPU 与 RTX 4090 一键启动
 
 入口为 [`launch_phase2.py`](m3m4-sandbox/scripts/launch_phase2.py)，节点配置为 [`phase2-launch-profiles.json`](m3m4-sandbox/configs/phase2-launch-profiles.json)。从**已批准、干净的本地提交**运行，`--commit` 必须是该提交的完整 40 位哈希。以下为仓库根目录的 PowerShell 命令；`$commit` 固定本次代码，不跟随远端分支更新。

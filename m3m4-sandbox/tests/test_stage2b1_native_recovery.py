@@ -240,6 +240,10 @@ def test_fixed_cohort_uses_real_frozen_finalizer_with_mock_physics(plan, tmp_pat
 
     @contextmanager
     def open_mock(args):
+        # NativeRuntime constructs this frozen configuration even without a controller.
+        from m3_search.controller import Config
+        Config(run_id=args.run_id, seed=args.seed, budget_axis=args.budget_axis,
+               budget_limit=args.budget_limit, context_cap=args.context_cap)
         folder = args.out / "native/run"
         folder.mkdir(parents=True)
         fixture.root = folder / "artifacts"

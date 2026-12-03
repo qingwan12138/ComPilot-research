@@ -438,9 +438,11 @@ def run_group(case, args, result):
     from phase2_stage1a.lexical import protocol
     folder = args.out / f"s{case['seed']}"
     folder.mkdir()
+    # NativeRuntime requires a positive Config budget; no Controller/transport is
+    # constructed here, so this unused sentinel does not authorize any HTTP call.
     native_args = SimpleNamespace(out=folder, snapshot=args.snapshot, pilot=args.pilot, kernel="3mm", size="MEDIUM",
         seed=case["seed"], arm=case["run"].rsplit("-", 1)[1], resume=False, run_id=f"stage2b1-s{case['seed']}",
-        budget_axis="T", budget_limit=0, context_cap=8192)
+        budget_axis="T", budget_limit=1, context_cap=8192)
     write(folder / "historical-parent.json", case["historical_parent"])
     with recorded_runtime(open_native, native_args, result) as runtime:
         provenance = read(runtime.b.run / "stage1d-native.json")

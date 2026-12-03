@@ -1,0 +1,1528 @@
+{
+  "archive": {
+    "inventory_sha256": "23919de54256b5b20dd5e6dd2546343848c07731fc44961524667d1f6ca515f0",
+    "tar_sha256": "b160edae71c77948aa0985cb95fa07d025eca31d02781f776016ec7edbaef18f",
+    "verified_files": 1928
+  },
+  "cohorts": [
+    {
+      "cohort_id": "c10",
+      "event_line": 64,
+      "native_performance": "UNKNOWN",
+      "new_proposals": [
+        {
+          "base_state_id": "S4",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp00.Unroll(@S4.comp00.j,2)"
+          ],
+          "state_version": 4
+        },
+        {
+          "base_state_id": "S4",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp00.Unroll(@S4.comp00.j,110)"
+          ],
+          "state_version": 4
+        },
+        {
+          "base_state_id": "S4",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp00.Unroll(@S4.comp00.j,20)"
+          ],
+          "state_version": 4
+        },
+        {
+          "base_state_id": "S4",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp00.Unroll(@S4.comp00.j,5)"
+          ],
+          "state_version": 4
+        }
+      ],
+      "old_proposals": [
+        {
+          "base_state_id": "S4",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp00.Unroll(@S4.comp00.j,2)"
+          ],
+          "state_version": 4
+        },
+        {
+          "base_state_id": "S4",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp00.Unroll(@S4.comp00.j,220)"
+          ],
+          "state_version": 4
+        },
+        {
+          "base_state_id": "S4",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp00.Unroll(@S4.comp00.j,44)"
+          ],
+          "state_version": 4
+        },
+        {
+          "base_state_id": "S4",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp00.Unroll(@S4.comp00.j,10)"
+          ],
+          "state_version": 4
+        }
+      ],
+      "parent_prefix": [
+        "comp00.Parallelize(L0)",
+        "comp00.Parallelize(L0)",
+        "comp00.Parallelize(L0)",
+        "comp01.Parallelize(L0)"
+      ],
+      "parent_state_id": "state-3965e36b4e39d1cacee2a08c8a15e4bbe978eb84482a3a7b82505d1645a06468",
+      "receipt": {
+        "bounds": [
+          220
+        ],
+        "generated_parameters": [
+          [
+            110
+          ],
+          [
+            20
+          ],
+          [
+            5
+          ]
+        ],
+        "native_performance": "UNKNOWN",
+        "original_parameters": [
+          2
+        ],
+        "priority": "original/interior_divisors/interior_powers/mixed_boundary",
+        "status": "INSTANTIATED"
+      },
+      "run_id": "01-gemm-MEDIUM-s17-C",
+      "source": "runs/01-gemm-MEDIUM-s17-C/events.jsonl"
+    },
+    {
+      "cohort_id": "c1",
+      "event_line": 7,
+      "native_performance": "UNKNOWN",
+      "new_proposals": [
+        {
+          "base_state_id": "S0",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,10,10)"
+          ],
+          "state_version": 0
+        },
+        {
+          "base_state_id": "S0",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,120,110)"
+          ],
+          "state_version": 0
+        },
+        {
+          "base_state_id": "S0",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,120,2)"
+          ],
+          "state_version": 0
+        },
+        {
+          "base_state_id": "S0",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,2,110)"
+          ],
+          "state_version": 0
+        }
+      ],
+      "old_proposals": [
+        {
+          "base_state_id": "S0",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,10,10)"
+          ],
+          "state_version": 0
+        },
+        {
+          "base_state_id": "S0",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,240,220)"
+          ],
+          "state_version": 0
+        },
+        {
+          "base_state_id": "S0",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,240,2)"
+          ],
+          "state_version": 0
+        },
+        {
+          "base_state_id": "S0",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,2,220)"
+          ],
+          "state_version": 0
+        }
+      ],
+      "parent_prefix": [],
+      "parent_state_id": "state-8c967df3dfdd4c248df93d78b9e308df6d6c38f23c9db9d9bd718e61b79c6f17",
+      "receipt": {
+        "bounds": [
+          240,
+          220
+        ],
+        "generated_parameters": [
+          [
+            120,
+            110
+          ],
+          [
+            120,
+            2
+          ],
+          [
+            2,
+            110
+          ]
+        ],
+        "native_performance": "UNKNOWN",
+        "original_parameters": [
+          10,
+          10
+        ],
+        "priority": "original/interior_divisors/interior_powers/mixed_boundary",
+        "status": "INSTANTIATED"
+      },
+      "run_id": "08-gemm-MEDIUM-s89-C",
+      "source": "runs/08-gemm-MEDIUM-s89-C/events.jsonl"
+    },
+    {
+      "cohort_id": "c7",
+      "event_line": 31,
+      "native_performance": "UNKNOWN",
+      "new_proposals": [
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile3D(@S1.comp01.k.outer,@S1.comp01.j_0.outer,@S1.comp01.k.inner,10,10,10)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile3D(@S1.comp01.k.outer,@S1.comp01.j_0.outer,@S1.comp01.k.inner,2,2,2)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile3D(@S1.comp01.k.outer,@S1.comp01.j_0.outer,@S1.comp01.k.inner,8,11,2)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile3D(@S1.comp01.k.outer,@S1.comp01.j_0.outer,@S1.comp01.k.inner,12,2,5)"
+          ],
+          "state_version": 1
+        }
+      ],
+      "old_proposals": [
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile3D(@S1.comp01.k.outer,@S1.comp01.j_0.outer,@S1.comp01.k.inner,10,10,10)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile3D(@S1.comp01.k.outer,@S1.comp01.j_0.outer,@S1.comp01.k.inner,2,2,2)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile3D(@S1.comp01.k.outer,@S1.comp01.j_0.outer,@S1.comp01.k.inner,24,4,2)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Tile3D(@S1.comp01.k.outer,@S1.comp01.j_0.outer,@S1.comp01.k.inner,4,22,2)"
+          ],
+          "state_version": 1
+        }
+      ],
+      "parent_prefix": [
+        "comp01.Tile2D(L1,L2,10,10)"
+      ],
+      "parent_state_id": "state-ac7defb92ffe42f929042e2d98a558c2429a5598c5d20a08fac6a1a6f105d23e",
+      "receipt": {
+        "bounds": [
+          24,
+          22,
+          10
+        ],
+        "generated_parameters": [
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            8,
+            11,
+            2
+          ],
+          [
+            12,
+            2,
+            5
+          ]
+        ],
+        "native_performance": "UNKNOWN",
+        "original_parameters": [
+          10,
+          10,
+          10
+        ],
+        "priority": "original/interior_divisors/interior_powers/mixed_boundary",
+        "status": "INSTANTIATED"
+      },
+      "run_id": "08-gemm-MEDIUM-s89-C",
+      "source": "runs/08-gemm-MEDIUM-s89-C/events.jsonl"
+    },
+    {
+      "cohort_id": "c13",
+      "event_line": 52,
+      "native_performance": "UNKNOWN",
+      "new_proposals": [
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S1.comp01.j_0.outer,10)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S1.comp01.j_0.outer,2)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S1.comp01.j_0.outer,11)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S1.comp01.j_0.outer,4)"
+          ],
+          "state_version": 1
+        }
+      ],
+      "old_proposals": [
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S1.comp01.j_0.outer,10)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S1.comp01.j_0.outer,2)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S1.comp01.j_0.outer,22)"
+          ],
+          "state_version": 1
+        },
+        {
+          "base_state_id": "S1",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S1.comp01.j_0.outer,4)"
+          ],
+          "state_version": 1
+        }
+      ],
+      "parent_prefix": [
+        "comp01.Tile2D(L1,L2,10,10)"
+      ],
+      "parent_state_id": "state-ac7defb92ffe42f929042e2d98a558c2429a5598c5d20a08fac6a1a6f105d23e",
+      "receipt": {
+        "bounds": [
+          22
+        ],
+        "generated_parameters": [
+          [
+            2
+          ],
+          [
+            11
+          ],
+          [
+            4
+          ]
+        ],
+        "native_performance": "UNKNOWN",
+        "original_parameters": [
+          10
+        ],
+        "priority": "original/interior_divisors/interior_powers/mixed_boundary",
+        "status": "INSTANTIATED"
+      },
+      "run_id": "08-gemm-MEDIUM-s89-C",
+      "source": "runs/08-gemm-MEDIUM-s89-C/events.jsonl"
+    },
+    {
+      "cohort_id": "c6",
+      "event_line": 34,
+      "native_performance": "UNKNOWN",
+      "new_proposals": [
+        {
+          "base_state_id": "S2",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S2.comp01.i,4)"
+          ],
+          "state_version": 2
+        },
+        {
+          "base_state_id": "S2",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S2.comp01.i,90)"
+          ],
+          "state_version": 2
+        },
+        {
+          "base_state_id": "S2",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S2.comp01.i,18)"
+          ],
+          "state_version": 2
+        },
+        {
+          "base_state_id": "S2",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S2.comp01.i,2)"
+          ],
+          "state_version": 2
+        }
+      ],
+      "old_proposals": [
+        {
+          "base_state_id": "S2",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S2.comp01.i,4)"
+          ],
+          "state_version": 2
+        },
+        {
+          "base_state_id": "S2",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S2.comp01.i,180)"
+          ],
+          "state_version": 2
+        },
+        {
+          "base_state_id": "S2",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S2.comp01.i,36)"
+          ],
+          "state_version": 2
+        },
+        {
+          "base_state_id": "S2",
+          "control": "APPLY_DELTA",
+          "deltas": [
+            "comp01.Unroll(@S2.comp01.i,9)"
+          ],
+          "state_version": 2
+        }
+      ],
+      "parent_prefix": [
+        "comp01.Parallelize(L0)",
+        "comp01.Parallelize(L0)"
+      ],
+      "parent_state_id": "state-d212a9120c240ee6787b59878a44b7af7b25214ecc9c5850b6dfa7ce5e493c5a",
+      "receipt": {
+        "bounds": [
+          180
+        ],
+        "generated_parameters": [
+          [
+            90
+          ],
+          [
+            18
+          ],
+          [
+            2
+          ]
+        ],
+        "native_performance": "UNKNOWN",
+        "original_parameters": [
+          4
+        ],
+        "priority": "original/interior_divisors/interior_powers/mixed_boundary",
+        "status": "INSTANTIATED"
+      },
+      "run_id": "24-3mm-MEDIUM-s17-C",
+      "source": "runs/24-3mm-MEDIUM-s17-C/events.jsonl"
+    }
+  ],
+  "filtered_candidates_charged": 31,
+  "first_request_equal_pairs": 6,
+  "historical_attempts_by_arm": {
+    "B": 41,
+    "C": 52
+  },
+  "initial_payloads": [
+    {
+      "event_line": 2,
+      "payload_sha256": "28e7448ebccf5ca5ab934407f669227c8c6064766968bea1200ae08cf5ce6fbc",
+      "run_id": "01-gemm-MEDIUM-s17-C"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "28e7448ebccf5ca5ab934407f669227c8c6064766968bea1200ae08cf5ce6fbc",
+      "run_id": "03-gemm-MEDIUM-s17-B"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "7289e22f22b284e3e1b95d0433106fa40a5024be9b16bde3f6801820dc36c98b",
+      "run_id": "05-gemm-MEDIUM-s89-B"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "7289e22f22b284e3e1b95d0433106fa40a5024be9b16bde3f6801820dc36c98b",
+      "run_id": "08-gemm-MEDIUM-s89-C"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "fe5ddf7ae1c015ca8c60c8840079a876acbca5147d222bce330081a9d4e9f83a",
+      "run_id": "09-3mm-MEDIUM-s89-C"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "fe5ddf7ae1c015ca8c60c8840079a876acbca5147d222bce330081a9d4e9f83a",
+      "run_id": "12-3mm-MEDIUM-s89-B"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "c13198c43b9f4234dc6678239914f7a906fd98172358413038ed2f3381f130b0",
+      "run_id": "13-gemm-MEDIUM-s41-B"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "c13198c43b9f4234dc6678239914f7a906fd98172358413038ed2f3381f130b0",
+      "run_id": "16-gemm-MEDIUM-s41-C"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "b4638909ab51c81a5a5f3fdc1b0102500889e86dc045e724019e51f1d80b12a9",
+      "run_id": "17-3mm-MEDIUM-s41-C"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "b4638909ab51c81a5a5f3fdc1b0102500889e86dc045e724019e51f1d80b12a9",
+      "run_id": "19-3mm-MEDIUM-s41-B"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "ec139fede2c5970ef3f50fb2dd8ad64e55e4c683d5f70c7b24980028831963ec",
+      "run_id": "22-3mm-MEDIUM-s17-B"
+    },
+    {
+      "event_line": 2,
+      "payload_sha256": "ec139fede2c5970ef3f50fb2dd8ad64e55e4c683d5f70c7b24980028831963ec",
+      "run_id": "24-3mm-MEDIUM-s17-C"
+    }
+  ],
+  "llm_requests": 0,
+  "mode": "offline_generation_only",
+  "native_calls": 0,
+  "native_performance": "UNKNOWN",
+  "parallel_noops": [
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 23,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp00.Parallelize(@S1.comp00.i)",
+        "base_state_id": "state-d7fdafa2a4542c7e13558e1eaca33ff6b976b62384dcb5a36571d685a67cada8",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S1.comp00.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "01-gemm-MEDIUM-s17-C",
+      "source": "runs/01-gemm-MEDIUM-s17-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 53,
+      "historical_candidate_ordinal": 8,
+      "proof": {
+        "action": "comp00.Parallelize(@S2.comp00.i)",
+        "base_state_id": "state-84bf537389902082c658eaede124058351ea4c329829815454de6a902c3fa999",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 1,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S2",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S2.comp00.i)"
+        ],
+        "state_version": 2
+      },
+      "run_id": "01-gemm-MEDIUM-s17-C",
+      "source": "runs/01-gemm-MEDIUM-s17-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 59,
+      "historical_candidate_ordinal": 9,
+      "proof": {
+        "action": "comp01.Parallelize(@S3.comp01.i)",
+        "base_state_id": "state-9999e01734db9f86024b3022d40ca90a0d40cf1c4a68aaf8ae6ec15d1dac432c",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 2,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S3",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S3.comp01.i)"
+        ],
+        "state_version": 3
+      },
+      "run_id": "01-gemm-MEDIUM-s17-C",
+      "source": "runs/01-gemm-MEDIUM-s17-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 23,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp00.Parallelize(@S1.comp00.i)",
+        "base_state_id": "state-9df90322cb49cf44bcb9c799a7304f930fc18d796adb5a12576eeafa183e2443",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S1.comp00.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "03-gemm-MEDIUM-s17-B",
+      "source": "runs/03-gemm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 53,
+      "historical_candidate_ordinal": 8,
+      "proof": {
+        "action": "comp00.Parallelize(@S1.comp00.i)",
+        "base_state_id": "state-9df90322cb49cf44bcb9c799a7304f930fc18d796adb5a12576eeafa183e2443",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S1.comp00.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "03-gemm-MEDIUM-s17-B",
+      "source": "runs/03-gemm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 59,
+      "historical_candidate_ordinal": 9,
+      "proof": {
+        "action": "comp01.Parallelize(@S1.comp01.i)",
+        "base_state_id": "state-9df90322cb49cf44bcb9c799a7304f930fc18d796adb5a12576eeafa183e2443",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S1.comp01.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "03-gemm-MEDIUM-s17-B",
+      "source": "runs/03-gemm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 20,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp05.Parallelize(@S2.comp05.m_1)",
+        "base_state_id": "state-ba147bc169f191e1df3ecf42e0e936de68ece2d6d2c3bdb2c3079aef58b86bc4",
+        "layer": "PRE_G2",
+        "owners": [
+          "E",
+          "E_init"
+        ],
+        "prior_action": "comp05.Parallelize(L1)",
+        "prior_step": 1,
+        "scope": "[[\"E\",[{\"ast_line\":11,\"ast_name\":\"c1\",\"children\":[[\"E_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c1_2\",\"node_id\":[\"E_init\",0],\"parent\":null,\"role\":\"i_1\",\"schedule_level\":0,\"upper\":180},{\"ast_line\":12,\"ast_name\":\"c3\",\"children\":[[\"E\",2]],\"condition\":\"c3 <= 209\",\"direct\":[\"E_init\"],\"level\":1,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c3_2\",\"node_id\":[\"E_init\",1],\"parent\":[\"E_init\",0],\"role\":\"m_1\",\"schedule_level\":1,\"upper\":210}]],[\"E_init\",[{\"ast_line\":11,\"ast_name\":\"c1\",\"children\":[[\"E_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c1_2\",\"node_id\":[\"E_init\",0],\"parent\":null,\"role\":\"i_1\",\"schedule_level\":0,\"upper\":180},{\"ast_line\":12,\"ast_name\":\"c3\",\"children\":[[\"E\",2]],\"condition\":\"c3 <= 209\",\"direct\":[\"E_init\"],\"level\":1,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c3_2\",\"node_id\":[\"E_init\",1],\"parent\":[\"E_init\",0],\"role\":\"m_1\",\"schedule_level\":1,\"upper\":210}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S2",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp05.Parallelize(@S2.comp05.m_1)"
+        ],
+        "state_version": 2
+      },
+      "run_id": "09-3mm-MEDIUM-s89-C",
+      "source": "runs/09-3mm-MEDIUM-s89-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 26,
+      "historical_candidate_ordinal": 4,
+      "proof": {
+        "action": "comp05.Parallelize(@S3.comp05.m_1)",
+        "base_state_id": "state-b966f50a6c401bacd0e288e669eb60eec416fb34ba87827742bcb25d0f872774",
+        "layer": "PRE_G2",
+        "owners": [
+          "E",
+          "E_init"
+        ],
+        "prior_action": "comp05.Parallelize(L1)",
+        "prior_step": 2,
+        "scope": "[[\"E\",[{\"ast_line\":11,\"ast_name\":\"c1\",\"children\":[[\"E_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c1_2\",\"node_id\":[\"E_init\",0],\"parent\":null,\"role\":\"i_1\",\"schedule_level\":0,\"upper\":180},{\"ast_line\":12,\"ast_name\":\"c3\",\"children\":[[\"E\",2]],\"condition\":\"c3 <= 209\",\"direct\":[\"E_init\"],\"level\":1,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c3_2\",\"node_id\":[\"E_init\",1],\"parent\":[\"E_init\",0],\"role\":\"m_1\",\"schedule_level\":1,\"upper\":210}]],[\"E_init\",[{\"ast_line\":11,\"ast_name\":\"c1\",\"children\":[[\"E_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c1_2\",\"node_id\":[\"E_init\",0],\"parent\":null,\"role\":\"i_1\",\"schedule_level\":0,\"upper\":180},{\"ast_line\":12,\"ast_name\":\"c3\",\"children\":[[\"E\",2]],\"condition\":\"c3 <= 209\",\"direct\":[\"E_init\"],\"level\":1,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c3_2\",\"node_id\":[\"E_init\",1],\"parent\":[\"E_init\",0],\"role\":\"m_1\",\"schedule_level\":1,\"upper\":210}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S3",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S3.comp01.i)",
+          "comp02.Parallelize(@S3.comp02.l_1)",
+          "comp05.Parallelize(@S3.comp05.m_1)"
+        ],
+        "state_version": 3
+      },
+      "run_id": "09-3mm-MEDIUM-s89-C",
+      "source": "runs/09-3mm-MEDIUM-s89-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 32,
+      "historical_candidate_ordinal": 5,
+      "proof": {
+        "action": "comp01.Parallelize(@S4.comp01.i)",
+        "base_state_id": "state-e85e3987dc8147bfe9529f2660582ceae566654a273abf8845fe2fbd61dca02d",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp01.Parallelize(L0)",
+        "prior_step": 3,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S4",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S4.comp01.i)",
+          "comp05.Parallelize(@S4.comp05.i_1)"
+        ],
+        "state_version": 4
+      },
+      "run_id": "09-3mm-MEDIUM-s89-C",
+      "source": "runs/09-3mm-MEDIUM-s89-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 38,
+      "historical_candidate_ordinal": 6,
+      "proof": {
+        "action": "comp05.Parallelize(@S5.comp05.m_1)",
+        "base_state_id": "state-f91025961b5e5b2b82da00c774a8029e863bfdad1f83955f6cd7e885c28d82ff",
+        "layer": "PRE_G2",
+        "owners": [
+          "E",
+          "E_init"
+        ],
+        "prior_action": "comp05.Parallelize(L1)",
+        "prior_step": 5,
+        "scope": "[[\"E\",[{\"ast_line\":11,\"ast_name\":\"c1\",\"children\":[[\"E_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c1_2\",\"node_id\":[\"E_init\",0],\"parent\":null,\"role\":\"i_1\",\"schedule_level\":0,\"upper\":180},{\"ast_line\":12,\"ast_name\":\"c3\",\"children\":[[\"E\",2]],\"condition\":\"c3 <= 209\",\"direct\":[\"E_init\"],\"level\":1,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c3_2\",\"node_id\":[\"E_init\",1],\"parent\":[\"E_init\",0],\"role\":\"m_1\",\"schedule_level\":1,\"upper\":210}]],[\"E_init\",[{\"ast_line\":11,\"ast_name\":\"c1\",\"children\":[[\"E_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c1_2\",\"node_id\":[\"E_init\",0],\"parent\":null,\"role\":\"i_1\",\"schedule_level\":0,\"upper\":180},{\"ast_line\":12,\"ast_name\":\"c3\",\"children\":[[\"E\",2]],\"condition\":\"c3 <= 209\",\"direct\":[\"E_init\"],\"level\":1,\"lower\":0,\"members\":[\"E_init\",\"E\"],\"name\":\"c3_2\",\"node_id\":[\"E_init\",1],\"parent\":[\"E_init\",0],\"role\":\"m_1\",\"schedule_level\":1,\"upper\":210}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S5",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp05.Parallelize(@S5.comp05.m_1)"
+        ],
+        "state_version": 5
+      },
+      "run_id": "09-3mm-MEDIUM-s89-C",
+      "source": "runs/09-3mm-MEDIUM-s89-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 11,
+      "historical_candidate_ordinal": 2,
+      "proof": {
+        "action": "comp00.Parallelize(@S1.comp00.i)",
+        "base_state_id": "state-f6bd08ebb63c16fef0b39173c3e2c68209f1910104d275982f86d5bafdee4887",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S1.comp00.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "13-gemm-MEDIUM-s41-B",
+      "source": "runs/13-gemm-MEDIUM-s41-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 17,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp00.Parallelize(@S2.comp00.i)",
+        "base_state_id": "state-2c3fba216bb284846d071f543b089e3de277963fe21e3cca7018f4a09e98c5c3",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 1,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S2",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S2.comp00.i)"
+        ],
+        "state_version": 2
+      },
+      "run_id": "13-gemm-MEDIUM-s41-B",
+      "source": "runs/13-gemm-MEDIUM-s41-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 23,
+      "historical_candidate_ordinal": 4,
+      "proof": {
+        "action": "comp01.Parallelize(@S3.comp01.i)",
+        "base_state_id": "state-991c0b1dcf590b4db36eca9322f47790f1b366ba02a426cd964db3a709611ed9",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 2,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S3",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S3.comp01.i)"
+        ],
+        "state_version": 3
+      },
+      "run_id": "13-gemm-MEDIUM-s41-B",
+      "source": "runs/13-gemm-MEDIUM-s41-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 11,
+      "historical_candidate_ordinal": 2,
+      "proof": {
+        "action": "comp00.Parallelize(@S1.comp00.i)",
+        "base_state_id": "state-859d36ffab7520796ab5ce8fd12a40eb5ef75a24b0c5f5af6153a2bc7ba63bdb",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S1.comp00.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "16-gemm-MEDIUM-s41-C",
+      "source": "runs/16-gemm-MEDIUM-s41-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 17,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp00.Parallelize(@S2.comp00.i)",
+        "base_state_id": "state-dd356c1dfebe13cdf2e3d38819e05b5eaa382f144328dda2d85ffb6badfa10b8",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 1,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S2",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S2.comp00.i)"
+        ],
+        "state_version": 2
+      },
+      "run_id": "16-gemm-MEDIUM-s41-C",
+      "source": "runs/16-gemm-MEDIUM-s41-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 23,
+      "historical_candidate_ordinal": 4,
+      "proof": {
+        "action": "comp01.Parallelize(@S3.comp01.i)",
+        "base_state_id": "state-9e04d16087943128c85adefe73bcb5815cc484063630900586a68c1d9d55360c",
+        "layer": "PRE_G2",
+        "owners": [
+          "C_init",
+          "C_out"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 2,
+        "scope": "[[\"C_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]],[\"C_out\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"C_init\",1],[\"C_out\",1]],\"condition\":\"c1 <= 199\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"C_init\",\"C_out\"],\"name\":\"c1\",\"node_id\":[\"C_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":200}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S3",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S3.comp01.i)"
+        ],
+        "state_version": 3
+      },
+      "run_id": "16-gemm-MEDIUM-s41-C",
+      "source": "runs/16-gemm-MEDIUM-s41-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 14,
+      "historical_candidate_ordinal": 2,
+      "proof": {
+        "action": "comp01.Parallelize(@S1.comp01.i)",
+        "base_state_id": "state-09fb0df9100bc8638b33a4a4f692c4d9087a3c65521e1bfa1ddba3d3834f5609",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S1.comp01.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "17-3mm-MEDIUM-s41-C",
+      "source": "runs/17-3mm-MEDIUM-s41-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 20,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp01.Parallelize(@S2.comp01.i)",
+        "base_state_id": "state-51f23bc64ba0277298efa829c6637bfc7b4fd609ee5f49e5866995c36e5b41b4",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp01.Parallelize(L0)",
+        "prior_step": 3,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S2",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S2.comp01.i)",
+          "comp03.Parallelize(@S2.comp03.l_1)",
+          "comp05.Parallelize(@S2.comp05.i_1)"
+        ],
+        "state_version": 2
+      },
+      "run_id": "17-3mm-MEDIUM-s41-C",
+      "source": "runs/17-3mm-MEDIUM-s41-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 41,
+      "historical_candidate_ordinal": 7,
+      "proof": {
+        "action": "comp02.Parallelize(@S2.comp02.l_1)",
+        "base_state_id": "state-51f23bc64ba0277298efa829c6637bfc7b4fd609ee5f49e5866995c36e5b41b4",
+        "layer": "PRE_G2",
+        "owners": [
+          "CD",
+          "CD_init"
+        ],
+        "prior_action": "comp02.Parallelize(L0)",
+        "prior_step": 1,
+        "scope": "[[\"CD\",[{\"ast_line\":6,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]],[\"CD_init\",[{\"ast_line\":6,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S2",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp02.Parallelize(@S2.comp02.l_1)",
+          "comp04.Parallelize(@S2.comp04.i_1)"
+        ],
+        "state_version": 2
+      },
+      "run_id": "17-3mm-MEDIUM-s41-C",
+      "source": "runs/17-3mm-MEDIUM-s41-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 14,
+      "historical_candidate_ordinal": 2,
+      "proof": {
+        "action": "comp01.Parallelize(@S1.comp01.i)",
+        "base_state_id": "state-7e58389406ac19ff816b32c1fba9a28a49ad988769407a6dd39d11b2f630932e",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S1.comp01.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "19-3mm-MEDIUM-s41-B",
+      "source": "runs/19-3mm-MEDIUM-s41-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 20,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp01.Parallelize(@S2.comp01.i)",
+        "base_state_id": "state-2df0c61aed11e3ff1879383f40e7f0fc5a6114f5587d2caf2814a13af470bfd0",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp01.Parallelize(L0)",
+        "prior_step": 3,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S2",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S2.comp01.i)",
+          "comp03.Parallelize(@S2.comp03.l_1)",
+          "comp05.Parallelize(@S2.comp05.i_1)"
+        ],
+        "state_version": 2
+      },
+      "run_id": "19-3mm-MEDIUM-s41-B",
+      "source": "runs/19-3mm-MEDIUM-s41-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 23,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp01.Parallelize(@S1.comp01.i)",
+        "base_state_id": "state-0eb0694481c0f72c5861049941b7b9adfe9565cbb09adb1696603ecbe6f8c36c",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp01.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S1.comp01.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "22-3mm-MEDIUM-s17-B",
+      "source": "runs/22-3mm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 65,
+      "historical_candidate_ordinal": 9,
+      "proof": {
+        "action": "comp01.Parallelize(@S5.comp01.l)",
+        "base_state_id": "state-1eadf2cc9619af2715a2cd0d5585c5478d7cb2c6c501b18d8670bc52e2adab0e",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp01.Parallelize(L1)",
+        "prior_step": 4,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180},{\"ast_line\":2,\"ast_name\":\"c3\",\"children\":[[\"AB\",2]],\"condition\":\"c3 <= 189\",\"direct\":[\"AB_init\"],\"level\":1,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c3\",\"node_id\":[\"AB_init\",1],\"parent\":[\"AB_init\",0],\"role\":\"l\",\"schedule_level\":1,\"upper\":190}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180},{\"ast_line\":2,\"ast_name\":\"c3\",\"children\":[[\"AB\",2]],\"condition\":\"c3 <= 189\",\"direct\":[\"AB_init\"],\"level\":1,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c3\",\"node_id\":[\"AB_init\",1],\"parent\":[\"AB_init\",0],\"role\":\"l\",\"schedule_level\":1,\"upper\":190}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S5",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S5.comp01.l)",
+          "comp02.Parallelize(@S5.comp02.l_1)",
+          "comp05.Parallelize(@S5.comp05.i_1)"
+        ],
+        "state_version": 5
+      },
+      "run_id": "22-3mm-MEDIUM-s17-B",
+      "source": "runs/22-3mm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 71,
+      "historical_candidate_ordinal": 10,
+      "proof": {
+        "action": "comp02.Parallelize(@S6.comp02.l_1)",
+        "base_state_id": "state-0f719af539ab2452aaefc959b3f41102dd64f5c824c548c4db3bf34e92a9d042",
+        "layer": "PRE_G2",
+        "owners": [
+          "CD",
+          "CD_init"
+        ],
+        "prior_action": "comp02.Parallelize(L0)",
+        "prior_step": 6,
+        "scope": "[[\"CD\",[{\"ast_line\":6,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]],[\"CD_init\",[{\"ast_line\":6,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S6",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp02.Parallelize(@S6.comp02.l_1)"
+        ],
+        "state_version": 6
+      },
+      "run_id": "22-3mm-MEDIUM-s17-B",
+      "source": "runs/22-3mm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 86,
+      "historical_candidate_ordinal": 12,
+      "proof": {
+        "action": "comp00.Parallelize(@S4.comp00.i)",
+        "base_state_id": "state-024ab5ba433322d84d3ea1bfcd45fb5d1c23bf786d5c5a2e5af41c8495a44f6d",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp01.Parallelize(L0)",
+        "prior_step": 1,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S4",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S4.comp00.i)",
+          "comp02.Parallelize(@S4.comp02.l_1)",
+          "comp04.Parallelize(@S4.comp04.i_1)"
+        ],
+        "state_version": 4
+      },
+      "run_id": "22-3mm-MEDIUM-s17-B",
+      "source": "runs/22-3mm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 101,
+      "historical_candidate_ordinal": 14,
+      "proof": {
+        "action": "comp00.Parallelize(@S8.comp00.i)",
+        "base_state_id": "state-47a5679c97bb563124870cb346ce7d1b80fee6230834b385217b749ef7cd366a",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 4,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S8",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp00.Parallelize(@S8.comp00.i)",
+          "comp02.Parallelize(@S8.comp02.l_1)",
+          "comp04.Parallelize(@S8.comp04.i_1)"
+        ],
+        "state_version": 8
+      },
+      "run_id": "22-3mm-MEDIUM-s17-B",
+      "source": "runs/22-3mm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 119,
+      "historical_candidate_ordinal": 17,
+      "proof": {
+        "action": "comp01.Parallelize(@S8.comp01.i)",
+        "base_state_id": "state-47a5679c97bb563124870cb346ce7d1b80fee6230834b385217b749ef7cd366a",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp00.Parallelize(L0)",
+        "prior_step": 4,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S8",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S8.comp01.i)"
+        ],
+        "state_version": 8
+      },
+      "run_id": "22-3mm-MEDIUM-s17-B",
+      "source": "runs/22-3mm-MEDIUM-s17-B/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 20,
+      "historical_candidate_ordinal": 3,
+      "proof": {
+        "action": "comp01.Parallelize(@S1.comp01.i)",
+        "base_state_id": "state-b03414bad48be51aab29b3429783d00263d71aad00fdb6ac45a8f591d8c8cf59",
+        "layer": "PRE_G2",
+        "owners": [
+          "AB",
+          "AB_init"
+        ],
+        "prior_action": "comp01.Parallelize(L0)",
+        "prior_step": 0,
+        "scope": "[[\"AB\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]],[\"AB_init\",[{\"ast_line\":1,\"ast_name\":\"c1\",\"children\":[[\"AB_init\",1]],\"condition\":\"c1 <= 179\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"AB_init\",\"AB\"],\"name\":\"c1\",\"node_id\":[\"AB_init\",0],\"parent\":null,\"role\":\"i\",\"schedule_level\":0,\"upper\":180}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S1",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp01.Parallelize(@S1.comp01.i)"
+        ],
+        "state_version": 1
+      },
+      "run_id": "24-3mm-MEDIUM-s17-C",
+      "source": "runs/24-3mm-MEDIUM-s17-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 83,
+      "historical_candidate_ordinal": 15,
+      "proof": {
+        "action": "comp02.Parallelize(@S5.comp02.l_1)",
+        "base_state_id": "state-ad2ecbda8a6ed7fc1ca4a00018e4a5f072242525f1c12a32667b177832a7b07c",
+        "layer": "PRE_G2",
+        "owners": [
+          "CD",
+          "CD_init"
+        ],
+        "prior_action": "comp02.Parallelize(L0)",
+        "prior_step": 3,
+        "scope": "[[\"CD\",[{\"ast_line\":7,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]],[\"CD_init\",[{\"ast_line\":7,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S5",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp02.Parallelize(@S5.comp02.l_1)",
+          "comp04.Parallelize(@S5.comp04.i_1)"
+        ],
+        "state_version": 5
+      },
+      "run_id": "24-3mm-MEDIUM-s17-C",
+      "source": "runs/24-3mm-MEDIUM-s17-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 92,
+      "historical_candidate_ordinal": 16,
+      "proof": {
+        "action": "comp02.Parallelize(@S5.comp02.l_1)",
+        "base_state_id": "state-ad2ecbda8a6ed7fc1ca4a00018e4a5f072242525f1c12a32667b177832a7b07c",
+        "layer": "PRE_G2",
+        "owners": [
+          "CD",
+          "CD_init"
+        ],
+        "prior_action": "comp02.Parallelize(L0)",
+        "prior_step": 3,
+        "scope": "[[\"CD\",[{\"ast_line\":7,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]],[\"CD_init\",[{\"ast_line\":7,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S5",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp02.Parallelize(@S5.comp02.l_1)"
+        ],
+        "state_version": 5
+      },
+      "run_id": "24-3mm-MEDIUM-s17-C",
+      "source": "runs/24-3mm-MEDIUM-s17-C/events.jsonl"
+    },
+    {
+      "avoided_backend_calls": true,
+      "charged_candidates": 1,
+      "event_line": 113,
+      "historical_candidate_ordinal": 20,
+      "proof": {
+        "action": "comp02.Parallelize(@S5.comp02.l_1)",
+        "base_state_id": "state-ad2ecbda8a6ed7fc1ca4a00018e4a5f072242525f1c12a32667b177832a7b07c",
+        "layer": "PRE_G2",
+        "owners": [
+          "CD",
+          "CD_init"
+        ],
+        "prior_action": "comp02.Parallelize(L0)",
+        "prior_step": 3,
+        "scope": "[[\"CD\",[{\"ast_line\":7,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]],[\"CD_init\",[{\"ast_line\":7,\"ast_name\":\"c1\",\"children\":[[\"CD_init\",1]],\"condition\":\"c1 <= 189\",\"direct\":[],\"level\":0,\"lower\":0,\"members\":[\"CD_init\",\"CD\"],\"name\":\"c1_1\",\"node_id\":[\"CD_init\",0],\"parent\":null,\"role\":\"l_1\",\"schedule_level\":0,\"upper\":190}]]]",
+        "status": "IDEMPOTENT_SCOPE"
+      },
+      "proposal": {
+        "base_state_id": "S5",
+        "control": "APPLY_DELTA",
+        "deltas": [
+          "comp02.Parallelize(@S5.comp02.l_1)"
+        ],
+        "state_version": 5
+      },
+      "run_id": "24-3mm-MEDIUM-s17-C",
+      "source": "runs/24-3mm-MEDIUM-s17-C/events.jsonl"
+    }
+  ],
+  "parallel_noops_by_arm": {
+    "B": 14,
+    "C": 17
+  },
+  "prior_audit": {
+    "commit": "857dab23cc6f539e6c3fac566847a24a09a4fe85",
+    "sha256": "a06902d954d2a9ead5275708fbfc4d793f1ffac6628c218a0b3e73e32e690e91"
+  },
+  "stage": "R3.0A"
+}

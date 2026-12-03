@@ -1,0 +1,38 @@
+{
+  "archive": {
+    "files_verified": 1928,
+    "sha256": "b160edae71c77948aa0985cb95fa07d025eca31d02781f776016ec7edbaef18f"
+  },
+  "baseline": "d77c013f4d8e69b1530ba4f210f6eb16a3cc57be",
+  "branch": "research/r3-0a-foundations",
+  "freeze": {
+    "existing_files": "UNCHANGED",
+    "r2_checker": "PASS",
+    "r2_checker_scope": "clean d77c013 checkout",
+    "r3_isolation": "PASS"
+  },
+  "llm_requests": 0,
+  "mode": "LOCAL_OFFLINE",
+  "native_calls": 0,
+  "new_native_performance": "UNKNOWN",
+  "regression": {
+    "B_noops": 14,
+    "C_noops": 17,
+    "filtered_candidates_charged": 31,
+    "first_payload_equal_pairs": 6,
+    "generated_forbidden_corners": 0,
+    "p_cohorts": 5
+  },
+  "stage": "R3.0A",
+  "state_policy": {
+    "max_exploration_depth": 2,
+    "noise_fraction": 0.02,
+    "severe_below_parent_ratio": 0.9
+  },
+  "tests": {
+    "passed": 807,
+    "r3_tests": 43,
+    "skipped": 4,
+    "subtests_passed": 190
+  }
+}

@@ -44,6 +44,10 @@
 
 `scripts/summarize_r2.py` 消费**离线规范化证据导出 JSON**，不修改/调用正式框架，不直接把不完整 raw JSONL 猜成完整轨迹。输入必须由冻结回执整理并审计字段映射；当前还没有 R2 在线产物，本次只验证 synthetic 输入。CLI 会核对源文件哈希，但哈希一致不是“字段提取语义已验证”，该限制也写入输出 provenance。
 
+接线修订（15abffb之后）：`scripts/export_r2.py --experiment <目录>` 已提供自动转换，读取统一入口的原始 `events.jsonl` 与 `run-end.json`。按候选 ordinal 合并预留/结果（A 的 A_ATTEMPT 为物理完成回执），按 POST_STARTED 计算实际 HTTP，并与结束账本逐项核对；不允许缺号、重复结束、名册不符或计数冲突。源码异常中断留下的候选预留仍计费，未知物理费用不填零。真正从未启动的预注册run保留NOT_STARTED；实验级失败/未知也传播至汇总INCOMPLETE。规范化导出和汇总各自支持只读 byte-check。
+
+调度身份仅由有原生证据的完整 canonical 指纹得到；无法恢复身份仍为null。搜索/终验回执分离；setup认证成本和Finalizer原始回执独立保留。该转换不会根据终验结果倒推历史曲线。Smoke以显式3/4边界复用同一曲线公式并截至实际模式上限，8组汇总仅作接线验收；Pilot仍强制原24组、30/30与原三seed评价公式。
+
 顶层字段：`mode: real|synthetic`、`runs`（精确 24 条）、`evidence: [{path,sha256}]`、可选 `historical_reference: [{kernel,speedup,source,...}]`。真实模式下每 run 的 `evidence_paths` 必须引用登记的原始 ledger/状态/Finalizer 文件；路径相对输入 JSON 所在目录，禁止绝对路径和上级逃逸。汇总器不覆盖输入或原证据，输出目录必须全新。
 
 每 run 字段：

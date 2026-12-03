@@ -51,8 +51,10 @@ def validate(run):
     if run['arm'] not in ARMS or run['kernel'] not in KERNELS or run['size']!='MEDIUM':
         raise ValueError('outside frozen pilot')
     h=run['http_requests'];attempts=run['attempts']
-    if type(h) is not int or not 0<=h<=30 or len(attempts)>30:raise ValueError('dual budget exceeded')
-    if run['termination']=='BUDGET_EXHAUSTED' and h<30 and len(attempts)<30:
+    hcap=run.get('max_http_requests',30);ccap=run.get('max_candidate_attempts',30)
+    if any(type(v) is not int or not 0<=v<=30 for v in (hcap,ccap)):raise ValueError('invalid budget configuration')
+    if type(h) is not int or not 0<=h<=hcap or len(attempts)>ccap:raise ValueError('dual budget exceeded')
+    if run['termination']=='BUDGET_EXHAUSTED' and (run['arm']=='D' or h<hcap) and len(attempts)<ccap:
         raise ValueError('budget termination without reaching either frozen cap')
     if run['arm']=='D' and (h or run.get('input_tokens')!=0 or run.get('output_tokens')!=0):
         raise ValueError('D must have zero HTTP and tokens')
@@ -120,6 +122,8 @@ def summarize(runs,historical_reference=None):
         historical_max[key]=max(value,historical_max.get(key,value))
     expected={(a,k,s) for a in ARMS for k in KERNELS for s in SEEDS}
     keys=[(r['arm'],r['kernel'],r['seed']) for r in runs]
+    if any(r.get('max_http_requests',0 if r['arm']=='D' else 30)!=(0 if r['arm']=='D' else 30)
+           or r.get('max_candidate_attempts',30)!=30 for r in runs):raise ValueError('pilot budgets differ from frozen 30/30')
     if len(keys)!=24 or set(keys)!=expected or len({r['id'] for r in runs})!=24:
         raise ValueError('require exact frozen 24-run cohort, including failed runs; no seed omission/replacement')
     by_key=dict(zip(keys,runs));performance={};geomeans={};costs={};diagnostics={};all_curves={}

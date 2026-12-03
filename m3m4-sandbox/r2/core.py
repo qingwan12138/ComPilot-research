@@ -12,6 +12,7 @@ import time
 from types import SimpleNamespace
 
 from phase2_g import transition as g
+from .billing import formed
 
 
 @dataclass(frozen=True)
@@ -207,7 +208,8 @@ def execute_cohort(parent,proposals,execute,budget,sink):
     frozen=deepcopy(parent.to_dict());results=[]
     for proposal in proposals[:budget.remaining]:
         budget.candidate();start=time.monotonic()
-        row=dict(parent_state_id=parent.state_id,proposal=deepcopy(proposal),candidate_ordinal=budget.candidates)
+        row=dict(parent_state_id=parent.state_id,proposal=deepcopy(proposal),candidate_ordinal=budget.candidates,http=budget.http)
+        if callable(getattr(sink,'reserve',None)):sink.reserve(dict(row,status='CANDIDATE_STARTED'))
         try:
             result=execute(parent,deepcopy(proposal))
             row.update(result)
@@ -254,11 +256,12 @@ def deterministic_proposal(state,serial):
 
 class Coordinator:
     """Small linear cohort adapter; no online service or implicit native calls."""
-    def __init__(self,arm,root,sink):
+    def __init__(self,arm,root,sink,*,max_http_requests=30,max_candidate_attempts=30):
         if arm not in ARMS:raise ValueError('unknown arm')
         if root.prefix:raise ValueError('all arms must start from unscheduled root')
         self.arm=ARMS[arm];self.root=self.active=self.incumbent=root
-        self.serials={root.state_id:0};self.budget=Budget(http_limit=30 if self.arm.llm else 0);self.sink=sink
+        self.serials={root.state_id:0};self.budget=Budget(http_limit=max_http_requests if self.arm.llm else 0,
+            candidate_limit=max_candidate_attempts);self.sink=sink
         self.best=1.;self.stopped=False;self.started=time.monotonic()
         self.history=[];self.evidence={}
 
@@ -292,12 +295,16 @@ class Coordinator:
             else:self.active=self.root
             feedback.update(status=control)
             log.update(status=control);self.sink(log);return []
+        if not formed(response,self.arm.name):
+            feedback.update(status='NO_PROPOSAL')
+            log.update(status='NO_PROPOSAL',http=self.budget.http);self.sink(log);return []
         try:
             normalized,mapping=normalize(base,serial,response,enabled=self.arm.g11,expected_base_id=base.state_id)
             plans,receipt=instantiate(base,serial,normalized,enabled=self.arm.parameters,remaining=self.budget.remaining)
             log.update(mapping=mapping,instantiation=receipt)
         except g.Rejection as error:
-            self.budget.candidate();log.update(status=error.status,reason=str(error),candidate_ordinal=self.budget.candidates)
+            self.budget.candidate();log.update(status=error.status,reason=str(error),candidate_ordinal=self.budget.candidates,
+                http=self.budget.http,B=0,V=0,E=0,physical_cost={k:0 for k in self.budget.costs if k not in ('B','V','E')})
             log['mapping']=getattr(error,'normalization',None)
             feedback.update(status=error.status,error=str(error),transition=dict(rolled_back=True))
             self.sink(log);return []
@@ -321,6 +328,7 @@ class Coordinator:
 
     def round(self,post,execute,request=None):
         if self.stopped or not self.budget.remaining:raise Exhausted('stopped/exhausted')
+        if self.arm.llm and self.budget.http>=self.budget.http_limit:raise Exhausted('HTTP limit reached')
         if self.arm.name=='D':
             before=self.active.state_id
             results=self.process(deterministic_proposal(self.active,self.serials[self.active.state_id]),execute,raw_text=None)
@@ -333,6 +341,7 @@ class Coordinator:
         self.sink(dict(status='POST_STARTED',request=deepcopy(request),prepared=prepared,ledger=deepcopy(vars(self.budget))))
         try:receipt=post.send_prepared(prepared) if prepared is not None else post(request)
         except Exception as exc:
+            self.budget.missing_usage+=1
             self.sink(dict(status='TRANSPORT_ERROR',error=repr(exc),ledger=vars(self.budget).copy()))
             raise
         self.sink(dict(status='POST_RECEIPT',receipt=deepcopy(receipt)))
@@ -348,35 +357,49 @@ class Coordinator:
 
 class FrozenAAdapter:
     """Retain CompleteController request/consume/STOP semantics unchanged."""
-    def __init__(self,controller):
+    def __init__(self,controller,*,max_http_requests=30,max_candidate_attempts=30,sink=None):
         if controller.mode!='A+':raise ValueError('requires frozen CompleteController')
-        self.controller=controller;self.budget=Budget()
+        self.controller=controller;self.budget=Budget(max_http_requests,max_candidate_attempts);self.sink=sink or (lambda _:None)
 
     def run_round(self,post,**callbacks):
         if not self.budget.remaining or self.budget.http>=self.budget.http_limit:raise Exhausted('dual budget exhausted')
-        charged=False
+        charged=False;accounted_usage=False
         def account(receipt):
-            nonlocal charged
+            nonlocal charged,accounted_usage
             # Reserve before the controller can certify/build/measure this response.
             # STOP is released only once the frozen parser confirms it below.
-            if receipt.get('response') is not None and not charged:
+            if 'input_tokens' in receipt and 'output_tokens' in receipt:
+                self.budget.usage(dict(prompt_tokens=receipt['input_tokens'],completion_tokens=receipt['output_tokens']))
+                accounted_usage=True
+            if formed(receipt.get('response'),'A') and not charged:
                 self.budget.candidate();charged=True
+            self.sink(dict(status='A_POST_RECEIPT',receipt=deepcopy(receipt),http=self.budget.http,
+                           candidate_ordinal=self.budget.candidates if charged else None))
             return receipt
-        def guarded(*args,**kwargs):
+        def send(callback,*args,**kwargs):
             self.budget.request()
-            return account(post(*args,**kwargs))
+            self.sink(dict(status='POST_STARTED',http=self.budget.http,request=deepcopy(args[0]) if args else None,
+                           ledger=deepcopy(vars(self.budget))))
+            try:return account(callback(*args,**kwargs))
+            except Exception:
+                self.budget.missing_usage+=1
+                raise
+        def guarded(*args,**kwargs):
+            return send(post,*args,**kwargs)
         if hasattr(post,'prepare'):
             guarded.prepare=post.prepare
             def send_prepared(prepared):
-                self.budget.request()
-                return account(post.send_prepared(prepared))
+                return send(post.send_prepared,prepared)
             guarded.send_prepared=send_prepared
         row=self.controller.run_round(guarded,**callbacks)
         if row and charged and row.get('control')=='STOP':self.budget.candidates-=1
-        if row and not charged and row.get('response') is not None and row.get('control')!='STOP':self.budget.candidate()
+        if row and not charged and formed(row.get('response'),'A') and row.get('control')!='STOP':self.budget.candidate()
         if row:
-            self.budget.input_tokens+=row['ledger_delta']['input_tokens']
-            self.budget.output_tokens+=row['ledger_delta']['output_tokens']
+            if not accounted_usage:
+                self.budget.input_tokens+=row['ledger_delta']['input_tokens']
+                self.budget.output_tokens+=row['ledger_delta']['output_tokens']
             self.budget.record_cost(dict(row['ledger_delta'],physical_cost=row['ledger_delta']))
             row['r2_dual_budget']=vars(self.budget).copy()
+            self.sink(dict(status='A_ROW',row=deepcopy(row),candidate_ordinal=self.budget.candidates if charged else None,
+                           http=self.budget.http))
         return row

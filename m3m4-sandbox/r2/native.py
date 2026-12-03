@@ -12,6 +12,8 @@ class JsonlSink:
     def __init__(self,path):
         self.path=Path(path)
         if self.path.exists():raise ValueError('fresh evidence path required')
+    def reserve(self,row):
+        self(row)
     def __call__(self,row):
         with self.path.open('a',encoding='utf8') as f:
             f.write(json.dumps(row,ensure_ascii=False,allow_nan=False,
@@ -68,5 +70,8 @@ class NativeExecutor:
             selected_canonical=state.receipt['canonical'],search_seed=r.b.seed,
             search_incumbent_speedup=speedup,baseline_latency_ms=r.baseline[2]['latency_ms'],
             measurement=r.b.measure,timing_lock=lambda:timing_lock(r.lock)).run()
-        if result['status']!='PASS':raise RuntimeError('FINALIZER_FAILED: evidence retained')
+        if result['status']!='PASS':
+            error=RuntimeError('FINALIZER_FAILED: evidence retained')
+            error.r2_finalizer=result
+            raise error
         return result

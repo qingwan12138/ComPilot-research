@@ -53,6 +53,8 @@ D 的 3 个 seed 是同一确定性策略的独立测量重复，不宣称三个
 
 每次 HTTP 实际发送之前扣费并落盘 POST_STARTED，返回后保存完整回执。每个具体提案在后端调用前扣费，非法/重复/G2/G3 拒收/编译失败均不能免费补发；组内失败不改变其余已确定候选的优先级。STOP/REVERT_INCUMBENT/RESET_ROOT 不生成候选，但其 HTTP 已计费。A 在提交响应后、执行前预留候选额度，冻结解析确认 STOP 才释放该额度；执行异常不得退款。
 
+接线修订（基于 15abffb）：上段“非法”仅指已经形成具体调度提案后的 DSL/G2/G3 等错误。传输失败、`response=None`、未提取到唯一调度块/有效外层提案对象只扣已发送的 HTTP，不扣候选。A 的计费边界复用冻结 lexical 的块提取，提取成功的非 STOP 调度块即使 DSL 错仍扣候选；B/C 要求非空字符串 delta 列表的 APPLY_DELTA 对象。此层不修 DSL、不改变冻结解析器；候选扣费发生在原生执行前。
+
 同时记录实际 prompt/completion Token、缺失 usage 标记、B/V/E 回调次数、g3_binder_calls、native_legality_calls、native_prefix_replay_steps、state_cert_seconds、逐候选墙钟与搜索墙钟。B/V/E 是物理回调尝试，不是成功数；G3 内部调用与前缀重放单独记账。完整 native receipt 和逐 block 计时由冻结 runtime 保留。canonical 重复在 G3 之后识别，仍收费且保留已发生 G3 成本，但不重复 B/V/E；编译失败后同 canonical 也不免费重试。
 
 先保留所有成本再停止：无法核验 ELF、数值验对非 VALID、计时不可用、硬件/噪声失败、连接异常或 HTTP 错误。UNCONFIRMED 不是基础设施异常，保留不补跑。异常中断不自动恢复；需人工核对 POST_RESERVED/回执和预算后单独放行，不能重新开一个 run 掩盖失败。
@@ -97,3 +99,13 @@ python -B -m pytest tests -q -p no:cacheprovider
 必须分开画不同具体完整调度数轴、LLM HTTP 请求数轴（D 不含此轴）；额外保留收费候选尝试数轴。重复与失败仍消耗原候选预算，不因去重而退款；同一次 HTTP 产生的最多四个候选处于相同 HTTP 坐标。曲线使用当时搜索验对且 CONFIRMED 的 incumbent，不回填最终终验结果。正常 STOP/耗尽后的水平延伸显式标记，中断尾部为 UNKNOWN。
 
 实际 Token、G3/原生调用/前缀重放、B/V/E、认证秒与搜索墙钟必须保留失败/重复成本。合法率与认证率使用各自明确分母，辅助诊断不能替代性能结果。缺失终验 seed 不静默剔除、不填成 1×；无法完整确认的组指标为 UNKNOWN。完整调度身份缺失时不猜测去重轴，收费轴仍保留。详见补充规范。
+
+## 原生入口与自动导出接线（基于 15abffb）
+
+`scripts/run_r2.py --mode smoke|pilot` 默认为离线计划；只有显式 `--execute` 才允许进入原生/HTTP 路径。Smoke 固定 8 组 seed5，内部账本 3 HTTP/4候选；Pilot 使用原24组与30/30。CLI 支持显式 `--max-http-requests` / `--max-candidate-attempts`，值必须匹配模式，直接传入 Coordinator/FrozenAAdapter 的 Budget，而不是限制循环轮数。D 的 HTTP 账本固定0。
+
+每 run 的 `events.jsonl` 记录请求预留、原始回执、候选预留/完成、状态、搜索结束和独立 Finalizer；异常也保留已扣预算。`run-end.json` 保存结束账本，`experiment.json` 固化全部名册。自动从日志生成 `normalized-evidence.json`，包括未启动/中断 run 的 UNKNOWN 条目，再调用 `summarize_r2.py` 并执行 `--check`。Smoke 走8组专用汇总，不伪装为24组Pilot，不输出 Best-of-3；Pilot评价公式不变。
+
+输出目录必须全新且位于仓库、冻结输入和参考环境证据之外。执行时强制核对源码指纹/干净 checkout、接受过的库指纹、实际硬件/Target、GPU新鲜回执、绑核、独立flock和1T/4T噪声。失败立即保留现场并停止，不选择性补跑。Smoke 的真实G3/BVE、P扩展或Token记录缺失时 gate=UNKNOWN，非零退出；不会自动启动Pilot。Pilot必须显式提供相同代码/manifest/同开机硬件的已人工接受smoke gate。
+
+具体运行/导出命令及本地验证见 `reports/r2-wiring-validation.md`。本地交付不意味着已运行原生 Smoke。

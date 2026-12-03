@@ -72,11 +72,24 @@ def main():
         for run in data['runs']:
             if not run.get('evidence_paths') or not set(run['evidence_paths'])<=names:
                 raise ValueError('each real run requires registered raw evidence paths')
-    report=summarize(data['runs'],data.get('historical_reference'))
+    smoke=data.get('experiment_mode')=='smoke'
+    if smoke:
+        from r2.export import smoke_summary
+        report=smoke_summary(data['runs'])
+    else:report=summarize(data['runs'],data.get('historical_reference'))
+    if 'experiment_result' in data:
+        report['experiment_result']=data['experiment_result']
+        if data['experiment_result'].get('status')!='PASS':report['status']='INCOMPLETE'
     report.update(mode=data['mode'],input_sha256=sha(source.read_bytes()),evidence=refs,
-                  provenance_note='normalized export statistics; fingerprints verify source identity, not export semantic equivalence')
+                  provenance_note='normalized export statistics; raw exporter schema='+str(data.get('export_schema')))
+    if smoke:
+        lines=['# R2 Smoke 汇总','',f"模式：{data['mode']}；状态：{report['status']}。仅 smoke，不报告 @30/Best-of-3。",'',
+               '| Run | HTTP | 候选 | Finalizer | 终验加速比 |','|---|---:|---:|---|---:|']
+        lines += [f"| {r['id']} | {r['http_requests']} | {len(r['attempts'])} | {r['finalizer_status']} | {r['final_confirmed_speedup']} |" for r in report['runs']]
+        markdown='\n'.join(lines)+'\n'
+    else:markdown=render(report)
     outputs={'r2-evaluation.json':(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode(),
-             'r2-evaluation.md':render(report).encode()}
+             'r2-evaluation.md':markdown.encode()}
     if args.check:
         for name,raw in outputs.items():
             if (args.out/name).read_bytes()!=raw:raise ValueError('output differs: '+name)

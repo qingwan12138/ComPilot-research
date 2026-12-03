@@ -371,17 +371,23 @@
   "failure_policy": "fail closed; preserve evidence; no selective rerun; no automatic resume",
   "implementation_sha256_lf": {
     "m3m4-sandbox/r2/__init__.py": "7f5ed7be54756ab1e2219d5cdf3663927020972787f02c800a756467b7622af1",
-    "m3m4-sandbox/r2/core.py": "a708e25cd89aa52a33462306cd55a007a21a9221c53a3fa758b4b6bbf2b92598",
-    "m3m4-sandbox/r2/native.py": "1f894645cbb9a91a3a604b42438fab672fdf84d072f370893a4c55de29bfb98f",
+    "m3m4-sandbox/r2/core.py": "7ab4028094891434cdefa10534381caf0ec026c6f7fc799ca1b4d4d7648ada68",
+    "m3m4-sandbox/r2/native.py": "9972f1f06c1ce27d2dbf038954657da12a32af2bb323f7d2229b79f3411c8e47",
     "m3m4-sandbox/scripts/validate_r2_offline.py": "05f1a39c05bc2bc72253d288e02e821a1b15b7947b02c974c56c19a428ae6ab9",
     "m3m4-sandbox/scripts/check_r2_freeze.py": "baef1c1c4c8c19669158739ad12c876cc9dbeec96c80a8db77c4779f969ef541",
     "m3m4-sandbox/tests/test_r2.py": "fbd800289a3ea119660262212c7bc09877a37f750da2d2ac7799b979ee893a56",
     "m3m4-sandbox/tests/fixtures/r2-root-state.json": "fd01d7a0d5e7dbe8f027473bcbd5726a42d71d3848aa0347de981c7f213336b6",
-    "m3m4-sandbox/reports/r2-pilot-spec.frozen.md": "a5e55cd7fe10290323377cd108e8eb4c0ad9ec192bf4f42f7e2a09822f09d882",
-    "m3m4-sandbox/r2/evaluation.py": "133de9c4b6bedc5efc444ff48f9c4c8a8eaf77402e53eee16cf20c0ccc75b37d",
-    "m3m4-sandbox/scripts/summarize_r2.py": "d09ad3a6bbea6840c3baa75dc9979d33ba33ed4eca083d1d6a2dc98a6321d13a",
+    "m3m4-sandbox/reports/r2-pilot-spec.frozen.md": "da5edfd576bd132ed28cb3b82b35471d74db148453cc8a3150976c6a3b6fd374",
+    "m3m4-sandbox/r2/evaluation.py": "79103f95c0521e7c5abdb759ae0bddf6cb2b326a61049f51e5b6480e1f88d046",
+    "m3m4-sandbox/scripts/summarize_r2.py": "c7d5894565e94322dba2c1ffdd4c0b34ef3fe06f0ac7247eb473c465efa54464",
     "m3m4-sandbox/tests/test_r2_evaluation.py": "c0674d11432577c9a92796a0f21995316f473a662ab0213e8ada044426b05adb",
-    "m3m4-sandbox/reports/r2-evaluation-spec.md": "9f9f8da5de27f1453afefaa8e9ca9fe6281237f40ca7ffe5532d7c0df2c86e5d"
+    "m3m4-sandbox/reports/r2-evaluation-spec.md": "c200c76d8a4b0d3a89c1268ba8a1d88f68c85b348aa4d4bb0d400dc0f69780a4",
+    "m3m4-sandbox/r2/billing.py": "422c16297777880f45c8a9df901613d53587441564e767c71fbea1242a7dce97",
+    "m3m4-sandbox/r2/execution.py": "b292536ab489df0eb566ccd0f28b562198fb292c9f5f5039e9d1abe35cbf679e",
+    "m3m4-sandbox/r2/export.py": "a75f619b17eeb9eec97da3d4bc5bb819f7be8aa2e2abf9ffba7c3f046d5d7341",
+    "m3m4-sandbox/scripts/run_r2.py": "8b5dace857e9bd9234fd735c5bcbe9a5f5e7a69b74c4921b53fbb43bf658b3c4",
+    "m3m4-sandbox/scripts/export_r2.py": "77da7dfd60937f20c9db5231a0a4c761b3ad8ab6e426ac332b7a636e8dbc9e6f",
+    "m3m4-sandbox/tests/test_r2_wiring.py": "668bea76e9b9ecc918572ac16d457df6ebb1a0c00dc1a30adf1c02d349ec0da3"
   },
   "allowed_additions": [
     "m3m4-sandbox/r2/__init__.py",
@@ -400,7 +406,14 @@
     "m3m4-sandbox/scripts/summarize_r2.py",
     "m3m4-sandbox/tests/test_r2_evaluation.py",
     "m3m4-sandbox/reports/r2-evaluation-spec.md",
-    "m3m4-sandbox/reports/r2-evaluation-validation.md"
+    "m3m4-sandbox/reports/r2-evaluation-validation.md",
+    "m3m4-sandbox/r2/billing.py",
+    "m3m4-sandbox/r2/execution.py",
+    "m3m4-sandbox/r2/export.py",
+    "m3m4-sandbox/scripts/run_r2.py",
+    "m3m4-sandbox/scripts/export_r2.py",
+    "m3m4-sandbox/tests/test_r2_wiring.py",
+    "m3m4-sandbox/reports/r2-wiring-validation.md"
   ],
   "evaluation_revision": {
     "version": 1,
@@ -409,5 +422,12 @@
     "specification": "reports/r2-evaluation-spec.md",
     "mechanisms_unchanged": true
   },
-  "sha256": "c5365d6c05e262c7560f27fcb4e6ac6864c5a1220712654ebfebce8db19987ec"
+  "wiring_revision": {
+    "version": 1,
+    "based_on_commit": "15abffb0f7873c7fb769eca5f8904f7b75f6f60c",
+    "previous_manifest_sha256": "c5365d6c05e262c7560f27fcb4e6ac6864c5a1220712654ebfebce8db19987ec",
+    "scope": "budget injection, proposal-formation billing, raw export and execution entry only",
+    "algorithm_ast_baseline": "15abffb"
+  },
+  "sha256": "085cc639bdef37924a4adfb936c51ff4fcf9c8a9c35850844dba083cfa131392"
 }

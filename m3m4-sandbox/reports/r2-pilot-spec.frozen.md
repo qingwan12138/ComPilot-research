@@ -109,3 +109,11 @@ python -B -m pytest tests -q -p no:cacheprovider
 输出目录必须全新且位于仓库、冻结输入和参考环境证据之外。执行时强制核对源码指纹/干净 checkout、接受过的库指纹、实际硬件/Target、GPU新鲜回执、绑核、独立flock和1T/4T噪声。失败立即保留现场并停止，不选择性补跑。Smoke 的真实G3/BVE、P扩展或Token记录缺失时 gate=UNKNOWN，非零退出；不会自动启动Pilot。Pilot必须显式提供相同代码/manifest/同开机硬件的已人工接受smoke gate。
 
 具体运行/导出命令及本地验证见 `reports/r2-wiring-validation.md`。本地交付不意味着已运行原生 Smoke。
+
+### Smoke 前最小止损修订（基于 5ddb7d0）
+
+四臂统一在基础设施/产物/验对异常时停止：包括 HOOK_ERROR、ARTIFACT_UNAVAILABLE、INVALID/UNKNOWN 验对、无效验证/计时/编译器回执、原生调用异常和传输/资源异常。A 在冻结控制器返回回执后检查，B/C/D 在每个候选回执后、下一候选之前检查；失败现场及已发生预算/费用保留，不继续发请求或执行组内后续候选。普通 DSL/G2/G3 搜索拒绝、重复、COMPILE_REJECTED、正常 UNCONFIRMED 不因此改成基础设施故障；D 原有无进展 STOP 保持。
+
+P覆盖仍检查原来的两个C臂Smoke，不改变8组名册或D预算。每个C run必须找到同一参数扩展cohort的非原始参数候选：计划、candidate_index/ordinal、完整父状态、HTTP坐标和实际提案一致，并有CERTIFIED、实际B/V/E、VALID、有效配对计时回执及ELF/计时SHA。仅生成多个参数、原始参数成功、重复缓存命中、其他cohort成功均不足。允许CONFIRMED或UNCONFIRMED，不要求速度提升。gate记录具体见证回执；缺失则UNKNOWN，不能自动启动24-run。
+
+完整调度身份优先使用原生canonical；必要时从已认证完整状态/完整调度DSL恢复，同run内有唯一原生身份对应时对齐。无法可靠恢复或对应冲突则UNKNOWN；不猜短角色或增量的完整含义，不将身份缺失加入Smoke硬闸门，也不把后续性能回填到早期提案。四臂、参数策略、Prompt、种子、预算及评价公式不变。

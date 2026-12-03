@@ -203,16 +203,19 @@ def instantiate(state,serial,response,*,enabled,remaining):
         priority='original_then_maxmin_log_coverage',available=len(plans),emitted=min(len(plans),remaining))
 
 
-def execute_cohort(parent,proposals,execute,budget,sink):
+def execute_cohort(parent,proposals,execute,budget,sink,*,cohort_id=None):
     """Same immutable parent for every concrete attempt, including invalid/duplicate."""
     frozen=deepcopy(parent.to_dict());results=[]
-    for proposal in proposals[:budget.remaining]:
+    for index,proposal in enumerate(proposals[:budget.remaining]):
         budget.candidate();start=time.monotonic()
-        row=dict(parent_state_id=parent.state_id,proposal=deepcopy(proposal),candidate_ordinal=budget.candidates,http=budget.http)
+        row=dict(parent_state_id=parent.state_id,proposal=deepcopy(proposal),candidate_ordinal=budget.candidates,http=budget.http,
+                 cohort_id=cohort_id,candidate_index=index)
         if callable(getattr(sink,'reserve',None)):sink.reserve(dict(row,status='CANDIDATE_STARTED'))
         try:
             result=execute(parent,deepcopy(proposal))
             row.update(result)
+            from .execution import ensure_safe_outcome
+            ensure_safe_outcome(row)
             if parent.to_dict()!=frozen:raise RuntimeError('backend mutated cohort parent')
             results.append(row)
         except Exception as exc:
@@ -308,8 +311,11 @@ class Coordinator:
             log['mapping']=getattr(error,'normalization',None)
             feedback.update(status=error.status,error=str(error),transition=dict(rolled_back=True))
             self.sink(log);return []
+        cohort_id=f'c{self.budget.candidates+1}'
+        log.update(status='PARAMETER_COHORT',cohort_id=cohort_id,http=self.budget.http,
+                   first_candidate_ordinal=self.budget.candidates+1,planned_proposals=deepcopy(plans))
         self.sink(log)
-        results=execute_cohort(base,plans,execute,self.budget,self.sink)
+        results=execute_cohort(base,plans,execute,self.budget,self.sink,cohort_id=cohort_id)
         valid=[r for r in results if r.get('validation_status')=='VALID' and r.get('state') is not None]
         measured=[r for r in valid if r.get('measurement_status')=='CONFIRMED' and type(r.get('speedup')) in (int,float)
                   and math.isfinite(r['speedup']) and r['speedup']>0]

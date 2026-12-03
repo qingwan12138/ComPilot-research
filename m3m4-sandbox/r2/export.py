@@ -1,6 +1,7 @@
 """Deterministic conversion of durable R2 lifecycle logs to evaluation evidence."""
 import hashlib
 import json
+import math
 from pathlib import Path
 from .evaluation import curves,PHYSICAL
 
@@ -24,11 +25,24 @@ def attempt(event):
     transition=row.get('transition') or {}
     certified=bool(state) or transition.get('status')=='CERTIFIED'
     canonical=(state.get('receipt') or {}).get('canonical') if state else row.get('canonical')
+    identity_source='native_canonical' if canonical is not None else None
+    if canonical is None and (transition.get('status')=='CERTIFIED' or transition.get('transition_status')=='CERTIFIED'):
+        canonical=transition.get('canonical')
+        if canonical is not None:identity_source='certified_transition_canonical'
+    full=event.get('full_schedule',row.get('full_schedule'))
+    if full is None and state:full=state.get('prefix')
+    full_dsl=None
+    if isinstance(full,(list,tuple)) and full and all(isinstance(s,str) and s.strip() for s in full):full_dsl='+'.join(full)
+    elif a and isinstance(row.get('canonical_schedule'),str) and row['canonical_schedule'].strip():full_dsl=row['canonical_schedule']
+    if canonical is None and full_dsl is not None:
+        canonical={'complete_dsl':full_dsl};identity_source='full_schedule_dsl'
     physical=event.get('physical_cost') or {}
     if a and not physical:physical=row.get('ledger_delta') or {}
     pending=event.get('status') in ('CANDIDATE_STARTED','A_POST_RECEIPT')
     out=dict(ordinal=event['candidate_ordinal'],http=event['http'],raw_status=row.get('status',event.get('status')),
         schedule_id=hashlib.sha256(json.dumps(canonical,sort_keys=True,separators=(',',':')).encode()).hexdigest() if canonical is not None else None,
+        schedule_identity_source=identity_source or 'UNKNOWN',
+        full_schedule_dsl=full_dsl,
         g3_status='CERTIFIED' if certified else ('UNKNOWN' if pending or physical.get('g3_binder_calls') is None else
             ('REJECTED' if physical['g3_binder_calls']>0 else 'NOT_REACHED')),
         native_legality='LEGAL' if certified else ('ILLEGAL' if native_illegal(transition) else 'UNKNOWN'),
@@ -39,6 +53,41 @@ def attempt(event):
         out[key]=event.get(key) if key in ('B','V','E') else physical.get(key)
         if a and key in ('B','V','E') and key not in event:out[key]=(row.get('ledger_delta') or {}).get(key)
     return out
+
+
+def p_coverage(events):
+    """Require an executed, non-original member of the same parameter cohort; no speedup threshold."""
+    groups={};witnesses=[]
+    for event in events:
+        group=event.get('cohort_id')
+        if event.get('status')=='PARAMETER_COHORT':
+            if group in groups:raise ValueError('duplicate parameter cohort ID')
+            groups[group]=event
+            continue
+        header=groups.get(group)
+        if not header or event.get('status') not in ('CONFIRMED','UNCONFIRMED'):continue
+        plans=header.get('planned_proposals',[]);instantiation=header.get('instantiation') or {};index=event.get('candidate_index')
+        if (instantiation.get('status')!='INSTANTIATED' or instantiation.get('emitted')!=len(plans)
+            or type(index) is not int or not 1<=index<len(plans)):continue
+        if (event.get('parent_state_id')!=header.get('base_state_id') or event.get('http')!=header.get('http')
+            or event.get('candidate_ordinal')!=header.get('first_candidate_ordinal',-1)+index
+            or event.get('proposal')!=plans[index] or plans[index]==plans[0]):continue
+        transition=event.get('transition') or {};validation=event.get('validation') or {};measurement=event.get('measurement') or {}
+        if (transition.get('transition_status',transition.get('status'))!='CERTIFIED' or not event.get('certified_state')
+            or any(type(event.get(k)) is not int or event[k]<1 for k in ('B','V','E'))
+            or event.get('validation_status')!='VALID' or validation.get('validation_status')!='VALID'
+            or event.get('measurement_status') not in ('CONFIRMED','UNCONFIRMED')
+            or measurement.get('measurement_status')!=event.get('measurement_status')):continue
+        blocks=measurement.get('paired_blocks')
+        if (not isinstance(blocks,list) or not blocks or any(not isinstance(b,(list,tuple)) or len(b)!=2
+            or any(type(t) not in (int,float) or not math.isfinite(t) or t<=0 for t in b) for b in blocks)):continue
+        if (not measurement.get('measurement_ref') or not isinstance(measurement.get('paired_raw_sha256'),str)
+            or len(measurement['paired_raw_sha256'])!=64 or not isinstance(event.get('elf_sha256'),str)
+            or len(event['elf_sha256'])!=64):continue
+        witnesses.append(dict(cohort_id=group,candidate_ordinal=event['candidate_ordinal'],candidate_index=index,
+            parent_state_id=event['parent_state_id'],elf_sha256=event['elf_sha256'],measurement_ref=measurement['measurement_ref'],
+            paired_raw_sha256=measurement['paired_raw_sha256']))
+    return dict(status='PASS' if witnesses else 'UNKNOWN',witnesses=witnesses)
 
 
 def export_run(spec,folder,mode):
@@ -59,6 +108,15 @@ def export_run(spec,folder,mode):
             if type(n) is not int or n<1:raise ValueError('invalid candidate ordinal')
             selected[n]=e
     rows=[attempt(selected[n]) for n in sorted(selected)]
+    aliases={}
+    for r in rows:
+        if r['full_schedule_dsl'] and r['schedule_identity_source'] in ('native_canonical','certified_transition_canonical'):
+            aliases.setdefault(r['full_schedule_dsl'],set()).add(r['schedule_id'])
+    for r in rows:
+        matches=aliases.get(r['full_schedule_dsl'],set())
+        if r['schedule_identity_source']=='full_schedule_dsl' and matches:
+            r['schedule_id']=next(iter(matches)) if len(matches)==1 else None
+            r['schedule_identity_source']='full_dsl_matched_native_canonical' if len(matches)==1 else 'UNKNOWN'
     if [r['ordinal'] for r in rows]!=list(range(1,len(rows)+1)):raise ValueError('candidate records have gaps')
     if ends and ledger['candidates']!=len(rows):raise ValueError('candidate ledger differs from raw evidence')
     observed_http=sum(e.get('status')=='POST_STARTED' for e in events)

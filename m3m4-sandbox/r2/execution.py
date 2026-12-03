@@ -5,6 +5,36 @@ import json
 import time
 
 
+def ensure_safe_outcome(row):
+    """Uniform stop boundary; ordinary search rejection and noisy results are not failures."""
+    fatal={'HOOK_ERROR','ARTIFACT_UNAVAILABLE','INVALID','UNKNOWN','VALIDATION_UNAVAILABLE',
+           'INVALID_VALIDATION_RECEIPT','INVALID_MEASUREMENT_RECEIPT','INVALID_COMPILER_RECEIPT',
+           'MEASUREMENT_UNAVAILABLE','HTTP_ERROR','TRANSPORT_ERROR','TRANSPORT_FAILURE',
+           'EXECUTION_ERROR','RESOURCE_STOP'}
+    def receipt_failure(receipt):
+        if not isinstance(receipt,dict):return None
+        for field in ('status','transition_status'):
+            if receipt.get(field) in fatal:return receipt[field]
+        if any(c.get('exception') for c in receipt.get('calls',[]) if isinstance(c,dict)):
+            return 'NATIVE_CALL_EXCEPTION'
+        for step in receipt.get('steps',[]):
+            result=receipt_failure(step.get('compiler_receipt'))
+            if result:return result
+        return None
+    reason=receipt_failure(row) or receipt_failure(row.get('transition'))
+    validation=row.get('validation') or {}
+    for status in (row.get('validation_status'),validation.get('validation_status',validation.get('status'))):
+        if status is not None and status!='VALID':reason=reason or 'VALIDATION_'+str(status)
+    measurement=row.get('measurement') or {}
+    for status in (row.get('measurement_status'),measurement.get('measurement_status')):
+        if status is not None and status not in ('CONFIRMED','UNCONFIRMED','UNMEASURED','NOISY_RETRY_EXHAUSTED'):
+            reason=reason or 'MEASUREMENT_'+str(status)
+    if reason:
+        error=RuntimeError('R2_STOP: '+reason)
+        error.r2_receipt=dict(row,fatal_status=reason)
+        raise error
+
+
 def plan(mode,manifest,max_http_requests=None,max_candidate_attempts=None):
     if mode not in ('smoke','pilot'):raise ValueError('unknown experiment mode')
     h,c=(3,4) if mode=='smoke' else (30,30)
@@ -69,8 +99,7 @@ def run_one(spec,folder,runtime,post,*,mode,provenance='real',executor_factory=N
                         sink(dict(status='A_ATTEMPT',candidate_ordinal=b.candidates,http=b.http,row=row,
                             certified_state=state.to_dict() if state else None,**counts,
                             physical_cost=physical_cost_delta(before,runtime.engine.cost_snapshot())))
-                if row and row.get('status') in ('HTTP_ERROR','MEASUREMENT_UNAVAILABLE','INVALID_VALIDATION_RECEIPT'):
-                    raise RuntimeError('frozen A runtime failed: '+row['status'])
+                if row:ensure_safe_outcome(row)
                 if hasattr(runtime,'audit_evidence'):runtime.audit_evidence(controller)
             else:driver.round(post,executor)
     except Exception as error:failure=repr(error)

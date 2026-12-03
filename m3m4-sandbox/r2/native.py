@@ -27,12 +27,17 @@ class NativeExecutor:
         self.runtime=runtime;self.canonicals=set();self.builds={}
 
     def __call__(self,base,response):
+        from .execution import ensure_safe_outcome
         runtime=self.runtime;before=runtime.engine.cost_snapshot();start=time.monotonic()
         row=dict(B=0,V=0,E=0)
         try:
             submission=native_submission(base,response['state_version'],{k:v for k,v in response.items() if k!='control'})
+            if hasattr(runtime.engine,'preview'):
+                try:row['full_schedule']=list(runtime.engine.preview(base,submission))
+                except ValueError:pass  # Identity remains UNKNOWN; preserve the original rejection path.
             transition=runtime.engine.apply(base,submission)
             row.update(status=transition.status,transition=transition.receipt)
+            ensure_safe_outcome(row)
             if transition.status!='CERTIFIED':return row
             state=transition.state;canonical=state.receipt['canonical']
             row.update(certified_state=state.to_dict(),canonical=canonical)
@@ -41,7 +46,9 @@ class NativeExecutor:
             self.canonicals.add(canonical)
             row['B']+=1;build=runtime.build(state)
             if not hasattr(build,'intact'):
-                row['status']='COMPILE_REJECTED';return row
+                row['status']=getattr(build,'status','HOOK_ERROR')
+                ensure_safe_outcome(row)
+                return row
             if not build.intact():raise RuntimeError('artifact identity changed')
             row.update(elf_sha256=build.key.artifact.so_sha256)
             row['V']+=1;validation=runtime.verify(build)

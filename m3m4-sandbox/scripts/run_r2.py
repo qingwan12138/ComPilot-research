@@ -56,7 +56,7 @@ def main(argv=None):
     from phase2_g.runner import _exclusive_native_run
     from phase2_g.messages import WindowedPost,load_tokenizer,read_bdouble
     from r2.execution import run_one,write
-    from r2.export import export_experiment,smoke_summary
+    from r2.export import export_experiment,smoke_summary,p_coverage
     model=manifest['frozen_model']
     args.base_url='http://127.0.0.1:17604/v1';args.model=model['model'];args.revision=model['revision']
     args.max_model_len=model['max_model_len'];args.timeout=120.
@@ -103,16 +103,18 @@ def main(argv=None):
         result=smoke_summary(exported['runs'])
         native_ok=all(any(e['g3_status']=='CERTIFIED' and e['validation_status']=='VALID' and e.get('E',0)>0
                          for e in r['attempts']) for r in exported['runs'])
-        p_ok=True
+        p_ok=True;p_receipts={}
         for spec in rows:
             if spec['arm']=='C':
                 path=args.out/'runs'/spec['id']/'events.jsonl'
                 events=[json.loads(line) for line in path.read_text(encoding='utf8').splitlines()] if path.exists() else []
-                p_ok &= any((e.get('instantiation') or {}).get('emitted',0)>1 for e in events)
+                p_receipts[spec['id']]=p_coverage(events)
+                p_ok &= p_receipts[spec['id']]['status']=='PASS'
         tokens_ok=all(r['input_tokens'] is not None and r['output_tokens'] is not None for r in exported['runs'])
         gate=dict(status='FAIL' if failure else ('PASS' if result['status']=='PASS' and native_ok and p_ok and tokens_ok else 'UNKNOWN'),
                   commit=head,manifest_sha256=manifest['sha256'],hardware=environment['hardware']['actual'] if not failure else None,
                   native_coverage=native_ok,p_expansion_coverage=p_ok,token_accounting=tokens_ok,
+                  p_execution_receipts=p_receipts,
                   automatic_pilot_start=False)
         write(args.out/'r2-smoke-gate.json',gate)
         if gate['status']!='PASS':failure=failure or 'smoke native coverage UNKNOWN'

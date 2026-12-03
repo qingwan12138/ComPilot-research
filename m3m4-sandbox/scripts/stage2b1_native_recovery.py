@@ -370,14 +370,9 @@ def native_preflight(args, archive_root):
     profile = yaml.safe_load((args.pilot / "native-work/execution_profile.yaml").read_text())["execution_profile"]
     require(profile == gate["execution_profile"] == dict(primary_cpu=4, cpu_affinity=[4, 2, 6, 0]), "timing affinity differs")
     libraries = env.library_identity(args)
-    def by_name(values):
-        pairs = {}
-        for path, value in values.items():
-            name = Path(path).name
-            require(name not in pairs or pairs[name] == value, "ambiguous library fingerprint")
-            pairs[name] = value
-        return pairs
-    require(by_name(libraries) == by_name(gate["libraries"]), "native library fingerprints differ from Stage 2A")
+    # Frozen restoration retains absolute paths. Distinct build/install copies
+    # may share a basename; keep every resolved path and its individual digest.
+    require(libraries == gate["libraries"], "native library fingerprints differ from Stage 2A")
     require(sha(args.snapshot / "observed/halide_trace.cc") == gate["actual_target"]["observer_source_sha256"], "target observer changed")
     case = provisioned_case(args.snapshot, args.pilot, "3mm", "MEDIUM")
     inputs = env.frozen_input_identity(args)

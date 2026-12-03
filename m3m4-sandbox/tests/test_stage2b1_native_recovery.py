@@ -143,6 +143,51 @@ def test_report_directory_cannot_write_frozen_snapshot(tmp_path):
         recovery.check_reports(snapshot, [snapshot])
 
 
+@pytest.mark.parametrize("change", ["unchanged", "hash", "missing", "added", "renamed"])
+def test_library_preflight_retains_full_historical_path_identity(plan, tmp_path, monkeypatch, change):
+    from phase2_g import stage1d_environment as env, native_runner
+    original = recovery.read(recovery.REPO.parent / "CP2A-eed7d67/accepted-stage1d-gate.json")
+    gate = original["gates"]["environment_fingerprint"]["evidence"]
+    libraries = deepcopy(gate["libraries"])
+    duplicates = [n for n in libraries if Path(n).name == "libtiramisu_auto_scheduler.so"]
+    assert len(duplicates) == 2 and len({libraries[n] for n in duplicates}) == 2
+    if change == "hash":
+        libraries[duplicates[0]] = "0" * 64
+    elif change == "missing":
+        del libraries[duplicates[0]]
+    elif change == "added":
+        libraries["/unexpected/libextra.so"] = "1" * 64
+    elif change == "renamed":
+        libraries["/unexpected/libtiramisu_auto_scheduler.so"] = libraries.pop(duplicates[0])
+    args = SimpleNamespace(snapshot=tmp_path / "snapshot", pilot=tmp_path / "pilot",
+                           out=tmp_path / "output", minimum_free_gib=3)
+    args.out.mkdir()
+    archive = tmp_path / "archive"
+    recovery.write(archive / "accepted-stage1d-gate.json", original)
+    recovery.write(args.snapshot / "target_profile.yaml", {"target_profile": {}})
+    recovery.write(args.pilot / "native-work/execution_profile.yaml", {"execution_profile": gate["execution_profile"]})
+    monkeypatch.setattr(recovery.sys, "platform", "linux")
+    monkeypatch.setattr(native_runner, "PINNED_NATIVE_SOURCES", {})
+    monkeypatch.setattr(recovery, "sha", lambda p: gate["actual_target"]["observer_source_sha256"])
+    monkeypatch.setattr(env, "hardware", lambda: {})
+    monkeypatch.setattr(env, "check_hardware", lambda *a: {})
+    monkeypatch.setattr(env, "library_identity", lambda a: libraries)
+    monkeypatch.setattr(env, "frozen_input_identity", lambda a: {})
+    monkeypatch.setattr(env, "toolchain_identity", lambda a: {})
+    monkeypatch.setattr(native_runner, "provisioned_case", lambda *a: {})
+    monkeypatch.setattr(env, "flock_check", lambda *a, **k: {})
+    probe = Mock(return_value={"status": "PASS"})
+    monkeypatch.setattr(recovery, "target_probe_3mm", probe)
+    if change == "unchanged":
+        result = recovery.native_preflight(args, archive)
+        assert result["status"] == "PASS" and result["libraries"] == gate["libraries"]
+        probe.assert_called_once()
+    else:
+        with pytest.raises(ValueError, match="native library fingerprints differ"):
+            recovery.native_preflight(args, archive)
+        probe.assert_not_called()
+
+
 def test_native_cleanup_checks_directory_fd_and_symlink_entry(tmp_path, monkeypatch):
     work = tmp_path / "work"
     work.mkdir()

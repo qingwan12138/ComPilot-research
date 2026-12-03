@@ -2,6 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 import json
+import hashlib
 import time
 
 
@@ -50,6 +51,83 @@ def plan(mode,manifest,max_http_requests=None,max_candidate_attempts=None):
 def write(path,value):
     from phase2_g.runner import _write_json
     _write_json(Path(path),value)
+
+
+def validate_waiver_options(mode,enabled,reason):
+    if enabled and (mode!='pilot' or not isinstance(reason,str) or not reason.strip()):
+        raise ValueError('smoke waiver requires pilot mode and a nonempty reason')
+    if not enabled and reason is not None:
+        raise ValueError('smoke waiver reason requires explicit allow flag')
+
+
+def validate_smoke_gate(path,*,head,manifest,hardware,allow_unknown=False,reason=None,supplement=None):
+    """Read-only admission: waive only the explicitly sealed coverage gap, never a failed run."""
+    validate_waiver_options('pilot',allow_unknown,reason)
+    if allow_unknown and supplement is None:raise ValueError('UNKNOWN requires supplemental functional acceptance (--smoke-supplement)')
+    path=Path(path);raw=path.read_bytes();gate=json.loads(raw)
+    if gate.get('hardware')!=hardware:raise ValueError('smoke hardware/boot differs')
+    if not allow_unknown:
+        if gate.get('status')!='PASS' or gate.get('commit')!=head or gate.get('manifest_sha256')!=manifest['sha256']:
+            raise ValueError('smoke gate is not PASS for identical code/manifest/hardware')
+        return None
+    anchor=manifest.get('smoke_coverage_waiver',{})
+    if (gate.get('status')!='UNKNOWN' or gate.get('token_accounting') is not True
+        or any(type(gate.get(k)) is not bool for k in ('native_coverage','p_expansion_coverage'))
+        or all(gate[k] for k in ('native_coverage','p_expansion_coverage'))
+        or gate.get('automatic_pilot_start') is not False):
+        raise ValueError('only native/P coverage UNKNOWN with valid token accounting can be waived')
+    digest=hashlib.sha256(raw).hexdigest()
+    if (digest!=anchor.get('gate_sha256') or gate.get('commit')!=anchor.get('smoke_commit')
+        or gate.get('manifest_sha256')!=anchor.get('smoke_manifest_sha256')):
+        raise ValueError('smoke gate differs from explicitly approved sealed evidence')
+    from .export import export_experiment,smoke_summary
+    folder=path.parent;normalized=(folder/'normalized-evidence.json').read_bytes()
+    if hashlib.sha256(normalized).hexdigest()!=anchor.get('normalized_sha256'):
+        raise ValueError('smoke normalized evidence seal differs')
+    evidence=export_experiment(folder)
+    regenerated=json.dumps(evidence,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+    if normalized!=regenerated:raise ValueError('smoke raw evidence differs from normalized export')
+    if evidence.get('mode')!='real' or smoke_summary(evidence['runs'])['status']!='PASS':
+        raise ValueError('smoke runs/budgets/Finalizers are not all complete')
+    expected=dict(status='FAIL',completed_runs=8,error='smoke native coverage UNKNOWN',smoke_gate_status='UNKNOWN')
+    if evidence.get('experiment_result')!=expected or json.loads((folder/'preflight.json').read_bytes()).get('status')!='PASS':
+        raise ValueError('smoke has a non-coverage failure or missing preflight')
+    for run in evidence['runs']:
+        if (run.get('result')!='PASS' or run.get('error') is not None or run['finalizer_status']!='PASS'
+            or run['finalizer_receipt'].get('status')!='PASS'
+            or run.get('input_tokens') is None or run.get('output_tokens') is None):
+            raise ValueError('smoke Finalizer/infrastructure/token failure cannot be waived')
+        events=[json.loads(line) for line in (folder/'runs'/run['id']/'events.jsonl').read_text(encoding='utf8').splitlines()]
+        def reject_faults(value):
+            if isinstance(value,dict):
+                if value.get('exception') or value.get('fatal_status'):
+                    raise ValueError('smoke nested infrastructure exception cannot be waived')
+                for key in ('status','transition_status'):
+                    if value.get(key) in ('HOOK_ERROR','ARTIFACT_UNAVAILABLE','INVALID','EXECUTION_ERROR','HTTP_ERROR',
+                        'TRANSPORT_ERROR','TRANSPORT_FAILURE','RESOURCE_STOP','MEASUREMENT_UNAVAILABLE',
+                        'INVALID_VALIDATION_RECEIPT','INVALID_COMPILER_RECEIPT','INVALID_MEASUREMENT_RECEIPT'):
+                        raise ValueError('smoke nested infrastructure/validation failure cannot be waived')
+                for key,item in value.items():
+                    if key not in ('raw_request','raw_response','original_response','proposal','submission'):reject_faults(item)
+            elif isinstance(value,list):
+                for item in value:reject_faults(item)
+        for event in events:
+            if event.get('candidate_ordinal') is not None:
+                row=event.get('row') or event
+                ensure_safe_outcome(row);reject_faults(row)
+    from scripts.accept_r2_gemm_supplement import validate_record
+    supplemental=validate_record(supplement,hardware=hardware,smoke_sha=digest,head=head)
+    return dict(smoke_gate_sha256=digest,smoke_commit=gate['commit'],pilot_commit=head,
+                admission='original_UNKNOWN_plus_functional_PASS',supplement=supplemental,
+                original_status=gate['status'],waiver_reason=reason,
+                waived_coverage_fields=[k for k in ('native_coverage','p_expansion_coverage') if not gate[k]],
+                normalized_sha256=anchor['normalized_sha256'])
+
+
+def experiment_record(mode,head,manifest,rows,waiver=None):
+    value=dict(experiment_mode=mode,provenance='real',commit=head,manifest_sha256=manifest['sha256'],runs=rows)
+    if waiver is not None:value['smoke_waiver']=deepcopy(waiver)
+    return value
 
 
 def run_one(spec,folder,runtime,post,*,mode,provenance='real',executor_factory=None,controller_factory=None):

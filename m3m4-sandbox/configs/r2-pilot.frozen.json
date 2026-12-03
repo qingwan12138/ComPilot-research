@@ -379,16 +379,19 @@
     "m3m4-sandbox/tests/fixtures/r2-root-state.json": "fd01d7a0d5e7dbe8f027473bcbd5726a42d71d3848aa0347de981c7f213336b6",
     "m3m4-sandbox/reports/r2-pilot-spec.frozen.md": "c6e2fce77234fc178b8e3d316c2b9da3878ec056b73af4336cd525900bbd99f3",
     "m3m4-sandbox/r2/evaluation.py": "79103f95c0521e7c5abdb759ae0bddf6cb2b326a61049f51e5b6480e1f88d046",
-    "m3m4-sandbox/scripts/summarize_r2.py": "c7d5894565e94322dba2c1ffdd4c0b34ef3fe06f0ac7247eb473c465efa54464",
+    "m3m4-sandbox/scripts/summarize_r2.py": "007d65efd82d2c1f5208c7fda972a7632e6f5257356702c28987fb80878cde41",
     "m3m4-sandbox/tests/test_r2_evaluation.py": "c0674d11432577c9a92796a0f21995316f473a662ab0213e8ada044426b05adb",
     "m3m4-sandbox/reports/r2-evaluation-spec.md": "c200c76d8a4b0d3a89c1268ba8a1d88f68c85b348aa4d4bb0d400dc0f69780a4",
     "m3m4-sandbox/r2/billing.py": "422c16297777880f45c8a9df901613d53587441564e767c71fbea1242a7dce97",
-    "m3m4-sandbox/r2/execution.py": "59d26974206254a19c4cd77764a84316119dbd187e967975c1f9f5d5d713ae1e",
+    "m3m4-sandbox/r2/execution.py": "a2273586a4488c205539d653699035728eacbafbe4a609cb50067b10fe6c3e1c",
     "m3m4-sandbox/r2/export.py": "abf5b00e13558ad577e662cd594274d7744739d0177c14ecab9890dfbe5a5deb",
-    "m3m4-sandbox/scripts/run_r2.py": "80cefe66f8361bdca50cbeba176042c9315c1aa70b309fe173125c82959d3b3d",
+    "m3m4-sandbox/scripts/run_r2.py": "db40ec8e785d476a99d5fb3bda7b8df10e3e7fef13e20d96ebd4dc9676f0f5d4",
     "m3m4-sandbox/scripts/export_r2.py": "77da7dfd60937f20c9db5231a0a4c761b3ad8ab6e426ac332b7a636e8dbc9e6f",
     "m3m4-sandbox/tests/test_r2_wiring.py": "668bea76e9b9ecc918572ac16d457df6ebb1a0c00dc1a30adf1c02d349ec0da3",
-    "m3m4-sandbox/tests/test_r2_smoke_safety.py": "8d5c6a7c7f0f2e8bbb092362f4b0afa8beee0569adf6445fd971f7494e19236c"
+    "m3m4-sandbox/tests/test_r2_smoke_safety.py": "8d5c6a7c7f0f2e8bbb092362f4b0afa8beee0569adf6445fd971f7494e19236c",
+    "m3m4-sandbox/tests/test_r2_smoke_waiver.py": "79ca32da3c8381a11edb6c7e3601cef6edbbf0ba4d1f6253bbd169848abbd0e5",
+    "m3m4-sandbox/scripts/accept_r2_gemm_supplement.py": "d47b30f2b2e3b87fa9189aa434b953ca1253c680b70bb150df5fd57736192060",
+    "m3m4-sandbox/tests/test_r2_supplement.py": "857c3ab079bef04b936e0a6bfc6483625204d9589b72434a2c3c60749066e9bd"
   },
   "allowed_additions": [
     "m3m4-sandbox/r2/__init__.py",
@@ -416,7 +419,10 @@
     "m3m4-sandbox/tests/test_r2_wiring.py",
     "m3m4-sandbox/reports/r2-wiring-validation.md",
     "m3m4-sandbox/tests/test_r2_smoke_safety.py",
-    "m3m4-sandbox/reports/r2-smoke-safety-validation.md"
+    "m3m4-sandbox/reports/r2-smoke-safety-validation.md",
+    "m3m4-sandbox/tests/test_r2_smoke_waiver.py",
+    "m3m4-sandbox/scripts/accept_r2_gemm_supplement.py",
+    "m3m4-sandbox/tests/test_r2_supplement.py"
   ],
   "evaluation_revision": {
     "version": 1,
@@ -438,5 +444,12 @@
     "previous_manifest_sha256": "085cc639bdef37924a4adfb936c51ff4fcf9c8a9c35850844dba083cfa131392",
     "scope": "uniform fatal outcomes, actual non-original P cohort execution, reliable full schedule identity"
   },
-  "sha256": "660f242b9a2f4e8eac83417de2bfa981464406fef82763bd73873f33f0dab63e"
+  "sha256": "aa6a2750bb18ca51c3d719c8f1a8f4ece170426ba41d458a1a91a3d9d09b8d2d",
+  "smoke_coverage_waiver": {
+    "smoke_commit": "3663bcd92400a893566cbe38c33d6c5ffaae8941",
+    "smoke_manifest_sha256": "660f242b9a2f4e8eac83417de2bfa981464406fef82763bd73873f33f0dab63e",
+    "gate_sha256": "aabfeb43d7cafde201573594830df52a2daaa6ed9eba592ad3fc630801824206",
+    "normalized_sha256": "944fc4981d6e64096e5eb590f8728d29da9e3ad9312890926a82221632ab14bd",
+    "scope": "Original sealed UNKNOWN plus mandatory same-code same-boot zero-HTTP GEMM A/C functional PASS; pure waiver prohibited; manual Pilot authorization remains required"
+  }
 }

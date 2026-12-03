@@ -88,6 +88,10 @@ def main():
         lines += [f"| {r['id']} | {r['http_requests']} | {len(r['attempts'])} | {r['finalizer_status']} | {r['final_confirmed_speedup']} |" for r in report['runs']]
         markdown='\n'.join(lines)+'\n'
     else:markdown=render(report)
+    waiver=data.get('experiment_result',{}).get('smoke_waiver')
+    if waiver is not None:
+        report['smoke_waiver']=waiver
+        markdown+='\n## Smoke UNKNOWN + 补充功能验收 PASS（组合放行审计）\n\n```json\n'+json.dumps(waiver,ensure_ascii=False,indent=2)+'\n```\n'
     outputs={'r2-evaluation.json':(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode(),
              'r2-evaluation.md':markdown.encode()}
     if args.check:

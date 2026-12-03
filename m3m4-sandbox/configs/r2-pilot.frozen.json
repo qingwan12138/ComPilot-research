@@ -377,7 +377,11 @@
     "m3m4-sandbox/scripts/check_r2_freeze.py": "baef1c1c4c8c19669158739ad12c876cc9dbeec96c80a8db77c4779f969ef541",
     "m3m4-sandbox/tests/test_r2.py": "fbd800289a3ea119660262212c7bc09877a37f750da2d2ac7799b979ee893a56",
     "m3m4-sandbox/tests/fixtures/r2-root-state.json": "fd01d7a0d5e7dbe8f027473bcbd5726a42d71d3848aa0347de981c7f213336b6",
-    "m3m4-sandbox/reports/r2-pilot-spec.frozen.md": "1dad64b3ab2dc196587545a748de24a19254465f3de3a795628a7858f43a62c2"
+    "m3m4-sandbox/reports/r2-pilot-spec.frozen.md": "a5e55cd7fe10290323377cd108e8eb4c0ad9ec192bf4f42f7e2a09822f09d882",
+    "m3m4-sandbox/r2/evaluation.py": "133de9c4b6bedc5efc444ff48f9c4c8a8eaf77402e53eee16cf20c0ccc75b37d",
+    "m3m4-sandbox/scripts/summarize_r2.py": "d09ad3a6bbea6840c3baa75dc9979d33ba33ed4eca083d1d6a2dc98a6321d13a",
+    "m3m4-sandbox/tests/test_r2_evaluation.py": "c0674d11432577c9a92796a0f21995316f473a662ab0213e8ada044426b05adb",
+    "m3m4-sandbox/reports/r2-evaluation-spec.md": "9f9f8da5de27f1453afefaa8e9ca9fe6281237f40ca7ffe5532d7c0df2c86e5d"
   },
   "allowed_additions": [
     "m3m4-sandbox/r2/__init__.py",
@@ -391,7 +395,19 @@
     "m3m4-sandbox/configs/r2-pilot.frozen.json",
     "m3m4-sandbox/reports/r2-0-validation.md",
     "m3m4-sandbox/reports/r2-0-validation.json",
-    "m3m4-sandbox/reports/r2-119-regression.json"
+    "m3m4-sandbox/reports/r2-119-regression.json",
+    "m3m4-sandbox/r2/evaluation.py",
+    "m3m4-sandbox/scripts/summarize_r2.py",
+    "m3m4-sandbox/tests/test_r2_evaluation.py",
+    "m3m4-sandbox/reports/r2-evaluation-spec.md",
+    "m3m4-sandbox/reports/r2-evaluation-validation.md"
   ],
-  "sha256": "bad879e3ce721c28b53a459486d354acdb223ea71c1f5e9f0c4ab25e1987c869"
+  "evaluation_revision": {
+    "version": 1,
+    "based_on_commit": "7f594c468b59617a68732f4c0558592a6a74e49c",
+    "previous_manifest_sha256": "bad879e3ce721c28b53a459486d354acdb223ea71c1f5e9f0c4ab25e1987c869",
+    "specification": "reports/r2-evaluation-spec.md",
+    "mechanisms_unchanged": true
+  },
+  "sha256": "c5365d6c05e262c7560f27fcb4e6ac6864c5a1220712654ebfebce8db19987ec"
 }

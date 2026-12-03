@@ -1,0 +1,57 @@
+{
+  "schema": "compilot-r2-local-validation-v1",
+  "status": "R2_0_LOCAL_PASS",
+  "date": "2026-12-03",
+  "baseline_commit": "4b9995b4f760338f9620665ac841bdb898480104",
+  "manifest_sha256": "bad879e3ce721c28b53a459486d354acdb223ea71c1f5e9f0c4ab25e1987c869",
+  "pytest": {
+    "command": "python -B -m pytest tests -q -rs --tb=short -p no:cacheprovider",
+    "cwd": "m3m4-sandbox",
+    "passed": 644,
+    "skipped": 4,
+    "subtests_passed": 190,
+    "r2_tests": 56,
+    "seconds": 88.56,
+    "raw_log_sha256": "0289050ba6c32055f25a549e9fec9c324d5e3b03bfa09555b0a49db856dbc474",
+    "skip_reasons": [
+      "explicit provisioned Linux native compiler required",
+      "historical /tmp native binaries not bundled",
+      "independent-process flock requires Linux",
+      "Linux flock"
+    ]
+  },
+  "historical_regression": {
+    "proposals": 119,
+    "disabled_invalid_submission": 119,
+    "enabled_single_action_g2_pass": 98,
+    "enabled_batch_pass": 90,
+    "rejections": {
+      "STRUCTURE_CONFLICT": 20,
+      "BATCH_NOT_INDEPENDENT": 8,
+      "SCOPE_CONFLICT": 1
+    },
+    "details": "r2-119-regression.json",
+    "details_sha256": "d014bd1ececf81454de1ff94f75c21ad65aeb9c5fb85c717126dd5530c8c5b13"
+  },
+  "protected_inputs": {
+    "existing_tracked_files": "unchanged against 4b9995b",
+    "stage2a": {
+      "file_count": 2786,
+      "total_bytes": 1080870460,
+      "inventory_sha256": "a11bbe8f5bb1a7b8ce3eb02c0ef39679407d9c4481205fff0d0b369c85646d96",
+      "tar_gz_sha256": "cd850fa1f363dc0d8a182f53bac85a01059526a8dcd9f06444fe9a5950a03ef3",
+      "files_digest": "2f1dd97ce8dbdc5b97063bbe4adb735779629befc65db4c42cb81a6818a7b14f"
+    },
+    "r1_tar_gz_sha256": "f9d04464d293e772fde12cb39708878acdc6091526b00a813570f1e405860f08"
+  },
+  "execution": {
+    "cloud_connections": 0,
+    "llm_requests": 0,
+    "gpu_inference": 0,
+    "native_compilations": 0,
+    "native_timing": 0,
+    "smoke_executed": false,
+    "formal_runs_executed": 0
+  },
+  "next_gate": "Review and explicit authorization required before any cloud/native/model smoke; formal 24-run requires separate approval"
+}

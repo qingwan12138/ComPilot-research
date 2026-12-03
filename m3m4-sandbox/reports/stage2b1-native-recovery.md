@@ -1,56 +1,77 @@
-# Stage 2B.1 原生恢复验证
+# Stage 2B.1 原生恢复验证：PASS
 
-状态：**DRY_RUN_PASS**；模式：`dry-run`。
-本报告只覆盖两个预先指定的 3mm-MEDIUM 提案。dry-run 不代表 G3、编译、数值验对或测速已通过。
+本报告依据 ECS 47.103.141.152 的真实原生回执离线汇总。执行提交为 75ac465ca10eb262b37d289f3c4990efe234442d；原始脚本报告、两次初始化失败及最终成功现场均原样保存在完整证据包。JSON 为成功执行的原始输出，未修改。
 
-| seed | 提案 | 历史父状态 | 精确映射增量 |
-|---:|---|---|---|
-| 11 | 12-3mm-MEDIUM-s11-A+G:r17 | S6 / r16 | `comp04.Parallelize(@S6.comp04.i_1)` |
-| 23 | 18-3mm-MEDIUM-s23-D+G:r5 | S2 / r3 | `comp04.Parallelize(@S2.comp04.i_1)` |
+## 放行与执行范围
 
-| seed | 对照 | 完整调度 | 历史重复席位 | 本次终验加速比 |
-|---:|---|---|---|---|
-| 11 | baseline | `(unscheduled)` | — | UNKNOWN |
-| 11 | parent | `comp01.Parallelize(L0) + comp03.Parallelize(L0)` | — | UNKNOWN |
-| 11 | original_winner | `comp01.Parallelize(L0) + comp03.Parallelize(L0)` | parent | UNKNOWN |
-| 11 | matched_aplus_winner | `comp00.Parallelize(L0) + comp02.Parallelize(L0) + comp04.Parallelize(L0)` | — | UNKNOWN |
-| 11 | recovered | `comp01.Parallelize(L0) + comp03.Parallelize(L0) + comp04.Parallelize(L0)` | — | UNKNOWN |
-| 23 | baseline | `(unscheduled)` | — | UNKNOWN |
-| 23 | parent | `comp00.Parallelize(L0) + comp02.Parallelize(L0)` | — | UNKNOWN |
-| 23 | original_winner | `comp00.Parallelize(L0) + comp02.Parallelize(L0)` | parent | UNKNOWN |
-| 23 | matched_aplus_winner | `comp00.Parallelize(L0) + comp02.Parallelize(L0) + comp04.Parallelize(L0)` | — | UNKNOWN |
-| 23 | recovered | `comp00.Parallelize(L0) + comp02.Parallelize(L0) + comp04.Parallelize(L0)` | matched_aplus_winner | UNKNOWN |
+- 在 29ccf5d 和 12ef986 下，2B.0 自测均 9/9 PASS，真实归档 --check 均报告字节一致；75ac465 未改动这些检查的任何冻结输入。
+- 仅执行 12-3mm-MEDIUM-s11-A+G:r17（S6/r16）及 18-3mm-MEDIUM-s23-D+G:r5（S2/r3），均为 3mm-MEDIUM。
+- G3：两条均 CERTIFIED；五项对照 × 两组全部数值 VALID、独立 Finalizer PASS。独立输入 seed 分别为 47011、47023，每项采用冻结 short 档最少 11 个配对 block。
+- HTTP/LLM 请求为 0；未启动 GPU 推理、LARGE 或其他样本。成功主进程墙钟 69.369 秒（不含环境恢复及前两次失败）。
 
-历史父状态与原 run 冠军均为同一调度，保留两个独立确认席位；相同 ELF 不伪装成独立调度创新。A+ 对照来自相同 seed 的封存 Finalizer selection/result 与完整 ELF SHA-256。
+## 五项对照终验加速比
 
-历史完整状态 ID、循环树、前缀和 wire 短 ID 原样恢复。目标机器执行合同包含机器身份，因此先用冻结绑定器重新认证父前缀，强制要求树、前缀、canonical 和当轮 wire 角色表完全一致，再调用冻结 native_submission + Engine.apply 执行同一增量。历史 ID 与当前机器新认证 ID 分列，不伪造身份延续。
+| 对照 | seed 11 | seed 23 |
+|---|---:|---:|
+| 未调度基线 | 1.000000× | 1.000000× |
+| 原始父状态 | 1.987501× | 1.986507× |
+| 原 run 冠军 | 1.986727× | 1.988378× |
+| 同 seed A+ 冠军 | 3.625749× | 3.599982× |
+| 恢复后三阶段候选 | 3.613092× | 3.645978× |
 
-所有对照在同一 Linux 进程、同一 boot 和固定顺序内串行运行，逐项使用冻结 Finalizer 的baseline/candidate 交错配对块；不是另写五路混合计时器。固定绑核为 [4,2,6,0]、主核 4，编排核 [1,3,5,7]。Finalizer 独立验对 seed 为原 seed+47000，确认档位保持 11/24/40、7/11、5/7。Finalizer 的 search_incumbent_speedup 输入来自当前固定对照的三块预确认测速，不是新搜索，不参与调度选择。
+父状态与原 run 冠军为同一调度及 ELF，仍按预定五项对照分别确认；同二进制的测量差异属于计时波动，不能解释为算法优劣。
 
-原生执行前检查冻结文件、8 vCPU/4 物理核/SMT×2、CPU/缓存、动态库指纹、实际 3mm Target、flock 和磁盘。仅对已恢复的 3mm 候选执行冻结 Repeat-of-Medians 1T/4T 噪声门控。任何失败停止，保留部分证据，不自动重试或放宽阈值。
+## canonical 与完整 ELF SHA-256
 
-历史归档没有单独保存编译器可执行文件的 SHA-256，故该项历史对比标为 UNKNOWN；当前编译器指纹如实保存，并严格核验归档中已有的原生源码、动态库、生成器、验对入口及绑核库指纹。
+seed 11 和 seed 23 恢复候选的 canonical 均与各自匹配 A+ 冠军完全一致：
 
-JSON 含历史精确状态、全部 G3 回执、数值验证、ELF SHA-256、Finalizer 原始逐 block（含 warmup）计时，以及每个对照相对同批 baseline 的终验比值。工作目录还保留二进制、编译日志、完整物理证据清单与失败现场。新工作目录必须与仓库、原始归档、快照及 pilot 分离且不存在；仅允许写两个新报告及该工作目录。
+`P(L0,comps=['AB_init', 'AB'])|P(L0,comps=['CD_init', 'CD'])|P(L0,comps=['E_init', 'E'])`
 
-## 本地 dry-run
+| 对照组（两种子相同） | ELF SHA-256 |
+|---|---|
+| 未调度基线 | `c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31` |
+| 父状态 / 原冠军 | `1820302f059da0f87242dc2dfbe114a404fd5c0ab2384e2992e0c6172ec4cab8` |
+| 恢复候选 / 匹配 A+ 冠军 | `b9e72d09c5d9cb2a6c5089ee3e5d572ec34d69016419bc6637535044b2a937f5` |
 
-```powershell
-python -B m3m4-sandbox/scripts/stage2b1_native_recovery.py --dry-run --out ../stage2b1-dry-run --replace-reports
-```
+上述 10 个对照的实际 ELF 文件均已拉回，并逐项重算 SHA-256 与回执核对。
 
-## Linux CPU 执行（仅提供命令，本轮没有连接或执行）
+## 噪声与硬件
 
-```bash
-cd /root/ComPilot-research
-source feasibility-v1.1/observed/p0env.sh
-taskset -c 1,3,5,7 m3m4-sandbox/pilot-c9i-multiseed/env312/bin/python -B \
-  m3m4-sandbox/scripts/stage2b1_native_recovery.py --execute-native \
-  --root /root/CP2A-eed7d67 \
-  --archive /root/compilot-stage2a-eed7d67-20261202.tar.gz \
-  --snapshot /root/ComPilot-research/feasibility-v1.1 \
-  --pilot /root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed \
-  --out /root/stage2b1-native-recovery-new --replace-reports
-```
+CPU：Xeon 6982P-C，8 vCPU / 4 物理核 / SMT×2；L1D 48 KiB、L1I 64 KiB、L2 2 MiB、L3 504 MiB、Cache Line 64 B。计时绑核 [4,2,6,0]，编排核 [1,3,5,7]。实际 Target 为 x86-64-linux-avx-large_buffers-sse41；独立 Linux flock 互斥通过。24 项完整库路径与 SHA-256 与封存环境完全一致。
 
-归档路径可按部署位置显式调整，指纹必须一致。先通过一键恢复工具准备冻结 CPU 环境；本脚本不安装依赖、不联网、不连接 4090、不调用 LLM、不运行 LARGE。同名工作目录拒绝复用；--replace-reports 仅允许替换本任务的两个报告，不允许重试原生目录。
+噪声按冻结 Repeat-of-Medians 运行：各线程档 5 块 × 10 个测量样本，每块另含 5 次 warmup；要求块中位数最大偏差严格 <2%，50 点 IQR 比严格 <1.5%。
+
+| seed | 线程 | 最大中位数偏差 | IQR 比 | 结果 |
+|---:|---:|---:|---:|---|
+| 11 | 1T | 0.0551% | 0.3726% | PASS |
+| 11 | 4T | 1.1092% | 1.3861% | PASS |
+| 23 | 1T | 0.0746% | 0.3938% | PASS |
+| 23 | 4T | 0.7459% | 0.9158% | PASS |
+
+## 认证物理账本
+
+| seed | G3 增量 binder 调用 | 原生 legality/witness 调用 | 前缀重放步数 | 状态认证秒 |
+|---:|---:|---:|---:|---:|
+| 11 | 1 | 120 | 10 | 5.194893 |
+| 23 | 1 | 120 | 10 | 5.218290 |
+
+上述为成功尝试的逐组运行时计数，包含父状态及对照的完整认证；不将它们混作原子增量次数。此前初始化失败的基线和 Target 记录另行保留，未混入本表。
+
+## 故障修复与冻结边界
+
+1. 29ccf5d 首次执行在库预检停止：按 basename 合并库身份，误拒历史已有的两份 libtiramisu_auto_scheduler.so。12ef986 改为完整路径与 SHA-256 的精确映射比较；篡改、增删、改路径仍拒收。
+2. 12ef986 执行通过环境预检，但冻结 Config 拒绝 budget_limit=0；该次仅产生未调度基线 B/V/E，尚未进入候选 G3。75ac465 将未使用的配置预算设为合法正值 1；没有构造 Controller 或模型传输入口，实际 HTTP 仍为 0。
+3. 两项修复仅触及新增执行脚本及其测试；冻结 G/M3/Controller/Prompt 正式代码与原始归档未改动。修复后本地相关测试 117 passed、1 skipped，另有 5 个子测试通过。两次失败目录全部保留，未按性能选择性重跑候选或放宽噪声门槛。
+4. CPU 恢复时镜像缺少封存 Git 版本；从 Ubuntu 官方历史快照取得同版本包并核验官方 SHA-256，原封存清单未改。完整环境恢复 8/8 PASS。相关下载来源与安装日志纳入证据包。
+
+## 观察结论
+
+这两个历史提案都能在精确父状态上，通过机械角色映射补齐三阶段 L0 并行，并通过真实 G3、独立数值验对及终验。恢复后二进制与同 seed A+ 冠军逐字节相同，因此证明的是两条被表达错误挡住的有效调度可以恢复，不能据此声称找到了优于 A+ 的新调度，也不能外推其余历史提案的原生合法性或性能。
+
+## 本地封存
+
+- 完整证据包：stage2b1-complete-75ac465-20261203.tar.gz，5,510,952 字节，340 个逐文件核验条目。
+- 完整证据包 SHA-256：`b63824e722b6480c320a6b9b19048293e5edf0000858c647fe7a79f99566d30d`。
+- 原始 Stage 2A tar.gz SHA-256：`cd850fa1f363dc0d8a182f53bac85a01059526a8dcd9f06444fe9a5950a03ef3`；原始归档 2786 个文件已再次本地核验一致。
+- 原始最终报告位于包内 reports/75ac465/；逐 block 计时、G3、ELF、数值回执位于 attempts/75ac465/；前两次失败见另外两个 attempts/ 目录。
+- 修复提交为 `12ef986`、`75ac465`；本报告随单独结果提交归档。实验结束时 ECS 已空闲，未启动后续实验，释放由用户确认。

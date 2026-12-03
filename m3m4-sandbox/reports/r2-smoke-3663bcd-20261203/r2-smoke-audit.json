@@ -1,0 +1,2874 @@
+{
+  "commit": "3663bcd92400a893566cbe38c33d6c5ffaae8941",
+  "manifest_sha256": "660f242b9a2f4e8eac83417de2bfa981464406fef82763bd73873f33f0dab63e",
+  "mode": "real",
+  "gate_status": "UNKNOWN",
+  "experiment_result": {
+    "completed_runs": 8,
+    "error": "smoke native coverage UNKNOWN",
+    "smoke_gate_status": "UNKNOWN",
+    "status": "FAIL"
+  },
+  "runs": [
+    {
+      "id": "smoke-gemm-MEDIUM-s5-A",
+      "kernel": "gemm",
+      "arm": "A",
+      "http": 3,
+      "candidates": 3,
+      "certified": 0,
+      "finalizer": "PASS",
+      "speedup": 1.0,
+      "termination": "BUDGET_EXHAUSTED",
+      "tokens": 4847,
+      "costs": {
+        "B": 0,
+        "V": 0,
+        "E": 0,
+        "g3_binder_calls": 0,
+        "native_legality_calls": 8,
+        "native_prefix_replay_steps": 2,
+        "state_cert_seconds": 0.15887325700003885
+      },
+      "search_wall_seconds": 2.8860293660000025,
+      "native_coverage": false
+    },
+    {
+      "id": "smoke-gemm-MEDIUM-s5-B",
+      "kernel": "gemm",
+      "arm": "B",
+      "http": 3,
+      "candidates": 3,
+      "certified": 1,
+      "finalizer": "PASS",
+      "speedup": 1.3128492813651136,
+      "termination": "BUDGET_EXHAUSTED",
+      "tokens": 7143,
+      "costs": {
+        "B": 1,
+        "V": 1,
+        "E": 1,
+        "g3_binder_calls": 1,
+        "native_legality_calls": 8,
+        "native_prefix_replay_steps": 1,
+        "state_cert_seconds": 0.15936680000004344
+      },
+      "search_wall_seconds": 5.237268848999975,
+      "native_coverage": true
+    },
+    {
+      "id": "smoke-gemm-MEDIUM-s5-C",
+      "kernel": "gemm",
+      "arm": "C",
+      "http": 3,
+      "candidates": 3,
+      "certified": 0,
+      "finalizer": "PASS",
+      "speedup": 1.0,
+      "termination": "BUDGET_EXHAUSTED",
+      "tokens": 7157,
+      "costs": {
+        "B": 0,
+        "V": 0,
+        "E": 0,
+        "g3_binder_calls": 0,
+        "native_legality_calls": 0,
+        "native_prefix_replay_steps": 0,
+        "state_cert_seconds": 0
+      },
+      "search_wall_seconds": 3.3960009850000006,
+      "native_coverage": false
+    },
+    {
+      "id": "smoke-gemm-MEDIUM-s5-D",
+      "kernel": "gemm",
+      "arm": "D",
+      "http": 0,
+      "candidates": 4,
+      "certified": 4,
+      "finalizer": "PASS",
+      "speedup": 2.6094038940438717,
+      "termination": "BUDGET_EXHAUSTED",
+      "tokens": 0,
+      "costs": {
+        "B": 4,
+        "V": 4,
+        "E": 4,
+        "g3_binder_calls": 4,
+        "native_legality_calls": 45,
+        "native_prefix_replay_steps": 7,
+        "state_cert_seconds": 1.0217777320002597
+      },
+      "search_wall_seconds": 6.750120987000059,
+      "native_coverage": true
+    },
+    {
+      "id": "smoke-3mm-MEDIUM-s5-A",
+      "kernel": "3mm",
+      "arm": "A",
+      "http": 3,
+      "candidates": 2,
+      "certified": 1,
+      "finalizer": "PASS",
+      "speedup": 1.0,
+      "termination": "STOP",
+      "tokens": 6640,
+      "costs": {
+        "B": 1,
+        "V": 1,
+        "E": 1,
+        "g3_binder_calls": 0,
+        "native_legality_calls": 16,
+        "native_prefix_replay_steps": 1,
+        "state_cert_seconds": 0.5471843599999602
+      },
+      "search_wall_seconds": 4.587399291999986,
+      "native_coverage": true
+    },
+    {
+      "id": "smoke-3mm-MEDIUM-s5-B",
+      "kernel": "3mm",
+      "arm": "B",
+      "http": 3,
+      "candidates": 2,
+      "certified": 2,
+      "finalizer": "PASS",
+      "speedup": 1.0,
+      "termination": "BUDGET_EXHAUSTED",
+      "tokens": 9305,
+      "costs": {
+        "B": 2,
+        "V": 2,
+        "E": 2,
+        "g3_binder_calls": 2,
+        "native_legality_calls": 40,
+        "native_prefix_replay_steps": 3,
+        "state_cert_seconds": 1.0080369620000056
+      },
+      "search_wall_seconds": 6.663183129000004,
+      "native_coverage": true
+    },
+    {
+      "id": "smoke-3mm-MEDIUM-s5-C",
+      "kernel": "3mm",
+      "arm": "C",
+      "http": 1,
+      "candidates": 4,
+      "certified": 4,
+      "finalizer": "PASS",
+      "speedup": 1.0,
+      "termination": "BUDGET_EXHAUSTED",
+      "tokens": 3070,
+      "costs": {
+        "B": 4,
+        "V": 4,
+        "E": 4,
+        "g3_binder_calls": 4,
+        "native_legality_calls": 72,
+        "native_prefix_replay_steps": 4,
+        "state_cert_seconds": 2.1545681730000297
+      },
+      "search_wall_seconds": 10.140887508999981,
+      "native_coverage": true
+    },
+    {
+      "id": "smoke-3mm-MEDIUM-s5-D",
+      "kernel": "3mm",
+      "arm": "D",
+      "http": 0,
+      "candidates": 3,
+      "certified": 3,
+      "finalizer": "PASS",
+      "speedup": 3.5961137418163194,
+      "termination": "STOP",
+      "tokens": 0,
+      "costs": {
+        "B": 3,
+        "V": 3,
+        "E": 3,
+        "g3_binder_calls": 3,
+        "native_legality_calls": 72,
+        "native_prefix_replay_steps": 6,
+        "state_cert_seconds": 1.8228029299999662
+      },
+      "search_wall_seconds": 6.569552948999899,
+      "native_coverage": true
+    }
+  ],
+  "http_total": 16,
+  "candidate_total": 24,
+  "tokens_total": 38162,
+  "noise": {
+    "groups": {
+      "3mm/1T": {
+        "block_medians": [
+          9.233475,
+          9.261489,
+          9.236455,
+          9.249568,
+          9.269476000000001
+        ],
+        "iqr_method": "linear inclusive percentile",
+        "maximum_relative_deviation": 0.0021523167352249235,
+        "median": 9.249568,
+        "policy": "Repeat-of-Medians-v1.1",
+        "raw_count": 50,
+        "raw_file": "/root/compilot-r2-smoke-3663bcd-20261203/noise/3mm/noise-1T.json",
+        "raw_iqr_ratio": 0.0051047892026220235,
+        "raw_samples": [
+          [
+            9.240866,
+            9.202003,
+            9.302855,
+            9.203196,
+            9.226084,
+            9.325981,
+            9.215832,
+            9.186029,
+            9.250164,
+            9.246111
+          ],
+          [
+            9.225845,
+            9.56893,
+            9.243011,
+            9.263039,
+            9.228945,
+            9.233952,
+            9.274006,
+            9.28092,
+            9.741783,
+            9.259939
+          ],
+          [
+            9.706974,
+            9.273052,
+            9.220123,
+            9.235859,
+            9.222031,
+            9.284973,
+            9.202957,
+            9.239912,
+            9.227037,
+            9.237051
+          ],
+          [
+            9.227991,
+            9.279966,
+            9.238005,
+            9.208918,
+            9.279966,
+            9.258032,
+            9.250164,
+            9.229898,
+            9.254932,
+            9.248972
+          ],
+          [
+            9.245872,
+            9.264946,
+            9.272099,
+            9.266853,
+            9.243965,
+            9.289026,
+            9.313822,
+            9.275913,
+            9.223938,
+            9.304047
+          ]
+        ],
+        "raw_sha256": "a434bafd99af0e67684abd00116363ac268af8ef897a1b824f7622fe11160c1b",
+        "warmups_per_block": 5
+      },
+      "3mm/4T": {
+        "block_medians": [
+          2.5579929999999997,
+          2.5744435,
+          2.557993,
+          2.5565625,
+          2.5470255
+        ],
+        "iqr_method": "linear inclusive percentile",
+        "maximum_relative_deviation": 0.006431018380425736,
+        "median": 2.5579929999999997,
+        "policy": "Repeat-of-Medians-v1.1",
+        "raw_count": 50,
+        "raw_file": "/root/compilot-r2-smoke-3663bcd-20261203/noise/3mm/noise-4T.json",
+        "raw_iqr_ratio": 0.008784914579515968,
+        "raw_samples": [
+          [
+            2.560854,
+            2.555132,
+            2.541065,
+            2.554893,
+            2.619982,
+            2.712011,
+            2.563953,
+            2.538204,
+            2.542019,
+            2.567053
+          ],
+          [
+            2.563,
+            2.671003,
+            2.583981,
+            2.570868,
+            2.566099,
+            2.556086,
+            2.588034,
+            2.575874,
+            2.573013,
+            2.615929
+          ],
+          [
+            2.576828,
+            2.570868,
+            2.569199,
+            2.548933,
+            2.555847,
+            2.557993,
+            2.547979,
+            2.557993,
+            2.537012,
+            2.5599
+          ],
+          [
+            2.551079,
+            2.5599,
+            2.564192,
+            2.557993,
+            2.536058,
+            2.532005,
+            2.555132,
+            2.57206,
+            2.573967,
+            2.539158
+          ],
+          [
+            2.552032,
+            2.546072,
+            2.53582,
+            2.545118,
+            2.547979,
+            2.546072,
+            2.552032,
+            2.528906,
+            2.55394,
+            2.567053
+          ]
+        ],
+        "raw_sha256": "d7545e99f6c396692f332c295dff0b1434daaa901faf755571aba3b56be93c5f",
+        "warmups_per_block": 5
+      },
+      "gemm/1T": {
+        "block_medians": [
+          1.9423965,
+          1.9220115,
+          1.9184350000000001,
+          1.922488,
+          1.916051
+        ],
+        "iqr_method": "linear inclusive percentile",
+        "maximum_relative_deviation": 0.010606075978213501,
+        "median": 1.9220115,
+        "policy": "Repeat-of-Medians-v1.1",
+        "raw_count": 50,
+        "raw_file": "/root/compilot-r2-smoke-3663bcd-20261203/noise/gemm/noise-1T.json",
+        "raw_iqr_ratio": 0.014304336135696212,
+        "raw_samples": [
+          [
+            1.909971,
+            1.959085,
+            1.926899,
+            1.919031,
+            2.075911,
+            2.046108,
+            1.910925,
+            2.019882,
+            1.927853,
+            1.95694
+          ],
+          [
+            1.91617,
+            1.925945,
+            1.939058,
+            1.908064,
+            1.945019,
+            1.919031,
+            1.929045,
+            1.924992,
+            1.909018,
+            1.914024
+          ],
+          [
+            1.906157,
+            1.944065,
+            1.904964,
+            1.934052,
+            1.95694,
+            1.912832,
+            1.911163,
+            1.921892,
+            1.980066,
+            1.914978
+          ],
+          [
+            1.914024,
+            1.918077,
+            1.940012,
+            1.912117,
+            1.915932,
+            1.945972,
+            1.949787,
+            1.909971,
+            1.950979,
+            1.926899
+          ],
+          [
+            1.929998,
+            1.9238,
+            1.909971,
+            1.910925,
+            1.913071,
+            1.919985,
+            1.912117,
+            1.903057,
+            1.919031,
+            1.931906
+          ]
+        ],
+        "raw_sha256": "49a223c586d119fb015322c7724214103c24c964e44c24dc0bc637f171a579c7",
+        "warmups_per_block": 5
+      },
+      "gemm/4T": {
+        "block_medians": [
+          1.4470815,
+          1.441479,
+          1.442552,
+          1.443982,
+          1.445532
+        ],
+        "iqr_method": "linear inclusive percentile",
+        "maximum_relative_deviation": 0.0021464949009058357,
+        "median": 1.443982,
+        "policy": "Repeat-of-Medians-v1.1",
+        "raw_count": 50,
+        "raw_file": "/root/compilot-r2-smoke-3663bcd-20261203/noise/gemm/noise-4T.json",
+        "raw_iqr_ratio": 0.012671546979211686,
+        "raw_samples": [
+          [
+            1.414061,
+            1.441956,
+            1.437187,
+            1.461983,
+            1.433134,
+            1.448154,
+            1.449823,
+            1.446009,
+            1.453876,
+            1.45793
+          ],
+          [
+            1.447916,
+            1.432896,
+            1.428843,
+            1.418114,
+            1.441956,
+            1.446009,
+            1.447916,
+            1.464844,
+            1.441002,
+            1.433849
+          ],
+          [
+            1.443148,
+            1.446009,
+            1.464128,
+            1.434088,
+            1.441002,
+            1.422167,
+            1.45483,
+            1.441956,
+            1.441002,
+            1.452923
+          ],
+          [
+            1.425028,
+            1.440048,
+            1.439095,
+            1.462936,
+            1.431942,
+            1.455069,
+            1.445055,
+            1.450062,
+            1.442909,
+            1.462936
+          ],
+          [
+            1.428127,
+            1.429081,
+            1.445055,
+            1.446009,
+            1.432896,
+            1.459122,
+            1.422882,
+            1.454115,
+            1.449108,
+            1.452923
+          ]
+        ],
+        "raw_sha256": "b8376f8dc048baeb58cf96174e7957c2784d95f6c170cb1a20926dbda1e35555",
+        "warmups_per_block": 5
+      }
+    },
+    "interval_overlap_count": 0,
+    "physical_timer_calls": 300
+  },
+  "flock": {
+    "contender_pid": 3141,
+    "contending_returncode": 73,
+    "holder_pid": 3080,
+    "implementation": "native_runner.timing_lock",
+    "locks": [
+      {
+        "contender_pid": 3141,
+        "contending_returncode": 73,
+        "holder_pid": 3080,
+        "path": "/var/tmp/compilot-stage1d-timing.lock",
+        "release_pid": 3143,
+        "released_returncode": 0
+      },
+      {
+        "contender_pid": 3142,
+        "contending_returncode": 73,
+        "holder_pid": 3080,
+        "path": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/timing.lock",
+        "release_pid": 3144,
+        "released_returncode": 0
+      }
+    ],
+    "path": "/var/tmp/compilot-stage1d-timing.lock",
+    "release_pid": 3143,
+    "released_returncode": 0
+  },
+  "target": {
+    "function_gemm_MEDIUM.o.target": "x86-64-linux-avx-large_buffers-sse41"
+  },
+  "p_witnesses": [
+    {
+      "candidate_index": 1,
+      "candidate_ordinal": 2,
+      "cohort_id": "c1",
+      "elf_sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "measurement_ref": "/root/compilot-r2-smoke-3663bcd-20261203/runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-2ttj9yed/times.jsonl",
+      "paired_raw_sha256": "e1a8dc2960006d7da4bb2de95b2dd31f1168f198648f52710916f6a14f808045",
+      "parent_state_id": "state-42a566a6559c43348af4b1dbf907eed35c8d8b6994b1b93adea8bce0d37d8ad6",
+      "run": "smoke-3mm-MEDIUM-s5-C",
+      "timing_relative": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-2ttj9yed/times.jsonl",
+      "elf_relative": "runs/smoke-3mm-MEDIUM-s5-C/native/run/native-artifacts/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "proposal": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Tile2D(@S0.comp01.i,@S0.comp01.l,180,190)"
+        ]
+      },
+      "validation_status": "VALID",
+      "measurement_status": "CONFIRMED",
+      "search_speedup": 0.9847076976786584,
+      "elf_hash_verified": true,
+      "timing_hash_verified": true
+    },
+    {
+      "candidate_index": 2,
+      "candidate_ordinal": 3,
+      "cohort_id": "c1",
+      "elf_sha256": "f7652a5d6cf7ebc3483970ceba4cf1fb75bf45d1fc349d89d93e6c39cdffe2ed",
+      "measurement_ref": "/root/compilot-r2-smoke-3663bcd-20261203/runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-ev9ev4uy/times.jsonl",
+      "paired_raw_sha256": "093faab5369ecf82c33e285190b846f0afb6f8408ee9e6f0d5d74cc4c9371720",
+      "parent_state_id": "state-42a566a6559c43348af4b1dbf907eed35c8d8b6994b1b93adea8bce0d37d8ad6",
+      "run": "smoke-3mm-MEDIUM-s5-C",
+      "timing_relative": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-ev9ev4uy/times.jsonl",
+      "elf_relative": "runs/smoke-3mm-MEDIUM-s5-C/native/run/native-artifacts/f7652a5d6cf7ebc3483970ceba4cf1fb75bf45d1fc349d89d93e6c39cdffe2ed",
+      "proposal": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Tile2D(@S0.comp01.i,@S0.comp01.l,180,2)"
+        ]
+      },
+      "validation_status": "VALID",
+      "measurement_status": "UNCONFIRMED",
+      "search_speedup": 1.0109438361893186,
+      "elf_hash_verified": true,
+      "timing_hash_verified": true
+    },
+    {
+      "candidate_index": 3,
+      "candidate_ordinal": 4,
+      "cohort_id": "c1",
+      "elf_sha256": "e256d83df8ee4cc91f8225fdaad4b31dad8282d9c4d2c82cb71fd1e76caa284c",
+      "measurement_ref": "/root/compilot-r2-smoke-3663bcd-20261203/runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-shh8699x/times.jsonl",
+      "paired_raw_sha256": "64a426ae53fb6c75b9c68c17682de74d9924e43afa6dd0a4ffbf33cb0667a598",
+      "parent_state_id": "state-42a566a6559c43348af4b1dbf907eed35c8d8b6994b1b93adea8bce0d37d8ad6",
+      "run": "smoke-3mm-MEDIUM-s5-C",
+      "timing_relative": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-shh8699x/times.jsonl",
+      "elf_relative": "runs/smoke-3mm-MEDIUM-s5-C/native/run/native-artifacts/e256d83df8ee4cc91f8225fdaad4b31dad8282d9c4d2c82cb71fd1e76caa284c",
+      "proposal": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Tile2D(@S0.comp01.i,@S0.comp01.l,2,190)"
+        ]
+      },
+      "validation_status": "VALID",
+      "measurement_status": "UNCONFIRMED",
+      "search_speedup": 0.9939324737290468,
+      "elf_hash_verified": true,
+      "timing_hash_verified": true
+    }
+  ],
+  "g11_mappings": [
+    {
+      "run": "smoke-gemm-MEDIUM-s5-B",
+      "source": "runs/smoke-gemm-MEDIUM-s5-B/events.jsonl",
+      "line": 4,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.j)",
+            "comp01.Parallelize(@S0.comp01.j_0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.j)",
+            "comp01.Parallelize(@S0.comp01.j_0)"
+          ]
+        },
+        "changes": []
+      }
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-B",
+      "source": "runs/smoke-gemm-MEDIUM-s5-B/events.jsonl",
+      "line": 7,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(@S0.comp01.j_0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(@S0.comp01.j_0)"
+          ]
+        },
+        "changes": []
+      }
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-B",
+      "source": "runs/smoke-gemm-MEDIUM-s5-B/events.jsonl",
+      "line": 10,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.i)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.i)"
+          ]
+        },
+        "changes": [],
+        "expected_base_id": "state-9d2197cdfe0ea82c8efa3d641652980a816e0ce72778a7e4b04fd23663192527",
+        "enabled": true
+      }
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-C",
+      "source": "runs/smoke-gemm-MEDIUM-s5-C/events.jsonl",
+      "line": 4,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.j)",
+            "comp01.Parallelize(@S0.comp01.j_0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.j)",
+            "comp01.Parallelize(@S0.comp01.j_0)"
+          ]
+        },
+        "changes": []
+      }
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-C",
+      "source": "runs/smoke-gemm-MEDIUM-s5-C/events.jsonl",
+      "line": 7,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(@S0.comp01.j_0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(@S0.comp01.j_0)"
+          ]
+        },
+        "changes": []
+      }
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-D",
+      "source": "runs/smoke-gemm-MEDIUM-s5-D/events.jsonl",
+      "line": 2,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.i)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.i)"
+          ]
+        },
+        "changes": [],
+        "expected_base_id": "state-e8a8ac03a42ec31fc081988087cf824eba2b3ecfc4040202b4e7d483f7ce0b16",
+        "enabled": true
+      }
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-D",
+      "source": "runs/smoke-gemm-MEDIUM-s5-D/events.jsonl",
+      "line": 6,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S1",
+          "state_version": 1,
+          "deltas": [
+            "comp01.Tile2D(@S1.comp01.k,@S1.comp01.j_0,48,44)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S1",
+          "state_version": 1,
+          "deltas": [
+            "comp01.Tile2D(@S1.comp01.k,@S1.comp01.j_0,48,44)"
+          ]
+        },
+        "changes": [],
+        "expected_base_id": "state-44ff212fc214ceadefbe600786dd2431db698d4a2a1df082ce18843e60b749ce",
+        "enabled": true
+      }
+    },
+    {
+      "run": "smoke-3mm-MEDIUM-s5-B",
+      "source": "runs/smoke-3mm-MEDIUM-s5-B/events.jsonl",
+      "line": 7,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(@S0.comp01.l)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(@S0.comp01.l)"
+          ]
+        },
+        "changes": [],
+        "expected_base_id": "state-8604f0a4e9fdfbb2dc7aa94dd195f4d791ad87c40dc2f78b775bbbaa4a7a3835",
+        "enabled": true
+      }
+    },
+    {
+      "run": "smoke-3mm-MEDIUM-s5-B",
+      "source": "runs/smoke-3mm-MEDIUM-s5-B/events.jsonl",
+      "line": 13,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S1",
+          "state_version": 1,
+          "deltas": [
+            "comp01.Parallelize(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S1",
+          "state_version": 1,
+          "deltas": [
+            "comp01.Parallelize(@S1.comp01.i)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S1.comp01.i"
+          }
+        ],
+        "expected_base_id": "state-05f57539642e256c76fb713b30020a133a3c2f52e656392708e0593296392999",
+        "enabled": true
+      }
+    },
+    {
+      "run": "smoke-3mm-MEDIUM-s5-C",
+      "source": "runs/smoke-3mm-MEDIUM-s5-C/events.jsonl",
+      "line": 4,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.i,@S0.comp01.l,8,16)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.i,@S0.comp01.l,8,16)"
+          ]
+        },
+        "changes": [],
+        "expected_base_id": "state-42a566a6559c43348af4b1dbf907eed35c8d8b6994b1b93adea8bce0d37d8ad6",
+        "enabled": true
+      }
+    },
+    {
+      "run": "smoke-3mm-MEDIUM-s5-D",
+      "source": "runs/smoke-3mm-MEDIUM-s5-D/events.jsonl",
+      "line": 2,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.i)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.i)"
+          ]
+        },
+        "changes": [],
+        "expected_base_id": "state-bcf4767f1f2ddb31d15d9a8fcd2b979f054db90cfdcc05c7d8f1880558233625",
+        "enabled": true
+      }
+    },
+    {
+      "run": "smoke-3mm-MEDIUM-s5-D",
+      "source": "runs/smoke-3mm-MEDIUM-s5-D/events.jsonl",
+      "line": 6,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S1",
+          "state_version": 1,
+          "deltas": [
+            "comp02.Parallelize(@S1.comp02.l_1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S1",
+          "state_version": 1,
+          "deltas": [
+            "comp02.Parallelize(@S1.comp02.l_1)"
+          ]
+        },
+        "changes": [],
+        "expected_base_id": "state-ced1511a3ded34c7b8f597ce04c593de810c37d66c319ba92c8b919eda5fbf1a",
+        "enabled": true
+      }
+    },
+    {
+      "run": "smoke-3mm-MEDIUM-s5-D",
+      "source": "runs/smoke-3mm-MEDIUM-s5-D/events.jsonl",
+      "line": 10,
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S2",
+          "state_version": 2,
+          "deltas": [
+            "comp04.Parallelize(@S2.comp04.i_1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S2",
+          "state_version": 2,
+          "deltas": [
+            "comp04.Parallelize(@S2.comp04.i_1)"
+          ]
+        },
+        "changes": [],
+        "expected_base_id": "state-9def7b9f5438c76d8e75c2f4ffc717afc22c9982f1518496ac73943020dfafb8",
+        "enabled": true
+      }
+    }
+  ],
+  "g11_actual_rewrites": 1,
+  "rejections": [
+    {
+      "run": "smoke-gemm-MEDIUM-s5-A",
+      "candidate": 1,
+      "status": "rebind_required",
+      "reason": "rebind_required at action 1 comp00.Tile2D(L0,L1,16,10): ValueError: Tile2D: C_out does not share the requested iterator on L1\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+      "source": "runs/smoke-gemm-MEDIUM-s5-A/events.jsonl",
+      "line": 5
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-A",
+      "candidate": 2,
+      "status": "rebind_required",
+      "reason": "rebind_required at action 1 comp00.Interchange(L0,L1): ValueError: action computation scope differs from native iterator ownership\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"C_init\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@j\"},\"uncertainty\":null}},\"comp01\":{\"C_out\":{\"levels\":{\"L0\":\"@i\",\"L1\":\"@k\",\"L2\":\"@j_0\"},\"uncertainty\":null}}}",
+      "source": "runs/smoke-gemm-MEDIUM-s5-A/events.jsonl",
+      "line": 9
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-A",
+      "candidate": 3,
+      "status": "LEXICALLY_REJECTED",
+      "reason": null,
+      "source": "runs/smoke-gemm-MEDIUM-s5-A/events.jsonl",
+      "line": 13
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-B",
+      "candidate": 1,
+      "status": "STRUCTURE_CONFLICT",
+      "reason": "comp01.Parallelize selected L2; Parallelize supports only L0 or L1. The role's level is shown in SCOPE_GROUPS; the state is unchanged.",
+      "source": "runs/smoke-gemm-MEDIUM-s5-B/events.jsonl",
+      "line": 4
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-B",
+      "candidate": 2,
+      "status": "STRUCTURE_CONFLICT",
+      "reason": "comp01.Parallelize selected L2; Parallelize supports only L0 or L1. The role's level is shown in SCOPE_GROUPS; the state is unchanged.",
+      "source": "runs/smoke-gemm-MEDIUM-s5-B/events.jsonl",
+      "line": 7
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-C",
+      "candidate": 1,
+      "status": "STRUCTURE_CONFLICT",
+      "reason": "comp01.Parallelize selected L2; Parallelize supports only L0 or L1. The role's level is shown in SCOPE_GROUPS; the state is unchanged.",
+      "source": "runs/smoke-gemm-MEDIUM-s5-C/events.jsonl",
+      "line": 4
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-C",
+      "candidate": 2,
+      "status": "STRUCTURE_CONFLICT",
+      "reason": "comp01.Parallelize selected L2; Parallelize supports only L0 or L1. The role's level is shown in SCOPE_GROUPS; the state is unchanged.",
+      "source": "runs/smoke-gemm-MEDIUM-s5-C/events.jsonl",
+      "line": 7
+    },
+    {
+      "run": "smoke-gemm-MEDIUM-s5-C",
+      "candidate": 3,
+      "status": "INVALID_SUBMISSION",
+      "reason": "unsupported syntax/primitive",
+      "source": "runs/smoke-gemm-MEDIUM-s5-C/events.jsonl",
+      "line": 10
+    },
+    {
+      "run": "smoke-3mm-MEDIUM-s5-A",
+      "candidate": 2,
+      "status": "LEXICALLY_REJECTED",
+      "reason": null,
+      "source": "runs/smoke-3mm-MEDIUM-s5-A/events.jsonl",
+      "line": 9
+    }
+  ],
+  "transition_rejected_files": [],
+  "infrastructure_signals": [],
+  "raw_post_event_counts": {
+    "RUN_START": 8,
+    "POST_STARTED": 16,
+    "A_POST_RECEIPT": 6,
+    "A_ROW": 6,
+    "A_ATTEMPT": 5,
+    "SEARCH_END": 8,
+    "RUN_END": 8,
+    "POST_RECEIPT": 10,
+    "STRUCTURE_CONFLICT": 4,
+    "PARAMETER_COHORT": 9,
+    "CANDIDATE_STARTED": 14,
+    "CONFIRMED": 11,
+    "COHORT_COMPLETE": 9,
+    "INVALID_SUBMISSION": 1,
+    "NO_PROPOSAL": 1,
+    "UNCONFIRMED": 3,
+    "STOP": 1
+  },
+  "raw_fingerprints": [
+    {
+      "path": "environment-fingerprint.json",
+      "sha256": "a3f5d5426c4d27dd4ff3050a3ea8004c28761d7a6d11f56c3cc4fb094e321f76"
+    },
+    {
+      "path": "environment-target/function_gemm_LARGE_init.h",
+      "sha256": "0dd7635f15b5f33fbaca0c2dd8407fe79c24d662eb8e5925f31a5d6f599dc0cb"
+    },
+    {
+      "path": "environment-target/function_gemm_LARGE_wrapper.h",
+      "sha256": "1d0cc258495e9403c211d1045b5dc18ad2dcae95105b5e63652983c1e327ce13"
+    },
+    {
+      "path": "environment-target/function_gemm_MEDIUM.o",
+      "sha256": "53053595a431910c866af524f5f8bd4e3e7b62054ab828a7d8ffb7768386a702"
+    },
+    {
+      "path": "environment-target/function_gemm_MEDIUM.o.h",
+      "sha256": "ac85a5ef6dc5f94ae718b7ef0cb98ccc32e21bfd3f97e70443bdd9c74581f233"
+    },
+    {
+      "path": "environment-target/function_gemm_MEDIUM.o.ll",
+      "sha256": "0d0c75d9972d7f9022061136408cd2add3d43af69f0d2768091a00aa58265fda"
+    },
+    {
+      "path": "environment-target/function_gemm_MEDIUM.o.s",
+      "sha256": "bf40dfce78383582efcde3694b510ba7c87226bb751f913e2649452dccfea851"
+    },
+    {
+      "path": "environment-target/function_gemm_MEDIUM.o.stmt",
+      "sha256": "88c8e059dbb0c8ed2ef6e7d7770439ac9d16addd3abeb9cbc0bfba3a49a16546"
+    },
+    {
+      "path": "environment-target/function_gemm_MEDIUM.o.target",
+      "sha256": "1ee9ebb8189bd56bc47f50e60920fd5dbddbc32e3d5edb873c76256a20121cbc"
+    },
+    {
+      "path": "environment-target/function_gemm_MEDIUM_init.h",
+      "sha256": "1b6235f039f982be7f5125d23a8e880d22a29383aab3253622585249dc539d31"
+    },
+    {
+      "path": "environment-target/function_gemm_MEDIUM_wrapper.h",
+      "sha256": "8add9819236ab268000e2c45ca3d2bebb3f3f6bc28bfd0aee5b79b5d763c7960"
+    },
+    {
+      "path": "environment-target/function_gemm_MINI_init.h",
+      "sha256": "007ba962f2478f202de4e46378a2c793e43fcfdc592d966cd3b97994867e7b3c"
+    },
+    {
+      "path": "environment-target/function_gemm_MINI_wrapper.h",
+      "sha256": "a74aeb9cb0fa9c54220b97f46ad3f18b3f12118478120673bf1099d6d9e9cbe1"
+    },
+    {
+      "path": "environment-target/function_gemm_SMALL_init.h",
+      "sha256": "00c8687985e5e898549a98b730cdee432b1d411f6c200db2c03e92e68c28dea6"
+    },
+    {
+      "path": "environment-target/function_gemm_SMALL_wrapper.h",
+      "sha256": "b69680769464a97e6f91f44014be751a691a6bc8c15ecf57346763c6dd22d80b"
+    },
+    {
+      "path": "environment-target/function_gemm_XLARGE_init.h",
+      "sha256": "0a5d59c3202b5aa42f5bffdf5d512f0544bce2a2e1723cee52e05cf5d851a195"
+    },
+    {
+      "path": "environment-target/function_gemm_XLARGE_wrapper.h",
+      "sha256": "d632c96a05e872ca7239bed14aae0ea27eb7a545375b67877fafe894a827b7e6"
+    },
+    {
+      "path": "environment-target/generator",
+      "sha256": "38ccd9d91f62708d99eecb0abf4641bc2ce4c3fd2f0c842d8ea395afa77a1ca5"
+    },
+    {
+      "path": "environment-target/observer.so",
+      "sha256": "4b495e95193beeed223acbb9c6e0ddfdfc174d3f30634a7fa61eb544a5ae4a8f"
+    },
+    {
+      "path": "experiment-end.json",
+      "sha256": "5445f45bccaf89a6d6f4aefdaee8a457349d3e56d75dbed7f1e95ddf70b29caa"
+    },
+    {
+      "path": "experiment.json",
+      "sha256": "9d235e878018809a173341221e9b64bf8093f5152edc2b433f299bde7011f819"
+    },
+    {
+      "path": "noise/3mm/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "noise/3mm/native/evaluator/acba25512100f80b56fc/objects/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "noise/3mm/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "2724c827b52f3c79ac9d3c1940db1bc1494b5da430937bc54dea0f23ac6a1a6c"
+    },
+    {
+      "path": "noise/3mm/native/run/backend-setup.json",
+      "sha256": "2735b11de596ab6a8b5761f6db54b77d540d43fb47caf9afd563109999afed01"
+    },
+    {
+      "path": "noise/3mm/native/run/build-6wp3fp95/build.json",
+      "sha256": "fecb7bc159dd9419d08b66e83558f4f47772322f7d6336f7cd700c2f73d66d38"
+    },
+    {
+      "path": "noise/3mm/native/run/build-6wp3fp95/measurement-contract.json",
+      "sha256": "197d7cc08b3ae3a5197f9de9357c0f7a2051d6474015ecf624c6adc9cf67ae23"
+    },
+    {
+      "path": "noise/3mm/native/run/build-6wp3fp95/native.jsonl.zst",
+      "sha256": "3e18f40388a89c2e59a4afc5847fa0da5f0a886888d65482f43458a3f33655a2"
+    },
+    {
+      "path": "noise/3mm/native/run/build-6wp3fp95/vg.json",
+      "sha256": "f98a33151ee47f78ba365c509f72debeadb43e28b0a94aeb8f14fa7db33277ff"
+    },
+    {
+      "path": "noise/3mm/native/run/native-artifacts/b9e72d09c5d9cb2a6c5089ee3e5d572ec34d69016419bc6637535044b2a937f5",
+      "sha256": "b9e72d09c5d9cb2a6c5089ee3e5d572ec34d69016419bc6637535044b2a937f5"
+    },
+    {
+      "path": "noise/3mm/native/run/native-artifacts/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "noise/3mm/native/run/native.jsonl.zst",
+      "sha256": "6dbc21102fd432455e9f6f9736aa88d191d18e28b5d776fd93b750eb78564505"
+    },
+    {
+      "path": "noise/3mm/native/run/program.json",
+      "sha256": "710d5c0a4629314c882fd52e2c7a5895bd63fc8b3f9efcee8e6c4e6db7e217ba"
+    },
+    {
+      "path": "noise/3mm/native/run/root-state.json",
+      "sha256": "9be8b0d81580505a81e73b28cd843d4ab09c19eb7f582b5ac1749d4645733d13"
+    },
+    {
+      "path": "noise/3mm/native/run/stage1d-native.json",
+      "sha256": "d6e2605ff1e58177a31abb94e96273a4caac1c7ff45561d09ad235deaf1cdde0"
+    },
+    {
+      "path": "noise/3mm/native/run/top3.json",
+      "sha256": "646e956cc3d1093b0bc4d5de09dfe26584e0990483deddc3a586a5d0143c6a32"
+    },
+    {
+      "path": "noise/3mm/native/run/unscheduled/candidate.json",
+      "sha256": "e121de0db053bd3e379dafdaf5242e1221b17c82e0d5db0ef0bca0bb17f90ac1"
+    },
+    {
+      "path": "noise/3mm/native/run/unscheduled/measurement-contract.json",
+      "sha256": "33edafbd12f70b1824f4bf738d83b6a522f65d60a0b54e8661870f04a59f6ea5"
+    },
+    {
+      "path": "noise/3mm/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "469cc31a1ed7be75873ea1512944a6982e72624d4284b9990e9f92982db1996b"
+    },
+    {
+      "path": "noise/3mm/native/run/unscheduled/times.jsonl",
+      "sha256": "572888e1a44efd49793249f7aa08d6124dbe548a15761c5e50f1612fb1575503"
+    },
+    {
+      "path": "noise/3mm/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "noise/3mm/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/coordinate_witness",
+      "sha256": "3e2288ccc33126fbf4abf8a4eecb63875d10e6665f1a07a5729f012281a56f2d"
+    },
+    {
+      "path": "noise/3mm/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/source.cpp",
+      "sha256": "d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb"
+    },
+    {
+      "path": "noise/3mm/noise-1T.json",
+      "sha256": "a434bafd99af0e67684abd00116363ac268af8ef897a1b824f7622fe11160c1b"
+    },
+    {
+      "path": "noise/3mm/noise-4T.json",
+      "sha256": "d7545e99f6c396692f332c295dff0b1434daaa901faf755571aba3b56be93c5f"
+    },
+    {
+      "path": "noise/gemm/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "noise/gemm/native/evaluator/acba25512100f80b56fc/objects/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "noise/gemm/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "710b89d2f2e537ae792061db640b47aa26024770f489cdc26227d20ad2215238"
+    },
+    {
+      "path": "noise/gemm/native/run/backend-setup.json",
+      "sha256": "2e2bd6b2ce6b76bf6f8a088df8838dc61fb8cef82b3e8ac6860b03a4cb7dfca4"
+    },
+    {
+      "path": "noise/gemm/native/run/build-r2do_os4/build.json",
+      "sha256": "52b763eb4d2fbed5a9bdb8fd9b07f49e17ba27deab208a4fd1a24bd36fc67c9a"
+    },
+    {
+      "path": "noise/gemm/native/run/build-r2do_os4/measurement-contract.json",
+      "sha256": "62ff6f92db8a56963c4379c8876c6b2eaf32a10d9a2da85bc25197bb0f8b06f2"
+    },
+    {
+      "path": "noise/gemm/native/run/build-r2do_os4/native.jsonl.zst",
+      "sha256": "9854ce30478fd3d1351a42c266e52aeeafa4af7bd310f436b7d49841341d5204"
+    },
+    {
+      "path": "noise/gemm/native/run/build-r2do_os4/vg.json",
+      "sha256": "f34be9959888a79a339bb88037ac2e06240cf6ef9a97bef6441be629aa0968e9"
+    },
+    {
+      "path": "noise/gemm/native/run/native-artifacts/cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103",
+      "sha256": "cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103"
+    },
+    {
+      "path": "noise/gemm/native/run/native-artifacts/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "noise/gemm/native/run/native.jsonl.zst",
+      "sha256": "68cacdc1b08fe4b87d12cd8cae110bca716e6be882670a880963dca9c7c2b353"
+    },
+    {
+      "path": "noise/gemm/native/run/program.json",
+      "sha256": "6aed5a3ce09c2958c940fd2fb606037100687b5b55e870879cb68dfcb76bca84"
+    },
+    {
+      "path": "noise/gemm/native/run/root-state.json",
+      "sha256": "770ee0f810b69b001502ea8af8503789b832c938ee865aad3fcd4c1b8d31325c"
+    },
+    {
+      "path": "noise/gemm/native/run/stage1d-native.json",
+      "sha256": "d55c93a52c75e6bc5ac50ab891e7851d624cfce11cded9ca83678f0cbf00c713"
+    },
+    {
+      "path": "noise/gemm/native/run/top3.json",
+      "sha256": "9c04acebc77ce4179615d9920cbce527fcdba8ec6f21b84b0d46e7334528b639"
+    },
+    {
+      "path": "noise/gemm/native/run/unscheduled/candidate.json",
+      "sha256": "79340960824514a003e61dcc620d6533a6d9a49889295820fc78fd5978842e62"
+    },
+    {
+      "path": "noise/gemm/native/run/unscheduled/measurement-contract.json",
+      "sha256": "eca713a4591e7fd2b353932b5837e14d142965ea4a566d23565baed460b1c9d0"
+    },
+    {
+      "path": "noise/gemm/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "c207409663fdd16478010269c2f3dcf879525727685c5170725edc0cc0508352"
+    },
+    {
+      "path": "noise/gemm/native/run/unscheduled/times.jsonl",
+      "sha256": "b6fb8b5ef8a401c0203596013aaddbcbdfc9a1824fe966826a9b7950b2b5cd4b"
+    },
+    {
+      "path": "noise/gemm/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "noise/gemm/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/coordinate_witness",
+      "sha256": "fb08e9a7a4a0c04af940e7f696553fe3ed858533325ea3bfb2b92b8b91ff13d2"
+    },
+    {
+      "path": "noise/gemm/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/source.cpp",
+      "sha256": "a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d"
+    },
+    {
+      "path": "noise/gemm/noise-1T.json",
+      "sha256": "49a223c586d119fb015322c7724214103c24c964e44c24dc0bc637f171a579c7"
+    },
+    {
+      "path": "noise/gemm/noise-4T.json",
+      "sha256": "b8376f8dc048baeb58cf96174e7957c2784d95f6c170cb1a20926dbda1e35555"
+    },
+    {
+      "path": "normalized-evidence.json",
+      "sha256": "944fc4981d6e64096e5eb590f8728d29da9e3ad9312890926a82221632ab14bd"
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "f3a185ef6320ad0b4700f9961a932db4a5e9de556f1aefae8c0bbc64af3a0c1a"
+    },
+    {
+      "path": "r2-smoke-gate.json",
+      "sha256": "aabfeb43d7cafde201573594830df52a2daaa6ed9eba592ad3fc630801824206"
+    },
+    {
+      "path": "runner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/controller/history.jsonl",
+      "sha256": "5dfdb6480153cb79e1015ba82b5e60515b2e658c0847570db211430ceeddde40"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/controller/run-cache.json",
+      "sha256": "f0f16f42181738ddb052959ff756f681b4e747ef3f9ce58c812a455778827323"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/controller/run-cache.json.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/controller/state.json",
+      "sha256": "012dba4c044a06bf4e4168e4e44511ce97b919ebc720f6ec416596f713ff0f4c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/events.jsonl",
+      "sha256": "cfdd6ec2926538fdfb44277347ad685568f084a92d47be5a16e6fc2824fe5f5d"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/evaluator/acba25512100f80b56fc/objects/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "01b595bc3e67c62ff1a04740a92cf9c6229f2053ae85b659b4546adaff9a006b"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/backend-setup.json",
+      "sha256": "a16a91e6d22e8764ea6410ed62cd6891b3f408721280672066a9509c453ff002"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/build-tv_v9b4l/build.json",
+      "sha256": "b42db3805300388ca958103a5fb6c39ceddb774e4e7d2b0e8cbf63928d9c7ac5"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/build-tv_v9b4l/measurement-contract.json",
+      "sha256": "9c0a70ff1a28b98f6cc00b5fb6210d19df64c357a5f3ff5653c82edc8bffa88a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/build-tv_v9b4l/native.jsonl.zst",
+      "sha256": "fd52ad13336004f3bd61878ff63da76b6e3d58024c9a29c479d3157cbd55ff58"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/build-tv_v9b4l/vg.json",
+      "sha256": "b67a766fd19633389bf68a2f15f39a77efbb68ea78e3e32fc3802394e6f409b3"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/baseline/measurement.json",
+      "sha256": "79dcee20f34da18d76b24092077b6a067ca520f191108f9e235d5a177a21c01c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/baseline/times.jsonl",
+      "sha256": "3d633777a7b11776376fc5eddfa3cab4d78af4dd0e77cce94457e5c59aab8373"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/baseline/validation.json",
+      "sha256": "5249112b5b45e04a45ebe9f80e1745987491f5a5eb404dcd9246cc2e66358182"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/result.json",
+      "sha256": "0080f62807c44988fe51953be17ef3eb8ca59e048b4637200288c69984a3df8f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/result.sha256",
+      "sha256": "4a1a1b10f593c338e2c98de436aa175cc10dd8d193fa7c0ee5b76f824148f21c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/selected/measurement.json",
+      "sha256": "242db0bf54e7a4aa42bdc83b13d537ce00d240cbeb4fd3cd58cac143226671f9"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/selected/times.jsonl",
+      "sha256": "41ad63669663feef5b1e4e741e87f254ea5ff546607f1bed7e4c8115b86f8d2a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/selected/validation.json",
+      "sha256": "f0b58102d9403656c2227134bcdd49ef09e47b55c8912d28ce9bcecf3c526acf"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/finalization/selection.json",
+      "sha256": "8b54696d18da12d6e32686687bd39e646df973e7a1c84dbde137f9b46510c7b1"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/native-artifacts/6d0b749103bd24d68662a0a7df5106ec608391a1d85b6593118580b80425da67",
+      "sha256": "6d0b749103bd24d68662a0a7df5106ec608391a1d85b6593118580b80425da67"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/native-artifacts/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/native.jsonl.zst",
+      "sha256": "9008ab7056ebf231c8f14825fb11b0135cee81b531471c7795fd792abbf564d4"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/paired-_l9ot04q/measurement.json",
+      "sha256": "6c4575a626d8b94910ab72dce8a77562c52c4d620fc71d986f168e0f40520caa"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/paired-_l9ot04q/native.jsonl.zst",
+      "sha256": "209298b5bc93070bec8c3252257ed256fd072c4b57336fccea74705a8d0dded0"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/paired-_l9ot04q/times.jsonl",
+      "sha256": "ca82718f9dd93ba26101f9e844a91057911eafed78ae493d300899780764a732"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/program.json",
+      "sha256": "710d5c0a4629314c882fd52e2c7a5895bd63fc8b3f9efcee8e6c4e6db7e217ba"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/root-state.json",
+      "sha256": "4edff45fbbacb7b910f28df9a3bab2d569b12267934c57f4aaac20b5d5abc65f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/stage1d-native.json",
+      "sha256": "b4dad756b2623499e5beb14750b0409cdf61826f943d9b025c70f8ec8aaf2d55"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/top3.json",
+      "sha256": "a5562c10f3fb39e200595e9b2a28ea37a71ea43a5536bcf99078a003cb76e8a9"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/unscheduled/candidate.json",
+      "sha256": "80bc37e65153224625e6d5782171aac575afb1a372742d1a857b72a7b65f49b3"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/unscheduled/measurement-contract.json",
+      "sha256": "ebb156dfa682db809c19601a3b9777aec925df0353ddc18b8d08db58bc89240c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "1cd3eafa25d008d7cc4578fdf3f4e59c45a236674829b460e048948f8f3205f2"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/unscheduled/times.jsonl",
+      "sha256": "c190ff718b30a1a2234fe1d8d8a9875a39aea66cbe986b9befde521c6ede5466"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/verify-m0ygopzj/native.jsonl.zst",
+      "sha256": "56dffc2e4d90064d6958dae55130068539332ee7808ed7dfc6c2e5e639e4f075"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/run/verify-m0ygopzj/validation.json",
+      "sha256": "d0063851527bd03bd65e0ad79407eebf5c8e3e2cb233e0111f62861a96696e5b"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/coordinate_witness",
+      "sha256": "3e2288ccc33126fbf4abf8a4eecb63875d10e6665f1a07a5729f012281a56f2d"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/source.cpp",
+      "sha256": "d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-A/run-end.json",
+      "sha256": "b3df7d510328506df1a7171c68013b6ded88f94ac9d12c96d6e23305ade73a43"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/events.jsonl",
+      "sha256": "17583fc9644fd7fbf24e3da311cf465f75ee6170f843f4628914c1d97859e0c2"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/baseline/measurement.json",
+      "sha256": "32f87493ea981afc2998c733871b2aac5c95a327c6f955ea997915f62c955b36"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/baseline/times.jsonl",
+      "sha256": "36795b91d17cfc3eb72612e0f67cc6da1849a499623378bb41e5efbaae66d440"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/baseline/validation.json",
+      "sha256": "b0d490da37dc613d3cde94a1bfdf6828ebde90da5cea5d603526bebd9f5b32c0"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/result.json",
+      "sha256": "03209987f1872a11843340f5ca006009afc42859ed7cb9afaf5279a0f35f8bcd"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/result.sha256",
+      "sha256": "ccc79112e474f2dffeca49a08b2fc0054193715dcda4f093d48de7ddb0db591c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/selected/measurement.json",
+      "sha256": "4a1777b0dfab7dcbda350b7b43e93028e4dae1ec6bb16f6531aba9c94fc49c0a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/selected/times.jsonl",
+      "sha256": "2080046eb64c0a9a1a459bf052c8718ed0156b1da83f2b2697b453fb0fbd4101"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/selected/validation.json",
+      "sha256": "cbf5dedcd80b652065150505ba933a83736a2a103c9d0fd4d233824b97f01742"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/finalization/selection.json",
+      "sha256": "22d587da65449af337cc4c20da24446158891f8d0a1c04510c114f1fb1684c7f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/evaluator/acba25512100f80b56fc/objects/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "958f00cf2326c81131dd01b60330adc15246ab5fd673eed2a4a7060c48c7bf5f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/backend-setup.json",
+      "sha256": "1fc86dc37635fcb07f07491356ca61d31ccc477b7772b32fc95e8e38aa510ef6"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/build-4cvp9srq/build.json",
+      "sha256": "dc9d9505edcf47b57a485a9befc5da0bd3abbba1cdac05d4a315a23ae6fc66b2"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/build-4cvp9srq/measurement-contract.json",
+      "sha256": "3b212b763f658b41ac3cb562d6176cd3bec2c941aa047d9387c13a181a32b3e1"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/build-4cvp9srq/native.jsonl.zst",
+      "sha256": "5fbe4388da72589d23c21bec71fa0d58614e8bf6a171f3d783af28cda7297c8d"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/build-4cvp9srq/vg.json",
+      "sha256": "73086ace3608c0bfd99279ad0394ff2b43e5ce2b2501dc4934c41700dfcde2e4"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/build-elhg5zq5/build.json",
+      "sha256": "d72abd05bdb6dcf8116fafa41c1b4263bb4895410c1477bdafd9e6333117bf63"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/build-elhg5zq5/measurement-contract.json",
+      "sha256": "35260a6ac2fc39a909124d191dd3af528d612ee89a51d565cfdd4119d8f6db89"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/build-elhg5zq5/native.jsonl.zst",
+      "sha256": "f5102e2fcab2de459f473b68ace8256541fc553b7499a31316f2cfb0277560db"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/build-elhg5zq5/vg.json",
+      "sha256": "adaf644b8f98d4f9708c3b5c479de4e2a11b6d32800d51ae0bcb534a55fddd0a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/native-artifacts/15c77d8af379b0a767283b51efc21b1e480f7d2ebc3028bceaeac1f07770e9b2",
+      "sha256": "15c77d8af379b0a767283b51efc21b1e480f7d2ebc3028bceaeac1f07770e9b2"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/native-artifacts/9f850cbec6d7af4049347d4f42f80ea56bec8c962aecdc9f269f516524d434a8",
+      "sha256": "9f850cbec6d7af4049347d4f42f80ea56bec8c962aecdc9f269f516524d434a8"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/native-artifacts/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/native.jsonl.zst",
+      "sha256": "abbd05b56f5e9c1bdd307f59363b3983562eabd13583ab3cb6e0541abcd56393"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/paired-1c61i5eo/measurement.json",
+      "sha256": "7115f50cb2f0075df6bb81e75616018a6b1c3c2572a01079c12d84732a23a87b"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/paired-1c61i5eo/times.jsonl",
+      "sha256": "3291cb3b58a04d8e19d5d0d38a12da57ae63ec66deb979bda0a214238e3e8ff6"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/paired-cntetcbe/measurement.json",
+      "sha256": "97b0ccbff75bd14a312813a00c317534cf0c436dd4a1356625cc0617081c08f0"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/paired-cntetcbe/native.jsonl.zst",
+      "sha256": "5d26fc5204673ec286a9a8474307eed20ef8cad319b556de1b870e09b60ead10"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/paired-cntetcbe/times.jsonl",
+      "sha256": "79a6aebac4238ee1db41bd6146a97ccd10a683fcd3f58ba84d2c24f8414a1a41"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/program.json",
+      "sha256": "710d5c0a4629314c882fd52e2c7a5895bd63fc8b3f9efcee8e6c4e6db7e217ba"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/root-state.json",
+      "sha256": "488062e5bbe6e3ed6e395a6d1380e46105d1b9ce1e88500205f40059d1b5fc96"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/stage1d-native.json",
+      "sha256": "a4fc42e19d83c16eac482988ce9212f54863a9ddb3491609c9f928e84a7879c2"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/top3.json",
+      "sha256": "c4b30e25a5a24229eb43c2bee4148fd7f7392570555c2de8ded482b22b238330"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/unscheduled/candidate.json",
+      "sha256": "5c155c8a0e7ffa39fe2d68ec4db3f304e793c2f16360036742964a066fa1fcd6"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/unscheduled/measurement-contract.json",
+      "sha256": "d8455aa40518ee9caa8e637da9186b3b9d54cc9d11ddd5adece5510ae1fbda06"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "b170877bf1060ca3c6e5209ab30575002e0ff3312d92df5b87434e52f0e0104a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/unscheduled/times.jsonl",
+      "sha256": "78951442ab77d6aaaa1f9cf08e4448d9eb273f62bd3cd4c90d065672928e198a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/verify-a0bsdvg5/native.jsonl.zst",
+      "sha256": "2907423adfdcec803a3aa74a5546aaacf4da7f271fab88d4bbd67176f94083f7"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/verify-a0bsdvg5/validation.json",
+      "sha256": "4d79e267ce4384dfe8dd2887023683dccfc9b63142c10ca13eb81c69d01dfcef"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/verify-kvx4w184/native.jsonl.zst",
+      "sha256": "f49c9ebfc03457f9068aff6c918976e0f5c12af80e557ab66327d3bf813c6de4"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/run/verify-kvx4w184/validation.json",
+      "sha256": "3f464ba7be9ba6a07121231371c46d507522e5990eabd9cc51c170028036e559"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/coordinate_witness",
+      "sha256": "3e2288ccc33126fbf4abf8a4eecb63875d10e6665f1a07a5729f012281a56f2d"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/source.cpp",
+      "sha256": "d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-B/run-end.json",
+      "sha256": "88ce5a6de25b4ef9262f852f1617e7f7ca05c998237b90c87745e7f702744d0d"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/events.jsonl",
+      "sha256": "297bc30437d7c2e32528a8a3520f5789155c037ef35d2e20c1f1636f94be4be8"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/baseline/measurement.json",
+      "sha256": "94321084a309ba3ccdf9283cc35c190413ddf071206c158a6f707bb182da2f7a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/baseline/times.jsonl",
+      "sha256": "3ceb942d7c8915853b4f604998c44b474e1e03ce1695ceac670e054513ba95d7"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/baseline/validation.json",
+      "sha256": "0e702fcccf2f9da35f23a7b4b4b3c332d1c6d50be6888e94a4e9ada012295b8b"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/result.json",
+      "sha256": "18569a09829e95025724fdb9cb8f9e230572a930802d449be551ce59bdadc3f3"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/result.sha256",
+      "sha256": "a8fb4d00e5b3cf7631771134a83b767d49cd46bc2eac22eb9569759c6c066f5e"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/selected/measurement.json",
+      "sha256": "0be2da391401d319d97c0c1dbe2755e9e38ec8c7af1712fb572bc69639909448"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/selected/times.jsonl",
+      "sha256": "22f82708eeaac4147bf628284c474b47e7111d9e90bb6f3552974ada9a04fd23"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/selected/validation.json",
+      "sha256": "2fd4bc2b7e30e8d0573d1369090eee7cd975374c6a0f29a7aa4373fea1e912a2"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/finalization/selection.json",
+      "sha256": "9cc5e4706c5745079cc4414bcaf45703302ca506c91d3158c21b6dd05714624c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/evaluator/acba25512100f80b56fc/objects/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "35de74a3f7b2d7fdc63d4d73bdf21269d2c4eae67f843368298739effd0b3fad"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/backend-setup.json",
+      "sha256": "363198ff85156f5fd6634da877869c7050f0228f280b782b15d1d605c17f59c4"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-ap7oab5i/build.json",
+      "sha256": "16bb8197d3bdc2b56cf8fa01e805379712a248ddfde90ac288866dce9df1b5bf"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-ap7oab5i/measurement-contract.json",
+      "sha256": "c46208081a9c45fbc5d7952216a4bbaa49738e201d4a6c5a900a3e57841cc936"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-ap7oab5i/native.jsonl.zst",
+      "sha256": "356adcd4375163278d2a60b73451d100136d332a70c7082b02c2f20d7be03d98"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-ap7oab5i/vg.json",
+      "sha256": "41bf1a90cfa821f74903d3183119427b8a4a42201d211e949bdfe0ec059bffb9"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-mrgsfbnb/build.json",
+      "sha256": "55f7ca52b997204c99a022daadda8cc8c81be7c10d6ac467288a337c8118df8b"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-mrgsfbnb/measurement-contract.json",
+      "sha256": "73dc4cbacee09a9e07ca550cd5f846253767fefe8955e347d5f8e61285f9a006"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-mrgsfbnb/native.jsonl.zst",
+      "sha256": "5ff9bfeebe60d71627a2592f08f1a39938b56682264c18b8657e8be1e6ff8678"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-mrgsfbnb/vg.json",
+      "sha256": "a6bd5a7d26a8023fd90c5e762ca9c4342c406fb9a009d1d724f4516020e8a2f1"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-qywugpb2/build.json",
+      "sha256": "793f970ff4ca1019d514e86332dddabf004352fab3a9c994606e323511571a30"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-qywugpb2/measurement-contract.json",
+      "sha256": "14cfe7590767b1fbb4899229ac8dad117bbfb5b588a813e5d266ceda691eed32"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-qywugpb2/native.jsonl.zst",
+      "sha256": "18fd78532887a3f3635314d463660bece5b82387c91bbea83978b0fb2f51c1c5"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-qywugpb2/vg.json",
+      "sha256": "08c0e57899f8165c4e1c2cd31be699358a2ced40a1093ae464880a6b33eb2104"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-vdvzb6t5/build.json",
+      "sha256": "def6e3d44f679c999f5505e8baa35f8ce4eb9e8f7fb1fb7d2a2583a4146d6049"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-vdvzb6t5/measurement-contract.json",
+      "sha256": "ba90cedc5a98a3b0fbc2a5fadc29913276f6e0cfbd63c87d2e61e8cba8a9f9a4"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-vdvzb6t5/native.jsonl.zst",
+      "sha256": "6b9157a30ac911c9fcb6b00a526891f554f35e66ecedaba2d37a936e24c8ca7c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/build-vdvzb6t5/vg.json",
+      "sha256": "ebf846da9ec907168d3128a7e7993e8a0d1b3f62fd78ddf795a8f4c537e70962"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/native-artifacts/49abc61fef35253f9d4f42bdbb791ee3f935e7a5c73e2c2b84bf4654529f4f3a",
+      "sha256": "49abc61fef35253f9d4f42bdbb791ee3f935e7a5c73e2c2b84bf4654529f4f3a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/native-artifacts/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/native-artifacts/e256d83df8ee4cc91f8225fdaad4b31dad8282d9c4d2c82cb71fd1e76caa284c",
+      "sha256": "e256d83df8ee4cc91f8225fdaad4b31dad8282d9c4d2c82cb71fd1e76caa284c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/native-artifacts/f7652a5d6cf7ebc3483970ceba4cf1fb75bf45d1fc349d89d93e6c39cdffe2ed",
+      "sha256": "f7652a5d6cf7ebc3483970ceba4cf1fb75bf45d1fc349d89d93e6c39cdffe2ed"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/native.jsonl.zst",
+      "sha256": "ad16a1520d679318740521e88030d3aece515a6a082b33d9d32725c27e41a6e3"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-2ttj9yed/measurement.json",
+      "sha256": "430f2ac07fc9f1403169a793d29670cee5e1a3af8a7d067932a1bf50ecb8cf0c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-2ttj9yed/times.jsonl",
+      "sha256": "e1a8dc2960006d7da4bb2de95b2dd31f1168f198648f52710916f6a14f808045"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-ev9ev4uy/measurement.json",
+      "sha256": "9c46d6e664e68594e4f48d7c87336fca7ed15251046dc1a458b8430459e0e3a6"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-ev9ev4uy/times.jsonl",
+      "sha256": "093faab5369ecf82c33e285190b846f0afb6f8408ee9e6f0d5d74cc4c9371720"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-kx1oalmd/measurement.json",
+      "sha256": "0f808f666a6cd0ede2168c8374082cac7d06ddf2527950c4d9a1255afd3aad93"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-kx1oalmd/times.jsonl",
+      "sha256": "db22215a44c502834aea54ac7140cac5a82745f5f2b73dc6e6a9ebc4a7f1fd81"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-shh8699x/measurement.json",
+      "sha256": "378aa176686bbc43776b70c7eb7427af9c2bc10458a0209a78b43a951188a4e6"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-shh8699x/native.jsonl.zst",
+      "sha256": "07340025557152134de36a3d3cf75580d1a80437f265a8fe1b5007d8822ed5c7"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/paired-shh8699x/times.jsonl",
+      "sha256": "64a426ae53fb6c75b9c68c17682de74d9924e43afa6dd0a4ffbf33cb0667a598"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/program.json",
+      "sha256": "710d5c0a4629314c882fd52e2c7a5895bd63fc8b3f9efcee8e6c4e6db7e217ba"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/root-state.json",
+      "sha256": "18bbed3e0bd46a8960a6373fd6adba3d05427302777879e2d257c0cc12e4fdcd"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/stage1d-native.json",
+      "sha256": "e979d2b4981a06890e3975929cf54eb376b6ba1983ea522d0a5e4a225a8484d0"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/top3.json",
+      "sha256": "cba1027afd062d74d4e0890c28cac8db1376c83d0d78e5255483f80714a3b307"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/unscheduled/candidate.json",
+      "sha256": "2b2def3a7559313451e8fb8897f6144003305a5647c19efb39e38179537152be"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/unscheduled/measurement-contract.json",
+      "sha256": "14cfe7590767b1fbb4899229ac8dad117bbfb5b588a813e5d266ceda691eed32"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "9d192f6ae19968d8eb159cdfa0458c2d1dbdfeef8fcaa25326a23f74feb61845"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/unscheduled/times.jsonl",
+      "sha256": "9051653fbe244811040c5f9e07608b7ac6d6b28973dd47bded28150e8c91d926"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/verify-284yklqi/native.jsonl.zst",
+      "sha256": "39195493f78208ab0d7cc8f05e893ff5c73ad31d740dc69d6751c4570fba38af"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/verify-284yklqi/validation.json",
+      "sha256": "09eec11eea219ff7b741eb184b7e6518ddbc0b33f36083866242c33f0d958760"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/verify-928v7vg4/native.jsonl.zst",
+      "sha256": "f605feab5731ef129cda3fe554c2683ed7e30ad601f1fbbfdf55ba79f96eb2e3"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/verify-928v7vg4/validation.json",
+      "sha256": "8837b40a95f7fd46878f87737d5de33fc8e4e875d4269a1b7804d18ff92f7a19"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/verify-coiutpyv/native.jsonl.zst",
+      "sha256": "2624c7e5a3b689cce307ea081f10b9c00f33bbeb2081e4ff3485b66d666f8487"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/verify-coiutpyv/validation.json",
+      "sha256": "fdd5d475e4ee2b82f34fd7c5dcca5f997335421eb8ae1611ff095af076a59ce8"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/verify-e8ft62gu/native.jsonl.zst",
+      "sha256": "bd70101dee8f657b7de630e8b93b21ed7dd6fb13a65ea18d0cf462fe12fd98fc"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/run/verify-e8ft62gu/validation.json",
+      "sha256": "1a48fac777a4c3af17043a092bdd0757e4bf14d5bcc671ffe7c65ebd47800fd7"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/coordinate_witness",
+      "sha256": "3e2288ccc33126fbf4abf8a4eecb63875d10e6665f1a07a5729f012281a56f2d"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/source.cpp",
+      "sha256": "d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-C/run-end.json",
+      "sha256": "b9c3088b049e5799fa93cc761acf772e79a0e33626da31d4fb52675426afef76"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/events.jsonl",
+      "sha256": "798fdf8a73d87e77e061ef29b669f92b080cdd319dbcf7071b9b378d34b6e0ed"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/baseline/measurement.json",
+      "sha256": "fcef57462c219702a73eeb67faf17caf98edae2b7cca112226d1b60e33420d25"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/baseline/times.jsonl",
+      "sha256": "d8e60a7a867b0b0f3c41ccfd375cd3ed4eeab8f924959f0229060791a123449f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/baseline/validation.json",
+      "sha256": "2b7baa43d663bf532e8b097a5503c519b4636237756fd4c4db88bc1f84fb87c8"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/result.json",
+      "sha256": "d0facb89ac8a2a0a46bead366eba2cd438767bd8f1f671f1d9cfa94e6d5e488f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/result.sha256",
+      "sha256": "3b446395d8701c1572612c31c376394b1c27cb6416879d5aa28f1594a8cabb15"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/selected/measurement.json",
+      "sha256": "d7afdd2654a19e101dc9f70c935ef993954cf4e9d3b2919d78698c7789c66bc6"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/selected/times.jsonl",
+      "sha256": "012f0f5c38ca745520943790fddaa273c05ad0d2380898d148685ed9dc5e086c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/selected/validation.json",
+      "sha256": "2a988e2552644d9a506006a5d9af2dbab415ac0b79ab67a2cf0639f6ae7401c7"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/finalization/selection.json",
+      "sha256": "1db8205d09260b1cf62d1deff7571616e0b2f636033db1d2fa9a9433415a89c0"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/evaluator/acba25512100f80b56fc/objects/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "d01a984702bef8518bfc7976be56bcaeb7123bc17bf852db21aa6bbf271d7113"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/backend-setup.json",
+      "sha256": "d1cc98a066959b11885d965d200723fa5f81d508813939e6b90b22e44adea9aa"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-ny7gzu1a/build.json",
+      "sha256": "d3b0e64403d4fbab7422935a885601d6a2042cdec72252408c9aa352911768b2"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-ny7gzu1a/measurement-contract.json",
+      "sha256": "24767c1cc8c012c8ca20a09108521b95c1829992ccd5f6db925c98c345b04f7f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-ny7gzu1a/native.jsonl.zst",
+      "sha256": "d9d77076f6440afa758c97b2c6d1f675f3b95cc55371ab5645da662837517375"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-ny7gzu1a/vg.json",
+      "sha256": "b50121e1efd707b9a1af7fa3784434461af27eea04653cf64976b4ad2a032e5a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-xxslte0a/build.json",
+      "sha256": "e9ee0a19e2f0e48db25d5a038d875250e5d1bf964b18ac1e4f29e6835f41ef70"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-xxslte0a/measurement-contract.json",
+      "sha256": "74be3f9b90f2e1b002c364468a9e45bec7bf9414fca1b45c2c6ce376cfb42367"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-xxslte0a/native.jsonl.zst",
+      "sha256": "09c8f176875cd8abc4e7354f43d90eba3367c99f96928df68b1424d38af13b84"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-xxslte0a/vg.json",
+      "sha256": "bbd32269c86accd0aa76bc21bbb7898a8b1200a04d115702032599fd63a7ed8f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-z1drhffx/build.json",
+      "sha256": "ea84af1344d1b833bc059eb072078f3303d8443c53ce5a961ddb89ec320e1933"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-z1drhffx/measurement-contract.json",
+      "sha256": "6f338c9c1c444238b946ce4d47b8234048a73e2d3c3ccf2efe278090c8e0696f"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-z1drhffx/native.jsonl.zst",
+      "sha256": "c2fc0956f7a035b908af36f1973efde3bc9f8dc220da60896afeca6fc6818eaf"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/build-z1drhffx/vg.json",
+      "sha256": "47d89d06565daa489a7de3fef7a1a7daabd2ca0efe83251857b574c2d5a39506"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/native-artifacts/1820302f059da0f87242dc2dfbe114a404fd5c0ab2384e2992e0c6172ec4cab8",
+      "sha256": "1820302f059da0f87242dc2dfbe114a404fd5c0ab2384e2992e0c6172ec4cab8"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/native-artifacts/b9e72d09c5d9cb2a6c5089ee3e5d572ec34d69016419bc6637535044b2a937f5",
+      "sha256": "b9e72d09c5d9cb2a6c5089ee3e5d572ec34d69016419bc6637535044b2a937f5"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/native-artifacts/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+      "sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/native-artifacts/ffb354b686a4adc1bc79d62fc22cd25e9f21c081ab04c16148737474e193c179",
+      "sha256": "ffb354b686a4adc1bc79d62fc22cd25e9f21c081ab04c16148737474e193c179"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/native.jsonl.zst",
+      "sha256": "dd5dd4c5b641f2c46df8be21336ed31227af53733e7dbac5f0a6d9b2b97824d9"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/paired-a0z61ccq/measurement.json",
+      "sha256": "88cf46c14754615ac8887ddb3e2d4107d68fbe83a0e1189c596cdcb15adbfdd6"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/paired-a0z61ccq/times.jsonl",
+      "sha256": "fe0298fe706dc0eeea502f8d48893f0ef1196bf1f3fecde8e6c0e178d587f61e"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/paired-mcyt_3aw/measurement.json",
+      "sha256": "3458c9f076e403942f82d1b06e89ab9c04d8fb92a39bbf9ba07df3ce00e7f157"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/paired-mcyt_3aw/native.jsonl.zst",
+      "sha256": "06a1e1df764ca3e78c22e922c0db83a84626dbff21eda1157003ed2c53ae5ef5"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/paired-mcyt_3aw/times.jsonl",
+      "sha256": "eeed33c780edb11e493f9fbcf73c5516fe7d7ddb6314281e327bfce7b2671dca"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/paired-o4uhojce/measurement.json",
+      "sha256": "56e62f2551123e5bf2912418b950ec89c2794883e84e130264fddff744da0bd8"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/paired-o4uhojce/times.jsonl",
+      "sha256": "3a66b98d7bb5bcad8587ef01fec1666fbfd27fdae7c46ac4ed81e4e51d5bd420"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/program.json",
+      "sha256": "710d5c0a4629314c882fd52e2c7a5895bd63fc8b3f9efcee8e6c4e6db7e217ba"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/root-state.json",
+      "sha256": "47403b43b04ba6572da611a18fabbafe79e9b286158b28cf586bee2be2a3115a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/stage1d-native.json",
+      "sha256": "b165563713e96b1821b029c411426c2a51a6dcb839233eb34edc3d0ddb739db5"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/top3.json",
+      "sha256": "2313be5cd48c747b2d5402864b2628edaac80ba9e52753c4913160a54257bca3"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/unscheduled/candidate.json",
+      "sha256": "8a408738230757c3edb1b1debf8525eaeb8907d9963017f94f0457896676b920"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/unscheduled/measurement-contract.json",
+      "sha256": "6ee04e1e43e3b087fc94c174332bc617b74553f4968a92d83515ffbeba3640d1"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "e4395949dc28190cc51f9f23959e1378fc6352de7e4c1e2a9d1ca66d9206870c"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/unscheduled/times.jsonl",
+      "sha256": "f4b9045abcd9678b2402f63e69ac26afd86562000e64cda803d453a29c8c39b2"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/verify-at7vxn5q/native.jsonl.zst",
+      "sha256": "83a7bd3f560af3da15ef78735aa0b8794250798e4cfa7d2460e465f2b1fef325"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/verify-at7vxn5q/validation.json",
+      "sha256": "ce50193fea47c48c971d9d50c68e9c519e80ef1d995f78630f87cf02e0351043"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/verify-kxv0vpu0/native.jsonl.zst",
+      "sha256": "aef3902e0c731985b6c065c6506596642190e7f60b44a2e6108da040aa675461"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/verify-kxv0vpu0/validation.json",
+      "sha256": "fd4f7c46d4027242693a0f86479b87f5c1ad338e8ec599cf4a45a0b9934d7579"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/verify-qr8v92wx/native.jsonl.zst",
+      "sha256": "a33b226b36b8a6e4ee7162c0b5e90ce9c8fdd7ada1f7e273a6a2935e1763473a"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/run/verify-qr8v92wx/validation.json",
+      "sha256": "349643be07925395e03bfb85e426971ac02089cd6a0ba5710e7c31dbefe2a555"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/coordinate_witness",
+      "sha256": "3e2288ccc33126fbf4abf8a4eecb63875d10e6665f1a07a5729f012281a56f2d"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/native/witnesses/d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb/source.cpp",
+      "sha256": "d3ac868d312c90f9b2ef2dc07fa877791590be6c18b6eba80dea9a385e6cf0cb"
+    },
+    {
+      "path": "runs/smoke-3mm-MEDIUM-s5-D/run-end.json",
+      "sha256": "bf9f454de4691bd419baddf108c3d64f6d6e8aaeb838f96a8057938a13d89ca1"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/controller/history.jsonl",
+      "sha256": "df9f70c5b7f454bd14ee7df96cbdb9d17ba9e3fd2d649f61ed4552417d875a93"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/controller/run-cache.json",
+      "sha256": "f9d84cfdcd1fc131588c1ac27b7765c2496d12c5803a8092cd39b138c34fd40e"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/controller/run-cache.json.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/controller/state.json",
+      "sha256": "2055e3d1298c7bf5e9ade916c39ef7962a64039ffee5f9df04fc9890e2a68114"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/events.jsonl",
+      "sha256": "8c1b96f484fe0a27a7ae07a8df2ec7c313de5e50024d75202bd79e93b18262be"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/evaluator/acba25512100f80b56fc/objects/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "afb92eb5e8ca9c3b60ad21dd3eeb60869c93ef6449e2c5c366ee31d60969c6f6"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/backend-setup.json",
+      "sha256": "ffa45a9bea296fb95350d5829e89b2f3622ef5b2386487153f841e696e595676"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/binding-rejection-16kqdq46/native.jsonl.zst",
+      "sha256": "06a9e222b99b016ed1e9643873555a06d408a56a9e3062ab5fddd50eaf57e72f"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/binding-rejection-16kqdq46/vg.json",
+      "sha256": "5cd7a66052d4076c44781f16efb8055d5047cf17294dc683a5a2698a606cb9c7"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/binding-rejection-8vlxzo4a/vg.json",
+      "sha256": "d0c121f3aec56128182928325ea2a934befc60fb4c3b560bd9e70a14c4e7fa07"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/baseline/measurement.json",
+      "sha256": "8481825825f4ccc283b185b242b3b09cf0010f4f5971ffdbabd7ac695f8060ae"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/baseline/times.jsonl",
+      "sha256": "32a8e836941b2ed98acba9cb00244654ff969ff79ee05cd169ebd3a94556dd27"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/baseline/validation.json",
+      "sha256": "3f3f8c50d9f892ec6c8705d598b1c00ae7a19fa6a3752437b4d70d8a070389a9"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/result.json",
+      "sha256": "06a89729f5adf8b9c494fb7b13fdece9b7af1340d01bd14b3ca720e2cdb227bc"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/result.sha256",
+      "sha256": "47140e08231bc098abcc55ba85332733c17da50fb8026bf65d1460f0044f82e3"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/selected/measurement.json",
+      "sha256": "9ecb82e9de6e5f33e029331a18d0da89c79a13896ecb1c9862a2d205edc46ec5"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/selected/times.jsonl",
+      "sha256": "c9cd7cd10b536640995495b242c3b99dad7b7e8d24ce2b027f74d6e5fbbb8edb"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/selected/validation.json",
+      "sha256": "4a852e6019b42de97f56ae5beac58fe545a54c96daa86c7b9da69ff05f43225e"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/finalization/selection.json",
+      "sha256": "8808b2bace5400436b8e44286c3feea36f5ce374369324a56579abedf338e267"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/native-artifacts/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/native.jsonl.zst",
+      "sha256": "ab872deca6e016a8e2c86da5f733af8084eb7f266a0c2d767386774250f66390"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/program.json",
+      "sha256": "6aed5a3ce09c2958c940fd2fb606037100687b5b55e870879cb68dfcb76bca84"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/root-state.json",
+      "sha256": "144764f752fa35ee0370ebdf60e251a333e6ef9f4d1bfe899bd1ddbf7caf970d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/stage1d-native.json",
+      "sha256": "76aabf64a576716e63c5512ef93e7bb97dce61b7913134e9538b6f8da78c41e8"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/top3.json",
+      "sha256": "81dee766391d50a528509df4f5e7f61f50201f701e9bcf7dd448451fb1825b9a"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/unscheduled/candidate.json",
+      "sha256": "5a63856238324a01ffeb6d9c26ac578ad62f7dc17407350d80eaba8d546b5dd5"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/unscheduled/measurement-contract.json",
+      "sha256": "e6739e2f528cf9aba27f3438c5e97818eee4091e98e983e4b34a9277625f0b66"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "aa3f842a81da6fc8bdeb7375fbd91bbbab56e6f11fbf3c4a0b196e1b299000a0"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/run/unscheduled/times.jsonl",
+      "sha256": "1dbe36fc1b5cd5541befaa3bd08c54dd77c64f7afedee2de6844fa4653bae3f4"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/coordinate_witness",
+      "sha256": "fb08e9a7a4a0c04af940e7f696553fe3ed858533325ea3bfb2b92b8b91ff13d2"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/source.cpp",
+      "sha256": "a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-A/run-end.json",
+      "sha256": "e12991b8e93ed0598c18393f01c812ad101e5a21828da7b7f821250955bcf61a"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/events.jsonl",
+      "sha256": "f23b065f2c24fe75a7dee71fec3648b082382db34bc7cedd1a51a9de3ff2c7b3"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/baseline/measurement.json",
+      "sha256": "d08fc288d58fe266e7d8678c2b834de4be28cfc56f37ec2407635256175d01ee"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/baseline/times.jsonl",
+      "sha256": "dbdf57d6852aac4694b466b1f2b9e775b0e0fe3a5d6a1e699932757f8194324c"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/baseline/validation.json",
+      "sha256": "ae3a2eb1607c81e46b27405f3bfd56e3208f400ccaf3d576baa071aa49b552dd"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/result.json",
+      "sha256": "28abb1955b95d78f5288d17caf740a43b0133df0108609d33c15d2755424aad0"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/result.sha256",
+      "sha256": "7a42d5a1168c7b6e4b07d165032db2836c89fad24a86ac1b4c07305db2990c83"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/selected/measurement.json",
+      "sha256": "3893d3557dacfe9258bd486e065512266f6eab8465d01fb37a43dc77e80e6729"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/selected/times.jsonl",
+      "sha256": "6a21203439b93d5e6a4d87a07c1720639de019354ed9eada1a39fb68397a5ec6"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/selected/validation.json",
+      "sha256": "7d48be5668f75caab4472d7b69603b1ea4927be7c048fdb81339fb39d1c5442a"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/finalization/selection.json",
+      "sha256": "ce7d08bed57dd39709fae50e6d8e2f8f5f7881f960ff7cdfa43b3d55cf3305f2"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/evaluator/acba25512100f80b56fc/objects/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "d6a6ecd635513817c3226cec354ec14b1c2cad52b20ccc7af5c815635c6f6d74"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/backend-setup.json",
+      "sha256": "7b26098ff5ab6c0ce290533ccdc6c3c467775ec268883c96b745b5c662a457a5"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/build-b4cz8l56/build.json",
+      "sha256": "0538dbb488ed1030e77f2b9a7e438ba6e21db0fcd423aafcf82613b9860df352"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/build-b4cz8l56/measurement-contract.json",
+      "sha256": "a3eaa6c49d57dbba26bce1a3605a609a5b52c0933a6c95c5623dbadc5e061972"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/build-b4cz8l56/native.jsonl.zst",
+      "sha256": "902ca38c388c9271ae9fbcbd6a488eac36ed75d83d2da4cbeccf53b74ec4ea32"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/build-b4cz8l56/vg.json",
+      "sha256": "5d96a7e21dfbcaaedd44b66670373e173843e4e3aa4cb41995b785c5a1508ea0"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/native-artifacts/cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103",
+      "sha256": "cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/native-artifacts/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/native.jsonl.zst",
+      "sha256": "8efe41e952b58fb67db4ce94e7c73fc07a12275e0bd4e87849d1700bd2db77a6"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/paired-mzcggcm6/measurement.json",
+      "sha256": "ed4d2709c862f1e3a6dc2750d0a1ad175c2a816d833aac11be7ff139338eeb49"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/paired-mzcggcm6/native.jsonl.zst",
+      "sha256": "fdc011f03cbbe05752098de02012aeeb51ac87c1d321f9b459d2bc903d3f6a5b"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/paired-mzcggcm6/times.jsonl",
+      "sha256": "d5c21d600418022493dc5c461af8b22e8b652c23e6de3a18fcd8d703806b0895"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/program.json",
+      "sha256": "6aed5a3ce09c2958c940fd2fb606037100687b5b55e870879cb68dfcb76bca84"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/root-state.json",
+      "sha256": "803bd4c89f7e55c8d14c32dd9ce39e2757fe86180a7d4ff9a2d48e0726ae3eed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/stage1d-native.json",
+      "sha256": "e5fbf1d532ce56d0d87b62cd3bc114707527f0f699a2a152ce7cc956c5ca2dca"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/top3.json",
+      "sha256": "8861b824be32eb8a8318025b56911dc9a31bf54bf3d15279314759fd937c12fe"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/unscheduled/candidate.json",
+      "sha256": "07333a6610eafdf8f460311d393d54d0be745317b1531139b930da61e5699740"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/unscheduled/measurement-contract.json",
+      "sha256": "d1e241132596396b72a7f3cc10e4a93c467e8de4984d45723dc5c4c63a9308bd"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "edcb3bfc8dd07260e1cd1e55d8a036a0e92803c2fe902b20e218b3eccddf7f5d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/unscheduled/times.jsonl",
+      "sha256": "672ae197f2f8fbd4da835ffc420d160826d6e8c87cb41eed23f36c45e870f3a5"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/verify-tu5usmuj/native.jsonl.zst",
+      "sha256": "9e1ed60e8e740056391b8e3c283eb33a49d9d8e5cd8bb2f91cc391a09d74d971"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/run/verify-tu5usmuj/validation.json",
+      "sha256": "aef7612a3da74dfc23e6d3656427bda911c34e8fc1e95ba1c37d0306b24f88b5"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/coordinate_witness",
+      "sha256": "fb08e9a7a4a0c04af940e7f696553fe3ed858533325ea3bfb2b92b8b91ff13d2"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/source.cpp",
+      "sha256": "a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-B/run-end.json",
+      "sha256": "e0cadd71e5982b23b40fbfbf263283f4edb504719615fe5cd647fcb7c0bd335e"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/events.jsonl",
+      "sha256": "a65d7f120ddb29f4d69769a3dee0ed421fa6058dcff4b8ff6d5974326fa92130"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/baseline/measurement.json",
+      "sha256": "a307b7e6cb9ee2187111dfb4aa974f47d1e9c2881ce769bed79601793217c71b"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/baseline/times.jsonl",
+      "sha256": "27efd48be3e88fbddcd30221f32faa07722d3495d9edfaed46476cb06c8266bb"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/baseline/validation.json",
+      "sha256": "db63c97d5de3098248c874ef5374072cb43a5c215c00fe0c987318e78df22d8d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/result.json",
+      "sha256": "f3020be43cf3c58dd44e8eae341ff4e6426d940b35e3492c6a2c6c17e5d2286d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/result.sha256",
+      "sha256": "d343a908ac2308c763d46e1c0a44f1ed71bc2e51d7abd55e890deb102902aa93"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/selected/measurement.json",
+      "sha256": "917254a6934f9b17b9ac92ce4d69caf5cfd7e2b7e42dcdd7d0986c78af5a5f0c"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/selected/times.jsonl",
+      "sha256": "36b0b7198443b5cfd212f6df6a91ba2376983c4d8c23177e4443b7767437975a"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/selected/validation.json",
+      "sha256": "d009b1661d9b11b1deb5ff5d99eb997745ee79ea8a256c73391aa0b2663365b4"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/finalization/selection.json",
+      "sha256": "93c971ea861ffa74067253b4ada6fc734448b06b3d513fcc582333d4de32ab09"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/evaluator/acba25512100f80b56fc/objects/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "2b677c6cfbb3944870fcd1b115da46c6d084d221131ab420d0309f670db4ce54"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/backend-setup.json",
+      "sha256": "97dfc5ee0a502134fb4664e96e08b5222db26b1e4c8704fd6cd6a83c334d35b4"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/native-artifacts/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/native.jsonl.zst",
+      "sha256": "bf4c5f045490788a54f3117a44324b5c3f687924d57446aeb696f0f5156dd649"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/program.json",
+      "sha256": "6aed5a3ce09c2958c940fd2fb606037100687b5b55e870879cb68dfcb76bca84"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/root-state.json",
+      "sha256": "c87d954d0ff283cba9d08c184804a2f0d0b7e0696ead10f8e02c4f8ae162cead"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/stage1d-native.json",
+      "sha256": "951f33b15a3482fd2e8c3c42346adb570b78f93d094eda267fd3adb184388d5e"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/top3.json",
+      "sha256": "ede2307f02aaad4d902ee63bb12edefe4f7d349e53c7b57d7dba01b697ef4013"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/unscheduled/candidate.json",
+      "sha256": "f4bedfa9d29d46d75f38d92f5f2f79d30be11147c713a27012b8684c424f0f53"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/unscheduled/measurement-contract.json",
+      "sha256": "a36e980657cfb29f4c3335d6bd7fd8d99431b00b9add5be7b1ea1e9e1c201fbf"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "278f42852bc6914bda0fc5dc3caf7dacb17b069fa1e731d2899e7dd476bb5076"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/run/unscheduled/times.jsonl",
+      "sha256": "3ae68c319aa3ea84c6bdcbc3567e48a527e18642d56c4148f8f695b547322235"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/coordinate_witness",
+      "sha256": "fb08e9a7a4a0c04af940e7f696553fe3ed858533325ea3bfb2b92b8b91ff13d2"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/source.cpp",
+      "sha256": "a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-C/run-end.json",
+      "sha256": "6b34e15b52649dc8013ed927852d5a52327920af8272e510a09f8087575ef130"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/events.jsonl",
+      "sha256": "7867d84b9a87d2d880111f7bb7233efeec22c408c159629f4c95bc176c6cc83c"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/baseline/measurement.json",
+      "sha256": "a30bc6d7c4775832bf583f1778a6567616b573dbc595dd0886fdc8795aa4729d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/baseline/times.jsonl",
+      "sha256": "25c8f69f0ec6d156d4e2ac237ba5e5ddfbcee963f49d71854a22984588fc5519"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/baseline/validation.json",
+      "sha256": "7d62adb345a1c0625158c76173f6dc5840f928d0f4ab1dfb494a6d5bd15dfd6e"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/result.json",
+      "sha256": "6dc54ca1062bca871de2c6f32da2005b87a2191f68eb80d60ba6769c38755a40"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/result.sha256",
+      "sha256": "c1b7d565c8d93e5c4f8e1c1f2e102145f0a552c15cfb06fb8fb0a97feac2d414"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/selected/measurement.json",
+      "sha256": "71408e6bc76c8e10944fd53c8d73b0f6b233ef6ed623f48aea0806e6b807daed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/selected/times.jsonl",
+      "sha256": "37c26af64ebb807c8008a38c21349f0da9a2c9b84c596da0fcf5f2174bebc174"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/selected/validation.json",
+      "sha256": "bb9b0d518593811f7d09642ebb74cc5694fa0a49597c7f544ba49ee256d9b8d6"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/finalization/selection.json",
+      "sha256": "b1cd4f63d981c447b0f1482ffd70ce76c9c4d08c6a80fcc8e8dbbdb94bf94bd2"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/evaluator/acba25512100f80b56fc/active.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/evaluator/acba25512100f80b56fc/objects/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/evaluator/acba25512100f80b56fc/run.json",
+      "sha256": "3a1e1fedcd690fd7fbb1397fd3cc2db1cbe2a59297d9a584ef03f93c878d1838"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/backend-setup.json",
+      "sha256": "76bfc7a4f6e135314493ed93774e26e1d2b4b5e9db67de1d005188dd68b2895f"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-5mbkn0o9/build.json",
+      "sha256": "493742a6e25733f8ba24ec6eff9d7374d598c0de76059c3087ac30666bca8265"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-5mbkn0o9/measurement-contract.json",
+      "sha256": "70bbca4fc6d412d4bfab0bdfc3e1a51731c23e48c8e33477da380e6e78b76c69"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-5mbkn0o9/native.jsonl.zst",
+      "sha256": "8349d003d32cf7f58ff09c1913a6f1d1bd60fa99f480b70b90b7f2c40117b87b"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-5mbkn0o9/vg.json",
+      "sha256": "04929cb6af4661f177e4efbaf2ac07156219c6947a66364dc42486b062d13742"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-hm2k1trq/build.json",
+      "sha256": "d64815d3c831d82d9529d5806214e20e587912e2f0654eb0743a692fe02ffc52"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-hm2k1trq/measurement-contract.json",
+      "sha256": "e69d3652c79f6a2dcad10eab3df46c54a1208a2957d1a1180b24ec8652950a04"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-hm2k1trq/native.jsonl.zst",
+      "sha256": "967c9048fcdfd4836ce71391b74263f902083a0d15e82718503dea60d0f3c0f1"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-hm2k1trq/vg.json",
+      "sha256": "e3b21e9187b12969c430bbd5da20d0d6ca394a61869ee6f1485e4cae1426e0a4"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-jiietvpz/build.json",
+      "sha256": "547cc740b6d46c094c9c720fcddcfef91409274d298ef115f6cca784eb72caa0"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-jiietvpz/measurement-contract.json",
+      "sha256": "52596c257179526459a27341f75659af6ac316406e832f7a482dbdf4b0c6ca2c"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-jiietvpz/native.jsonl.zst",
+      "sha256": "a11c10573e9f5666c9ee8b48e7c646c2533dfbb144804e6a946533f7f2f10559"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-jiietvpz/vg.json",
+      "sha256": "55c147eede44f3d3eac5e15f41e8577e815c5329d0a9dcf66ba8d74d27577243"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-wfur3w6n/build.json",
+      "sha256": "a8167f7233a3203ce5a0036bb7d7f9f30086e1e35376b3196e42f423bea88b12"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-wfur3w6n/measurement-contract.json",
+      "sha256": "eebd572eb826752898ea1f618037b9c93dbe67fd2b0c6db9156f1b62c762a4ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-wfur3w6n/native.jsonl.zst",
+      "sha256": "3088574e68ed7d51a1258faeec78781d4df466cdc188312939bf1ee4aa0cdcc9"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/build-wfur3w6n/vg.json",
+      "sha256": "3108b68b85063d9bc94f3c853bfb017c7351bcf0e55ba01444c0c5f783a0d4f6"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/native-artifacts/680a1bc276f368fb77967d03c6dda9ffc898234a23927aa9b07536a36eb28c53",
+      "sha256": "680a1bc276f368fb77967d03c6dda9ffc898234a23927aa9b07536a36eb28c53"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/native-artifacts/937fa7157ea3d426e8229abab7e00001b07d426254fa3b3ba62225705fccfe3d",
+      "sha256": "937fa7157ea3d426e8229abab7e00001b07d426254fa3b3ba62225705fccfe3d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/native-artifacts/cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103",
+      "sha256": "cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/native-artifacts/e937c220eb13dd73c68dea4feed37a90690718f9d6576a1335165698e739f33a",
+      "sha256": "e937c220eb13dd73c68dea4feed37a90690718f9d6576a1335165698e739f33a"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/native-artifacts/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+      "sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/native.jsonl.zst",
+      "sha256": "e5c418c9a959f818eebf86267ea654564ac8fdeb82cd1fba896706efce27965d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-2iiqu_5y/measurement.json",
+      "sha256": "bb2704479da704234f83204abc0f1a7f47b6d4851120ed42b6ef83038ca8b7d3"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-2iiqu_5y/times.jsonl",
+      "sha256": "a322a60098c8f8e86464f33f68c0431615702721e1272d6e221e5381bd729e28"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-pxvkndx8/measurement.json",
+      "sha256": "db001c7c01acfba1ab10696c980c161a893318f9c6c0368c063377c16efeb825"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-pxvkndx8/native.jsonl.zst",
+      "sha256": "f9a92f2a762f1cf6767ae2bf7de824b5129108209601dc0fa9a0572020d5a340"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-pxvkndx8/times.jsonl",
+      "sha256": "e7f48ba2667b9db96a04942162c1e465004236a9f92f2881b7cdd09f8fbc64c9"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-qe6sknba/measurement.json",
+      "sha256": "4f1c8bf2902ec847fe25f3f837905783b1baf37e25a43f57325292dafbf56cbe"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-qe6sknba/times.jsonl",
+      "sha256": "cf92bcd9844aad405ead8a92a5c58b60f54e2ed7a4014f8e9b1f87a3496b60e4"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-xzrfcfdp/measurement.json",
+      "sha256": "2446f6e87a40a4e8a128b271eeebc6443593e73132b50f3a98438cb58bffa024"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/paired-xzrfcfdp/times.jsonl",
+      "sha256": "ed659514493466741252f34d1ee83c0d508218d39a6ddd7468a3ab94b1b7c0e2"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/program.json",
+      "sha256": "6aed5a3ce09c2958c940fd2fb606037100687b5b55e870879cb68dfcb76bca84"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/root-state.json",
+      "sha256": "d59af00a6b2aa5ec990d8949e260c572249b72eb021a5e3e7730ef24ee56dc94"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/stage1d-native.json",
+      "sha256": "46df6f2e19e35989cafbc9dde1ecb379bf2812f7c3b8fce2206bb67f38ed6849"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/top3.json",
+      "sha256": "47be1f38e0d7bed0e1334126140c115e8f921ecb094938c32a9c29b0017a2970"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/unscheduled/candidate.json",
+      "sha256": "06174186241f011b62ef301711371980786e0b1ba74749b4d8d6c40232ea9fef"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/unscheduled/measurement-contract.json",
+      "sha256": "116e7e3eecba066667869ef5c320938cc58da6eb571566dacee92c7a367acc0c"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/unscheduled/native.jsonl.zst",
+      "sha256": "91127bdcd108e2c4347890b1b48b55df4074d8a701d6fe92e5ecb6bc14d3ab13"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/unscheduled/times.jsonl",
+      "sha256": "b44b9509ab01df8990b074fc84b701f58b3e8a3fc990124bc21a7671a1168a02"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/verify-0qj165nl/native.jsonl.zst",
+      "sha256": "d28428462426eaa281bf75f2fc5e3b3400d57e773700f04d8c72d3c56657c88b"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/verify-0qj165nl/validation.json",
+      "sha256": "79609fad8d4bc438482b0a7373cebffba3961716e0fadc90dfab43868ced267d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/verify-jz7ac2y5/native.jsonl.zst",
+      "sha256": "9feecbe9ddf57f1c75584625268b3a43e940af34d522f4b9aefcb91b2a7bb3fc"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/verify-jz7ac2y5/validation.json",
+      "sha256": "2be7dca409c49dd657c116e3f1f3c73acf1a3cec629dd952d20bea3c52e42812"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/verify-jzqotm_p/native.jsonl.zst",
+      "sha256": "fbad4d016753f2cf496ceb878fb960d5fb695fb3e4a3a7c352d33b9a26726c67"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/verify-jzqotm_p/validation.json",
+      "sha256": "b01e3ba0ac710fddc62703b2f8bfcf265c5ce7c180f3c6b82edbcd64b57d8f62"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/verify-ve1g1f8l/native.jsonl.zst",
+      "sha256": "13d50df49016265ab868cf370c00c470be80eec7a352ecf5413ac5d2923ed758"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/run/verify-ve1g1f8l/validation.json",
+      "sha256": "48e43ca00148948f269ce71f61301168eb5a95e568d7ab8173cd73261df1d309"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/build.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/coordinate_witness",
+      "sha256": "fb08e9a7a4a0c04af940e7f696553fe3ed858533325ea3bfb2b92b8b91ff13d2"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/native/witnesses/a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d/source.cpp",
+      "sha256": "a321d609d9c818de9988cc02732559751a2e619504437ccf897416d343b59d3d"
+    },
+    {
+      "path": "runs/smoke-gemm-MEDIUM-s5-D/run-end.json",
+      "sha256": "0f4505fcaae729ad66d8af1b0d9bc627c2250cbebe463874c135088f91d4dfd6"
+    },
+    {
+      "path": "summary/r2-evaluation.json",
+      "sha256": "94f701049dd30b25ec7d0c269335d3278a3dc8b766e20147cde36b91d47eb0bf"
+    },
+    {
+      "path": "summary/r2-evaluation.md",
+      "sha256": "e8e161e819fae7ce1511e0f437507d1483b249f9da3e847a2d3be11e8422a899"
+    }
+  ]
+}

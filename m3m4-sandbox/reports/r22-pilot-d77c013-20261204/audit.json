@@ -1,0 +1,2237 @@
+{
+  "schema": "r22-readonly-audit-v1",
+  "source_commit": "d77c013f4d8e69b1530ba4f210f6eb16a3cc57be",
+  "status": "COMPLETE",
+  "by_arm": {
+    "A": {
+      "http": 103,
+      "candidates": 89,
+      "unique_valid_schedules": 30,
+      "unknown_valid_id_count": 0,
+      "tokens": 264505,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "completed": 6,
+      "finalizer_pass": 6,
+      "raw_status_counts": {
+        "LEXICALLY_REJECTED": 4,
+        "CONFIRMED": 35,
+        "rebind_required": 28,
+        "UNCONFIRMED": 10,
+        "NOISY_RETRY_EXHAUSTED": 7,
+        "illegal": 4,
+        "DECISION_REJECTED": 1
+      },
+      "transition_rejected_receipt_nodes": 0,
+      "infrastructure_fault_nodes": 0,
+      "nonoriginal_candidate_budget_share": 0.0
+    },
+    "B": {
+      "http": 113,
+      "candidates": 76,
+      "unique_valid_schedules": 33,
+      "unknown_valid_id_count": 0,
+      "tokens": 322680,
+      "mapping_hits": 20,
+      "mapped_references": 32,
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "completed": 6,
+      "finalizer_pass": 6,
+      "raw_status_counts": {
+        "CERTIFICATION_REJECTED": 6,
+        "CONFIRMED": 33,
+        "SCOPE_CONFLICT": 8,
+        "DUPLICATE": 2,
+        "STRUCTURE_CONFLICT": 16,
+        "INVALID_SUBMISSION": 5,
+        "STALE_ROLE": 5,
+        "BATCH_NOT_INDEPENDENT": 1
+      },
+      "transition_rejected_receipt_nodes": 0,
+      "infrastructure_fault_nodes": 0,
+      "nonoriginal_candidate_budget_share": 0.0
+    },
+    "C": {
+      "http": 104,
+      "candidates": 83,
+      "unique_valid_schedules": 41,
+      "unknown_valid_id_count": 0,
+      "tokens": 300614,
+      "mapping_hits": 26,
+      "mapped_references": 38,
+      "parameter_cohorts": 5,
+      "parameter_planned": 20,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 15,
+      "nonoriginal_valid_measured": 9,
+      "completed": 6,
+      "finalizer_pass": 6,
+      "raw_status_counts": {
+        "CERTIFICATION_REJECTED": 10,
+        "CONFIRMED": 39,
+        "SCOPE_CONFLICT": 6,
+        "STRUCTURE_CONFLICT": 19,
+        "UNCONFIRMED": 2,
+        "STALE_ROLE": 1,
+        "INVALID_SUBMISSION": 4,
+        "BATCH_NOT_INDEPENDENT": 1,
+        "DUPLICATE": 1
+      },
+      "transition_rejected_receipt_nodes": 0,
+      "infrastructure_fault_nodes": 0,
+      "nonoriginal_candidate_budget_share": 0.18072289156626506
+    },
+    "D": {
+      "http": 0,
+      "candidates": 24,
+      "unique_valid_schedules": 24,
+      "unknown_valid_id_count": 0,
+      "tokens": 0,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "parameter_cohorts": 3,
+      "parameter_planned": 12,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 9,
+      "nonoriginal_valid_measured": 9,
+      "completed": 6,
+      "finalizer_pass": 6,
+      "raw_status_counts": {
+        "CONFIRMED": 24
+      },
+      "transition_rejected_receipt_nodes": 0,
+      "infrastructure_fault_nodes": 0,
+      "nonoriginal_candidate_budget_share": 0.375
+    }
+  },
+  "runs": [
+    {
+      "id": "01-gemm-MEDIUM-s17-C",
+      "arm": "C",
+      "kernel": "gemm",
+      "seed": 17,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 1.3371358071952264,
+      "http": 29,
+      "candidates": 21,
+      "unique_valid_schedules": 7,
+      "unknown_valid_id_count": 0,
+      "tokens": 72374,
+      "mapping_hits": 5,
+      "mapped_references": 6,
+      "mapping_evidence": [
+        {
+          "event_line": 22,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S1.comp00.i"
+            }
+          ]
+        },
+        {
+          "event_line": 58,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S3.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 64,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "j",
+              "issued_role": "@S4.comp00.j"
+            }
+          ]
+        },
+        {
+          "event_line": 106,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S5.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 112,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S5.comp01.i"
+            },
+            {
+              "action_index": 1,
+              "token": "L1",
+              "issued_role": "@S5.comp01.k"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 1,
+      "parameter_planned": 4,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 3,
+      "nonoriginal_valid_measured": 2,
+      "raw_status_counts": {
+        "CERTIFICATION_REJECTED": 3,
+        "CONFIRMED": 7,
+        "SCOPE_CONFLICT": 3,
+        "STRUCTURE_CONFLICT": 8
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/01-gemm-MEDIUM-s17-C/events.jsonl",
+      "events_sha256": "65258359104fed837894df7aa61f8c1b833dd9aabf94850f6d2f712762f10390"
+    },
+    {
+      "id": "02-gemm-MEDIUM-s17-D",
+      "arm": "D",
+      "kernel": "gemm",
+      "seed": 17,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 2.5389139105102467,
+      "http": 0,
+      "candidates": 5,
+      "unique_valid_schedules": 5,
+      "unknown_valid_id_count": 0,
+      "tokens": 0,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 1,
+      "parameter_planned": 4,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 3,
+      "nonoriginal_valid_measured": 3,
+      "raw_status_counts": {
+        "CONFIRMED": 5
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/02-gemm-MEDIUM-s17-D/events.jsonl",
+      "events_sha256": "b7e9d1c9fb17b4d8fe2e7bf72f59779f8438505e7b65a9f2f0a938e8e8adde7d"
+    },
+    {
+      "id": "03-gemm-MEDIUM-s17-B",
+      "arm": "B",
+      "kernel": "gemm",
+      "seed": 17,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 1.3354304856504784,
+      "http": 29,
+      "candidates": 18,
+      "unique_valid_schedules": 3,
+      "unknown_valid_id_count": 0,
+      "tokens": 72102,
+      "mapping_hits": 4,
+      "mapped_references": 5,
+      "mapping_evidence": [
+        {
+          "event_line": 22,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S1.comp00.i"
+            }
+          ]
+        },
+        {
+          "event_line": 58,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S1.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 64,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "j",
+              "issued_role": "@S1.comp00.j"
+            }
+          ]
+        },
+        {
+          "event_line": 106,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S3.comp01.i"
+            },
+            {
+              "action_index": 1,
+              "token": "L1",
+              "issued_role": "@S3.comp01.k"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CERTIFICATION_REJECTED": 2,
+        "CONFIRMED": 3,
+        "SCOPE_CONFLICT": 4,
+        "DUPLICATE": 2,
+        "STRUCTURE_CONFLICT": 7
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/03-gemm-MEDIUM-s17-B/events.jsonl",
+      "events_sha256": "ba716b2d47a8431f712d146270d1c59bab8c7c237049dd34e72e19deeb19b65e"
+    },
+    {
+      "id": "04-gemm-MEDIUM-s17-A",
+      "arm": "A",
+      "kernel": "gemm",
+      "seed": 17,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 1.324337799851116,
+      "http": 6,
+      "candidates": 5,
+      "unique_valid_schedules": 2,
+      "unknown_valid_id_count": 0,
+      "tokens": 10174,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "LEXICALLY_REJECTED": 1,
+        "CONFIRMED": 1,
+        "rebind_required": 1,
+        "UNCONFIRMED": 1,
+        "NOISY_RETRY_EXHAUSTED": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/04-gemm-MEDIUM-s17-A/events.jsonl",
+      "events_sha256": "0f93db28e0333aa2c381ec6bdbc9c61f38317a4d23eced822d7a3d2054281485"
+    },
+    {
+      "id": "05-gemm-MEDIUM-s89-B",
+      "arm": "B",
+      "kernel": "gemm",
+      "seed": 89,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 2.649313996127065,
+      "http": 13,
+      "candidates": 9,
+      "unique_valid_schedules": 3,
+      "unknown_valid_id_count": 0,
+      "tokens": 33533,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 3,
+        "STRUCTURE_CONFLICT": 5,
+        "SCOPE_CONFLICT": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/05-gemm-MEDIUM-s89-B/events.jsonl",
+      "events_sha256": "02666d631c3de0a4dc6c8b1336360f73ebcf957a883638118944b8573c5a1090"
+    },
+    {
+      "id": "06-gemm-MEDIUM-s89-A",
+      "arm": "A",
+      "kernel": "gemm",
+      "seed": 89,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 1.0,
+      "http": 2,
+      "candidates": 1,
+      "unique_valid_schedules": 1,
+      "unknown_valid_id_count": 0,
+      "tokens": 3187,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "UNCONFIRMED": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/06-gemm-MEDIUM-s89-A/events.jsonl",
+      "events_sha256": "4248c82e7139e540e9a4941b233e320c4e1f1dc0759dc936fcb795e2347cb368"
+    },
+    {
+      "id": "07-gemm-MEDIUM-s89-D",
+      "arm": "D",
+      "kernel": "gemm",
+      "seed": 89,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 2.583120208046175,
+      "http": 0,
+      "candidates": 5,
+      "unique_valid_schedules": 5,
+      "unknown_valid_id_count": 0,
+      "tokens": 0,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 1,
+      "parameter_planned": 4,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 3,
+      "nonoriginal_valid_measured": 3,
+      "raw_status_counts": {
+        "CONFIRMED": 5
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/07-gemm-MEDIUM-s89-D/events.jsonl",
+      "events_sha256": "d0d48e77b340e1e6f126fed5a03645835c804cfbd379b8157e6dfb3975cc400f"
+    },
+    {
+      "id": "08-gemm-MEDIUM-s89-C",
+      "arm": "C",
+      "kernel": "gemm",
+      "seed": 89,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 1.6811352238930564,
+      "http": 13,
+      "candidates": 17,
+      "unique_valid_schedules": 8,
+      "unknown_valid_id_count": 0,
+      "tokens": 33599,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 3,
+      "parameter_planned": 12,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 9,
+      "nonoriginal_valid_measured": 5,
+      "raw_status_counts": {
+        "CONFIRMED": 6,
+        "UNCONFIRMED": 2,
+        "STRUCTURE_CONFLICT": 4,
+        "CERTIFICATION_REJECTED": 4,
+        "SCOPE_CONFLICT": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/08-gemm-MEDIUM-s89-C/events.jsonl",
+      "events_sha256": "e49b38632d21a936404902aa51416ad075c6dbe27dbf4a52e7b2c6db1e46b8fb"
+    },
+    {
+      "id": "09-3mm-MEDIUM-s89-C",
+      "arm": "C",
+      "kernel": "3mm",
+      "seed": 89,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 1.0,
+      "http": 13,
+      "candidates": 9,
+      "unique_valid_schedules": 7,
+      "unknown_valid_id_count": 0,
+      "tokens": 42015,
+      "mapping_hits": 5,
+      "mapped_references": 8,
+      "mapping_evidence": [
+        {
+          "event_line": 13,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S1.comp05.m_1"
+            }
+          ]
+        },
+        {
+          "event_line": 19,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S2.comp05.m_1"
+            }
+          ]
+        },
+        {
+          "event_line": 25,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "i",
+              "issued_role": "@S3.comp01.i"
+            },
+            {
+              "action_index": 1,
+              "token": "l_1",
+              "issued_role": "@S3.comp02.l_1"
+            },
+            {
+              "action_index": 2,
+              "token": "m_1",
+              "issued_role": "@S3.comp05.m_1"
+            }
+          ]
+        },
+        {
+          "event_line": 31,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S4.comp01.i"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S4.comp05.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 37,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S5.comp05.m_1"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 7,
+        "CERTIFICATION_REJECTED": 1,
+        "STALE_ROLE": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/09-3mm-MEDIUM-s89-C/events.jsonl",
+      "events_sha256": "037895c9f280ff920cfad1f024627dad218f0f4c04e50983f349d5e36acb905e"
+    },
+    {
+      "id": "10-3mm-MEDIUM-s89-A",
+      "arm": "A",
+      "kernel": "3mm",
+      "seed": 89,
+      "status": "PASS",
+      "termination": "BUDGET_EXHAUSTED",
+      "finalizer": "PASS",
+      "speedup": 3.6174887383095062,
+      "http": 30,
+      "candidates": 27,
+      "unique_valid_schedules": 8,
+      "unknown_valid_id_count": 0,
+      "tokens": 83062,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 13,
+        "rebind_required": 5,
+        "LEXICALLY_REJECTED": 3,
+        "illegal": 4,
+        "UNCONFIRMED": 2
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/10-3mm-MEDIUM-s89-A/events.jsonl",
+      "events_sha256": "f0c5618686c2fbc4a6cc655ff56cfac47284f366f4e324d44132af4941540dc5"
+    },
+    {
+      "id": "11-3mm-MEDIUM-s89-D",
+      "arm": "D",
+      "kernel": "3mm",
+      "seed": 89,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.6028865721732304,
+      "http": 0,
+      "candidates": 3,
+      "unique_valid_schedules": 3,
+      "unknown_valid_id_count": 0,
+      "tokens": 0,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 3
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/11-3mm-MEDIUM-s89-D/events.jsonl",
+      "events_sha256": "4a1fe009412b89376f02c07beb335b6d7d8cb453e12373e40e99df3a330fb66e"
+    },
+    {
+      "id": "12-3mm-MEDIUM-s89-B",
+      "arm": "B",
+      "kernel": "3mm",
+      "seed": 89,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 1.3865932969330699,
+      "http": 13,
+      "candidates": 10,
+      "unique_valid_schedules": 4,
+      "unknown_valid_id_count": 0,
+      "tokens": 44951,
+      "mapping_hits": 2,
+      "mapped_references": 2,
+      "mapping_evidence": [
+        {
+          "event_line": 19,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S2.comp05.m_1"
+            }
+          ]
+        },
+        {
+          "event_line": 28,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S3.comp05.m_1"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 4,
+        "INVALID_SUBMISSION": 1,
+        "CERTIFICATION_REJECTED": 2,
+        "STRUCTURE_CONFLICT": 2,
+        "STALE_ROLE": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/12-3mm-MEDIUM-s89-B/events.jsonl",
+      "events_sha256": "41deb1d72bc5990589ec419b7999f630dc5ede0f53b470a49437a1c3bb164441"
+    },
+    {
+      "id": "13-gemm-MEDIUM-s41-B",
+      "arm": "B",
+      "kernel": "gemm",
+      "seed": 41,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 2.8566008148026834,
+      "http": 24,
+      "candidates": 18,
+      "unique_valid_schedules": 9,
+      "unknown_valid_id_count": 0,
+      "tokens": 60905,
+      "mapping_hits": 4,
+      "mapped_references": 7,
+      "mapping_evidence": [
+        {
+          "event_line": 16,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S2.comp00.i"
+            }
+          ]
+        },
+        {
+          "event_line": 22,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S3.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 55,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S7.comp00.i"
+            }
+          ]
+        },
+        {
+          "event_line": 94,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S8.comp00.i"
+            },
+            {
+              "action_index": 1,
+              "token": "L1",
+              "issued_role": "@S8.comp00.j"
+            },
+            {
+              "action_index": 2,
+              "token": "L1",
+              "issued_role": "@S8.comp01.k.outer"
+            },
+            {
+              "action_index": 2,
+              "token": "L2",
+              "issued_role": "@S8.comp01.j_0.outer"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 9,
+        "SCOPE_CONFLICT": 3,
+        "INVALID_SUBMISSION": 3,
+        "STALE_ROLE": 2,
+        "BATCH_NOT_INDEPENDENT": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/13-gemm-MEDIUM-s41-B/events.jsonl",
+      "events_sha256": "8471b008d3f8eb5b6e4a2cf90261995e867cc8cca0d1b49f6f66931badb0ebf0"
+    },
+    {
+      "id": "14-gemm-MEDIUM-s41-D",
+      "arm": "D",
+      "kernel": "gemm",
+      "seed": 41,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 2.6183961225240804,
+      "http": 0,
+      "candidates": 5,
+      "unique_valid_schedules": 5,
+      "unknown_valid_id_count": 0,
+      "tokens": 0,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 1,
+      "parameter_planned": 4,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 3,
+      "nonoriginal_valid_measured": 3,
+      "raw_status_counts": {
+        "CONFIRMED": 5
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/14-gemm-MEDIUM-s41-D/events.jsonl",
+      "events_sha256": "cf953791e27e8bd1749df399f259a4acfdfa71e20a99ca47869c68a0207fcc6d"
+    },
+    {
+      "id": "15-gemm-MEDIUM-s41-A",
+      "arm": "A",
+      "kernel": "gemm",
+      "seed": 41,
+      "status": "PASS",
+      "termination": "BUDGET_EXHAUSTED",
+      "finalizer": "PASS",
+      "speedup": 1.3098471618871683,
+      "http": 30,
+      "candidates": 26,
+      "unique_valid_schedules": 4,
+      "unknown_valid_id_count": 0,
+      "tokens": 60482,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "UNCONFIRMED": 1,
+        "NOISY_RETRY_EXHAUSTED": 6,
+        "CONFIRMED": 7,
+        "rebind_required": 12
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/15-gemm-MEDIUM-s41-A/events.jsonl",
+      "events_sha256": "64973574574530a10f79fd16ccf28059611fa84ce8277ae3e99f0b08f2c9958e"
+    },
+    {
+      "id": "16-gemm-MEDIUM-s41-C",
+      "arm": "C",
+      "kernel": "gemm",
+      "seed": 41,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 1.3061889896098753,
+      "http": 10,
+      "candidates": 8,
+      "unique_valid_schedules": 5,
+      "unknown_valid_id_count": 0,
+      "tokens": 24552,
+      "mapping_hits": 2,
+      "mapped_references": 2,
+      "mapping_evidence": [
+        {
+          "event_line": 16,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S2.comp00.i"
+            }
+          ]
+        },
+        {
+          "event_line": 22,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S3.comp01.i"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 5,
+        "SCOPE_CONFLICT": 2,
+        "INVALID_SUBMISSION": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/16-gemm-MEDIUM-s41-C/events.jsonl",
+      "events_sha256": "2728372f48f8d0fa4d8bff72123fa2d72f15948f25a76671fd9d4723ceb91456"
+    },
+    {
+      "id": "17-3mm-MEDIUM-s41-C",
+      "arm": "C",
+      "kernel": "3mm",
+      "seed": 41,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.6232953228248204,
+      "http": 10,
+      "candidates": 7,
+      "unique_valid_schedules": 5,
+      "unknown_valid_id_count": 0,
+      "tokens": 32281,
+      "mapping_hits": 3,
+      "mapped_references": 6,
+      "mapping_evidence": [
+        {
+          "event_line": 13,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S1.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 19,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S2.comp01.i"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S2.comp03.l_1"
+            },
+            {
+              "action_index": 2,
+              "token": "L0",
+              "issued_role": "@S2.comp05.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 40,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S2.comp02.l_1"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S2.comp04.i_1"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 5,
+        "INVALID_SUBMISSION": 2
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/17-3mm-MEDIUM-s41-C/events.jsonl",
+      "events_sha256": "3fce2b9bded5de0987da023e6ce6d25f1ef5ce0cbdd47d2ef2c758b4c987fcba"
+    },
+    {
+      "id": "18-3mm-MEDIUM-s41-A",
+      "arm": "A",
+      "kernel": "3mm",
+      "seed": 41,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.61705966069391,
+      "http": 30,
+      "candidates": 26,
+      "unique_valid_schedules": 12,
+      "unknown_valid_id_count": 0,
+      "tokens": 95380,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 13,
+        "rebind_required": 10,
+        "UNCONFIRMED": 2,
+        "DECISION_REJECTED": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/18-3mm-MEDIUM-s41-A/events.jsonl",
+      "events_sha256": "f8ee99ff28fb6e9592949af660fe07eb04f3001667cfd4a3d901252b9aa37933"
+    },
+    {
+      "id": "19-3mm-MEDIUM-s41-B",
+      "arm": "B",
+      "kernel": "3mm",
+      "seed": 41,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.602332220981929,
+      "http": 5,
+      "candidates": 3,
+      "unique_valid_schedules": 3,
+      "unknown_valid_id_count": 0,
+      "tokens": 15972,
+      "mapping_hits": 2,
+      "mapped_references": 4,
+      "mapping_evidence": [
+        {
+          "event_line": 13,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S1.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 19,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S2.comp01.i"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S2.comp03.l_1"
+            },
+            {
+              "action_index": 2,
+              "token": "L0",
+              "issued_role": "@S2.comp05.i_1"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 3
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/19-3mm-MEDIUM-s41-B/events.jsonl",
+      "events_sha256": "6637bdfeccb297e62b8378ab5975e999cfdbe1dd382e817ee627dbafe96b9331"
+    },
+    {
+      "id": "20-3mm-MEDIUM-s41-D",
+      "arm": "D",
+      "kernel": "3mm",
+      "seed": 41,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.615182569789237,
+      "http": 0,
+      "candidates": 3,
+      "unique_valid_schedules": 3,
+      "unknown_valid_id_count": 0,
+      "tokens": 0,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 3
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/20-3mm-MEDIUM-s41-D/events.jsonl",
+      "events_sha256": "2ce0148d357bb1a85e5b28b18d7a5b20d5ab02183b18a42387a666d809e8cf16"
+    },
+    {
+      "id": "21-3mm-MEDIUM-s17-A",
+      "arm": "A",
+      "kernel": "3mm",
+      "seed": 17,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.6057839142953396,
+      "http": 5,
+      "candidates": 4,
+      "unique_valid_schedules": 3,
+      "unknown_valid_id_count": 0,
+      "tokens": 12220,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 1,
+        "UNCONFIRMED": 3
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/21-3mm-MEDIUM-s17-A/events.jsonl",
+      "events_sha256": "0c13634e3db76feb8280c223c42c325b75e96d8b0968be851a5e9ca1301b4f9f"
+    },
+    {
+      "id": "22-3mm-MEDIUM-s17-B",
+      "arm": "B",
+      "kernel": "3mm",
+      "seed": 17,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.604942278940603,
+      "http": 29,
+      "candidates": 18,
+      "unique_valid_schedules": 11,
+      "unknown_valid_id_count": 0,
+      "tokens": 95217,
+      "mapping_hits": 8,
+      "mapped_references": 14,
+      "mapping_evidence": [
+        {
+          "event_line": 22,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S1.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 49,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S3.comp04.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 64,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S5.comp01.l"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S5.comp02.l_1"
+            },
+            {
+              "action_index": 2,
+              "token": "L0",
+              "issued_role": "@S5.comp05.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 70,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S6.comp02.l_1"
+            }
+          ]
+        },
+        {
+          "event_line": 100,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S8.comp00.i"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S8.comp02.l_1"
+            },
+            {
+              "action_index": 2,
+              "token": "L0",
+              "issued_role": "@S8.comp04.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 106,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "i",
+              "issued_role": "@S9.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 112,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S10.comp00.i.outer"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S10.comp02.l_1"
+            },
+            {
+              "action_index": 2,
+              "token": "L0",
+              "issued_role": "@S10.comp04.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 118,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S8.comp01.i"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 11,
+        "CERTIFICATION_REJECTED": 2,
+        "INVALID_SUBMISSION": 1,
+        "STRUCTURE_CONFLICT": 2,
+        "STALE_ROLE": 2
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/22-3mm-MEDIUM-s17-B/events.jsonl",
+      "events_sha256": "0b7620df22d18296b46acee35342ec70682059695e6c66e4cc8e797792547eca"
+    },
+    {
+      "id": "23-3mm-MEDIUM-s17-D",
+      "arm": "D",
+      "kernel": "3mm",
+      "seed": 17,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.625646968641884,
+      "http": 0,
+      "candidates": 3,
+      "unique_valid_schedules": 3,
+      "unknown_valid_id_count": 0,
+      "tokens": 0,
+      "mapping_hits": 0,
+      "mapped_references": 0,
+      "mapping_evidence": [],
+      "parameter_cohorts": 0,
+      "parameter_planned": 0,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 0,
+      "nonoriginal_valid_measured": 0,
+      "raw_status_counts": {
+        "CONFIRMED": 3
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/23-3mm-MEDIUM-s17-D/events.jsonl",
+      "events_sha256": "3f0f7bc967e5e2c6fee4100515116fb5d25bc4bb393d1e1947618ec581ee4d9c"
+    },
+    {
+      "id": "24-3mm-MEDIUM-s17-C",
+      "arm": "C",
+      "kernel": "3mm",
+      "seed": 17,
+      "status": "PASS",
+      "termination": "STOP",
+      "finalizer": "PASS",
+      "speedup": 3.547554283079051,
+      "http": 29,
+      "candidates": 21,
+      "unique_valid_schedules": 9,
+      "unknown_valid_id_count": 0,
+      "tokens": 95793,
+      "mapping_hits": 11,
+      "mapped_references": 16,
+      "mapping_evidence": [
+        {
+          "event_line": 19,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S1.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 34,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S2.comp01.i"
+            }
+          ]
+        },
+        {
+          "event_line": 55,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S4.comp04.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 64,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S5.comp01.i.inner"
+            }
+          ]
+        },
+        {
+          "event_line": 67,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S5.comp01.i.outer"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S5.comp02.l_1"
+            },
+            {
+              "action_index": 2,
+              "token": "L0",
+              "issued_role": "@S5.comp05.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 82,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S5.comp02.l_1"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S5.comp04.i_1"
+            }
+          ]
+        },
+        {
+          "event_line": 97,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S7.comp01.i.inner"
+            }
+          ]
+        },
+        {
+          "event_line": 100,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S7.comp00.i.outer"
+            }
+          ]
+        },
+        {
+          "event_line": 106,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L1",
+              "issued_role": "@S5.comp01.i.inner"
+            }
+          ]
+        },
+        {
+          "event_line": 112,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S5.comp02.l_1"
+            }
+          ]
+        },
+        {
+          "event_line": 118,
+          "changes": [
+            {
+              "action_index": 0,
+              "token": "L0",
+              "issued_role": "@S5.comp01.i.outer"
+            },
+            {
+              "action_index": 1,
+              "token": "L0",
+              "issued_role": "@S5.comp02.l_1"
+            },
+            {
+              "action_index": 2,
+              "token": "L0",
+              "issued_role": "@S5.comp04.i_1"
+            }
+          ]
+        }
+      ],
+      "parameter_cohorts": 1,
+      "parameter_planned": 4,
+      "parameter_truncated_cohorts": 0,
+      "nonoriginal_attempts": 3,
+      "nonoriginal_valid_measured": 2,
+      "raw_status_counts": {
+        "CONFIRMED": 9,
+        "BATCH_NOT_INDEPENDENT": 1,
+        "INVALID_SUBMISSION": 1,
+        "CERTIFICATION_REJECTED": 2,
+        "STRUCTURE_CONFLICT": 7,
+        "DUPLICATE": 1
+      },
+      "transition_rejected_paths": [],
+      "infrastructure_fault_paths": [],
+      "events_ref": "runs/24-3mm-MEDIUM-s17-C/events.jsonl",
+      "events_sha256": "badcbb56f16f491d90fd5e1df73664a5b00833071129eef656ade663160ad6b1"
+    }
+  ],
+  "curve_turning_points": {
+    "A": {
+      "candidate_attempts": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            }
+          },
+          "geomean_median": 1.0,
+          "geomean_best_of_3": 1.0
+        },
+        {
+          "budget": 1,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 3.592034256996166,
+              "best_of_3": 3.5921973129129228
+            }
+          },
+          "geomean_median": 1.8952662760140504,
+          "geomean_best_of_3": 1.8953092921507355
+        },
+        {
+          "budget": 5,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3211266450569064,
+              "best_of_3": 1.3311257680299546
+            },
+            "3mm": {
+              "median": 3.5921973129129228,
+              "best_of_3": 3.603309364577831
+            }
+          },
+          "geomean_median": 2.1784736822810333,
+          "geomean_best_of_3": 2.1900817211632067
+        }
+      ],
+      "distinct_schedules": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": null,
+              "best_of_3": null
+            },
+            "3mm": {
+              "median": null,
+              "best_of_3": null
+            }
+          },
+          "geomean_median": null,
+          "geomean_best_of_3": null
+        }
+      ],
+      "http_requests": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            }
+          },
+          "geomean_median": 1.0,
+          "geomean_best_of_3": 1.0
+        },
+        {
+          "budget": 1,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 3.592034256996166,
+              "best_of_3": 3.5921973129129228
+            }
+          },
+          "geomean_median": 1.8952662760140504,
+          "geomean_best_of_3": 1.8953092921507355
+        },
+        {
+          "budget": 5,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.3311257680299546
+            },
+            "3mm": {
+              "median": 3.5921973129129228,
+              "best_of_3": 3.603309364577831
+            }
+          },
+          "geomean_median": 1.8953092921507355,
+          "geomean_best_of_3": 2.1900817211632067
+        },
+        {
+          "budget": 6,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3211266450569064,
+              "best_of_3": 1.3311257680299546
+            },
+            "3mm": {
+              "median": 3.5921973129129228,
+              "best_of_3": 3.603309364577831
+            }
+          },
+          "geomean_median": 2.1784736822810333,
+          "geomean_best_of_3": 2.1900817211632067
+        }
+      ]
+    },
+    "B": {
+      "candidate_attempts": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            }
+          },
+          "geomean_median": 1.0,
+          "geomean_best_of_3": 1.0
+        },
+        {
+          "budget": 1,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3090322995274644,
+              "best_of_3": 1.6759913311880212
+            },
+            "3mm": {
+              "median": 1.2626331575675833,
+              "best_of_3": 3.6413831369817924
+            }
+          },
+          "geomean_median": 1.2856234229782517,
+          "geomean_best_of_3": 2.470410203005915
+        },
+        {
+          "budget": 2,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3379304145317104,
+              "best_of_3": 1.6759913311880212
+            },
+            "3mm": {
+              "median": 1.2626331575675833,
+              "best_of_3": 3.6413831369817924
+            }
+          },
+          "geomean_median": 1.2997366286697776,
+          "geomean_best_of_3": 2.470410203005915
+        },
+        {
+          "budget": 3,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3379304145317104,
+              "best_of_3": 1.6759913311880212
+            },
+            "3mm": {
+              "median": 1.2660901164667673,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 1.301514684649729,
+          "geomean_best_of_3": 2.4707189338304056
+        },
+        {
+          "budget": 6,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3379304145317104,
+              "best_of_3": 2.5801754896073086
+            },
+            "3mm": {
+              "median": 1.9821658536164743,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 1.628496233400523,
+          "geomean_best_of_3": 3.06557596236845
+        },
+        {
+          "budget": 7,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3379304145317104,
+              "best_of_3": 2.5801754896073086
+            },
+            "3mm": {
+              "median": 3.6225422242005307,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 2.2015243400160807,
+          "geomean_best_of_3": 3.06557596236845
+        },
+        {
+          "budget": 8,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.5801754896073086,
+              "best_of_3": 2.7695776646515142
+            },
+            "3mm": {
+              "median": 3.6225422242005307,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 3.0572527957219617,
+          "geomean_best_of_3": 3.1761004801912556
+        },
+        {
+          "budget": 12,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.5801754896073086,
+              "best_of_3": 2.8672129966283464
+            },
+            "3mm": {
+              "median": 3.642293331947567,
+              "best_of_3": 3.656332284362107
+            }
+          },
+          "geomean_median": 3.06557596236845,
+          "geomean_best_of_3": 3.2378207865344932
+        }
+      ],
+      "distinct_schedules": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": null,
+              "best_of_3": null
+            },
+            "3mm": {
+              "median": null,
+              "best_of_3": null
+            }
+          },
+          "geomean_median": null,
+          "geomean_best_of_3": null
+        }
+      ],
+      "http_requests": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            }
+          },
+          "geomean_median": 1.0,
+          "geomean_best_of_3": 1.0
+        },
+        {
+          "budget": 2,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3090322995274644,
+              "best_of_3": 1.6759913311880212
+            },
+            "3mm": {
+              "median": 1.2626331575675833,
+              "best_of_3": 3.6413831369817924
+            }
+          },
+          "geomean_median": 1.2856234229782517,
+          "geomean_best_of_3": 2.470410203005915
+        },
+        {
+          "budget": 4,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3379304145317104,
+              "best_of_3": 1.6759913311880212
+            },
+            "3mm": {
+              "median": 1.2626331575675833,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 1.2997366286697776,
+          "geomean_best_of_3": 2.4707189338304056
+        },
+        {
+          "budget": 5,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3379304145317104,
+              "best_of_3": 1.6759913311880212
+            },
+            "3mm": {
+              "median": 1.2660901164667673,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 1.301514684649729,
+          "geomean_best_of_3": 2.4707189338304056
+        },
+        {
+          "budget": 9,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.5801754896073086,
+              "best_of_3": 2.7695776646515142
+            },
+            "3mm": {
+              "median": 1.2660901164667673,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 1.8074110451531538,
+          "geomean_best_of_3": 3.1761004801912556
+        },
+        {
+          "budget": 10,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.5801754896073086,
+              "best_of_3": 2.7695776646515142
+            },
+            "3mm": {
+              "median": 1.9821658536164743,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 2.261489719595863,
+          "geomean_best_of_3": 3.1761004801912556
+        },
+        {
+          "budget": 11,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.5801754896073086,
+              "best_of_3": 2.8672129966283464
+            },
+            "3mm": {
+              "median": 3.6225422242005307,
+              "best_of_3": 3.642293331947567
+            }
+          },
+          "geomean_median": 3.0572527957219617,
+          "geomean_best_of_3": 3.2315987960903856
+        },
+        {
+          "budget": 19,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.5801754896073086,
+              "best_of_3": 2.8672129966283464
+            },
+            "3mm": {
+              "median": 3.642293331947567,
+              "best_of_3": 3.656332284362107
+            }
+          },
+          "geomean_median": 3.06557596236845,
+          "geomean_best_of_3": 3.2378207865344932
+        }
+      ]
+    },
+    "C": {
+      "candidate_attempts": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            }
+          },
+          "geomean_median": 1.0,
+          "geomean_best_of_3": 1.0
+        },
+        {
+          "budget": 1,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3195843756812025,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 1.266819350673449,
+              "best_of_3": 3.5740704329633397
+            }
+          },
+          "geomean_median": 1.2929327213584199,
+          "geomean_best_of_3": 2.4472731797632656
+        },
+        {
+          "budget": 2,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3311711059670537,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 1.266819350673449,
+              "best_of_3": 3.6167479294254257
+            }
+          },
+          "geomean_median": 1.298596671833268,
+          "geomean_best_of_3": 2.46184110108818
+        },
+        {
+          "budget": 3,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3315542193357222,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 1.266819350673449,
+              "best_of_3": 3.6167479294254257
+            }
+          },
+          "geomean_median": 1.2987835275847053,
+          "geomean_best_of_3": 2.46184110108818
+        },
+        {
+          "budget": 6,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3315542193357222,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 1.28174349384092,
+              "best_of_3": 3.6167479294254257
+            }
+          },
+          "geomean_median": 1.3064114808627438,
+          "geomean_best_of_3": 2.46184110108818
+        },
+        {
+          "budget": 10,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3350652088369217,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 2.0018201491933434,
+              "best_of_3": 3.6327577996305895
+            }
+          },
+          "geomean_median": 1.6347967566449257,
+          "geomean_best_of_3": 2.4672838685095693
+        },
+        {
+          "budget": 11,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3350652088369217,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 3.5317782218132625,
+              "best_of_3": 3.6327577996305895
+            }
+          },
+          "geomean_median": 2.1714405884736556,
+          "geomean_best_of_3": 2.4672838685095693
+        }
+      ],
+      "distinct_schedules": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": null,
+              "best_of_3": null
+            },
+            "3mm": {
+              "median": null,
+              "best_of_3": null
+            }
+          },
+          "geomean_median": null,
+          "geomean_best_of_3": null
+        }
+      ],
+      "http_requests": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            }
+          },
+          "geomean_median": 1.0,
+          "geomean_best_of_3": 1.0
+        },
+        {
+          "budget": 2,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3311711059670537,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 1.266819350673449,
+              "best_of_3": 3.5740704329633397
+            }
+          },
+          "geomean_median": 1.298596671833268,
+          "geomean_best_of_3": 2.4472731797632656
+        },
+        {
+          "budget": 5,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3315542193357222,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 1.266819350673449,
+              "best_of_3": 3.6167479294254257
+            }
+          },
+          "geomean_median": 1.2987835275847053,
+          "geomean_best_of_3": 2.46184110108818
+        },
+        {
+          "budget": 8,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3315542193357222,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 1.28174349384092,
+              "best_of_3": 3.6167479294254257
+            }
+          },
+          "geomean_median": 1.3064114808627438,
+          "geomean_best_of_3": 2.46184110108818
+        },
+        {
+          "budget": 10,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3315542193357222,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 2.0018201491933434,
+              "best_of_3": 3.6327577996305895
+            }
+          },
+          "geomean_median": 1.6326457258112248,
+          "geomean_best_of_3": 2.4672838685095693
+        },
+        {
+          "budget": 11,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3315542193357222,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 3.5317782218132625,
+              "best_of_3": 3.6327577996305895
+            }
+          },
+          "geomean_median": 2.1685834530894734,
+          "geomean_best_of_3": 2.4672838685095693
+        },
+        {
+          "budget": 15,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3350652088369217,
+              "best_of_3": 1.6757213179547987
+            },
+            "3mm": {
+              "median": 3.5317782218132625,
+              "best_of_3": 3.6327577996305895
+            }
+          },
+          "geomean_median": 2.1714405884736556,
+          "geomean_best_of_3": 2.4672838685095693
+        }
+      ]
+    },
+    "D": {
+      "candidate_attempts": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            }
+          },
+          "geomean_median": 1.0,
+          "geomean_best_of_3": 1.0
+        },
+        {
+          "budget": 1,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3036092385656755,
+              "best_of_3": 1.318878374892549
+            },
+            "3mm": {
+              "median": 1.2667391249993265,
+              "best_of_3": 1.2689498826475225
+            }
+          },
+          "geomean_median": 1.2850419550356018,
+          "geomean_best_of_3": 1.2936732814146914
+        },
+        {
+          "budget": 2,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.599219987712695,
+              "best_of_3": 2.624793974326615
+            },
+            "3mm": {
+              "median": 1.9859901829744753,
+              "best_of_3": 1.9868091401901986
+            }
+          },
+          "geomean_median": 2.272009106273223,
+          "geomean_best_of_3": 2.2836297115137287
+        },
+        {
+          "budget": 3,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.599219987712695,
+              "best_of_3": 2.624793974326615
+            },
+            "3mm": {
+              "median": 3.6223033738142796,
+              "best_of_3": 3.624021045108347
+            }
+          },
+          "geomean_median": 3.0684138134836383,
+          "geomean_best_of_3": 3.0842030740587156
+        }
+      ],
+      "distinct_schedules": [
+        {
+          "budget": 0,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            },
+            "3mm": {
+              "median": 1.0,
+              "best_of_3": 1.0
+            }
+          },
+          "geomean_median": 1.0,
+          "geomean_best_of_3": 1.0
+        },
+        {
+          "budget": 1,
+          "per_kernel": {
+            "gemm": {
+              "median": 1.3036092385656755,
+              "best_of_3": 1.318878374892549
+            },
+            "3mm": {
+              "median": 1.2667391249993265,
+              "best_of_3": 1.2689498826475225
+            }
+          },
+          "geomean_median": 1.2850419550356018,
+          "geomean_best_of_3": 1.2936732814146914
+        },
+        {
+          "budget": 2,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.599219987712695,
+              "best_of_3": 2.624793974326615
+            },
+            "3mm": {
+              "median": 1.9859901829744753,
+              "best_of_3": 1.9868091401901986
+            }
+          },
+          "geomean_median": 2.272009106273223,
+          "geomean_best_of_3": 2.2836297115137287
+        },
+        {
+          "budget": 3,
+          "per_kernel": {
+            "gemm": {
+              "median": 2.599219987712695,
+              "best_of_3": 2.624793974326615
+            },
+            "3mm": {
+              "median": 3.6223033738142796,
+              "best_of_3": 3.624021045108347
+            }
+          },
+          "geomean_median": 3.0684138134836383,
+          "geomean_best_of_3": 3.0842030740587156
+        }
+      ],
+      "http_requests": null
+    }
+  },
+  "definitions": {
+    "unique_valid_schedules": "sum of within-run unique schedule IDs with numerical VALID; never assume identity when UNKNOWN",
+    "nonoriginal_candidate_budget_share": "descriptive fraction only, not a causal estimate of displaced search quality",
+    "transition_rejected_receipt_nodes": "recursive receipt occurrences; may exceed number of proposals",
+    "performance": "unchanged frozen summary: independent Finalizer, median@30 and Best-of-3@30"
+  }
+}

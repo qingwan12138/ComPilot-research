@@ -1,0 +1,30 @@
+{
+  "experiment": "24/24 PASS; 24/24 Finalizer PASS; exit 0",
+  "archive_sha256": "b160edae71c77948aa0985cb95fa07d025eca31d02781f776016ec7edbaef18f",
+  "archive_bytes": 21946310,
+  "sealed_files_verified": 1928,
+  "local_export_check": "PASS",
+  "local_summary_check": "FAIL: one floating-point field differs by one ULP",
+  "remote_export_check": "PASS",
+  "remote_summary_check": "PASS",
+  "local_python": "3.14 Windows",
+  "remote_python": "3.12 Linux",
+  "numeric_diff": [
+    {
+      "path": "/aggregate_search_curves/C/candidate_attempts/1/geomean_median",
+      "linux": 1.2929327213584199,
+      "windows": 1.29293272135842,
+      "delta": 2.220446049250313e-16
+    }
+  ],
+  "root_cause": {
+    "input": 1.3195843756812025,
+    "windows_math_log_hex": "0x1.1bf8f0c3ff500p-2",
+    "linux_math_log_hex": "0x1.1bf8f0c3ff4ffp-2"
+  },
+  "full_local_byte_reproduction": "NOT_PASSED",
+  "frozen_code_modified": false,
+  "raw_archive_modified": false,
+  "automatic_next_experiment": false,
+  "prior_archives_unchanged": true
+}

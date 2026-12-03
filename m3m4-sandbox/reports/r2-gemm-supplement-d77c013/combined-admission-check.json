@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "freeze_sha256": "aa6a2750bb18ca51c3d719c8f1a8f4ece170426ba41d458a1a91a3d9d09b8d2d",
+  "combined_admission": {
+    "smoke_gate_sha256": "aabfeb43d7cafde201573594830df52a2daaa6ed9eba592ad3fc630801824206",
+    "smoke_commit": "3663bcd92400a893566cbe38c33d6c5ffaae8941",
+    "pilot_commit": "d77c013f4d8e69b1530ba4f210f6eb16a3cc57be",
+    "admission": "original_UNKNOWN_plus_functional_PASS",
+    "supplement": {
+      "path": "supplement-gate.json",
+      "sha256": "7915605fcbd14940f206170df1618b6a42125ad96f70f3af4c1fa86328c07e26",
+      "commit": "d77c013f4d8e69b1530ba4f210f6eb16a3cc57be",
+      "status": "PASS"
+    },
+    "original_status": "UNKNOWN",
+    "waiver_reason": "Original UNKNOWN retained; GEMM A/C fixed-input zero-HTTP functional supplement PASS; Pilot still awaiting manual authorization.",
+    "waived_coverage_fields": [
+      "native_coverage",
+      "p_expansion_coverage"
+    ],
+    "normalized_sha256": "944fc4981d6e64096e5eb590f8728d29da9e3ad9312890926a82221632ab14bd"
+  },
+  "automatic_pilot_start": false
+}

@@ -1,0 +1,1346 @@
+{
+  "status": "PASS",
+  "code_commit": "d77c013f4d8e69b1530ba4f210f6eb16a3cc57be",
+  "functional_only": true,
+  "excluded_from_performance_statistics": true,
+  "http_requests": 0,
+  "llm_requests": 0,
+  "original_smoke_status": "UNKNOWN",
+  "supplement_status": "PASS",
+  "pilot_started": false,
+  "manual_authorization_pending": true,
+  "local_tests_passed": 176,
+  "archive_sha256": "8fb1c2492188297c28c050aca076560c75383b03e6226a14f18c70f0b4eb935f",
+  "supplement_gate_sha256": "7915605fcbd14940f206170df1618b6a42125ad96f70f3af4c1fa86328c07e26",
+  "hardware": {
+    "arch": "x86_64",
+    "boot_id": "4c269e4f-cb3b-45f8-958d-536ed00eedbe",
+    "caches": [
+      {
+        "cpu": 0,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "0-1",
+        "size": "48K",
+        "type": "Data"
+      },
+      {
+        "cpu": 0,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "0-1",
+        "size": "64K",
+        "type": "Instruction"
+      },
+      {
+        "cpu": 0,
+        "level": 2,
+        "line_bytes": 64,
+        "shared": "0-1",
+        "size": "2048K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 0,
+        "level": 3,
+        "line_bytes": 64,
+        "shared": "0-7",
+        "size": "516096K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 1,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "0-1",
+        "size": "48K",
+        "type": "Data"
+      },
+      {
+        "cpu": 1,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "0-1",
+        "size": "64K",
+        "type": "Instruction"
+      },
+      {
+        "cpu": 1,
+        "level": 2,
+        "line_bytes": 64,
+        "shared": "0-1",
+        "size": "2048K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 1,
+        "level": 3,
+        "line_bytes": 64,
+        "shared": "0-7",
+        "size": "516096K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 2,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "2-3",
+        "size": "48K",
+        "type": "Data"
+      },
+      {
+        "cpu": 2,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "2-3",
+        "size": "64K",
+        "type": "Instruction"
+      },
+      {
+        "cpu": 2,
+        "level": 2,
+        "line_bytes": 64,
+        "shared": "2-3",
+        "size": "2048K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 2,
+        "level": 3,
+        "line_bytes": 64,
+        "shared": "0-7",
+        "size": "516096K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 3,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "2-3",
+        "size": "48K",
+        "type": "Data"
+      },
+      {
+        "cpu": 3,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "2-3",
+        "size": "64K",
+        "type": "Instruction"
+      },
+      {
+        "cpu": 3,
+        "level": 2,
+        "line_bytes": 64,
+        "shared": "2-3",
+        "size": "2048K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 3,
+        "level": 3,
+        "line_bytes": 64,
+        "shared": "0-7",
+        "size": "516096K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 4,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "4-5",
+        "size": "48K",
+        "type": "Data"
+      },
+      {
+        "cpu": 4,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "4-5",
+        "size": "64K",
+        "type": "Instruction"
+      },
+      {
+        "cpu": 4,
+        "level": 2,
+        "line_bytes": 64,
+        "shared": "4-5",
+        "size": "2048K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 4,
+        "level": 3,
+        "line_bytes": 64,
+        "shared": "0-7",
+        "size": "516096K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 5,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "4-5",
+        "size": "48K",
+        "type": "Data"
+      },
+      {
+        "cpu": 5,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "4-5",
+        "size": "64K",
+        "type": "Instruction"
+      },
+      {
+        "cpu": 5,
+        "level": 2,
+        "line_bytes": 64,
+        "shared": "4-5",
+        "size": "2048K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 5,
+        "level": 3,
+        "line_bytes": 64,
+        "shared": "0-7",
+        "size": "516096K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 6,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "6-7",
+        "size": "48K",
+        "type": "Data"
+      },
+      {
+        "cpu": 6,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "6-7",
+        "size": "64K",
+        "type": "Instruction"
+      },
+      {
+        "cpu": 6,
+        "level": 2,
+        "line_bytes": 64,
+        "shared": "6-7",
+        "size": "2048K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 6,
+        "level": 3,
+        "line_bytes": 64,
+        "shared": "0-7",
+        "size": "516096K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 7,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "6-7",
+        "size": "48K",
+        "type": "Data"
+      },
+      {
+        "cpu": 7,
+        "level": 1,
+        "line_bytes": 64,
+        "shared": "6-7",
+        "size": "64K",
+        "type": "Instruction"
+      },
+      {
+        "cpu": 7,
+        "level": 2,
+        "line_bytes": 64,
+        "shared": "6-7",
+        "size": "2048K",
+        "type": "Unified"
+      },
+      {
+        "cpu": 7,
+        "level": 3,
+        "line_bytes": 64,
+        "shared": "0-7",
+        "size": "516096K",
+        "type": "Unified"
+      }
+    ],
+    "cpu_models": [
+      "Intel(R) Xeon(R) 6982P-C"
+    ],
+    "driver_affinity": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "flags": [
+      "3dnowprefetch",
+      "abm",
+      "adx",
+      "aes",
+      "amx_bf16",
+      "amx_int8",
+      "amx_tile",
+      "aperfmperf",
+      "apic",
+      "arat",
+      "arch_capabilities",
+      "arch_lbr",
+      "arch_perfmon",
+      "avx",
+      "avx2",
+      "avx512_bf16",
+      "avx512_bitalg",
+      "avx512_fp16",
+      "avx512_vbmi2",
+      "avx512_vnni",
+      "avx512_vpopcntdq",
+      "avx512bw",
+      "avx512cd",
+      "avx512dq",
+      "avx512f",
+      "avx512ifma",
+      "avx512vbmi",
+      "avx512vl",
+      "avx_vnni",
+      "bmi1",
+      "bmi2",
+      "bts",
+      "bus_lock_detect",
+      "cldemote",
+      "clflush",
+      "clflushopt",
+      "clwb",
+      "cmov",
+      "constant_tsc",
+      "cpuid",
+      "cpuid_fault",
+      "cx16",
+      "cx8",
+      "de",
+      "dtes64",
+      "dts",
+      "enqcmd",
+      "erms",
+      "f16c",
+      "flush_l1d",
+      "fma",
+      "fpu",
+      "fsgsbase",
+      "fsrm",
+      "fxsr",
+      "gfni",
+      "ht",
+      "hypervisor",
+      "ibpb",
+      "ibrs",
+      "ibrs_enhanced",
+      "ida",
+      "invpcid",
+      "invpcid_single",
+      "lahf_lm",
+      "lm",
+      "mca",
+      "mce",
+      "md_clear",
+      "mmx",
+      "monitor",
+      "movbe",
+      "movdir64b",
+      "movdiri",
+      "msr",
+      "mtrr",
+      "nonstop_tsc",
+      "nopl",
+      "nx",
+      "ospke",
+      "pae",
+      "pat",
+      "pcid",
+      "pclmulqdq",
+      "pdcm",
+      "pdpe1gb",
+      "pebs",
+      "pge",
+      "pku",
+      "pni",
+      "popcnt",
+      "pse",
+      "pse36",
+      "rdpid",
+      "rdrand",
+      "rdseed",
+      "rdtscp",
+      "rep_good",
+      "sep",
+      "serialize",
+      "sha_ni",
+      "smap",
+      "smep",
+      "ss",
+      "ssbd",
+      "sse",
+      "sse2",
+      "sse4_1",
+      "sse4_2",
+      "ssse3",
+      "stibp",
+      "syscall",
+      "tsc",
+      "tsc_adjust",
+      "tsc_known_freq",
+      "tsxldtrk",
+      "umip",
+      "vaes",
+      "vme",
+      "vpclmulqdq",
+      "waitpkg",
+      "wbnoinvd",
+      "x2apic",
+      "xgetbv1",
+      "xsave",
+      "xsavec",
+      "xsaveopt",
+      "xsaves",
+      "xtopology"
+    ],
+    "l3_bytes": 528482304,
+    "machine_id": "efec83e496b54e1880bdef6a9c3eb901",
+    "online_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "physical_cores": {
+      "0": [
+        0,
+        0
+      ],
+      "1": [
+        0,
+        0
+      ],
+      "2": [
+        0,
+        1
+      ],
+      "3": [
+        0,
+        1
+      ],
+      "4": [
+        0,
+        2
+      ],
+      "5": [
+        0,
+        2
+      ],
+      "6": [
+        0,
+        3
+      ],
+      "7": [
+        0,
+        3
+      ]
+    }
+  },
+  "cases": [
+    {
+      "arm": "A",
+      "finalizer": {
+        "baseline_confirmation": {
+          "baseline_median_ms": 1.902819,
+          "baseline_raw_ms": [
+            1.89209,
+            1.901865,
+            1.916885,
+            1.904011,
+            1.899004,
+            1.899004,
+            1.909971,
+            1.906157,
+            1.955032,
+            1.902819,
+            1.902103
+          ],
+          "blocks": 11,
+          "latency_ms": 1.908064,
+          "measurement_record_ref": "/root/r2-gemm-supplement-d77c013/A/native/run/finalization/baseline/measurement.json",
+          "measurement_record_sha256": "bbc866957d5c15093a8bc226eb068959daf72338fe8f3a8f8c5941ed927be44c",
+          "measurement_ref": "/root/r2-gemm-supplement-d77c013/A/native/run/finalization/baseline/times.jsonl",
+          "measurement_status": "CONFIRMED",
+          "median_paired_speedup": 0.9968887204765097,
+          "noise_flagged": false,
+          "normalized_latency": 1.003120989795133,
+          "observed_noise_flagged": true,
+          "paired_blocks": [
+            [
+              1.89209,
+              1.909971
+            ],
+            [
+              1.901865,
+              1.911879
+            ],
+            [
+              1.916885,
+              1.89805
+            ],
+            [
+              1.904011,
+              1.928091
+            ],
+            [
+              1.899004,
+              1.908064
+            ],
+            [
+              1.899004,
+              1.890898
+            ],
+            [
+              1.909971,
+              1.915932
+            ],
+            [
+              1.906157,
+              1.89805
+            ],
+            [
+              1.955032,
+              1.910925
+            ],
+            [
+              1.902819,
+              1.899958
+            ],
+            [
+              1.902103,
+              1.908064
+            ]
+          ],
+          "paired_raw_sha256": "90587530441e31a62074ce391b5e4b242a45661f70af7ac433b9b0c2d16b60d4",
+          "paired_speedup": 0.9968887204765097,
+          "raw_file": "/root/r2-gemm-supplement-d77c013/A/native/run/finalization/baseline/times.jsonl",
+          "raw_ms": [
+            1.909971,
+            1.911879,
+            1.89805,
+            1.928091,
+            1.908064,
+            1.890898,
+            1.915932,
+            1.89805,
+            1.910925,
+            1.899958,
+            1.908064
+          ],
+          "same_binary": true,
+          "scaled_MAD": 0.009267202904961141,
+          "terminal_reason": "same_binary_after_minimum_blocks",
+          "tier": "short",
+          "tier_reference_ms": 1.896143,
+          "validation_ref": "/root/r2-gemm-supplement-d77c013/A/native/run/finalization/baseline/validation.json",
+          "validation_sha256": "5ae54b0192c5cc2c79ccf9572225676e59bf7f7a4dde3c6f971eaa3f580edf50",
+          "validation_status": "VALID",
+          "warmups_per_arm": 1
+        },
+        "baseline_latency_ms": 1.896143,
+        "baseline_measurement_key": "f3187e28dc81c2ae105f6a386d34a13b7471595eb054f4e1b26db108ee592618",
+        "baseline_path": "/root/r2-gemm-supplement-d77c013/A/native/run/native-artifacts/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+        "baseline_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+        "final_confirmed_speedup": 1.3219331311350826,
+        "finalization_status": "CONFIRMED",
+        "independent_validation_seed": 47005,
+        "no_improvement": false,
+        "search_incumbent_speedup": 1.3203615228699785,
+        "search_seed": 5,
+        "selected_canonical": "P(L0,comps=['C_init', 'C_out'])",
+        "selected_confirmation": {
+          "baseline_median_ms": 1.914978,
+          "baseline_raw_ms": [
+            1.902103,
+            1.902103,
+            1.918077,
+            1.916885,
+            1.914978,
+            1.921892,
+            1.914978,
+            1.899958,
+            1.93882,
+            1.90711,
+            1.897097
+          ],
+          "blocks": 11,
+          "latency_ms": 1.449108,
+          "measurement_record_ref": "/root/r2-gemm-supplement-d77c013/A/native/run/finalization/selected/measurement.json",
+          "measurement_record_sha256": "a7ebda55da68e2648f89b064669ea4307867676fd12434e87fdaf7bc6a360860",
+          "measurement_ref": "/root/r2-gemm-supplement-d77c013/A/native/run/finalization/selected/times.jsonl",
+          "measurement_status": "CONFIRMED",
+          "median_paired_speedup": 1.3219331311350826,
+          "noise_flagged": false,
+          "normalized_latency": 0.7564679153939855,
+          "observed_noise_flagged": false,
+          "paired_blocks": [
+            [
+              1.902103,
+              1.467943
+            ],
+            [
+              1.902103,
+              1.458168
+            ],
+            [
+              1.918077,
+              1.430035
+            ],
+            [
+              1.916885,
+              1.450062
+            ],
+            [
+              1.914978,
+              1.436949
+            ],
+            [
+              1.921892,
+              1.474857
+            ],
+            [
+              1.914978,
+              1.446009
+            ],
+            [
+              1.899958,
+              1.446962
+            ],
+            [
+              1.93882,
+              1.456022
+            ],
+            [
+              1.90711,
+              1.439095
+            ],
+            [
+              1.897097,
+              1.449108
+            ]
+          ],
+          "paired_raw_sha256": "53105c5d775508e380e4e4e2ab4a490fc398837001946db99fc58bdf1b563d10",
+          "paired_speedup": 1.3219331311350826,
+          "raw_file": "/root/r2-gemm-supplement-d77c013/A/native/run/finalization/selected/times.jsonl",
+          "raw_ms": [
+            1.467943,
+            1.458168,
+            1.430035,
+            1.450062,
+            1.436949,
+            1.474857,
+            1.446009,
+            1.446962,
+            1.456022,
+            1.439095,
+            1.449108
+          ],
+          "same_binary": false,
+          "scaled_MAD": 0.01591763177654598,
+          "terminal_reason": "outside_prespecified_noise_band",
+          "tier": "short",
+          "tier_reference_ms": 1.896143,
+          "validation_ref": "/root/r2-gemm-supplement-d77c013/A/native/run/finalization/selected/validation.json",
+          "validation_sha256": "c21f6e0c57ec7dab6ba5b137b7419c91254fa8ae35a35ee62748fac4565f6a79",
+          "validation_status": "VALID",
+          "warmups_per_arm": 1
+        },
+        "selected_measurement_key": "1f544e18b1f679366081ff882f77cd8666effb5d6fff9e400d99df53575498a7",
+        "selected_path": "/root/r2-gemm-supplement-d77c013/A/native/run/native-artifacts/cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103",
+        "selected_schedule": [
+          "comp00.Parallelize(L0)"
+        ],
+        "selected_sha256": "cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103",
+        "status": "PASS",
+        "version": 1
+      },
+      "ledger": {
+        "candidate_limit": 4,
+        "candidates": 1,
+        "costs": {
+          "B": 1,
+          "E": 1,
+          "V": 1,
+          "g3_binder_calls": 0,
+          "native_legality_calls": 8,
+          "native_prefix_replay_steps": 1,
+          "state_cert_seconds": 0.15628509200041663
+        },
+        "http": 0,
+        "http_limit": 0,
+        "input_tokens": 0,
+        "missing_usage": 0,
+        "output_tokens": 0,
+        "physical_cost_missing": 0
+      },
+      "status": "PASS"
+    },
+    {
+      "arm": "C",
+      "finalizer": {
+        "baseline_confirmation": {
+          "baseline_median_ms": 1.913071,
+          "baseline_raw_ms": [
+            1.919031,
+            1.912117,
+            1.913071,
+            1.912832,
+            1.935005,
+            1.901865,
+            1.921892,
+            1.909971,
+            1.920938,
+            1.909971,
+            1.917124
+          ],
+          "blocks": 11,
+          "latency_ms": 1.905918,
+          "measurement_record_ref": "/root/r2-gemm-supplement-d77c013/C/finalization/baseline/measurement.json",
+          "measurement_record_sha256": "42d731099ce0ac9332fd695f36f0d01ba27978ed6afa37b471265571496c4c84",
+          "measurement_ref": "/root/r2-gemm-supplement-d77c013/C/finalization/baseline/times.jsonl",
+          "measurement_status": "CONFIRMED",
+          "median_paired_speedup": 1.002628396127171,
+          "noise_flagged": false,
+          "normalized_latency": 0.9973784942284464,
+          "observed_noise_flagged": true,
+          "paired_blocks": [
+            [
+              1.919031,
+              1.905918
+            ],
+            [
+              1.912117,
+              1.905918
+            ],
+            [
+              1.913071,
+              1.931906
+            ],
+            [
+              1.912832,
+              1.902103
+            ],
+            [
+              1.935005,
+              1.932144
+            ],
+            [
+              1.901865,
+              1.902819
+            ],
+            [
+              1.921892,
+              1.960993
+            ],
+            [
+              1.909971,
+              1.902819
+            ],
+            [
+              1.920938,
+              1.914978
+            ],
+            [
+              1.909971,
+              1.904964
+            ],
+            [
+              1.917124,
+              1.915932
+            ]
+          ],
+          "paired_raw_sha256": "05cd99431ffa582e0f1a9d24ef43914aa071cfbb28c8fbcffa7e06c1553b8f9e",
+          "paired_speedup": 1.002628396127171,
+          "raw_file": "/root/r2-gemm-supplement-d77c013/C/finalization/baseline/times.jsonl",
+          "raw_ms": [
+            1.905918,
+            1.905918,
+            1.931906,
+            1.902103,
+            1.932144,
+            1.902819,
+            1.960993,
+            1.902819,
+            1.914978,
+            1.904964,
+            1.915932
+          ],
+          "same_binary": true,
+          "scaled_MAD": 0.002974458259247521,
+          "terminal_reason": "same_binary_after_minimum_blocks",
+          "tier": "short",
+          "tier_reference_ms": 1.897812,
+          "validation_ref": "/root/r2-gemm-supplement-d77c013/C/finalization/baseline/validation.json",
+          "validation_sha256": "c6a37906d37b83dc98755943ee89ee89ae4bf1fb7ace656fa1686d349b73e56b",
+          "validation_status": "VALID",
+          "warmups_per_arm": 1
+        },
+        "baseline_latency_ms": 1.897812,
+        "baseline_measurement_key": "9042b230d2ed47e281945c8ef2401b55efd90032ad81d7b74456d2659de2b994",
+        "baseline_path": "/root/r2-gemm-supplement-d77c013/C/native/run/native-artifacts/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+        "baseline_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+        "final_confirmed_speedup": 2.5234981508774355,
+        "finalization_status": "CONFIRMED",
+        "independent_validation_seed": 47005,
+        "no_improvement": false,
+        "search_incumbent_speedup": 2.5175866952082986,
+        "search_seed": 5,
+        "selected_canonical": "P(L0,comps=['C_init', 'C_out'])|T2(L1,L2,240,2,comps=['C_out'])",
+        "selected_confirmation": {
+          "baseline_median_ms": 1.914978,
+          "baseline_raw_ms": [
+            1.924992,
+            1.935959,
+            1.904011,
+            1.914978,
+            1.914978,
+            1.910925,
+            1.935005,
+            1.911163,
+            1.908064,
+            1.897097,
+            1.933098
+          ],
+          "blocks": 11,
+          "latency_ms": 0.758886,
+          "measurement_record_ref": "/root/r2-gemm-supplement-d77c013/C/finalization/selected/measurement.json",
+          "measurement_record_sha256": "b57459d234e67b08f56b949daef98957baff1a156d5acce2c630b2efecca322e",
+          "measurement_ref": "/root/r2-gemm-supplement-d77c013/C/finalization/selected/times.jsonl",
+          "measurement_status": "CONFIRMED",
+          "median_paired_speedup": 2.5234981508774355,
+          "noise_flagged": false,
+          "normalized_latency": 0.3962753052354304,
+          "observed_noise_flagged": false,
+          "paired_blocks": [
+            [
+              1.924992,
+              0.7689
+            ],
+            [
+              1.935959,
+              0.777006
+            ],
+            [
+              1.904011,
+              0.77796
+            ],
+            [
+              1.914978,
+              0.741005
+            ],
+            [
+              1.914978,
+              0.749111
+            ],
+            [
+              1.910925,
+              0.750065
+            ],
+            [
+              1.935005,
+              0.764132
+            ],
+            [
+              1.911163,
+              0.754118
+            ],
+            [
+              1.908064,
+              0.758886
+            ],
+            [
+              1.897097,
+              0.756025
+            ],
+            [
+              1.933098,
+              0.766039
+            ]
+          ],
+          "paired_raw_sha256": "730610a523327d965d7dc5d856feaf070b042b8bcb23376ad1f368f7c5e5c6e4",
+          "paired_speedup": 2.5234981508774355,
+          "raw_file": "/root/r2-gemm-supplement-d77c013/C/finalization/selected/times.jsonl",
+          "raw_ms": [
+            0.7689,
+            0.777006,
+            0.77796,
+            0.741005,
+            0.749111,
+            0.750065,
+            0.764132,
+            0.754118,
+            0.758886,
+            0.756025,
+            0.766039
+          ],
+          "same_binary": false,
+          "scaled_MAD": 0.029551209056628856,
+          "terminal_reason": "outside_prespecified_noise_band",
+          "tier": "short",
+          "tier_reference_ms": 1.897812,
+          "validation_ref": "/root/r2-gemm-supplement-d77c013/C/finalization/selected/validation.json",
+          "validation_sha256": "b96fa688adca27b238f3313af173dd390c89cb40517bd0e3393c15d77e5019ef",
+          "validation_status": "VALID",
+          "warmups_per_arm": 1
+        },
+        "selected_measurement_key": "934258a23f2014f819428d31e974866512d468cd0d8ce05fc3f0caec755af3f5",
+        "selected_path": "/root/r2-gemm-supplement-d77c013/C/native/run/native-artifacts/4f9619ee688201edf2c5c1c597927e7f5d5260eeef6af658732d380c8bb45ed6",
+        "selected_schedule": [
+          "comp00.Parallelize(L0)",
+          "comp01.Tile2D(L1,L2,240,2)"
+        ],
+        "selected_sha256": "4f9619ee688201edf2c5c1c597927e7f5d5260eeef6af658732d380c8bb45ed6",
+        "status": "PASS",
+        "version": 1
+      },
+      "ledger": {
+        "candidate_limit": 4,
+        "candidates": 4,
+        "costs": {
+          "B": 4,
+          "E": 4,
+          "V": 4,
+          "g3_binder_calls": 4,
+          "native_legality_calls": 47,
+          "native_prefix_replay_steps": 7,
+          "state_cert_seconds": 1.0492817019999165
+        },
+        "http": 0,
+        "http_limit": 0,
+        "input_tokens": 0,
+        "missing_usage": 0,
+        "output_tokens": 0,
+        "physical_cost_missing": 0
+      },
+      "p_coverage": {
+        "status": "PASS",
+        "witnesses": [
+          {
+            "candidate_index": 1,
+            "candidate_ordinal": 3,
+            "cohort_id": "c2",
+            "elf_sha256": "cbcc60579986d5a3203cccfa1a540cb71ffbf4c353d258e6fcaf694682524103",
+            "measurement_ref": "/root/r2-gemm-supplement-d77c013/C/native/run/paired-mkwfbxp7/times.jsonl",
+            "paired_raw_sha256": "b52147aa305bb2dc8190b7c1c994b0e8e90a11770f284544bd44704b726ef7e9",
+            "parent_state_id": "state-5671822c65fe423be4725ad7e27cc44fdb020bdd0f1eefbf3cc0687683139507"
+          },
+          {
+            "candidate_index": 2,
+            "candidate_ordinal": 4,
+            "cohort_id": "c2",
+            "elf_sha256": "4f9619ee688201edf2c5c1c597927e7f5d5260eeef6af658732d380c8bb45ed6",
+            "measurement_ref": "/root/r2-gemm-supplement-d77c013/C/native/run/paired-ko9l9dwm/times.jsonl",
+            "paired_raw_sha256": "5af273589a16260e367c6c0d156ec1c7cab4b1c7822d97c4126b37cf17fdfada",
+            "parent_state_id": "state-5671822c65fe423be4725ad7e27cc44fdb020bdd0f1eefbf3cc0687683139507"
+          }
+        ]
+      },
+      "status": "PASS"
+    }
+  ],
+  "noise": {
+    "receipt": {
+      "groups": {
+        "3mm/1T": {
+          "block_medians": [
+            9.233475,
+            9.261489,
+            9.236455,
+            9.249568,
+            9.269476000000001
+          ],
+          "iqr_method": "linear inclusive percentile",
+          "maximum_relative_deviation": 0.0021523167352249235,
+          "median": 9.249568,
+          "policy": "Repeat-of-Medians-v1.1",
+          "raw_count": 50,
+          "raw_file": "/root/compilot-r2-smoke-3663bcd-20261203/noise/3mm/noise-1T.json",
+          "raw_iqr_ratio": 0.0051047892026220235,
+          "raw_samples": [
+            [
+              9.240866,
+              9.202003,
+              9.302855,
+              9.203196,
+              9.226084,
+              9.325981,
+              9.215832,
+              9.186029,
+              9.250164,
+              9.246111
+            ],
+            [
+              9.225845,
+              9.56893,
+              9.243011,
+              9.263039,
+              9.228945,
+              9.233952,
+              9.274006,
+              9.28092,
+              9.741783,
+              9.259939
+            ],
+            [
+              9.706974,
+              9.273052,
+              9.220123,
+              9.235859,
+              9.222031,
+              9.284973,
+              9.202957,
+              9.239912,
+              9.227037,
+              9.237051
+            ],
+            [
+              9.227991,
+              9.279966,
+              9.238005,
+              9.208918,
+              9.279966,
+              9.258032,
+              9.250164,
+              9.229898,
+              9.254932,
+              9.248972
+            ],
+            [
+              9.245872,
+              9.264946,
+              9.272099,
+              9.266853,
+              9.243965,
+              9.289026,
+              9.313822,
+              9.275913,
+              9.223938,
+              9.304047
+            ]
+          ],
+          "raw_sha256": "a434bafd99af0e67684abd00116363ac268af8ef897a1b824f7622fe11160c1b",
+          "warmups_per_block": 5
+        },
+        "3mm/4T": {
+          "block_medians": [
+            2.5579929999999997,
+            2.5744435,
+            2.557993,
+            2.5565625,
+            2.5470255
+          ],
+          "iqr_method": "linear inclusive percentile",
+          "maximum_relative_deviation": 0.006431018380425736,
+          "median": 2.5579929999999997,
+          "policy": "Repeat-of-Medians-v1.1",
+          "raw_count": 50,
+          "raw_file": "/root/compilot-r2-smoke-3663bcd-20261203/noise/3mm/noise-4T.json",
+          "raw_iqr_ratio": 0.008784914579515968,
+          "raw_samples": [
+            [
+              2.560854,
+              2.555132,
+              2.541065,
+              2.554893,
+              2.619982,
+              2.712011,
+              2.563953,
+              2.538204,
+              2.542019,
+              2.567053
+            ],
+            [
+              2.563,
+              2.671003,
+              2.583981,
+              2.570868,
+              2.566099,
+              2.556086,
+              2.588034,
+              2.575874,
+              2.573013,
+              2.615929
+            ],
+            [
+              2.576828,
+              2.570868,
+              2.569199,
+              2.548933,
+              2.555847,
+              2.557993,
+              2.547979,
+              2.557993,
+              2.537012,
+              2.5599
+            ],
+            [
+              2.551079,
+              2.5599,
+              2.564192,
+              2.557993,
+              2.536058,
+              2.532005,
+              2.555132,
+              2.57206,
+              2.573967,
+              2.539158
+            ],
+            [
+              2.552032,
+              2.546072,
+              2.53582,
+              2.545118,
+              2.547979,
+              2.546072,
+              2.552032,
+              2.528906,
+              2.55394,
+              2.567053
+            ]
+          ],
+          "raw_sha256": "d7545e99f6c396692f332c295dff0b1434daaa901faf755571aba3b56be93c5f",
+          "warmups_per_block": 5
+        },
+        "gemm/1T": {
+          "block_medians": [
+            1.9423965,
+            1.9220115,
+            1.9184350000000001,
+            1.922488,
+            1.916051
+          ],
+          "iqr_method": "linear inclusive percentile",
+          "maximum_relative_deviation": 0.010606075978213501,
+          "median": 1.9220115,
+          "policy": "Repeat-of-Medians-v1.1",
+          "raw_count": 50,
+          "raw_file": "/root/compilot-r2-smoke-3663bcd-20261203/noise/gemm/noise-1T.json",
+          "raw_iqr_ratio": 0.014304336135696212,
+          "raw_samples": [
+            [
+              1.909971,
+              1.959085,
+              1.926899,
+              1.919031,
+              2.075911,
+              2.046108,
+              1.910925,
+              2.019882,
+              1.927853,
+              1.95694
+            ],
+            [
+              1.91617,
+              1.925945,
+              1.939058,
+              1.908064,
+              1.945019,
+              1.919031,
+              1.929045,
+              1.924992,
+              1.909018,
+              1.914024
+            ],
+            [
+              1.906157,
+              1.944065,
+              1.904964,
+              1.934052,
+              1.95694,
+              1.912832,
+              1.911163,
+              1.921892,
+              1.980066,
+              1.914978
+            ],
+            [
+              1.914024,
+              1.918077,
+              1.940012,
+              1.912117,
+              1.915932,
+              1.945972,
+              1.949787,
+              1.909971,
+              1.950979,
+              1.926899
+            ],
+            [
+              1.929998,
+              1.9238,
+              1.909971,
+              1.910925,
+              1.913071,
+              1.919985,
+              1.912117,
+              1.903057,
+              1.919031,
+              1.931906
+            ]
+          ],
+          "raw_sha256": "49a223c586d119fb015322c7724214103c24c964e44c24dc0bc637f171a579c7",
+          "warmups_per_block": 5
+        },
+        "gemm/4T": {
+          "block_medians": [
+            1.4470815,
+            1.441479,
+            1.442552,
+            1.443982,
+            1.445532
+          ],
+          "iqr_method": "linear inclusive percentile",
+          "maximum_relative_deviation": 0.0021464949009058357,
+          "median": 1.443982,
+          "policy": "Repeat-of-Medians-v1.1",
+          "raw_count": 50,
+          "raw_file": "/root/compilot-r2-smoke-3663bcd-20261203/noise/gemm/noise-4T.json",
+          "raw_iqr_ratio": 0.012671546979211686,
+          "raw_samples": [
+            [
+              1.414061,
+              1.441956,
+              1.437187,
+              1.461983,
+              1.433134,
+              1.448154,
+              1.449823,
+              1.446009,
+              1.453876,
+              1.45793
+            ],
+            [
+              1.447916,
+              1.432896,
+              1.428843,
+              1.418114,
+              1.441956,
+              1.446009,
+              1.447916,
+              1.464844,
+              1.441002,
+              1.433849
+            ],
+            [
+              1.443148,
+              1.446009,
+              1.464128,
+              1.434088,
+              1.441002,
+              1.422167,
+              1.45483,
+              1.441956,
+              1.441002,
+              1.452923
+            ],
+            [
+              1.425028,
+              1.440048,
+              1.439095,
+              1.462936,
+              1.431942,
+              1.455069,
+              1.445055,
+              1.450062,
+              1.442909,
+              1.462936
+            ],
+            [
+              1.428127,
+              1.429081,
+              1.445055,
+              1.446009,
+              1.432896,
+              1.459122,
+              1.422882,
+              1.454115,
+              1.449108,
+              1.452923
+            ]
+          ],
+          "raw_sha256": "b8376f8dc048baeb58cf96174e7957c2784d95f6c170cb1a20926dbda1e35555",
+          "warmups_per_block": 5
+        }
+      },
+      "interval_overlap_count": 0,
+      "physical_timer_calls": 300
+    },
+    "source": "original Smoke same boot; not rerun"
+  },
+  "flock": {
+    "contender_pid": 7176,
+    "contending_returncode": 73,
+    "holder_pid": 7136,
+    "implementation": "native_runner.timing_lock",
+    "locks": [
+      {
+        "contender_pid": 7176,
+        "contending_returncode": 73,
+        "holder_pid": 7136,
+        "path": "/var/tmp/compilot-stage1d-timing.lock",
+        "release_pid": 7178,
+        "released_returncode": 0
+      },
+      {
+        "contender_pid": 7177,
+        "contending_returncode": 73,
+        "holder_pid": 7136,
+        "path": "/root/ComPilot-research/m3m4-sandbox/pilot-c9i-multiseed/timing.lock",
+        "release_pid": 7179,
+        "released_returncode": 0
+      }
+    ],
+    "path": "/var/tmp/compilot-stage1d-timing.lock",
+    "release_pid": 7178,
+    "released_returncode": 0
+  },
+  "sealed_file_count": 107,
+  "combined_admission": {
+    "status": "PASS",
+    "freeze_sha256": "aa6a2750bb18ca51c3d719c8f1a8f4ece170426ba41d458a1a91a3d9d09b8d2d",
+    "combined_admission": {
+      "smoke_gate_sha256": "aabfeb43d7cafde201573594830df52a2daaa6ed9eba592ad3fc630801824206",
+      "smoke_commit": "3663bcd92400a893566cbe38c33d6c5ffaae8941",
+      "pilot_commit": "d77c013f4d8e69b1530ba4f210f6eb16a3cc57be",
+      "admission": "original_UNKNOWN_plus_functional_PASS",
+      "supplement": {
+        "path": "supplement-gate.json",
+        "sha256": "7915605fcbd14940f206170df1618b6a42125ad96f70f3af4c1fa86328c07e26",
+        "commit": "d77c013f4d8e69b1530ba4f210f6eb16a3cc57be",
+        "status": "PASS"
+      },
+      "original_status": "UNKNOWN",
+      "waiver_reason": "Original UNKNOWN retained; GEMM A/C fixed-input zero-HTTP functional supplement PASS; Pilot still awaiting manual authorization.",
+      "waived_coverage_fields": [
+        "native_coverage",
+        "p_expansion_coverage"
+      ],
+      "normalized_sha256": "944fc4981d6e64096e5eb590f8728d29da9e3ad9312890926a82221632ab14bd"
+    },
+    "automatic_pilot_start": false
+  }
+}

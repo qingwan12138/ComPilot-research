@@ -7,6 +7,33 @@ from test_r3_foundations import root
 from scripts import run_r3_0c_census as c
 
 
+def test_census_native_options_satisfy_frozen_config(tmp_path):
+    from m3_search.controller import Config
+    options=c.native_args(SimpleNamespace(snapshot=tmp_path/'snap',pilot=tmp_path/'pilot'),'gemm','MEDIUM',tmp_path/'out')
+    Config(budget_axis=options.budget_axis,budget_limit=options.budget_limit,context_cap=options.context_cap)
+    assert options.budget_limit==1
+
+
+def test_external_bin_only_exact_sealed_path_and_bytes(tmp_path,monkeypatch):
+    binary=tmp_path/'time_kernel';binary.write_bytes(b'sealed')
+    rel='P0.5/verify/bin/time_kernel'
+    monkeypatch.setattr(c,'approved_external_files',lambda:{rel:dict(path=str(binary),sha256=c.sha(binary))})
+    c.check_external_resource(rel,binary)
+    with pytest.raises(ValueError):c.check_external_resource('other/time_kernel',binary)
+    with pytest.raises(ValueError):c.check_external_resource(rel,tmp_path/'other')
+    original=c.sha(binary)
+    monkeypatch.setattr(c,'approved_external_files',lambda:{rel:dict(path=str(binary),sha256=original)})
+    binary.write_bytes(b'changed')
+    with pytest.raises(ValueError,match='fingerprint'):c.check_external_resource(rel,binary)
+
+
+def test_allowlist_comes_from_reviewed_commit():
+    allowed=c.approved_external_files()
+    assert len(allowed)==49
+    assert allowed['P0.5/verify/bin/time_kernel']['path']=='/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/bin/time_kernel'
+    assert all(k.startswith('P0.5/verify/bin/') for k in allowed)
+
+
 def test_inventory_all_operators_both_sizes_no_fake_source_readiness():
     p=c.inventory(c.REPO)
     assert len(p['cases'])==24

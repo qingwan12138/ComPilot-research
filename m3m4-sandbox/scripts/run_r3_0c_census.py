@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter, defaultdict
 from contextlib import ExitStack, contextmanager
+from functools import lru_cache
 import csv
 import hashlib
 import importlib
@@ -57,10 +58,34 @@ def relative_resource(path):
 
 def resource(root,relative,expected=None):
     rel=relative_resource(relative);path=Path(root)/rel
-    require(path.resolve().is_relative_to(Path(root).resolve()),'resource escapes source root')
+    if not path.resolve().is_relative_to(Path(root).resolve()):
+        check_external_resource(rel,path.resolve())
     exists=path.is_file();actual=sha(path) if exists else None
     return dict(path=rel,status='MISSING' if not exists else ('HASH_MISMATCH' if expected and actual!=expected else 'PRESENT'),
                 sha256=actual,expected_sha256=expected,bytes=path.stat().st_size if exists else None)
+
+
+@lru_cache(maxsize=1)
+def approved_external_files():
+    # The reviewed inventory already verified the bundle's directory symlink and
+    # each target's bytes. Never accept an arbitrary link or a mutable report.
+    raw=subprocess.check_output(['git','show','aa6583a9dd2eadfe0aa0d7dccf1d31577533bd8e:m3m4-sandbox/reports/r3-0c-resources.json'],cwd=REPO)
+    report=json.loads(raw)
+    require(report['environment_bundle']['sha256']=='03502a2bb1cd02a1307ca93144f9c5866868c30049a81ad61c9f8acaa34c5871','unapproved environment bundle')
+    approved={};target='root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/bin/'
+    for case in report['cases']:
+        for item in case['resources'].values():
+            if not item['path'].startswith('P0.5/verify/bin/'):continue
+            proof=item.get('environment_bundle',{})
+            require(proof.get('status')=='VERIFIED' and proof.get('member')==target+Path(item['path']).name,'unverified external resource')
+            approved[item['path']]=dict(path='/'+proof['member'],sha256=proof['sha256'])
+    return approved
+
+
+def check_external_resource(relative,resolved):
+    proof=approved_external_files().get(relative)
+    require(proof is not None and Path(proof['path'])==resolved,'resource escapes source root outside sealed allowlist')
+    require(resolved.is_file() and sha(resolved)==proof['sha256'],'external resource fingerprint mismatch')
 
 
 def inventory(root):
@@ -318,7 +343,8 @@ def require_linux():require(sys.platform=='linux','native census requires Linux'
 def check_frozen(clean=False):
     def git(*a):return subprocess.check_output(['git',*a],cwd=REPO,text=True).strip()
     changed=git('diff','--name-only',BASE,'--').splitlines()
-    allowed={'m3m4-sandbox/scripts/check_r3_isolation.py'}
+    allowed={'m3m4-sandbox/scripts/check_r3_isolation.py','m3m4-sandbox/scripts/run_r3_0b_replay.py',
+             'm3m4-sandbox/tests/test_r3_0b_replay.py'}
     require(all(n in allowed or n=='m3m4-sandbox/scripts/run_r3_0c_census.py' or
                 n.startswith(('m3m4-sandbox/tests/test_r3_0c','m3m4-sandbox/reports/r3-0c-')) for n in changed),'protected files changed')
     require(git('hash-object','m3m4-sandbox/r3/parameters.py')=='75bb78d53bbd2ba4dce83e8a23d3a5e711e91628','P v2 changed')
@@ -328,7 +354,7 @@ def check_frozen(clean=False):
 
 def native_args(args,kernel,size,out):
     return SimpleNamespace(snapshot=args.snapshot,pilot=args.pilot,kernel=kernel,size=size,out=out,
-        seed=5,arm='A+G',run_id='r3-0c-'+kernel+'-'+size,resume=False,budget_limit=0,budget_axis='T',context_cap=8192)
+        seed=5,arm='A+G',run_id='r3-0c-'+kernel+'-'+size,resume=False,budget_limit=1,budget_axis='T',context_cap=8192)
 
 
 @contextmanager

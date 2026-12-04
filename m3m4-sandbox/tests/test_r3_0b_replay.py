@@ -6,6 +6,14 @@ from test_r3_foundations import root, proposal
 from scripts import run_r3_0b_replay as replay
 
 
+def test_native_options_satisfy_frozen_config_without_search(tmp_path):
+    from m3_search.controller import Config
+    args=SimpleNamespace(snapshot=tmp_path/'snap',pilot=tmp_path/'pilot')
+    options=replay.native_args(args,tmp_path/'out','gemm',17)
+    Config(budget_axis=options.budget_axis,budget_limit=options.budget_limit,context_cap=options.context_cap)
+    assert options.budget_limit==1  # frozen Stage 2B.1/R1 native adapter convention, no controller
+
+
 def test_pair_original_same_parent_and_cap(root):
     response=proposal('comp01.Tile2D(L1,L2,10,10)')
     before=root.to_dict();result=replay.instantiate_pair(root,response,0)

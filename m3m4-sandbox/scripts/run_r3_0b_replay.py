@@ -220,7 +220,7 @@ def source_fingerprints():
 
 def native_args(args,out,kernel,seed):
     return SimpleNamespace(out=out,snapshot=args.snapshot,pilot=args.pilot,kernel=kernel,size='MEDIUM',seed=seed,
-        arm='A+G',resume=False,run_id='r3-0b-'+out.name,budget_axis='T',budget_limit=0,context_cap=8192)
+          arm='A+G',resume=False,run_id='r3-0b-'+out.name,budget_axis='T',budget_limit=1,context_cap=8192)
 
 
 def assert_boot(boot):

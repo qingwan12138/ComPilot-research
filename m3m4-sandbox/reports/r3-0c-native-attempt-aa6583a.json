@@ -1,0 +1,774 @@
+{
+  "status": "BLOCKED_INITIAL_ATTEMPT",
+  "commit": "aa6583a9dd2eadfe0aa0d7dccf1d31577533bd8e",
+  "http_requests": 0,
+  "noise": {
+    "gemm/1T": {
+      "median": 2.2735595,
+      "maximum_relative_deviation": 0.002464417579570626,
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.006211972897526642,
+      "warmups_per_block": 5,
+      "iqr_method": "linear inclusive percentile",
+      "policy": "Repeat-of-Medians-v1.1",
+      "raw_file": "/root/r3-evidence-aa6583a-20261204/r3-0b/noise/gemm/noise-1T.json",
+      "raw_sha256": "e83032750b8169312d4ac4bc2d29bf99e9887ae66e0364d6ea65217a6046ba38"
+    },
+    "gemm/4T": {
+      "median": 1.5194415000000001,
+      "maximum_relative_deviation": 0.006904181569346341,
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.013507148498923972,
+      "warmups_per_block": 5,
+      "iqr_method": "linear inclusive percentile",
+      "policy": "Repeat-of-Medians-v1.1",
+      "raw_file": "/root/r3-evidence-aa6583a-20261204/r3-0b/noise/gemm/noise-4T.json",
+      "raw_sha256": "85fa90f2eca9155da698d86d71b0c5204c9f2a348acbd34d40c0618d0527704a"
+    },
+    "3mm/1T": {
+      "median": 9.9093915,
+      "maximum_relative_deviation": 0.002538299147833781,
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.004108791909859286,
+      "warmups_per_block": 5,
+      "iqr_method": "linear inclusive percentile",
+      "policy": "Repeat-of-Medians-v1.1",
+      "raw_file": "/root/r3-evidence-aa6583a-20261204/r3-0b/noise/3mm/noise-1T.json",
+      "raw_sha256": "b125120b93fdb0b24ffbbc1da9321b4b857e3ca6f913b205d1143f9ff617eeba"
+    },
+    "3mm/4T": {
+      "median": 2.703905,
+      "maximum_relative_deviation": 0.0013227165895252665,
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.007844333669257225,
+      "warmups_per_block": 5,
+      "iqr_method": "linear inclusive percentile",
+      "policy": "Repeat-of-Medians-v1.1",
+      "raw_file": "/root/r3-evidence-aa6583a-20261204/r3-0b/noise/3mm/noise-4T.json",
+      "raw_sha256": "12951030b0b0c86b88db16816befa650906c72733a64ce6d0b08d722d894bf71"
+    }
+  },
+  "boot_id": "adfdaf3d-05bb-4797-80b2-9168afeda1e4",
+  "environment": {
+    "cpu": "Intel Xeon 6982P-C",
+    "vcpus": 8,
+    "physical_cores": 4,
+    "smt": 2,
+    "l1d_kib": 48,
+    "l1i_kib": 64,
+    "l2_mib": 2,
+    "l3_mib": 504,
+    "line_bytes": 64,
+    "driver_affinity": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "timing_profile": {
+      "primary_cpu": 4,
+      "cpu_affinity": [
+        4,
+        2,
+        6,
+        0
+      ]
+    },
+    "libraries": {
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/libtiramisu.so": "edb29c405a418c9866b954631226fe0755dc650bff466603b4eeeab3dee64f43",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/libtiramisu_auto_scheduler.so": "33013bfd2b90499bdc7dcb708a2c029c69d11968d1a085ce08e48a78e5899ce1",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14.0.0": "727dc73f96eb82970c4cf2cc7caf25c48730532d8c688b0cb11096e84fa46f77",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libautoschedule_adams2019.so": "3bacc0df8602d1819f00293e3b6a32126a4be37367391a4d8db5353afa42d1f6",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libautoschedule_li2018.so": "e6868bcf3711be14da78effed310a6f7cbf1384f5fd4ba81d3c2316b48a2191b",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libautoschedule_mullapudi2016.so": "7adbd4b0307142d331f31095432fd5f970e324b69663ef250897871669a0dff7",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libLLVM-14.so.1": "ccce431f05a3d35ef57db281637506c793731c5b7ca08c7e0f6a7b5d5fdc97c7",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libclang-14.so.14.0.0": "7d33f06ae903a2cdfada29672a0f19ae82353f7e0c6e74c66a21b1e4aba219c5",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib/libclang-cpp.so.14": "3f913de9188588a5c04240f6814a6d3020f6a1075e956fb59f680e6a4958ccd1",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib/libomp.so.5": "0387cd34848772e4a9558f562a54791863459b5e6b187d77641be1519388d5d3",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libisl.so.23.1.0": "4a5c6ce131566c1adea6c4cf0206f19c7748b5d198e01c3b6463d5dc34ba87a9",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libnuma.so.1.0.0": "3582bce922d99959ee3eb6b7d686c0b99e14c2135616ad4d9d608b2118a7e78c",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libslang.so.2.3.2": "0ff07817ba60356e709ef0062c071489c1fc1b6617880d969de18753b8d674f6",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libtraceevent.so.1.3.3": "aad4e56b392a6e285554612e21ca83b485add6867179f151f673dd21a4caef6a",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libtracefs.so.1.2.5": "6ff262c8c827059bbb9c69654a5d0f0f6dd3161f7233c6a57886dd5ebf97327a",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libunwind-coredump.so.0.0.0": "f94a928e9f3e915939f46a2d630ba9946b2fa90dcf58579089bc3b40f409ddc5",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libunwind-ptrace.so.0.0.0": "f791a9b0b01faa13a65ee066d2351d2e38a23d6c3752f75eebeaf0fc5c7d56f4",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8.0.1": "1077e265bdd76ed4f2d628ea29150eb98f5c7c8f5a30004a561e6e93a2a6f097",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+      "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libTiraLibCPP.so": "a03d329f478d87514c9a1f652a322095878379bb0d5db9ed57ab493b9cd83a7f",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libtiramisu.so": "edb29c405a418c9866b954631226fe0755dc650bff466603b4eeeab3dee64f43",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libtiramisu_auto_scheduler.so": "9a7d2620fd499fcbb08bcc218562019404fe0db17fff5373b8ff58c19d8036a2",
+      "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src/libTiraLibCPP.so": "a03d329f478d87514c9a1f652a322095878379bb0d5db9ed57ab493b9cd83a7f"
+    },
+    "libraries_digest": "26af917d29eed2dc25d82bd8118aa5572ed0dc4e15ac3e6a29de34d7edcdab81",
+    "manual_c_observation": {
+      "observation": "AFTER_R3C_ENTRY_FAILURE_NOT_A_NATIVE_CENSUS_RECEIPT",
+      "hardware": {
+        "cpu_models": [
+          "Intel(R) Xeon(R) 6982P-C"
+        ],
+        "arch": "x86_64",
+        "driver_affinity": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "online_cpus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "physical_cores": {
+          "0": [
+            0,
+            0
+          ],
+          "1": [
+            0,
+            0
+          ],
+          "2": [
+            0,
+            1
+          ],
+          "3": [
+            0,
+            1
+          ],
+          "4": [
+            0,
+            2
+          ],
+          "5": [
+            0,
+            2
+          ],
+          "6": [
+            0,
+            3
+          ],
+          "7": [
+            0,
+            3
+          ]
+        },
+        "caches": [
+          {
+            "cpu": 0,
+            "level": 1,
+            "type": "Data",
+            "size": "48K",
+            "line_bytes": 64,
+            "shared": "0-1"
+          },
+          {
+            "cpu": 0,
+            "level": 1,
+            "type": "Instruction",
+            "size": "64K",
+            "line_bytes": 64,
+            "shared": "0-1"
+          },
+          {
+            "cpu": 0,
+            "level": 2,
+            "type": "Unified",
+            "size": "2048K",
+            "line_bytes": 64,
+            "shared": "0-1"
+          },
+          {
+            "cpu": 0,
+            "level": 3,
+            "type": "Unified",
+            "size": "516096K",
+            "line_bytes": 64,
+            "shared": "0-7"
+          },
+          {
+            "cpu": 1,
+            "level": 1,
+            "type": "Data",
+            "size": "48K",
+            "line_bytes": 64,
+            "shared": "0-1"
+          },
+          {
+            "cpu": 1,
+            "level": 1,
+            "type": "Instruction",
+            "size": "64K",
+            "line_bytes": 64,
+            "shared": "0-1"
+          },
+          {
+            "cpu": 1,
+            "level": 2,
+            "type": "Unified",
+            "size": "2048K",
+            "line_bytes": 64,
+            "shared": "0-1"
+          },
+          {
+            "cpu": 1,
+            "level": 3,
+            "type": "Unified",
+            "size": "516096K",
+            "line_bytes": 64,
+            "shared": "0-7"
+          },
+          {
+            "cpu": 2,
+            "level": 1,
+            "type": "Data",
+            "size": "48K",
+            "line_bytes": 64,
+            "shared": "2-3"
+          },
+          {
+            "cpu": 2,
+            "level": 1,
+            "type": "Instruction",
+            "size": "64K",
+            "line_bytes": 64,
+            "shared": "2-3"
+          },
+          {
+            "cpu": 2,
+            "level": 2,
+            "type": "Unified",
+            "size": "2048K",
+            "line_bytes": 64,
+            "shared": "2-3"
+          },
+          {
+            "cpu": 2,
+            "level": 3,
+            "type": "Unified",
+            "size": "516096K",
+            "line_bytes": 64,
+            "shared": "0-7"
+          },
+          {
+            "cpu": 3,
+            "level": 1,
+            "type": "Data",
+            "size": "48K",
+            "line_bytes": 64,
+            "shared": "2-3"
+          },
+          {
+            "cpu": 3,
+            "level": 1,
+            "type": "Instruction",
+            "size": "64K",
+            "line_bytes": 64,
+            "shared": "2-3"
+          },
+          {
+            "cpu": 3,
+            "level": 2,
+            "type": "Unified",
+            "size": "2048K",
+            "line_bytes": 64,
+            "shared": "2-3"
+          },
+          {
+            "cpu": 3,
+            "level": 3,
+            "type": "Unified",
+            "size": "516096K",
+            "line_bytes": 64,
+            "shared": "0-7"
+          },
+          {
+            "cpu": 4,
+            "level": 1,
+            "type": "Data",
+            "size": "48K",
+            "line_bytes": 64,
+            "shared": "4-5"
+          },
+          {
+            "cpu": 4,
+            "level": 1,
+            "type": "Instruction",
+            "size": "64K",
+            "line_bytes": 64,
+            "shared": "4-5"
+          },
+          {
+            "cpu": 4,
+            "level": 2,
+            "type": "Unified",
+            "size": "2048K",
+            "line_bytes": 64,
+            "shared": "4-5"
+          },
+          {
+            "cpu": 4,
+            "level": 3,
+            "type": "Unified",
+            "size": "516096K",
+            "line_bytes": 64,
+            "shared": "0-7"
+          },
+          {
+            "cpu": 5,
+            "level": 1,
+            "type": "Data",
+            "size": "48K",
+            "line_bytes": 64,
+            "shared": "4-5"
+          },
+          {
+            "cpu": 5,
+            "level": 1,
+            "type": "Instruction",
+            "size": "64K",
+            "line_bytes": 64,
+            "shared": "4-5"
+          },
+          {
+            "cpu": 5,
+            "level": 2,
+            "type": "Unified",
+            "size": "2048K",
+            "line_bytes": 64,
+            "shared": "4-5"
+          },
+          {
+            "cpu": 5,
+            "level": 3,
+            "type": "Unified",
+            "size": "516096K",
+            "line_bytes": 64,
+            "shared": "0-7"
+          },
+          {
+            "cpu": 6,
+            "level": 1,
+            "type": "Data",
+            "size": "48K",
+            "line_bytes": 64,
+            "shared": "6-7"
+          },
+          {
+            "cpu": 6,
+            "level": 1,
+            "type": "Instruction",
+            "size": "64K",
+            "line_bytes": 64,
+            "shared": "6-7"
+          },
+          {
+            "cpu": 6,
+            "level": 2,
+            "type": "Unified",
+            "size": "2048K",
+            "line_bytes": 64,
+            "shared": "6-7"
+          },
+          {
+            "cpu": 6,
+            "level": 3,
+            "type": "Unified",
+            "size": "516096K",
+            "line_bytes": 64,
+            "shared": "0-7"
+          },
+          {
+            "cpu": 7,
+            "level": 1,
+            "type": "Data",
+            "size": "48K",
+            "line_bytes": 64,
+            "shared": "6-7"
+          },
+          {
+            "cpu": 7,
+            "level": 1,
+            "type": "Instruction",
+            "size": "64K",
+            "line_bytes": 64,
+            "shared": "6-7"
+          },
+          {
+            "cpu": 7,
+            "level": 2,
+            "type": "Unified",
+            "size": "2048K",
+            "line_bytes": 64,
+            "shared": "6-7"
+          },
+          {
+            "cpu": 7,
+            "level": 3,
+            "type": "Unified",
+            "size": "516096K",
+            "line_bytes": 64,
+            "shared": "0-7"
+          }
+        ],
+        "l3_bytes": 528482304,
+        "machine_id": "825f84c203de4a8d94365c75d395f7cb",
+        "boot_id": "adfdaf3d-05bb-4797-80b2-9168afeda1e4",
+        "flags": [
+          "3dnowprefetch",
+          "abm",
+          "adx",
+          "aes",
+          "amx_bf16",
+          "amx_int8",
+          "amx_tile",
+          "aperfmperf",
+          "apic",
+          "arat",
+          "arch_capabilities",
+          "arch_lbr",
+          "arch_perfmon",
+          "avx",
+          "avx2",
+          "avx512_bf16",
+          "avx512_bitalg",
+          "avx512_fp16",
+          "avx512_vbmi2",
+          "avx512_vnni",
+          "avx512_vpopcntdq",
+          "avx512bw",
+          "avx512cd",
+          "avx512dq",
+          "avx512f",
+          "avx512ifma",
+          "avx512vbmi",
+          "avx512vl",
+          "avx_vnni",
+          "bmi1",
+          "bmi2",
+          "bts",
+          "bus_lock_detect",
+          "cldemote",
+          "clflush",
+          "clflushopt",
+          "clwb",
+          "cmov",
+          "constant_tsc",
+          "cpuid",
+          "cpuid_fault",
+          "cx16",
+          "cx8",
+          "de",
+          "dtes64",
+          "dts",
+          "enqcmd",
+          "erms",
+          "f16c",
+          "flush_l1d",
+          "fma",
+          "fpu",
+          "fsgsbase",
+          "fsrm",
+          "fxsr",
+          "gfni",
+          "ht",
+          "hypervisor",
+          "ibpb",
+          "ibrs",
+          "ibrs_enhanced",
+          "ida",
+          "invpcid",
+          "invpcid_single",
+          "lahf_lm",
+          "lm",
+          "mca",
+          "mce",
+          "md_clear",
+          "mmx",
+          "monitor",
+          "movbe",
+          "movdir64b",
+          "movdiri",
+          "msr",
+          "mtrr",
+          "nonstop_tsc",
+          "nopl",
+          "nx",
+          "ospke",
+          "pae",
+          "pat",
+          "pcid",
+          "pclmulqdq",
+          "pdcm",
+          "pdpe1gb",
+          "pebs",
+          "pge",
+          "pku",
+          "pni",
+          "popcnt",
+          "pse",
+          "pse36",
+          "rdpid",
+          "rdrand",
+          "rdseed",
+          "rdtscp",
+          "rep_good",
+          "sep",
+          "serialize",
+          "sha_ni",
+          "smap",
+          "smep",
+          "ss",
+          "ssbd",
+          "sse",
+          "sse2",
+          "sse4_1",
+          "sse4_2",
+          "ssse3",
+          "stibp",
+          "syscall",
+          "tsc",
+          "tsc_adjust",
+          "tsc_known_freq",
+          "tsxldtrk",
+          "umip",
+          "vaes",
+          "vme",
+          "vpclmulqdq",
+          "waitpkg",
+          "wbnoinvd",
+          "x2apic",
+          "xgetbv1",
+          "xsave",
+          "xsavec",
+          "xsaveopt",
+          "xsaves",
+          "xtopology"
+        ]
+      },
+      "libraries": {
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/libtiramisu.so": "edb29c405a418c9866b954631226fe0755dc650bff466603b4eeeab3dee64f43",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/tbuild-current/libtiramisu_auto_scheduler.so": "33013bfd2b90499bdc7dcb708a2c029c69d11968d1a085ce08e48a78e5899ce1",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libHalide.so.14.0.0": "727dc73f96eb82970c4cf2cc7caf25c48730532d8c688b0cb11096e84fa46f77",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libautoschedule_adams2019.so": "3bacc0df8602d1819f00293e3b6a32126a4be37367391a4d8db5353afa42d1f6",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libautoschedule_li2018.so": "e6868bcf3711be14da78effed310a6f7cbf1384f5fd4ba81d3c2316b48a2191b",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/halide14/lib/libautoschedule_mullapudi2016.so": "7adbd4b0307142d331f31095432fd5f970e324b69663ef250897871669a0dff7",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libLLVM-14.so.1": "ccce431f05a3d35ef57db281637506c793731c5b7ca08c7e0f6a7b5d5fdc97c7",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libclang-14.so.14.0.0": "7d33f06ae903a2cdfada29672a0f19ae82353f7e0c6e74c66a21b1e4aba219c5",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib/libclang-cpp.so.14": "3f913de9188588a5c04240f6814a6d3020f6a1075e956fb59f680e6a4958ccd1",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/llvm-14/lib/libomp.so.5": "0387cd34848772e4a9558f562a54791863459b5e6b187d77641be1519388d5d3",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libisl.so.23.1.0": "4a5c6ce131566c1adea6c4cf0206f19c7748b5d198e01c3b6463d5dc34ba87a9",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libnuma.so.1.0.0": "3582bce922d99959ee3eb6b7d686c0b99e14c2135616ad4d9d608b2118a7e78c",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libslang.so.2.3.2": "0ff07817ba60356e709ef0062c071489c1fc1b6617880d969de18753b8d674f6",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libtraceevent.so.1.3.3": "aad4e56b392a6e285554612e21ca83b485add6867179f151f673dd21a4caef6a",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libtracefs.so.1.2.5": "6ff262c8c827059bbb9c69654a5d0f0f6dd3161f7233c6a57886dd5ebf97327a",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libunwind-coredump.so.0.0.0": "f94a928e9f3e915939f46a2d630ba9946b2fa90dcf58579089bc3b40f409ddc5",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libunwind-ptrace.so.0.0.0": "f791a9b0b01faa13a65ee066d2351d2e38a23d6c3752f75eebeaf0fc5c7d56f4",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libunwind-x86_64.so.8.0.1": "1077e265bdd76ed4f2d628ea29150eb98f5c7c8f5a30004a561e6e93a2a6f097",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/apt/sysroot/usr/lib/x86_64-linux-gnu/libunwind.so.8.0.1": "5d1f6f104f79698e137c9f17c4b0317dfd96816c0eb6a87c50619a41472ca382",
+        "/usr/lib/x86_64-linux-gnu/libz.so.1.2.11": "64c206f0146cc58bbddc4f22054436f4ff278f5a554aa3ce6921ddf7e9133370",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libTiraLibCPP.so": "a03d329f478d87514c9a1f652a322095878379bb0d5db9ed57ab493b9cd83a7f",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libtiramisu.so": "edb29c405a418c9866b954631226fe0755dc650bff466603b4eeeab3dee64f43",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/install-current/lib/libtiramisu_auto_scheduler.so": "9a7d2620fd499fcbb08bcc218562019404fe0db17fff5373b8ff58c19d8036a2",
+        "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/dependencies/cppbuild-current/src/libTiraLibCPP.so": "a03d329f478d87514c9a1f652a322095878379bb0d5db9ed57ab493b9cd83a7f"
+      },
+      "toolchain": {
+        "CC": {
+          "command": "/usr/bin/gcc",
+          "realpath": "/usr/bin/x86_64-linux-gnu-gcc-11",
+          "sha256": "821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89"
+        },
+        "CXX": {
+          "command": "/usr/bin/g++",
+          "realpath": "/usr/bin/x86_64-linux-gnu-g++-11",
+          "sha256": "2360901d864cf10bfd6296e261cb2c14053552a80377761ab07146ec9ec9a2c0"
+        }
+      },
+      "boot_equal_to_r3b": true,
+      "libraries_equal_to_r3b": true,
+      "requested_driver_affinity": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "frozen_timing_profile": "execution_profile:\n  primary_cpu: 4\n  cpu_affinity: [4,2,6,0]\n",
+      "r3c_internal_environment_receipt": "NOT_CREATED_ENTRY_FAILED",
+      "actual_bin_link": "/root/autodl-tmp/ComPilot-research/feasibility-v1.1/P0.5/verify/bin",
+      "r3c_entry_exit": 1,
+      "http_requests": 0
+    }
+  },
+  "r3b": {
+    "status": "FAIL",
+    "error": "invalid search configuration",
+    "entry_budget_limit": 0,
+    "frozen_config_requires": "budget_limit > 0",
+    "planned_slots": 40,
+    "unique_candidates": 32,
+    "executed_candidates": 0,
+    "finalizers": 0,
+    "groups": [
+      {
+        "id": "01-gemm-MEDIUM-s17-C/c10",
+        "status": "INITIALIZATION_FAILED",
+        "candidate_results": "UNKNOWN",
+        "finalizer": "NOT_RUN"
+      },
+      {
+        "id": "08-gemm-MEDIUM-s89-C/c1",
+        "status": "NOT_STARTED",
+        "candidate_results": "UNKNOWN",
+        "finalizer": "NOT_RUN"
+      },
+      {
+        "id": "08-gemm-MEDIUM-s89-C/c7",
+        "status": "NOT_STARTED",
+        "candidate_results": "UNKNOWN",
+        "finalizer": "NOT_RUN"
+      },
+      {
+        "id": "08-gemm-MEDIUM-s89-C/c13",
+        "status": "NOT_STARTED",
+        "candidate_results": "UNKNOWN",
+        "finalizer": "NOT_RUN"
+      },
+      {
+        "id": "24-3mm-MEDIUM-s17-C/c6",
+        "status": "NOT_STARTED",
+        "candidate_results": "UNKNOWN",
+        "finalizer": "NOT_RUN"
+      }
+    ]
+  },
+  "r3c": {
+    "status": "ENTRY_FAILED",
+    "error": "resource escapes source root",
+    "native_workers_started": 0,
+    "cases": [
+      {
+        "kernel": "gemm",
+        "split": "development",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "3mm",
+        "split": "development",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "atax",
+        "split": "development",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "covariance",
+        "split": "development",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "jacobi-2d",
+        "split": "development",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "fdtd-2d",
+        "split": "development",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "seidel-2d",
+        "split": "development",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "cholesky",
+        "split": "development",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "2mm",
+        "split": "holdout",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "mvt",
+        "split": "holdout",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "durbin",
+        "split": "holdout",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      },
+      {
+        "kernel": "ludcmp",
+        "split": "holdout",
+        "medium_root_bve": "UNKNOWN_NOT_RUN",
+        "large_root": "UNKNOWN_NOT_RUN",
+        "primitives": "UNKNOWN_NOT_RUN",
+        "p_four_way_counts": null
+      }
+    ]
+  },
+  "p_interpretation": {
+    "pass_g2_unknown_bounds": "No observations",
+    "g2_rejected": "No observations",
+    "valid_no_expansion": "No observations",
+    "expanded": "No observations"
+  },
+  "evidence": [
+    {
+      "archive": "r3-0b-native-aa6583a-20261204.tar.gz",
+      "sha256": "c037f8acae9d17ef018a10446d70912453f0b5df4a6b5c199c50fea03895d1c7",
+      "files_verified": 130,
+      "status": "PASS"
+    },
+    {
+      "archive": "r3-0c-native-aa6583a-20261204.tar.gz",
+      "sha256": "6bb5b65f066583eeceed3a13b15b836dc10f776359b4cb6b9167dd6f3eb1c2da",
+      "files_verified": 18,
+      "status": "PASS"
+    }
+  ],
+  "integrity": "Frozen code and archive unchanged; 1928/1928 verified",
+  "subsequent_authorization": "User subsequently authorized minimal repairs with 修; this attempt is preserved and never overwritten."
+}

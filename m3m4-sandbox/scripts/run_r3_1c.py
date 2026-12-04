@@ -17,6 +17,26 @@ def plan(stage):
             max_http_requests=config['max_http_requests'],max_candidate_attempts=config['max_candidate_attempts']) for k in config['stages'][stage]],
         automatic_next_stage=False)
 
+def assert_root_before_post(session,backend,sink):
+    receipt=dict(event='FIRST_POST_ROOT_ASSERTION',status='FAIL')
+    try:
+        request=session.request();c=request['compiler_semantic_environment']
+        binding=backend.root_access.audit['status'];access=c['access'];p=c['primitives']
+        tested=[row[p['columns'].index('tested')] for row in p['rows']]
+        expressions=access['expressions'];dependences=access['proven_dependences']
+        receipt.update(ROOT_ACCESS_BINDING=binding,expression_count=len(expressions),
+            proven_dependences=dependences,native_tested=tested)
+        if not (binding=='BOUND' and expressions and dependences=='UNKNOWN' and tested
+                and all(type(n) is int and n==0 for n in tested)):
+            raise RuntimeError('first POST ROOT CSE assertions failed')
+        prepared=session.post.prepare(request,post_index=0)
+        receipt.update(input_tokens=prepared['input_tokens'],
+            payload_sha256=sha256(json.dumps(prepared['payload'],sort_keys=True,separators=(',',':')).encode()).hexdigest(),status='PASS')
+    except Exception as exc:
+        receipt['error']=repr(exc);raise RuntimeError('first POST blocked: '+str(exc)) from exc
+    finally:sink(receipt)
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--stage',choices=['sentinel','remaining'],default='sentinel')
     p.add_argument('--execute',action='store_true');p.add_argument('--sentinel-reviewed',action='store_true')
@@ -72,6 +92,7 @@ def main(argv=None):
                         temperature=m['temperature'],top_p=m['top_p'],timeout=a.timeout)
                     session=Session(runtime.root_state,backend,post,program_id=spec['kernel'],cse_enabled=True,
                         http_limit=spec['max_http_requests'],candidate_limit=spec['max_candidate_attempts'],sink=sink,root_access=backend.root_access)
+                    assert_root_before_post(session,backend,sink)
                     result=session.run();coverage=any(r.get('validation_status')=='VALID' and r.get('E',0)>0 for r in session.f.log)
                     results.append(dict(kernel=spec['kernel'],native_coverage=coverage,**result))
                     if not coverage:raise RuntimeError('native coverage UNKNOWN; stop without selective retry')

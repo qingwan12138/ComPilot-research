@@ -10,10 +10,10 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'m3m4-sandbox'))
 CONFIG=ROOT/'m3m4-sandbox/r3/smoke.json'
 
-def plan(stage):
+def plan(stage,seed=None):
     config=json.loads(CONFIG.read_bytes())
     return dict(stage=stage,execute=False,config_sha256=sha256(CONFIG.read_bytes()).hexdigest(),
-        runs=[dict(kernel=k,size=config['size'],seed=config['seed'],cse_enabled=True,
+        runs=[dict(kernel=k,size=config['size'],seed=config['seed'] if seed is None else seed,cse_enabled=True,
             max_http_requests=config['max_http_requests'],max_candidate_attempts=config['max_candidate_attempts']) for k in config['stages'][stage]],
         automatic_next_stage=False)
 
@@ -42,7 +42,8 @@ def main(argv=None):
     p.add_argument('--execute',action='store_true');p.add_argument('--sentinel-reviewed',action='store_true')
     for k in ('out','snapshot','pilot','tokenizer','gpu-receipt','reference-environment','sentinel-gate'):p.add_argument('--'+k,type=Path)
     p.add_argument('--receipt-nonce');p.add_argument('--minimum-free-gib',type=float,default=8.)
-    a=p.parse_args(argv);planned=plan(a.stage)
+    p.add_argument('--seed',type=int,default=101)
+    a=p.parse_args(argv);planned=plan(a.stage,a.seed)
     if not a.execute:print(json.dumps(planned,indent=2));return
     if sys.platform!='linux':raise ValueError('--execute requires provisioned Linux')
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT).strip():raise ValueError('clean reviewed commit required')

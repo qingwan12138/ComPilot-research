@@ -3,13 +3,13 @@ from pathlib import Path
 from copy import deepcopy
 import pytest
 from phase2_g.state import State
-from r3.cse import build_cse, compact, detailed, augment_request, scan, token_count, GROUPS
+from r3.cse import build_cse, compact, detailed, augment_request, scan, token_count, GROUPS, bind_record
 from test_r3_foundations import root, parallel_state
 
 DEV=('gemm','3mm','atax','covariance','jacobi-2d','fdtd-2d','seidel-2d','cholesky')
 def case(name):
     x=json.loads((Path(__file__).parent/'test_r3_1b_data'/f'{name}.json').read_bytes())
-    return State.from_dict(x['state']),x['record']
+    state=State.from_dict(x['state']);return state,bind_record(state,x['record'])
 def make(name):
     state,record=case(name)
     return build_cse(state,serial=0,program_id=name,workload_size='MEDIUM',record=record)

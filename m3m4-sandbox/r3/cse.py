@@ -2,6 +2,7 @@
 from copy import deepcopy
 import json
 import re
+from hashlib import sha256
 from itertools import combinations
 from phase2_g.state import State
 from .grounding import axis_proof, normalize
@@ -12,7 +13,7 @@ from .prompt import sanitize
 GROUPS=('identity','receivers','axes','bounds','access','primitives','parameters','history','feedback')
 OPS=('Parallelize','Tile2D','Tile3D','Unroll','Interchange','Reverse','Skew','Fuse')
 CONDITIONS={
-    'Parallelize':'One native axis; complete shared owners; native dependence legality required.',
+    'Parallelize':'L0/L1 only; one native axis; complete shared owners; native dependence legality required.',
     'Tile2D':'Two consecutive axes in one compatible scope; positive sizes; native legality required.',
     'Tile3D':'Three consecutive axes in one compatible scope; positive sizes; native legality required.',
     'Unroll':'One axis; integer factor >=2 within known extent; native legality required.',
@@ -23,6 +24,13 @@ CONDITIONS={
 
 def wire(value):
     return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False)
+
+def evidence_identity(state):
+    return dict(program=state.program,state_id=state.state_id,certificate=sha256(wire(state.to_dict()).encode()).hexdigest())
+
+def bind_record(state,record):
+    """Archive reader binds metadata to the actual sealed State, never tree alone."""
+    result=deepcopy(record);result['certified_identity']=evidence_identity(state);return result
 
 def token_count(value):
     """Exact Unicode lexical count, NOT a model-token estimate."""
@@ -81,7 +89,7 @@ def build_cse(state,*,serial,program_id,workload_size,target_profile='UNKNOWN',r
     """
     State.from_dict(state.to_dict())
     if type(serial) is not int or serial<0:raise ValueError('short serial required')
-    if record is not None and record.get('semantics',{}).get('tree')!=state.tree:
+    if record is not None and (record.get('certified_identity')!=evidence_identity(state) or record.get('semantics',{}).get('tree')!=state.tree):
         raise ValueError('metadata does not belong to this certified state')
     record=record or {};tree=state.tree;unknown=['certified dependence relations','performance/feedback unless supplied']
     roles=[r for group in state.prompt_contract(serial)['SCOPE_GROUPS'] for r in group['roles']]
@@ -125,6 +133,12 @@ def build_cse(state,*,serial,program_id,workload_size,target_profile='UNKNOWN',r
         receivers.append(dict(receiver_id=receiver,computation_ids=list(block),computation_names=list(block),computations=comps))
     if any(c['pieces']=='UNKNOWN' or c['uncertainty']=='UNKNOWN' for r in receivers for c in r['computations']):unknown.append('pieces/uncertainty not recorded')
     if not metadata:unknown.append('access metadata absent for current state')
+    def current_interface(dsl):
+        try:
+            normalize(state,serial,dict(control='APPLY_DELTA',base_state_id=f'S{serial}',state_version=serial,deltas=[dsl]),enabled=True,expected_base_id=state.state_id)
+            return dict(stage='G2',structural_status='PASS',native_legality='NOT_PROBED')
+        except ValueError as exc:
+            return dict(stage='G2' if hasattr(exc,'normalization') else 'G1.1',structural_status='BINDING_REJECTED',reason=getattr(exc,'status','UNKNOWN'),native_legality='NOT_PROBED')
     geometric=list(structural_targets(state));primitives=[]
     for op in OPS:
         targets=[]
@@ -140,7 +154,7 @@ def build_cse(state,*,serial,program_id,workload_size,target_profile='UNKNOWN',r
             feasible=healthy and native=='CERTIFIED' and witness.get('legality') is True and bool(witness.get('isl_ast'))
             infeasible=healthy and native=='illegal' and witness.get('legality') is False
             try:
-                normalize(state,serial,dict(control='APPLY_DELTA',base_state_id=f'S{serial}',state_version=state.version,deltas=[t['dsl']]),enabled=True,expected_base_id=state.state_id)
+                normalize(state,serial,dict(control='APPLY_DELTA',base_state_id=f'S{serial}',state_version=serial,deltas=[t['dsl']]),enabled=True,expected_base_id=state.state_id)
                 current=dict(stage='G2',coordinate_adapter='R3.1A',status='PASS')
             except ValueError as exc:
                 current=dict(stage='G2' if hasattr(exc,'normalization') else 'G1.1',coordinate_adapter='R3.1A',
@@ -155,7 +169,7 @@ def build_cse(state,*,serial,program_id,workload_size,target_profile='UNKNOWN',r
         tested=len(targets);seen={t['dsl'] for t in targets}
         omitted=[t for t in geometric if t['op']==op and t['dsl'] not in seen]
         targets.extend(dict(dsl=t['dsl'],receiver=t['receiver'],levels=t['levels'],factors=t['factors'],other=t['other'],
-            feasibility='NOT_PROBED',native_binder_status='NOT_PROBED',historical_interface='NOT_PROBED',current_interface='NOT_PROBED',evidence_path='structural enumeration only') for t in omitted)
+            feasibility='NOT_PROBED',native_binder_status='NOT_PROBED',historical_interface='NOT_PROBED',current_interface=current_interface(t['dsl']),evidence_path='structural enumeration only') for t in omitted)
         primitives.append(dict(operation=op,structural_preconditions=CONDITIONS[op],scope='exact target and exact certified state only',
             default_feasibility='NOT_PROBED',targets=targets,coverage=dict(tested=tested,
             native_certified=sum(t['feasibility']=='PROVEN_FEASIBLE' for t in targets),
@@ -164,7 +178,7 @@ def build_cse(state,*,serial,program_id,workload_size,target_profile='UNKNOWN',r
     parameters=[]
     for i,t in enumerate(t for t in geometric if t['op'] in ('Tile2D','Tile3D','Unroll')):
         if t.get('base_state_id')!=state.state_id:raise ValueError('parameter target belongs to another state')
-        response=dict(control='APPLY_DELTA',base_state_id=f'S{serial}',state_version=state.version,deltas=[t['dsl']])
+        response=dict(control='APPLY_DELTA',base_state_id=f'S{serial}',state_version=serial,deltas=[t['dsl']])
         try:
             normalized,_=normalize(state,serial,response,enabled=True,expected_base_id=state.state_id)
             plans,audit=instantiate(state,serial,normalized,remaining=4)
@@ -196,7 +210,7 @@ def build_cse(state,*,serial,program_id,workload_size,target_profile='UNKNOWN',r
         remaining_budget=dict(http='UNKNOWN',candidates='UNKNOWN'),exploration=dict(anchor='UNKNOWN',remaining_depth='UNKNOWN'),retained_states='UNKNOWN')
     if feedback is not None:fb.update(deepcopy(feedback))
     c=dict(identity=dict(program_id=program_id,workload_size=workload_size,target_profile=target_profile,state_id=f'S{serial}',
-        state_version=state.version,analysis_version='r3.1b-cse-v1',analysis_status='PARTIAL',unknown_facts=unknown),
+        state_version=serial,analysis_version='r3.1c-cse-v2',analysis_status='PARTIAL',unknown_facts=unknown),
         receivers=receivers,axes=axes,bounds=bounds,access=dict(dependence_status='ACCESS_METADATA_ONLY' if metadata else 'UNKNOWN',
         proven_dependences='UNKNOWN',relations=access),primitives=primitives,
         parameters=dict(axis_bounds=deepcopy(bounds),targets=parameters,unprobed_targets='UNKNOWN',policy='frozen P v2; no ranked parameters emitted'),
@@ -220,14 +234,20 @@ def compact(cse):
     conflicts=[b for b in cse['bounds'] if 'conflicting_alias_bounds' in b]
     if conflicts:c['bounds']['conflicting_alias_bounds']=deepcopy(conflicts)
     c['access']=dict(dependence_status=cse['access']['dependence_status'],proven_dependences=cse['access']['proven_dependences'],
+        expressions=[dict(computation=r['computation_id'],write=r['metadata'].get('write_access_relation','UNKNOWN'),
+            reads=[a.get('access_str','UNKNOWN') for a in r['metadata'].get('accesses',[])],
+            reduction=r['metadata'].get('comp_is_reduction','UNKNOWN')) for r in cse['access']['relations'] if isinstance(r['metadata'],dict)],
         detail_query='access/<computation_id>; expressions are metadata, never a dependence proof')
     c['primitives']=table(['operation','tested','native_certified','native_illegal','omitted'],
         [dict(operation=p['operation'],**p['coverage']) for p in cse['primitives']])
     c['primitives']['detail_query']='primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality'
+    c['primitives']['structural_preconditions']={p['operation']:p['structural_preconditions'] for p in cse['primitives']}
+    c['primitives']['structural_status_is_not_native_legality']=True
     grouped={}
     for p in cse['parameters']['targets']:
-        key=(p['status'],p['fallback_reason']);grouped.setdefault(key,[]).append(p['target'])
-    c['parameters']=dict(target_statuses=dict(columns=['status','fallback_reason','targets'],rows=[[s,r,ts] for (s,r),ts in grouped.items()]),
+        op=p['target'].split('.',1)[1].split('(',1)[0]
+        key=(op,p['status'],p['fallback_reason']);grouped[key]=grouped.get(key,0)+1
+    c['parameters']=dict(native_parameter_legality='UNKNOWN',target_statuses=dict(columns=['primitive','status','fallback_reason','count'],rows=[[op,s,r,n] for (op,s,r),n in grouped.items()]),
         bounds_source='bounds',unprobed_targets=cse['parameters']['unprobed_targets'],detail_query=['group','parameters'])
     scan(c);return c
 

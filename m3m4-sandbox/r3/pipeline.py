@@ -15,11 +15,16 @@ from .prompt import sanitize, payload_bytes
 
 
 class Foundations:
-    def __init__(self,root,*,http_limit=30,candidate_limit=30):
+    def __init__(self,root,*,http_limit=30,candidate_limit=30,event_sink=None):
         if root.prefix:raise ValueError('R3 starts from ROOT')
         self.manager=StateManager(root);self.budget=Budget(http_limit,candidate_limit)
         self.serials={root.state_id:0};self.log=[];self.history=[];self.stopped=False
         self.certified=CertifiedFilter();self.certified.observe(root);self.elf=ElfCache();self.evidence={}
+        self.event_sink=event_sink or (lambda row:None)
+
+    def reserve_candidate(self):
+        self.budget.candidate()
+        self.event_sink(dict(status='CANDIDATE_RESERVED',candidate_ordinal=self.budget.candidates))
 
     def request(self):
         if self.stopped or not self.budget.remaining or self.budget.http>=self.budget.http_limit:return None
@@ -37,6 +42,8 @@ class Foundations:
         raw['state_management']=m.feedback(self.serials)
         if self.history and 'idempotence' in self.history[-1]:
             raw['idempotence_feedback']=deepcopy(self.history[-1]['idempotence'])
+        if self.history and 'cohort_outcomes' in self.history[-1]:
+            raw['cohort_feedback']=deepcopy(self.history[-1]['cohort_outcomes'])
         self.log.append(dict(status='REQUEST_INTERNAL',request=deepcopy(raw)))
         return sanitize(raw,self.serials)
 
@@ -49,8 +56,7 @@ class Foundations:
             self.history[-1]['idempotence']={k:deepcopy(row[k]) for k in ('status','members','proven_indices','unproven_indices','policy')}
             self.history[-1]['idempotence']['members']=[{k:deepcopy(member[k]) for k in ('index','action','status')} for member in row['members']]
 
-    @staticmethod
-    def _callback(row,phase,callback,*args):
+    def _callback(self,row,phase,callback,*args):
         """Keep phase-local receipts and costs even when a callback raises.
 
         Callbacks may checkpoint via keyword-only record_receipt (phase-cumulative
@@ -59,6 +65,7 @@ class Foundations:
         """
         receipts=row.setdefault('callback_receipts',{})
         receipts[phase]={'B':1} if phase=='build' else {}
+        self.event_sink(dict(status='PHASE_RESERVED',phase=phase,candidate_ordinal=row['candidate_ordinal'],receipt=deepcopy(receipts[phase])))
         progress=False
         def merge(receipt):
             nonlocal progress
@@ -67,6 +74,7 @@ class Foundations:
             receipts[phase].update(deepcopy(receipt))
             row.update({k:v for k,v in receipt.items() if k not in ('B','V','E','physical_cost','state','callback_receipts')})
             if phase=='certify' and 'state' in receipt:row['state']=receipt['state']
+            self.event_sink(dict(status='PHASE_RECEIPT',phase=phase,candidate_ordinal=row['candidate_ordinal'],receipt=deepcopy(receipt)))
         try:
             try:supports_progress='record_receipt' in inspect.signature(callback).parameters
             except (ValueError,TypeError):supports_progress=False
@@ -111,7 +119,7 @@ class Foundations:
                 self.manager.select(identity,remaining=self.budget.remaining)
             proof=parallel_noop(parent,response,serial)
             if proof['status']!='UNKNOWN':
-                self.budget.candidate();row=dict(proof,candidate_ordinal=self.budget.candidates,B=0,V=0,E=0)
+                self.reserve_candidate();row=dict(proof,candidate_ordinal=self.budget.candidates,B=0,V=0,E=0)
                 self._rejected_feedback(response,row)
                 self.manager.rejected_attempt()
                 self.log.append(row);return [row]
@@ -119,14 +127,14 @@ class Foundations:
             plans,receipt=instantiate(parent,serial,normalized,remaining=self.budget.remaining)
             self.log.append(dict(status='PARAMETER_COHORT',parent_state_id=identity,mapping=mapping,instantiation=receipt,plans=deepcopy(plans)))
         except ValueError as exc:
-            self.budget.candidate()
+            self.reserve_candidate()
             self.manager.rejected_attempt()
             row=dict(status=getattr(exc,'status','INVALID_SUBMISSION'),reason=str(exc),candidate_ordinal=self.budget.candidates,B=0,V=0,E=0)
             self._rejected_feedback(response,row)
             self.log.append(row);return [row]
         frozen=parent.to_dict()
         for plan in plans:
-            self.budget.candidate()
+            self.reserve_candidate()
             row=dict(candidate_ordinal=self.budget.candidates,parent_state_id=identity,proposal=deepcopy(plan),B=0,V=0,E=0)
             try:
                 certification=self._callback(row,'certify',certify,parent,deepcopy(plan));ensure_safe_outcome(row)
@@ -150,9 +158,10 @@ class Foundations:
                 if not artifact.get('elf_sha256'):
                     row['status']='ARTIFACT_UNAVAILABLE';ensure_safe_outcome(row)
                 from .evidence import RuntimeContract
-                if type(contract) is not RuntimeContract:
+                runtime_contract=contract(artifact) if callable(contract) else contract
+                if type(runtime_contract) is not RuntimeContract:
                     raise RuntimeError('trusted runtime evidence contract required')
-                bound_contract=contract.bind(artifact)
+                bound_contract=runtime_contract.bind(artifact)
                 if self.elf.key(artifact['elf_sha256'],bound_contract) is None:
                     raise RuntimeError('invalid ELF SHA-256 or incomplete measurement contract')
                 reuse=self.elf.lookup(artifact['elf_sha256'],bound_contract,child.state_id)
@@ -170,6 +179,7 @@ class Foundations:
                 if parent.to_dict()!=frozen:
                     self.stopped=True;raise RuntimeError('cohort parent mutated')
                 self.budget.record_cost(row);rows.append(row);self.log.append(row)
+                self.event_sink(dict(status='CANDIDATE_FINISHED',result=deepcopy(row)))
         valid=[r for r in rows if r.get('validation_status')=='VALID' and r.get('measurement_status')=='CONFIRMED' and r.get('state') is not None]
         if valid:
             import math
@@ -191,5 +201,9 @@ class Foundations:
             last=max(valid,key=lambda r:r['speedup']) if valid else rows[-1]
             self.history.append(dict(parent_state_id=identity,response=deepcopy(response),status=last.get('status'),
                 transition=deepcopy(last.get('transition',{})),measurement=deepcopy(last.get('measurement')),
-                measurement_status=last.get('measurement_status')))
+                measurement_status=last.get('measurement_status'),cohort_outcomes=[dict(
+                    candidate_ordinal=r['candidate_ordinal'],parent_state_id=identity,status=r.get('status'),
+                    proposal=deepcopy(r.get('proposal')),measurement_status=r.get('measurement_status'),
+                    validation_status=r.get('validation_status'),speedup=r.get('speedup'),
+                    noise_flagged=r.get('measurement',{}).get('noise_flagged'),reason=r.get('reason')) for r in rows]))
         return rows

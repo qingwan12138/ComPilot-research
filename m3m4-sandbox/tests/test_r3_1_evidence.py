@@ -23,20 +23,20 @@ def evidence(tmp_path):
     key=MeasurementCacheKey(ArtifactCacheKey(digest(elf)),KernelCodeKey('kernel','b'*64,'c'*64,'d'*64,'EM_X86_64','sysv'),
         'gemm-MEDIUM','source',(2,),'io','cc','llvm','halide','tiralib',('-O3',),'target','execution',1,(0,),'paired','baseline','verify')
     dims=dict(program=dict(workload=key.workload,source=key.source),input=dict(shape=[2],io_contract='io'),
-        validation=dict(verification_contract='verify',verifier=file(verifier),reference=file(ref)),
-        measurement=dict(protocol='paired',paired_baseline='baseline'),
+        validation=dict(verification_contract='verify',verifier=file(verifier),reference=file(ref),seed=20261127,input_mode='generated'),
+        measurement=dict(protocol='paired',paired_baseline='baseline',execution={n:dict(cpus=[0],threads=1) for n in ('baseline','serial','parallel')}),
         hardware=dict(cpu_model='fixture CPU',architecture='EM_X86_64',abi='sysv',boot_id='boot'),
         libraries=dict(loaded=[file(lib)]),target=dict(compiler='cc',llvm='llvm',halide='halide',tiralib='tiralib',flags=['-O3'],profile='target'),
         affinity=dict(cpus=[0],execution_profile='execution'),threads=dict(count=1))
     manifest=tmp_path/'runtime.json';write(manifest,dims)
     runtime=RuntimeContract(tmp_path,manifest,digest(manifest))
-    artifact=dict(B=1,elf_path=str(elf),elf_sha256=digest(elf),key=key)
+    artifact=dict(parallel=False,B=1,elf_path=str(elf),elf_sha256=digest(elf),key=key)
     validation=json.loads((Path(__file__).resolve().parents[2]/'P0.5/verify/raw/function_gemm_MEDIUM.json').read_text())
     validation['library_sha256']=digest(elf)
     vp=tmp_path/'validation.json';write(vp,validation)
     validation.update(validation_status='VALID',validation_ref=str(vp),validation_sha256=digest(vp),so_sha256=digest(elf),measurement_key=key.digest)
     raw=tmp_path/'times.jsonl';raw.write_text('\n'.join(json.dumps(dict(phase='measured',block=block,arm=arm,ms=ms,
-        sha256=digest(elf) if arm=='candidate' else 'baseline',affinity=[0],configured_threads=1))
+        sha256=digest(elf) if arm=='candidate' else 'baseline',affinity=[0],configured_threads=1,actual_cpus_after=[0],actual_threads=1))
         for block in range(3) for arm,ms in [('baseline',2),('candidate',1)])+'\n')
     measurement=dict(measurement_status='CONFIRMED',measurement_key=key.digest,paired_speedup=2.,scaled_MAD=0.,noise_flagged=False,
         measurement_ref=str(raw),paired_raw_sha256=digest(raw),validation_ref=str(vp),validation_sha256=digest(vp),
@@ -121,8 +121,8 @@ def test_valid_distinct_runtime_contract_cannot_reuse(tmp_path,dimension):
     elif dimension=='libraries':
         p=tmp_path/'otherlib.so';p.write_bytes(b'other');new['libraries']['loaded']=[dict(path=str(p),sha256=digest(p))]
     elif dimension=='target':new['target']['flags']=['-O2'];key=replace(key,compile_options=('-O2',))
-    elif dimension=='affinity':new['affinity']['cpus']=[1];key=replace(key,cpu_affinity=(1,))
-    elif dimension=='threads':new['threads']['count']=2;key=replace(key,threads=2)
+    elif dimension=='affinity':new['affinity']['cpus']=[1];new['measurement']['execution']['parallel']['cpus']=[1];key=replace(key,cpu_affinity=(1,))
+    elif dimension=='threads':new['threads']['count']=2;new['measurement']['execution']['parallel']['threads']=2;key=replace(key,threads=2)
     build['key']=key;p=tmp_path/'other-runtime.json';write(p,new);other=RuntimeContract(tmp_path,p,digest(p)).bind(build)
     assert cache.lookup(build['elf_sha256'],other,'new') is None
 

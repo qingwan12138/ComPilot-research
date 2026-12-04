@@ -1,0 +1,4274 @@
+{
+  "stage": "R3.1C.1",
+  "scope": "LOCAL_OFFLINE_ONLY",
+  "archive_sha256": "a347cd08063575cc4ef1d665617ab693b68ff591c3608856626e55977a761aaf",
+  "archive_unchanged": true,
+  "sources": [
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/gemm-MEDIUM/root-state.json",
+      "sha256": "b442313d733d7155a9b5ef66b4575d49a84b1ea0745b55355b27e792985d36a8"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/gemm-MEDIUM/result.json",
+      "sha256": "90d2d02ec357ddc8e5771b257f26d471cb55db9f7f00bc62c64f546b80f31e01"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/gemm-MEDIUM/native/run/program.json",
+      "sha256": "6aed5a3ce09c2958c940fd2fb606037100687b5b55e870879cb68dfcb76bca84"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/3mm-MEDIUM/root-state.json",
+      "sha256": "1ae57bf2a319985e5b97b13f1e578b3d088cfeb0d7112b0ba090853c288e91c0"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/3mm-MEDIUM/result.json",
+      "sha256": "528d1d5d4382d7a07f71b0b0411a6a1009dba04ed15f3656105ab6649a8ec14b"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/3mm-MEDIUM/native/run/program.json",
+      "sha256": "710d5c0a4629314c882fd52e2c7a5895bd63fc8b3f9efcee8e6c4e6db7e217ba"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/atax-MEDIUM/root-state.json",
+      "sha256": "c9c283f7cea9e3f5b343aee422cf4838fe974f9ceed5d2ae44a18a7fb49619fd"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/atax-MEDIUM/result.json",
+      "sha256": "6ca2a6ae58c265866ea0523fa5e6e7c807b192f0979cc8514667c0c6c3eaef37"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/atax-MEDIUM/native/run/program.json",
+      "sha256": "2550d57d8b462e22888f44f98d084f524e90583bc75660ccd0c71d305d988185"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/covariance-MEDIUM/root-state.json",
+      "sha256": "6649f0cc8e68e2fae7e486e8389205ffd93e1b010747340e4fa2fd6122579874"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/covariance-MEDIUM/result.json",
+      "sha256": "4663b61e561286238abd2376ed37b40603d74b664b2b0dc2c5c8b9ea97d0ad02"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/covariance-MEDIUM/native/run/program.json",
+      "sha256": "96d76a26733a4f72c2d3e4c243ef0491d80d24842e41d4960f5c69defdad775f"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/jacobi-2d-MEDIUM/root-state.json",
+      "sha256": "b02ed00c415481baabd48c46dbe14f4920c1d0cc44f9578a436ad45574b14da0"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/jacobi-2d-MEDIUM/result.json",
+      "sha256": "baeb585b6e21c3fed40c53761e1add2098f7c39c067a3bab58a547f161d03ab4"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/jacobi-2d-MEDIUM/native/run/program.json",
+      "sha256": "0c95c39a6b189f20b0a9a80195e896b41bb12e61bcc6061f3ebc3b0c378130ee"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/fdtd-2d-MEDIUM/root-state.json",
+      "sha256": "fad149ce07de0e187ba2d0cc80acf419a9d7d3bcf26a97ac1d4124729c316c77"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/fdtd-2d-MEDIUM/result.json",
+      "sha256": "1ed6f6b4ad2c2135d01d1d742f15e621f512a0d32956ed87737af459dc0ee1eb"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/fdtd-2d-MEDIUM/native/run/program.json",
+      "sha256": "179dc8b7c11d60c352a655abe4eb3c96f02684b3f99eebd6991c75fc76d4cb57"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/seidel-2d-MEDIUM/root-state.json",
+      "sha256": "a6604bb88369847e83985b313f4af27871010992553cb2ceca8915f1f1271e76"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/seidel-2d-MEDIUM/result.json",
+      "sha256": "657d5efccea43c05d099acdd0f154b71b6ba27d04a77deb0d1001c94aa7665aa"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/seidel-2d-MEDIUM/native/run/program.json",
+      "sha256": "63745c5e14c1ed1f773bdb6e50ba6dde94f497f8e4a6f133f751971bf396fd44"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/cholesky-MEDIUM/root-state.json",
+      "sha256": "1e97a6a0fce4ed9a71703036403541c8c440737e098ec0cee124b4f61d7ad6ca"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/cholesky-MEDIUM/result.json",
+      "sha256": "1e298d31c11c4616f561a193c94fda2db4f10b6d3e77dc87fc603cc62facdb04"
+    },
+    {
+      "member": "r3-evidence-77528c8-retry1-20261204/r3-0c/cholesky-MEDIUM/native/run/program.json",
+      "sha256": "9a8d435b5fd6f40ae9a2cf5376adf6491537a8c67b51d84bb2db5c16f023f10e"
+    }
+  ],
+  "tokenizer": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "status": "MISSING",
+    "files": {
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    "local_files_only": true
+  },
+  "operators": [
+    {
+      "operator": "gemm",
+      "online_compact": {
+        "identity": {
+          "program_id": "gemm",
+          "workload_size": "MEDIUM",
+          "target_profile": "UNKNOWN",
+          "state_id": "S0",
+          "state_version": 0,
+          "analysis_version": "r3.1c-cse-v2",
+          "analysis_status": "PARTIAL",
+          "unknown_facts": [
+            "certified dependence relations",
+            "performance/feedback unless supplied",
+            "pieces/uncertainty not recorded",
+            "access metadata absent for current state"
+          ]
+        },
+        "receivers": {
+          "columns": [
+            "receiver_id",
+            "computation_id",
+            "read_buffers",
+            "write_buffer",
+            "reduction",
+            "pieces",
+            "uncertainty"
+          ],
+          "rows": [
+            [
+              "comp00",
+              "C_init",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp01",
+              "C_out",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ]
+          ]
+        },
+        "axes": {
+          "columns": [
+            "axis_id",
+            "native_node_id",
+            "parent_axis_id",
+            "owners",
+            "ownership",
+            "aliases"
+          ],
+          "rows": [
+            [
+              "X0",
+              [
+                "C_init",
+                0
+              ],
+              null,
+              [
+                "C_init",
+                "C_out"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp00",
+                  "C_init",
+                  "@S0.comp00.i",
+                  0
+                ],
+                [
+                  "comp01",
+                  "C_out",
+                  "@S0.comp01.i",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X1",
+              [
+                "C_init",
+                1
+              ],
+              "X0",
+              [
+                "C_init"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp00",
+                  "C_init",
+                  "@S0.comp00.j",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X2",
+              [
+                "C_out",
+                1
+              ],
+              "X0",
+              [
+                "C_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp01",
+                  "C_out",
+                  "@S0.comp01.k",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X3",
+              [
+                "C_out",
+                2
+              ],
+              "X2",
+              [
+                "C_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp01",
+                  "C_out",
+                  "@S0.comp01.j_0",
+                  2
+                ]
+              ]
+            ]
+          ],
+          "alias_columns": [
+            "receiver",
+            "computation",
+            "role",
+            "level"
+          ]
+        },
+        "bounds": {
+          "columns": [
+            "axis_id",
+            "lower",
+            "upper",
+            "condition",
+            "extent",
+            "classification",
+            "dependent_axes"
+          ],
+          "rows": [
+            [
+              "X0",
+              0,
+              200,
+              "c1 <= 199",
+              200,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X1",
+              0,
+              220,
+              "c3 <= 219",
+              220,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X2",
+              0,
+              240,
+              "c3 <= 239",
+              240,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X3",
+              0,
+              220,
+              "c5 <= 219",
+              220,
+              "STATIC_NUMERIC",
+              []
+            ]
+          ]
+        },
+        "access": {
+          "dependence_status": "UNKNOWN",
+          "proven_dependences": "UNKNOWN",
+          "expressions": [],
+          "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+        },
+        "primitives": {
+          "columns": [
+            "operation",
+            "tested",
+            "native_certified",
+            "native_illegal",
+            "omitted"
+          ],
+          "rows": [
+            [
+              "Parallelize",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "Tile2D",
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              "Tile3D",
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              "Unroll",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "Interchange",
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              "Reverse",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "Skew",
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              "Fuse",
+              0,
+              0,
+              0,
+              4
+            ]
+          ],
+          "detail_query": "primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality",
+          "structural_preconditions": {
+            "Parallelize": "L0/L1 only; one native axis; complete shared owners; native dependence legality required.",
+            "Tile2D": "Two consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Tile3D": "Three consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Unroll": "One axis; integer factor >=2 within known extent; native legality required.",
+            "Interchange": "Two distinct compatible axes; native legality required.",
+            "Reverse": "One axis; native legality required.",
+            "Skew": "Two compatible axes; native solver and legality required.",
+            "Fuse": "Two receivers with compatible scopes; native binding and legality required."
+          },
+          "structural_status_is_not_native_legality": true
+        },
+        "parameters": {
+          "native_parameter_legality": "UNKNOWN",
+          "target_statuses": {
+            "columns": [
+              "primitive",
+              "status",
+              "fallback_reason",
+              "count"
+            ],
+            "rows": [
+              [
+                "Tile2D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                2
+              ],
+              [
+                "Unroll",
+                "INSTANTIATED",
+                null,
+                5
+              ],
+              [
+                "Tile2D",
+                "INSTANTIATED",
+                null,
+                1
+              ],
+              [
+                "Tile3D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                1
+              ]
+            ]
+          },
+          "bounds_source": "bounds",
+          "unprobed_targets": "UNKNOWN",
+          "detail_query": [
+            "group",
+            "parameters"
+          ]
+        },
+        "history": {
+          "prefix": [],
+          "executed_transforms": [],
+          "parallel_nodes": [],
+          "parent_state": "NONE",
+          "duplicate_facts": [],
+          "unproven_duplicates": "UNKNOWN",
+          "recent_rejections": []
+        },
+        "feedback": {
+          "parent": {
+            "state_id": "NONE",
+            "speedup": "UNKNOWN"
+          },
+          "active": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "incumbent": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "confirmation": "UNKNOWN",
+          "noise": "UNKNOWN",
+          "remaining_budget": {
+            "http": 6,
+            "candidates": 12
+          },
+          "exploration": null,
+          "retained_states": [
+            {
+              "state_id": "S0",
+              "speedup": 1.0,
+              "classification": "root"
+            }
+          ],
+          "recent_cohort": []
+        },
+        "ranking": null,
+        "ordering": "native AST line; receiver/computation canonical order; fixed primitive enum, no optimization priority"
+      },
+      "archive_access_example": {
+        "dependence_status": "ACCESS_METADATA_ONLY",
+        "proven_dependences": "UNKNOWN",
+        "expressions": [
+          {
+            "computation": "C_init",
+            "write": "{ C_init[i, j] -> b_C[i' = i, j' = j] }",
+            "reads": [
+              "C(i, j)"
+            ],
+            "reduction": false
+          },
+          {
+            "computation": "C_out",
+            "write": "{ C_out[i, k, j] -> b_C[i, j] }",
+            "reads": [
+              "C(i, j)",
+              "A(i, k)",
+              "B(k, j)"
+            ],
+            "reduction": true
+          }
+        ],
+        "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+      },
+      "base_tokens": null,
+      "full_tokens": null,
+      "cse_increment_tokens": null,
+      "compact_tokens": null,
+      "growth": [
+        {
+          "simulated_rounds": 1,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 3,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 5,
+          "tokens": null
+        }
+      ],
+      "count_status": "MISSING",
+      "native_tested": 0,
+      "analysis_status": "PARTIAL"
+    },
+    {
+      "operator": "3mm",
+      "online_compact": {
+        "identity": {
+          "program_id": "3mm",
+          "workload_size": "MEDIUM",
+          "target_profile": "UNKNOWN",
+          "state_id": "S0",
+          "state_version": 0,
+          "analysis_version": "r3.1c-cse-v2",
+          "analysis_status": "PARTIAL",
+          "unknown_facts": [
+            "certified dependence relations",
+            "performance/feedback unless supplied",
+            "pieces/uncertainty not recorded",
+            "access metadata absent for current state"
+          ]
+        },
+        "receivers": {
+          "columns": [
+            "receiver_id",
+            "computation_id",
+            "read_buffers",
+            "write_buffer",
+            "reduction",
+            "pieces",
+            "uncertainty"
+          ],
+          "rows": [
+            [
+              "comp00",
+              "AB_init",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp01",
+              "AB",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp02",
+              "CD_init",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp03",
+              "CD",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp04",
+              "E_init",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp05",
+              "E",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ]
+          ]
+        },
+        "axes": {
+          "columns": [
+            "axis_id",
+            "native_node_id",
+            "parent_axis_id",
+            "owners",
+            "ownership",
+            "aliases"
+          ],
+          "rows": [
+            [
+              "X0",
+              [
+                "AB_init",
+                0
+              ],
+              null,
+              [
+                "AB",
+                "AB_init"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp00",
+                  "AB_init",
+                  "@S0.comp00.i",
+                  0
+                ],
+                [
+                  "comp01",
+                  "AB",
+                  "@S0.comp01.i",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X1",
+              [
+                "AB_init",
+                1
+              ],
+              "X0",
+              [
+                "AB",
+                "AB_init"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp00",
+                  "AB_init",
+                  "@S0.comp00.l",
+                  1
+                ],
+                [
+                  "comp01",
+                  "AB",
+                  "@S0.comp01.l",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X2",
+              [
+                "AB",
+                2
+              ],
+              "X1",
+              [
+                "AB"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp01",
+                  "AB",
+                  "@S0.comp01.k",
+                  2
+                ]
+              ]
+            ],
+            [
+              "X3",
+              [
+                "CD_init",
+                0
+              ],
+              null,
+              [
+                "CD",
+                "CD_init"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp02",
+                  "CD_init",
+                  "@S0.comp02.l_1",
+                  0
+                ],
+                [
+                  "comp03",
+                  "CD",
+                  "@S0.comp03.l_1",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X4",
+              [
+                "CD_init",
+                1
+              ],
+              "X3",
+              [
+                "CD",
+                "CD_init"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp02",
+                  "CD_init",
+                  "@S0.comp02.m",
+                  1
+                ],
+                [
+                  "comp03",
+                  "CD",
+                  "@S0.comp03.m",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X5",
+              [
+                "CD",
+                2
+              ],
+              "X4",
+              [
+                "CD"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp03",
+                  "CD",
+                  "@S0.comp03.j",
+                  2
+                ]
+              ]
+            ],
+            [
+              "X6",
+              [
+                "E_init",
+                0
+              ],
+              null,
+              [
+                "E",
+                "E_init"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp04",
+                  "E_init",
+                  "@S0.comp04.i_1",
+                  0
+                ],
+                [
+                  "comp05",
+                  "E",
+                  "@S0.comp05.i_1",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X7",
+              [
+                "E_init",
+                1
+              ],
+              "X6",
+              [
+                "E",
+                "E_init"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp04",
+                  "E_init",
+                  "@S0.comp04.m_1",
+                  1
+                ],
+                [
+                  "comp05",
+                  "E",
+                  "@S0.comp05.m_1",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X8",
+              [
+                "E",
+                2
+              ],
+              "X7",
+              [
+                "E"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp05",
+                  "E",
+                  "@S0.comp05.l_3",
+                  2
+                ]
+              ]
+            ]
+          ],
+          "alias_columns": [
+            "receiver",
+            "computation",
+            "role",
+            "level"
+          ]
+        },
+        "bounds": {
+          "columns": [
+            "axis_id",
+            "lower",
+            "upper",
+            "condition",
+            "extent",
+            "classification",
+            "dependent_axes"
+          ],
+          "rows": [
+            [
+              "X0",
+              0,
+              180,
+              "c1 <= 179",
+              180,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X1",
+              0,
+              190,
+              "c3 <= 189",
+              190,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X2",
+              0,
+              200,
+              "c5 <= 199",
+              200,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X3",
+              0,
+              190,
+              "c1 <= 189",
+              190,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X4",
+              0,
+              210,
+              "c3 <= 209",
+              210,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X5",
+              0,
+              220,
+              "c5 <= 219",
+              220,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X6",
+              0,
+              180,
+              "c1 <= 179",
+              180,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X7",
+              0,
+              210,
+              "c3 <= 209",
+              210,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X8",
+              0,
+              190,
+              "c5 <= 189",
+              190,
+              "STATIC_NUMERIC",
+              []
+            ]
+          ]
+        },
+        "access": {
+          "dependence_status": "UNKNOWN",
+          "proven_dependences": "UNKNOWN",
+          "expressions": [],
+          "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+        },
+        "primitives": {
+          "columns": [
+            "operation",
+            "tested",
+            "native_certified",
+            "native_illegal",
+            "omitted"
+          ],
+          "rows": [
+            [
+              "Parallelize",
+              0,
+              0,
+              0,
+              15
+            ],
+            [
+              "Tile2D",
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              "Tile3D",
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              "Unroll",
+              0,
+              0,
+              0,
+              15
+            ],
+            [
+              "Interchange",
+              0,
+              0,
+              0,
+              12
+            ],
+            [
+              "Reverse",
+              0,
+              0,
+              0,
+              15
+            ],
+            [
+              "Skew",
+              0,
+              0,
+              0,
+              9
+            ],
+            [
+              "Fuse",
+              0,
+              0,
+              0,
+              66
+            ]
+          ],
+          "detail_query": "primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality",
+          "structural_preconditions": {
+            "Parallelize": "L0/L1 only; one native axis; complete shared owners; native dependence legality required.",
+            "Tile2D": "Two consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Tile3D": "Three consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Unroll": "One axis; integer factor >=2 within known extent; native legality required.",
+            "Interchange": "Two distinct compatible axes; native legality required.",
+            "Reverse": "One axis; native legality required.",
+            "Skew": "Two compatible axes; native solver and legality required.",
+            "Fuse": "Two receivers with compatible scopes; native binding and legality required."
+          },
+          "structural_status_is_not_native_legality": true
+        },
+        "parameters": {
+          "native_parameter_legality": "UNKNOWN",
+          "target_statuses": {
+            "columns": [
+              "primitive",
+              "status",
+              "fallback_reason",
+              "count"
+            ],
+            "rows": [
+              [
+                "Tile2D",
+                "INSTANTIATED",
+                null,
+                6
+              ],
+              [
+                "Unroll",
+                "INSTANTIATED",
+                null,
+                15
+              ],
+              [
+                "Tile2D",
+                "FALLBACK_ORIGINAL",
+                "missing affected level",
+                3
+              ],
+              [
+                "Tile3D",
+                "FALLBACK_ORIGINAL",
+                "missing affected level",
+                3
+              ]
+            ]
+          },
+          "bounds_source": "bounds",
+          "unprobed_targets": "UNKNOWN",
+          "detail_query": [
+            "group",
+            "parameters"
+          ]
+        },
+        "history": {
+          "prefix": [],
+          "executed_transforms": [],
+          "parallel_nodes": [],
+          "parent_state": "NONE",
+          "duplicate_facts": [],
+          "unproven_duplicates": "UNKNOWN",
+          "recent_rejections": []
+        },
+        "feedback": {
+          "parent": {
+            "state_id": "NONE",
+            "speedup": "UNKNOWN"
+          },
+          "active": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "incumbent": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "confirmation": "UNKNOWN",
+          "noise": "UNKNOWN",
+          "remaining_budget": {
+            "http": 6,
+            "candidates": 12
+          },
+          "exploration": null,
+          "retained_states": [
+            {
+              "state_id": "S0",
+              "speedup": 1.0,
+              "classification": "root"
+            }
+          ],
+          "recent_cohort": []
+        },
+        "ranking": null,
+        "ordering": "native AST line; receiver/computation canonical order; fixed primitive enum, no optimization priority"
+      },
+      "archive_access_example": {
+        "dependence_status": "ACCESS_METADATA_ONLY",
+        "proven_dependences": "UNKNOWN",
+        "expressions": [
+          {
+            "computation": "AB_init",
+            "write": "{ AB_init[i, l] -> b_AB[i' = i, l' = l] }",
+            "reads": [],
+            "reduction": false
+          },
+          {
+            "computation": "AB",
+            "write": "{ AB[i, l, k] -> b_AB[i, l] }",
+            "reads": [
+              "AB_inp(i, l)",
+              "A(i, k)",
+              "B(k, l)"
+            ],
+            "reduction": true
+          },
+          {
+            "computation": "CD_init",
+            "write": "{ CD_init[l, m] -> b_CD[l' = l, m' = m] }",
+            "reads": [],
+            "reduction": false
+          },
+          {
+            "computation": "CD",
+            "write": "{ CD[l, m, j] -> b_CD[l, m] }",
+            "reads": [
+              "CD_inp(l, m)",
+              "C(l, j)",
+              "D(j, m)"
+            ],
+            "reduction": true
+          },
+          {
+            "computation": "E_init",
+            "write": "{ E_init[i, m] -> b_E[i' = i, m' = m] }",
+            "reads": [],
+            "reduction": false
+          },
+          {
+            "computation": "E",
+            "write": "{ E[i, m, l] -> b_E[i, m] }",
+            "reads": [
+              "E_inp(i, m)",
+              "AB_inp(i, l)",
+              "CD_inp(l, m)"
+            ],
+            "reduction": true
+          }
+        ],
+        "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+      },
+      "base_tokens": null,
+      "full_tokens": null,
+      "cse_increment_tokens": null,
+      "compact_tokens": null,
+      "growth": [
+        {
+          "simulated_rounds": 1,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 3,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 5,
+          "tokens": null
+        }
+      ],
+      "count_status": "MISSING",
+      "native_tested": 0,
+      "analysis_status": "PARTIAL"
+    },
+    {
+      "operator": "atax",
+      "online_compact": {
+        "identity": {
+          "program_id": "atax",
+          "workload_size": "MEDIUM",
+          "target_profile": "UNKNOWN",
+          "state_id": "S0",
+          "state_version": 0,
+          "analysis_version": "r3.1c-cse-v2",
+          "analysis_status": "PARTIAL",
+          "unknown_facts": [
+            "certified dependence relations",
+            "performance/feedback unless supplied",
+            "pieces/uncertainty not recorded",
+            "access metadata absent for current state"
+          ]
+        },
+        "receivers": {
+          "columns": [
+            "receiver_id",
+            "computation_id",
+            "read_buffers",
+            "write_buffer",
+            "reduction",
+            "pieces",
+            "uncertainty"
+          ],
+          "rows": [
+            [
+              "comp00",
+              "y_init",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp01",
+              "Ax_init",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp02",
+              "Ax",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp03",
+              "y",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ]
+          ]
+        },
+        "axes": {
+          "columns": [
+            "axis_id",
+            "native_node_id",
+            "parent_axis_id",
+            "owners",
+            "ownership",
+            "aliases"
+          ],
+          "rows": [
+            [
+              "X0",
+              [
+                "y_init",
+                0
+              ],
+              null,
+              [
+                "y_init"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp00",
+                  "y_init",
+                  "@S0.comp00.j_0",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X1",
+              [
+                "Ax_init",
+                0
+              ],
+              null,
+              [
+                "Ax",
+                "Ax_init",
+                "y"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp01",
+                  "Ax_init",
+                  "@S0.comp01.i",
+                  0
+                ],
+                [
+                  "comp02",
+                  "Ax",
+                  "@S0.comp02.i",
+                  0
+                ],
+                [
+                  "comp03",
+                  "y",
+                  "@S0.comp03.i",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X2",
+              [
+                "Ax",
+                1
+              ],
+              "X1",
+              [
+                "Ax"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp02",
+                  "Ax",
+                  "@S0.comp02.j",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X3",
+              [
+                "y",
+                1
+              ],
+              "X1",
+              [
+                "y"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp03",
+                  "y",
+                  "@S0.comp03.j_1",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "alias_columns": [
+            "receiver",
+            "computation",
+            "role",
+            "level"
+          ]
+        },
+        "bounds": {
+          "columns": [
+            "axis_id",
+            "lower",
+            "upper",
+            "condition",
+            "extent",
+            "classification",
+            "dependent_axes"
+          ],
+          "rows": [
+            [
+              "X0",
+              0,
+              410,
+              "c1 <= 409",
+              410,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X1",
+              0,
+              390,
+              "c1 <= 389",
+              390,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X2",
+              0,
+              410,
+              "c3 <= 409",
+              410,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X3",
+              0,
+              410,
+              "c3 <= 409",
+              410,
+              "STATIC_NUMERIC",
+              []
+            ]
+          ]
+        },
+        "access": {
+          "dependence_status": "UNKNOWN",
+          "proven_dependences": "UNKNOWN",
+          "expressions": [],
+          "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+        },
+        "primitives": {
+          "columns": [
+            "operation",
+            "tested",
+            "native_certified",
+            "native_illegal",
+            "omitted"
+          ],
+          "rows": [
+            [
+              "Parallelize",
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              "Tile2D",
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              "Tile3D",
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              "Unroll",
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              "Interchange",
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              "Reverse",
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              "Skew",
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              "Fuse",
+              0,
+              0,
+              0,
+              14
+            ]
+          ],
+          "detail_query": "primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality",
+          "structural_preconditions": {
+            "Parallelize": "L0/L1 only; one native axis; complete shared owners; native dependence legality required.",
+            "Tile2D": "Two consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Tile3D": "Three consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Unroll": "One axis; integer factor >=2 within known extent; native legality required.",
+            "Interchange": "Two distinct compatible axes; native legality required.",
+            "Reverse": "One axis; native legality required.",
+            "Skew": "Two compatible axes; native solver and legality required.",
+            "Fuse": "Two receivers with compatible scopes; native binding and legality required."
+          },
+          "structural_status_is_not_native_legality": true
+        },
+        "parameters": {
+          "native_parameter_legality": "UNKNOWN",
+          "target_statuses": {
+            "columns": [
+              "primitive",
+              "status",
+              "fallback_reason",
+              "count"
+            ],
+            "rows": [
+              [
+                "Unroll",
+                "INSTANTIATED",
+                null,
+                6
+              ],
+              [
+                "Tile2D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                2
+              ]
+            ]
+          },
+          "bounds_source": "bounds",
+          "unprobed_targets": "UNKNOWN",
+          "detail_query": [
+            "group",
+            "parameters"
+          ]
+        },
+        "history": {
+          "prefix": [],
+          "executed_transforms": [],
+          "parallel_nodes": [],
+          "parent_state": "NONE",
+          "duplicate_facts": [],
+          "unproven_duplicates": "UNKNOWN",
+          "recent_rejections": []
+        },
+        "feedback": {
+          "parent": {
+            "state_id": "NONE",
+            "speedup": "UNKNOWN"
+          },
+          "active": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "incumbent": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "confirmation": "UNKNOWN",
+          "noise": "UNKNOWN",
+          "remaining_budget": {
+            "http": 6,
+            "candidates": 12
+          },
+          "exploration": null,
+          "retained_states": [
+            {
+              "state_id": "S0",
+              "speedup": 1.0,
+              "classification": "root"
+            }
+          ],
+          "recent_cohort": []
+        },
+        "ranking": null,
+        "ordering": "native AST line; receiver/computation canonical order; fixed primitive enum, no optimization priority"
+      },
+      "archive_access_example": {
+        "dependence_status": "ACCESS_METADATA_ONLY",
+        "proven_dependences": "UNKNOWN",
+        "expressions": [
+          {
+            "computation": "y_init",
+            "write": "{ y_init[j] -> b_y[j' = j] }",
+            "reads": [],
+            "reduction": false
+          },
+          {
+            "computation": "Ax_init",
+            "write": "{ Ax_init[i] -> b_Ax[i' = i] }",
+            "reads": [],
+            "reduction": false
+          },
+          {
+            "computation": "Ax",
+            "write": "{ Ax[i, j] -> b_Ax[i] }",
+            "reads": [
+              "Ax_inp(i)",
+              "A(i, j)",
+              "x(j)"
+            ],
+            "reduction": true
+          },
+          {
+            "computation": "y",
+            "write": "{ y[i, j] -> b_y[j] }",
+            "reads": [
+              "y_inp(j)",
+              "A(i, j)",
+              "Ax_inp(i)"
+            ],
+            "reduction": true
+          }
+        ],
+        "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+      },
+      "base_tokens": null,
+      "full_tokens": null,
+      "cse_increment_tokens": null,
+      "compact_tokens": null,
+      "growth": [
+        {
+          "simulated_rounds": 1,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 3,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 5,
+          "tokens": null
+        }
+      ],
+      "count_status": "MISSING",
+      "native_tested": 0,
+      "analysis_status": "PARTIAL"
+    },
+    {
+      "operator": "covariance",
+      "online_compact": {
+        "identity": {
+          "program_id": "covariance",
+          "workload_size": "MEDIUM",
+          "target_profile": "UNKNOWN",
+          "state_id": "S0",
+          "state_version": 0,
+          "analysis_version": "r3.1c-cse-v2",
+          "analysis_status": "PARTIAL",
+          "unknown_facts": [
+            "certified dependence relations",
+            "performance/feedback unless supplied",
+            "pieces/uncertainty not recorded",
+            "access metadata absent for current state"
+          ]
+        },
+        "receivers": {
+          "columns": [
+            "receiver_id",
+            "computation_id",
+            "read_buffers",
+            "write_buffer",
+            "reduction",
+            "pieces",
+            "uncertainty"
+          ],
+          "rows": [
+            [
+              "comp00",
+              "mean_div",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp00",
+              "mean_init",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp01",
+              "mean_sum",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp02",
+              "data_sub",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp03",
+              "cov_div",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp03",
+              "cov_init",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp03",
+              "cov_sym",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp04",
+              "cov_prod",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ]
+          ]
+        },
+        "axes": {
+          "columns": [
+            "axis_id",
+            "native_node_id",
+            "parent_axis_id",
+            "owners",
+            "ownership",
+            "aliases"
+          ],
+          "rows": [
+            [
+              "X0",
+              [
+                "mean_init",
+                0
+              ],
+              null,
+              [
+                "mean_div",
+                "mean_init",
+                "mean_sum"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp00",
+                  "mean_div",
+                  "@S0.comp00.j",
+                  0
+                ],
+                [
+                  "comp00",
+                  "mean_init",
+                  "@S0.comp00.j~2",
+                  0
+                ],
+                [
+                  "comp01",
+                  "mean_sum",
+                  "@S0.comp01.j",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X1",
+              [
+                "mean_sum",
+                1
+              ],
+              "X0",
+              [
+                "mean_sum"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp01",
+                  "mean_sum",
+                  "@S0.comp01.l",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X2",
+              [
+                "data_sub",
+                0
+              ],
+              null,
+              [
+                "data_sub"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp02",
+                  "data_sub",
+                  "@S0.comp02.l_0",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X3",
+              [
+                "data_sub",
+                1
+              ],
+              "X2",
+              [
+                "data_sub"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp02",
+                  "data_sub",
+                  "@S0.comp02.j_2",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X4",
+              [
+                "cov_init",
+                0
+              ],
+              null,
+              [
+                "cov_div",
+                "cov_init",
+                "cov_prod",
+                "cov_sym"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp03",
+                  "cov_div",
+                  "@S0.comp03.i",
+                  0
+                ],
+                [
+                  "comp03",
+                  "cov_init",
+                  "@S0.comp03.i~2",
+                  0
+                ],
+                [
+                  "comp03",
+                  "cov_sym",
+                  "@S0.comp03.i~3",
+                  0
+                ],
+                [
+                  "comp04",
+                  "cov_prod",
+                  "@S0.comp04.i",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X5",
+              [
+                "cov_init",
+                1
+              ],
+              "X4",
+              [
+                "cov_div",
+                "cov_init",
+                "cov_prod",
+                "cov_sym"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp03",
+                  "cov_div",
+                  "@S0.comp03.j_3",
+                  1
+                ],
+                [
+                  "comp03",
+                  "cov_init",
+                  "@S0.comp03.j_3~2",
+                  1
+                ],
+                [
+                  "comp03",
+                  "cov_sym",
+                  "@S0.comp03.j_3~3",
+                  1
+                ],
+                [
+                  "comp04",
+                  "cov_prod",
+                  "@S0.comp04.j_3",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X6",
+              [
+                "cov_prod",
+                2
+              ],
+              "X5",
+              [
+                "cov_prod"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp04",
+                  "cov_prod",
+                  "@S0.comp04.k",
+                  2
+                ]
+              ]
+            ]
+          ],
+          "alias_columns": [
+            "receiver",
+            "computation",
+            "role",
+            "level"
+          ]
+        },
+        "bounds": {
+          "columns": [
+            "axis_id",
+            "lower",
+            "upper",
+            "condition",
+            "extent",
+            "classification",
+            "dependent_axes"
+          ],
+          "rows": [
+            [
+              "X0",
+              0,
+              240,
+              "c1 <= 239",
+              240,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X1",
+              0,
+              260,
+              "c3 <= 259",
+              260,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X2",
+              0,
+              260,
+              "c1 <= 259",
+              260,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X3",
+              0,
+              240,
+              "c3 <= 239",
+              240,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X4",
+              0,
+              240,
+              "c1 <= 239",
+              240,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X5",
+              "c1",
+              240,
+              "c3 <= 239",
+              "UNKNOWN",
+              "ITERATOR_DEPENDENT_NON_RECTANGULAR",
+              [
+                "X4"
+              ]
+            ],
+            [
+              "X6",
+              0,
+              260,
+              "c5 <= 259",
+              260,
+              "STATIC_NUMERIC",
+              []
+            ]
+          ]
+        },
+        "access": {
+          "dependence_status": "UNKNOWN",
+          "proven_dependences": "UNKNOWN",
+          "expressions": [],
+          "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+        },
+        "primitives": {
+          "columns": [
+            "operation",
+            "tested",
+            "native_certified",
+            "native_illegal",
+            "omitted"
+          ],
+          "rows": [
+            [
+              "Parallelize",
+              0,
+              0,
+              0,
+              10
+            ],
+            [
+              "Tile2D",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "Tile3D",
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              "Unroll",
+              0,
+              0,
+              0,
+              10
+            ],
+            [
+              "Interchange",
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              "Reverse",
+              0,
+              0,
+              0,
+              10
+            ],
+            [
+              "Skew",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "Fuse",
+              0,
+              0,
+              0,
+              32
+            ]
+          ],
+          "detail_query": "primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality",
+          "structural_preconditions": {
+            "Parallelize": "L0/L1 only; one native axis; complete shared owners; native dependence legality required.",
+            "Tile2D": "Two consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Tile3D": "Three consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Unroll": "One axis; integer factor >=2 within known extent; native legality required.",
+            "Interchange": "Two distinct compatible axes; native legality required.",
+            "Reverse": "One axis; native legality required.",
+            "Skew": "Two compatible axes; native solver and legality required.",
+            "Fuse": "Two receivers with compatible scopes; native binding and legality required."
+          },
+          "structural_status_is_not_native_legality": true
+        },
+        "parameters": {
+          "native_parameter_legality": "UNKNOWN",
+          "target_statuses": {
+            "columns": [
+              "primitive",
+              "status",
+              "fallback_reason",
+              "count"
+            ],
+            "rows": [
+              [
+                "Unroll",
+                "INSTANTIATED",
+                null,
+                8
+              ],
+              [
+                "Tile2D",
+                "FALLBACK_ORIGINAL",
+                "missing affected level",
+                1
+              ],
+              [
+                "Tile2D",
+                "INSTANTIATED",
+                null,
+                1
+              ],
+              [
+                "Tile2D",
+                "FALLBACK_ORIGINAL",
+                "unknown/mixed static bounds",
+                3
+              ],
+              [
+                "Unroll",
+                "FALLBACK_ORIGINAL",
+                "unknown/mixed static bounds",
+                2
+              ],
+              [
+                "Tile3D",
+                "FALLBACK_ORIGINAL",
+                "unknown/mixed static bounds",
+                1
+              ]
+            ]
+          },
+          "bounds_source": "bounds",
+          "unprobed_targets": "UNKNOWN",
+          "detail_query": [
+            "group",
+            "parameters"
+          ]
+        },
+        "history": {
+          "prefix": [],
+          "executed_transforms": [],
+          "parallel_nodes": [],
+          "parent_state": "NONE",
+          "duplicate_facts": [],
+          "unproven_duplicates": "UNKNOWN",
+          "recent_rejections": []
+        },
+        "feedback": {
+          "parent": {
+            "state_id": "NONE",
+            "speedup": "UNKNOWN"
+          },
+          "active": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "incumbent": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "confirmation": "UNKNOWN",
+          "noise": "UNKNOWN",
+          "remaining_budget": {
+            "http": 6,
+            "candidates": 12
+          },
+          "exploration": null,
+          "retained_states": [
+            {
+              "state_id": "S0",
+              "speedup": 1.0,
+              "classification": "root"
+            }
+          ],
+          "recent_cohort": []
+        },
+        "ranking": null,
+        "ordering": "native AST line; receiver/computation canonical order; fixed primitive enum, no optimization priority"
+      },
+      "archive_access_example": {
+        "dependence_status": "ACCESS_METADATA_ONLY",
+        "proven_dependences": "UNKNOWN",
+        "expressions": [
+          {
+            "computation": "mean_div",
+            "write": "{ mean_div[j] -> b_mean[j] }",
+            "reads": [
+              "mean(j)"
+            ],
+            "reduction": false
+          },
+          {
+            "computation": "mean_init",
+            "write": "{ mean_init[j] -> b_mean[j' = j] }",
+            "reads": [],
+            "reduction": false
+          },
+          {
+            "computation": "mean_sum",
+            "write": "{ mean_sum[j, l] -> b_mean[j] }",
+            "reads": [
+              "mean(j)",
+              "data(l, j)"
+            ],
+            "reduction": true
+          },
+          {
+            "computation": "data_sub",
+            "write": "{ data_sub[l, j] -> b_data[l' = l, j' = j] }",
+            "reads": [
+              "data(l, j)",
+              "mean(j)"
+            ],
+            "reduction": false
+          },
+          {
+            "computation": "cov_div",
+            "write": "{ cov_div[i, j] -> b_cov[i, j] }",
+            "reads": [
+              "cov(i, j)"
+            ],
+            "reduction": false
+          },
+          {
+            "computation": "cov_init",
+            "write": "{ cov_init[i, j] -> b_cov[i' = i, j' = j] }",
+            "reads": [],
+            "reduction": false
+          },
+          {
+            "computation": "cov_sym",
+            "write": "{ cov_sym[i, j] -> b_cov[j, i] }",
+            "reads": [
+              "cov(i, j)"
+            ],
+            "reduction": false
+          },
+          {
+            "computation": "cov_prod",
+            "write": "{ cov_prod[i, j, k] -> b_cov[i, j] }",
+            "reads": [
+              "cov(i, j)",
+              "data(k, i)",
+              "data(k, j)"
+            ],
+            "reduction": true
+          }
+        ],
+        "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+      },
+      "base_tokens": null,
+      "full_tokens": null,
+      "cse_increment_tokens": null,
+      "compact_tokens": null,
+      "growth": [
+        {
+          "simulated_rounds": 1,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 3,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 5,
+          "tokens": null
+        }
+      ],
+      "count_status": "MISSING",
+      "native_tested": 0,
+      "analysis_status": "PARTIAL"
+    },
+    {
+      "operator": "jacobi-2d",
+      "online_compact": {
+        "identity": {
+          "program_id": "jacobi-2d",
+          "workload_size": "MEDIUM",
+          "target_profile": "UNKNOWN",
+          "state_id": "S0",
+          "state_version": 0,
+          "analysis_version": "r3.1c-cse-v2",
+          "analysis_status": "PARTIAL",
+          "unknown_facts": [
+            "certified dependence relations",
+            "performance/feedback unless supplied",
+            "pieces/uncertainty not recorded",
+            "access metadata absent for current state"
+          ]
+        },
+        "receivers": {
+          "columns": [
+            "receiver_id",
+            "computation_id",
+            "read_buffers",
+            "write_buffer",
+            "reduction",
+            "pieces",
+            "uncertainty"
+          ],
+          "rows": [
+            [
+              "comp00",
+              "B_comp",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp01",
+              "A_comp",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ]
+          ]
+        },
+        "axes": {
+          "columns": [
+            "axis_id",
+            "native_node_id",
+            "parent_axis_id",
+            "owners",
+            "ownership",
+            "aliases"
+          ],
+          "rows": [
+            [
+              "X0",
+              [
+                "B_comp",
+                0
+              ],
+              null,
+              [
+                "A_comp",
+                "B_comp"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp00",
+                  "B_comp",
+                  "@S0.comp00.t",
+                  0
+                ],
+                [
+                  "comp01",
+                  "A_comp",
+                  "@S0.comp01.t",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X1",
+              [
+                "B_comp",
+                1
+              ],
+              "X0",
+              [
+                "B_comp"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp00",
+                  "B_comp",
+                  "@S0.comp00.i",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X2",
+              [
+                "B_comp",
+                2
+              ],
+              "X1",
+              [
+                "B_comp"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp00",
+                  "B_comp",
+                  "@S0.comp00.j",
+                  2
+                ]
+              ]
+            ],
+            [
+              "X3",
+              [
+                "A_comp",
+                1
+              ],
+              "X0",
+              [
+                "A_comp"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp01",
+                  "A_comp",
+                  "@S0.comp01.i_0",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X4",
+              [
+                "A_comp",
+                2
+              ],
+              "X3",
+              [
+                "A_comp"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp01",
+                  "A_comp",
+                  "@S0.comp01.j_0",
+                  2
+                ]
+              ]
+            ]
+          ],
+          "alias_columns": [
+            "receiver",
+            "computation",
+            "role",
+            "level"
+          ]
+        },
+        "bounds": {
+          "columns": [
+            "axis_id",
+            "lower",
+            "upper",
+            "condition",
+            "extent",
+            "classification",
+            "dependent_axes"
+          ],
+          "rows": [
+            [
+              "X0",
+              0,
+              100,
+              "c1 <= 99",
+              100,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X1",
+              1,
+              249,
+              "c3 <= 248",
+              248,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X2",
+              1,
+              249,
+              "c5 <= 248",
+              248,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X3",
+              1,
+              249,
+              "c3 <= 248",
+              248,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X4",
+              1,
+              249,
+              "c5 <= 248",
+              248,
+              "STATIC_NUMERIC",
+              []
+            ]
+          ]
+        },
+        "access": {
+          "dependence_status": "UNKNOWN",
+          "proven_dependences": "UNKNOWN",
+          "expressions": [],
+          "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+        },
+        "primitives": {
+          "columns": [
+            "operation",
+            "tested",
+            "native_certified",
+            "native_illegal",
+            "omitted"
+          ],
+          "rows": [
+            [
+              "Parallelize",
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              "Tile2D",
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              "Tile3D",
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              "Unroll",
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              "Interchange",
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              "Reverse",
+              0,
+              0,
+              0,
+              6
+            ],
+            [
+              "Skew",
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              "Fuse",
+              0,
+              0,
+              0,
+              6
+            ]
+          ],
+          "detail_query": "primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality",
+          "structural_preconditions": {
+            "Parallelize": "L0/L1 only; one native axis; complete shared owners; native dependence legality required.",
+            "Tile2D": "Two consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Tile3D": "Three consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Unroll": "One axis; integer factor >=2 within known extent; native legality required.",
+            "Interchange": "Two distinct compatible axes; native legality required.",
+            "Reverse": "One axis; native legality required.",
+            "Skew": "Two compatible axes; native solver and legality required.",
+            "Fuse": "Two receivers with compatible scopes; native binding and legality required."
+          },
+          "structural_status_is_not_native_legality": true
+        },
+        "parameters": {
+          "native_parameter_legality": "UNKNOWN",
+          "target_statuses": {
+            "columns": [
+              "primitive",
+              "status",
+              "fallback_reason",
+              "count"
+            ],
+            "rows": [
+              [
+                "Tile2D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                2
+              ],
+              [
+                "Tile2D",
+                "INSTANTIATED",
+                null,
+                2
+              ],
+              [
+                "Tile3D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                2
+              ],
+              [
+                "Unroll",
+                "INSTANTIATED",
+                null,
+                6
+              ]
+            ]
+          },
+          "bounds_source": "bounds",
+          "unprobed_targets": "UNKNOWN",
+          "detail_query": [
+            "group",
+            "parameters"
+          ]
+        },
+        "history": {
+          "prefix": [],
+          "executed_transforms": [],
+          "parallel_nodes": [],
+          "parent_state": "NONE",
+          "duplicate_facts": [],
+          "unproven_duplicates": "UNKNOWN",
+          "recent_rejections": []
+        },
+        "feedback": {
+          "parent": {
+            "state_id": "NONE",
+            "speedup": "UNKNOWN"
+          },
+          "active": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "incumbent": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "confirmation": "UNKNOWN",
+          "noise": "UNKNOWN",
+          "remaining_budget": {
+            "http": 6,
+            "candidates": 12
+          },
+          "exploration": null,
+          "retained_states": [
+            {
+              "state_id": "S0",
+              "speedup": 1.0,
+              "classification": "root"
+            }
+          ],
+          "recent_cohort": []
+        },
+        "ranking": null,
+        "ordering": "native AST line; receiver/computation canonical order; fixed primitive enum, no optimization priority"
+      },
+      "archive_access_example": {
+        "dependence_status": "ACCESS_METADATA_ONLY",
+        "proven_dependences": "UNKNOWN",
+        "expressions": [
+          {
+            "computation": "B_comp",
+            "write": "{ B_comp[t, i, j] -> b_B[i, j] }",
+            "reads": [
+              "A(i, j)",
+              "A(i, (j - 1))",
+              "A(i, (1 + j))",
+              "A((1 + i), j)",
+              "A((i - 1), j)"
+            ],
+            "reduction": true
+          },
+          {
+            "computation": "A_comp",
+            "write": "{ A_comp[t, i, j] -> b_A[i, j] }",
+            "reads": [
+              "B(i, j)",
+              "B(i, (j - 1))",
+              "B(i, (1 + j))",
+              "B((1 + i), j)",
+              "B((i - 1), j)"
+            ],
+            "reduction": true
+          }
+        ],
+        "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+      },
+      "base_tokens": null,
+      "full_tokens": null,
+      "cse_increment_tokens": null,
+      "compact_tokens": null,
+      "growth": [
+        {
+          "simulated_rounds": 1,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 3,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 5,
+          "tokens": null
+        }
+      ],
+      "count_status": "MISSING",
+      "native_tested": 0,
+      "analysis_status": "PARTIAL"
+    },
+    {
+      "operator": "fdtd-2d",
+      "online_compact": {
+        "identity": {
+          "program_id": "fdtd-2d",
+          "workload_size": "MEDIUM",
+          "target_profile": "UNKNOWN",
+          "state_id": "S0",
+          "state_version": 0,
+          "analysis_version": "r3.1c-cse-v2",
+          "analysis_status": "PARTIAL",
+          "unknown_facts": [
+            "certified dependence relations",
+            "performance/feedback unless supplied",
+            "pieces/uncertainty not recorded",
+            "access metadata absent for current state"
+          ]
+        },
+        "receivers": {
+          "columns": [
+            "receiver_id",
+            "computation_id",
+            "read_buffers",
+            "write_buffer",
+            "reduction",
+            "pieces",
+            "uncertainty"
+          ],
+          "rows": [
+            [
+              "comp00",
+              "ey_slice",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp01",
+              "ey_out",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp02",
+              "ex_out",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp03",
+              "hz_out",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ]
+          ]
+        },
+        "axes": {
+          "columns": [
+            "axis_id",
+            "native_node_id",
+            "parent_axis_id",
+            "owners",
+            "ownership",
+            "aliases"
+          ],
+          "rows": [
+            [
+              "X0",
+              [
+                "ey_slice",
+                0
+              ],
+              null,
+              [
+                "ex_out",
+                "ey_out",
+                "ey_slice",
+                "hz_out"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp00",
+                  "ey_slice",
+                  "@S0.comp00.t",
+                  0
+                ],
+                [
+                  "comp01",
+                  "ey_out",
+                  "@S0.comp01.t",
+                  0
+                ],
+                [
+                  "comp02",
+                  "ex_out",
+                  "@S0.comp02.t",
+                  0
+                ],
+                [
+                  "comp03",
+                  "hz_out",
+                  "@S0.comp03.t",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X1",
+              [
+                "ey_slice",
+                1
+              ],
+              "X0",
+              [
+                "ey_slice"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp00",
+                  "ey_slice",
+                  "@S0.comp00.j_f",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X2",
+              [
+                "ey_out",
+                1
+              ],
+              "X0",
+              [
+                "ey_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp01",
+                  "ey_out",
+                  "@S0.comp01.i",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X3",
+              [
+                "ey_out",
+                2
+              ],
+              "X2",
+              [
+                "ey_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp01",
+                  "ey_out",
+                  "@S0.comp01.j_f_0",
+                  2
+                ]
+              ]
+            ],
+            [
+              "X4",
+              [
+                "ex_out",
+                1
+              ],
+              "X0",
+              [
+                "ex_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp02",
+                  "ex_out",
+                  "@S0.comp02.i_f",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X5",
+              [
+                "ex_out",
+                2
+              ],
+              "X4",
+              [
+                "ex_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp02",
+                  "ex_out",
+                  "@S0.comp02.j",
+                  2
+                ]
+              ]
+            ],
+            [
+              "X6",
+              [
+                "hz_out",
+                1
+              ],
+              "X0",
+              [
+                "hz_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp03",
+                  "hz_out",
+                  "@S0.comp03.i_m",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X7",
+              [
+                "hz_out",
+                2
+              ],
+              "X6",
+              [
+                "hz_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp03",
+                  "hz_out",
+                  "@S0.comp03.j_m",
+                  2
+                ]
+              ]
+            ]
+          ],
+          "alias_columns": [
+            "receiver",
+            "computation",
+            "role",
+            "level"
+          ]
+        },
+        "bounds": {
+          "columns": [
+            "axis_id",
+            "lower",
+            "upper",
+            "condition",
+            "extent",
+            "classification",
+            "dependent_axes"
+          ],
+          "rows": [
+            [
+              "X0",
+              0,
+              100,
+              "c1 <= 99",
+              100,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X1",
+              0,
+              240,
+              "c3 <= 239",
+              240,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X2",
+              1,
+              200,
+              "c3 <= 199",
+              199,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X3",
+              0,
+              240,
+              "c5 <= 239",
+              240,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X4",
+              0,
+              200,
+              "c3 <= 199",
+              200,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X5",
+              1,
+              240,
+              "c5 <= 239",
+              239,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X6",
+              0,
+              199,
+              "c3 <= 198",
+              199,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X7",
+              0,
+              239,
+              "c5 <= 238",
+              239,
+              "STATIC_NUMERIC",
+              []
+            ]
+          ]
+        },
+        "access": {
+          "dependence_status": "UNKNOWN",
+          "proven_dependences": "UNKNOWN",
+          "expressions": [],
+          "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+        },
+        "primitives": {
+          "columns": [
+            "operation",
+            "tested",
+            "native_certified",
+            "native_illegal",
+            "omitted"
+          ],
+          "rows": [
+            [
+              "Parallelize",
+              0,
+              0,
+              0,
+              11
+            ],
+            [
+              "Tile2D",
+              0,
+              0,
+              0,
+              7
+            ],
+            [
+              "Tile3D",
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              "Unroll",
+              0,
+              0,
+              0,
+              11
+            ],
+            [
+              "Interchange",
+              0,
+              0,
+              0,
+              10
+            ],
+            [
+              "Reverse",
+              0,
+              0,
+              0,
+              11
+            ],
+            [
+              "Skew",
+              0,
+              0,
+              0,
+              7
+            ],
+            [
+              "Fuse",
+              0,
+              0,
+              0,
+              30
+            ]
+          ],
+          "detail_query": "primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality",
+          "structural_preconditions": {
+            "Parallelize": "L0/L1 only; one native axis; complete shared owners; native dependence legality required.",
+            "Tile2D": "Two consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Tile3D": "Three consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Unroll": "One axis; integer factor >=2 within known extent; native legality required.",
+            "Interchange": "Two distinct compatible axes; native legality required.",
+            "Reverse": "One axis; native legality required.",
+            "Skew": "Two compatible axes; native solver and legality required.",
+            "Fuse": "Two receivers with compatible scopes; native binding and legality required."
+          },
+          "structural_status_is_not_native_legality": true
+        },
+        "parameters": {
+          "native_parameter_legality": "UNKNOWN",
+          "target_statuses": {
+            "columns": [
+              "primitive",
+              "status",
+              "fallback_reason",
+              "count"
+            ],
+            "rows": [
+              [
+                "Tile2D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                4
+              ],
+              [
+                "Unroll",
+                "INSTANTIATED",
+                null,
+                11
+              ],
+              [
+                "Tile2D",
+                "INSTANTIATED",
+                null,
+                3
+              ],
+              [
+                "Tile3D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                3
+              ]
+            ]
+          },
+          "bounds_source": "bounds",
+          "unprobed_targets": "UNKNOWN",
+          "detail_query": [
+            "group",
+            "parameters"
+          ]
+        },
+        "history": {
+          "prefix": [],
+          "executed_transforms": [],
+          "parallel_nodes": [],
+          "parent_state": "NONE",
+          "duplicate_facts": [],
+          "unproven_duplicates": "UNKNOWN",
+          "recent_rejections": []
+        },
+        "feedback": {
+          "parent": {
+            "state_id": "NONE",
+            "speedup": "UNKNOWN"
+          },
+          "active": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "incumbent": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "confirmation": "UNKNOWN",
+          "noise": "UNKNOWN",
+          "remaining_budget": {
+            "http": 6,
+            "candidates": 12
+          },
+          "exploration": null,
+          "retained_states": [
+            {
+              "state_id": "S0",
+              "speedup": 1.0,
+              "classification": "root"
+            }
+          ],
+          "recent_cohort": []
+        },
+        "ranking": null,
+        "ordering": "native AST line; receiver/computation canonical order; fixed primitive enum, no optimization priority"
+      },
+      "archive_access_example": {
+        "dependence_status": "ACCESS_METADATA_ONLY",
+        "proven_dependences": "UNKNOWN",
+        "expressions": [
+          {
+            "computation": "ey_slice",
+            "write": "{ ey_slice[t, j_f] -> b_ey[0, j_f] }",
+            "reads": [
+              "fict(t)"
+            ],
+            "reduction": false
+          },
+          {
+            "computation": "ey_out",
+            "write": "{ ey_out[t, i, j_f] -> b_ey[i, j_f] }",
+            "reads": [
+              "ey(i, j_f)",
+              "hz(i, j_f)",
+              "hz((i - 1), j_f)"
+            ],
+            "reduction": true
+          },
+          {
+            "computation": "ex_out",
+            "write": "{ ex_out[t, i_f, j] -> b_ex[i_f, j] }",
+            "reads": [
+              "ex(i_f, j)",
+              "hz(i_f, j)",
+              "hz(i_f, (j - 1))"
+            ],
+            "reduction": true
+          },
+          {
+            "computation": "hz_out",
+            "write": "{ hz_out[t, i_m, j_m] -> b_hz[i_m, j_m] }",
+            "reads": [
+              "hz(i_m, j_m)",
+              "ex(i_m, (j_m + 1))",
+              "ex(i_m, j_m)",
+              "ey((i_m + 1), j_m)",
+              "ey(i_m, j_m)"
+            ],
+            "reduction": true
+          }
+        ],
+        "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+      },
+      "base_tokens": null,
+      "full_tokens": null,
+      "cse_increment_tokens": null,
+      "compact_tokens": null,
+      "growth": [
+        {
+          "simulated_rounds": 1,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 3,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 5,
+          "tokens": null
+        }
+      ],
+      "count_status": "MISSING",
+      "native_tested": 0,
+      "analysis_status": "PARTIAL"
+    },
+    {
+      "operator": "seidel-2d",
+      "online_compact": {
+        "identity": {
+          "program_id": "seidel-2d",
+          "workload_size": "MEDIUM",
+          "target_profile": "UNKNOWN",
+          "state_id": "S0",
+          "state_version": 0,
+          "analysis_version": "r3.1c-cse-v2",
+          "analysis_status": "PARTIAL",
+          "unknown_facts": [
+            "certified dependence relations",
+            "performance/feedback unless supplied",
+            "pieces/uncertainty not recorded",
+            "access metadata absent for current state"
+          ]
+        },
+        "receivers": {
+          "columns": [
+            "receiver_id",
+            "computation_id",
+            "read_buffers",
+            "write_buffer",
+            "reduction",
+            "pieces",
+            "uncertainty"
+          ],
+          "rows": [
+            [
+              "comp00",
+              "comp_A_out",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ]
+          ]
+        },
+        "axes": {
+          "columns": [
+            "axis_id",
+            "native_node_id",
+            "parent_axis_id",
+            "owners",
+            "ownership",
+            "aliases"
+          ],
+          "rows": [
+            [
+              "X0",
+              [
+                "comp_A_out",
+                0
+              ],
+              null,
+              [
+                "comp_A_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp00",
+                  "comp_A_out",
+                  "@S0.comp00.t",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X1",
+              [
+                "comp_A_out",
+                1
+              ],
+              "X0",
+              [
+                "comp_A_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp00",
+                  "comp_A_out",
+                  "@S0.comp00.i",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X2",
+              [
+                "comp_A_out",
+                2
+              ],
+              "X1",
+              [
+                "comp_A_out"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp00",
+                  "comp_A_out",
+                  "@S0.comp00.j",
+                  2
+                ]
+              ]
+            ]
+          ],
+          "alias_columns": [
+            "receiver",
+            "computation",
+            "role",
+            "level"
+          ]
+        },
+        "bounds": {
+          "columns": [
+            "axis_id",
+            "lower",
+            "upper",
+            "condition",
+            "extent",
+            "classification",
+            "dependent_axes"
+          ],
+          "rows": [
+            [
+              "X0",
+              0,
+              100,
+              "c1 <= 99",
+              100,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X1",
+              1,
+              399,
+              "c3 <= 398",
+              398,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X2",
+              1,
+              399,
+              "c5 <= 398",
+              398,
+              "STATIC_NUMERIC",
+              []
+            ]
+          ]
+        },
+        "access": {
+          "dependence_status": "UNKNOWN",
+          "proven_dependences": "UNKNOWN",
+          "expressions": [],
+          "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+        },
+        "primitives": {
+          "columns": [
+            "operation",
+            "tested",
+            "native_certified",
+            "native_illegal",
+            "omitted"
+          ],
+          "rows": [
+            [
+              "Parallelize",
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              "Tile2D",
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              "Tile3D",
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              "Unroll",
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              "Interchange",
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              "Reverse",
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              "Skew",
+              0,
+              0,
+              0,
+              2
+            ],
+            [
+              "Fuse",
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "detail_query": "primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality",
+          "structural_preconditions": {
+            "Parallelize": "L0/L1 only; one native axis; complete shared owners; native dependence legality required.",
+            "Tile2D": "Two consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Tile3D": "Three consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Unroll": "One axis; integer factor >=2 within known extent; native legality required.",
+            "Interchange": "Two distinct compatible axes; native legality required.",
+            "Reverse": "One axis; native legality required.",
+            "Skew": "Two compatible axes; native solver and legality required.",
+            "Fuse": "Two receivers with compatible scopes; native binding and legality required."
+          },
+          "structural_status_is_not_native_legality": true
+        },
+        "parameters": {
+          "native_parameter_legality": "UNKNOWN",
+          "target_statuses": {
+            "columns": [
+              "primitive",
+              "status",
+              "fallback_reason",
+              "count"
+            ],
+            "rows": [
+              [
+                "Tile2D",
+                "INSTANTIATED",
+                null,
+                2
+              ],
+              [
+                "Tile3D",
+                "INSTANTIATED",
+                null,
+                1
+              ],
+              [
+                "Unroll",
+                "INSTANTIATED",
+                null,
+                3
+              ]
+            ]
+          },
+          "bounds_source": "bounds",
+          "unprobed_targets": "UNKNOWN",
+          "detail_query": [
+            "group",
+            "parameters"
+          ]
+        },
+        "history": {
+          "prefix": [],
+          "executed_transforms": [],
+          "parallel_nodes": [],
+          "parent_state": "NONE",
+          "duplicate_facts": [],
+          "unproven_duplicates": "UNKNOWN",
+          "recent_rejections": []
+        },
+        "feedback": {
+          "parent": {
+            "state_id": "NONE",
+            "speedup": "UNKNOWN"
+          },
+          "active": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "incumbent": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "confirmation": "UNKNOWN",
+          "noise": "UNKNOWN",
+          "remaining_budget": {
+            "http": 6,
+            "candidates": 12
+          },
+          "exploration": null,
+          "retained_states": [
+            {
+              "state_id": "S0",
+              "speedup": 1.0,
+              "classification": "root"
+            }
+          ],
+          "recent_cohort": []
+        },
+        "ranking": null,
+        "ordering": "native AST line; receiver/computation canonical order; fixed primitive enum, no optimization priority"
+      },
+      "archive_access_example": {
+        "dependence_status": "ACCESS_METADATA_ONLY",
+        "proven_dependences": "UNKNOWN",
+        "expressions": [
+          {
+            "computation": "comp_A_out",
+            "write": "{ comp_A_out[t, i, j] -> b_A[i, j] }",
+            "reads": [
+              "A((i - 1), (j - 1))",
+              "A((i - 1), j)",
+              "A((i - 1), (j + 1))",
+              "A(i, (j - 1))",
+              "A(i, j)",
+              "A(i, (j + 1))",
+              "A((i + 1), (j - 1))",
+              "A((i + 1), j)",
+              "A((i + 1), (j + 1))"
+            ],
+            "reduction": true
+          }
+        ],
+        "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+      },
+      "base_tokens": null,
+      "full_tokens": null,
+      "cse_increment_tokens": null,
+      "compact_tokens": null,
+      "growth": [
+        {
+          "simulated_rounds": 1,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 3,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 5,
+          "tokens": null
+        }
+      ],
+      "count_status": "MISSING",
+      "native_tested": 0,
+      "analysis_status": "PARTIAL"
+    },
+    {
+      "operator": "cholesky",
+      "online_compact": {
+        "identity": {
+          "program_id": "cholesky",
+          "workload_size": "MEDIUM",
+          "target_profile": "UNKNOWN",
+          "state_id": "S0",
+          "state_version": 0,
+          "analysis_version": "r3.1c-cse-v2",
+          "analysis_status": "PARTIAL",
+          "unknown_facts": [
+            "certified dependence relations",
+            "performance/feedback unless supplied",
+            "pieces/uncertainty not recorded",
+            "access metadata absent for current state"
+          ]
+        },
+        "receivers": {
+          "columns": [
+            "receiver_id",
+            "computation_id",
+            "read_buffers",
+            "write_buffer",
+            "reduction",
+            "pieces",
+            "uncertainty"
+          ],
+          "rows": [
+            [
+              "comp00",
+              "A_out",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp01",
+              "A_div",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp02",
+              "A_sub",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ],
+            [
+              "comp03",
+              "A_diag",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN",
+              "UNKNOWN"
+            ]
+          ]
+        },
+        "axes": {
+          "columns": [
+            "axis_id",
+            "native_node_id",
+            "parent_axis_id",
+            "owners",
+            "ownership",
+            "aliases"
+          ],
+          "rows": [
+            [
+              "X0",
+              [
+                "A_sub",
+                0
+              ],
+              null,
+              [
+                "A_diag",
+                "A_div",
+                "A_out",
+                "A_sub"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp00",
+                  "A_out",
+                  "@S0.comp00.i",
+                  0
+                ],
+                [
+                  "comp01",
+                  "A_div",
+                  "@S0.comp01.i",
+                  0
+                ],
+                [
+                  "comp02",
+                  "A_sub",
+                  "@S0.comp02.i",
+                  0
+                ],
+                [
+                  "comp03",
+                  "A_diag",
+                  "@S0.comp03.i",
+                  0
+                ]
+              ]
+            ],
+            [
+              "X1",
+              [
+                "A_sub",
+                1
+              ],
+              "X0",
+              [
+                "A_div",
+                "A_sub"
+              ],
+              "SHARED",
+              [
+                [
+                  "comp01",
+                  "A_div",
+                  "@S0.comp01.j",
+                  1
+                ],
+                [
+                  "comp02",
+                  "A_sub",
+                  "@S0.comp02.j",
+                  1
+                ]
+              ]
+            ],
+            [
+              "X2",
+              [
+                "A_sub",
+                2
+              ],
+              "X1",
+              [
+                "A_sub"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp02",
+                  "A_sub",
+                  "@S0.comp02.k",
+                  2
+                ]
+              ]
+            ],
+            [
+              "X3",
+              [
+                "A_diag",
+                1
+              ],
+              "X0",
+              [
+                "A_diag"
+              ],
+              "PRIVATE",
+              [
+                [
+                  "comp03",
+                  "A_diag",
+                  "@S0.comp03.k_0",
+                  1
+                ]
+              ]
+            ]
+          ],
+          "alias_columns": [
+            "receiver",
+            "computation",
+            "role",
+            "level"
+          ]
+        },
+        "bounds": {
+          "columns": [
+            "axis_id",
+            "lower",
+            "upper",
+            "condition",
+            "extent",
+            "classification",
+            "dependent_axes"
+          ],
+          "rows": [
+            [
+              "X0",
+              0,
+              400,
+              "c1 <= 399",
+              400,
+              "STATIC_NUMERIC",
+              []
+            ],
+            [
+              "X1",
+              0,
+              "c3 < c1",
+              "c3 < c1",
+              "UNKNOWN",
+              "ITERATOR_DEPENDENT_NON_RECTANGULAR",
+              [
+                "X0"
+              ]
+            ],
+            [
+              "X2",
+              0,
+              "c5 < c3",
+              "c5 < c3",
+              "UNKNOWN",
+              "ITERATOR_DEPENDENT_NON_RECTANGULAR",
+              [
+                "X1"
+              ]
+            ],
+            [
+              "X3",
+              0,
+              "c3 < c1",
+              "c3 < c1",
+              "UNKNOWN",
+              "ITERATOR_DEPENDENT_NON_RECTANGULAR",
+              [
+                "X0"
+              ]
+            ]
+          ]
+        },
+        "access": {
+          "dependence_status": "UNKNOWN",
+          "proven_dependences": "UNKNOWN",
+          "expressions": [],
+          "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+        },
+        "primitives": {
+          "columns": [
+            "operation",
+            "tested",
+            "native_certified",
+            "native_illegal",
+            "omitted"
+          ],
+          "rows": [
+            [
+              "Parallelize",
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              "Tile2D",
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              "Tile3D",
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              "Unroll",
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              "Interchange",
+              0,
+              0,
+              0,
+              5
+            ],
+            [
+              "Reverse",
+              0,
+              0,
+              0,
+              8
+            ],
+            [
+              "Skew",
+              0,
+              0,
+              0,
+              4
+            ],
+            [
+              "Fuse",
+              0,
+              0,
+              0,
+              18
+            ]
+          ],
+          "detail_query": "primitive/<operation>: conditions and exact-target receipts; omitted targets NOT_PROBED; counts do not imply legality",
+          "structural_preconditions": {
+            "Parallelize": "L0/L1 only; one native axis; complete shared owners; native dependence legality required.",
+            "Tile2D": "Two consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Tile3D": "Three consecutive axes in one compatible scope; positive sizes; native legality required.",
+            "Unroll": "One axis; integer factor >=2 within known extent; native legality required.",
+            "Interchange": "Two distinct compatible axes; native legality required.",
+            "Reverse": "One axis; native legality required.",
+            "Skew": "Two compatible axes; native solver and legality required.",
+            "Fuse": "Two receivers with compatible scopes; native binding and legality required."
+          },
+          "structural_status_is_not_native_legality": true
+        },
+        "parameters": {
+          "native_parameter_legality": "UNKNOWN",
+          "target_statuses": {
+            "columns": [
+              "primitive",
+              "status",
+              "fallback_reason",
+              "count"
+            ],
+            "rows": [
+              [
+                "Unroll",
+                "INSTANTIATED",
+                null,
+                4
+              ],
+              [
+                "Tile2D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                3
+              ],
+              [
+                "Unroll",
+                "FALLBACK_ORIGINAL",
+                "unknown/mixed static bounds",
+                4
+              ],
+              [
+                "Tile2D",
+                "FALLBACK_ORIGINAL",
+                "unknown/mixed static bounds",
+                1
+              ],
+              [
+                "Tile3D",
+                "BINDING_REJECTED",
+                "SCOPE_CONFLICT",
+                1
+              ]
+            ]
+          },
+          "bounds_source": "bounds",
+          "unprobed_targets": "UNKNOWN",
+          "detail_query": [
+            "group",
+            "parameters"
+          ]
+        },
+        "history": {
+          "prefix": [],
+          "executed_transforms": [],
+          "parallel_nodes": [],
+          "parent_state": "NONE",
+          "duplicate_facts": [],
+          "unproven_duplicates": "UNKNOWN",
+          "recent_rejections": []
+        },
+        "feedback": {
+          "parent": {
+            "state_id": "NONE",
+            "speedup": "UNKNOWN"
+          },
+          "active": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "incumbent": {
+            "state_id": "S0",
+            "speedup": 1.0
+          },
+          "confirmation": "UNKNOWN",
+          "noise": "UNKNOWN",
+          "remaining_budget": {
+            "http": 6,
+            "candidates": 12
+          },
+          "exploration": null,
+          "retained_states": [
+            {
+              "state_id": "S0",
+              "speedup": 1.0,
+              "classification": "root"
+            }
+          ],
+          "recent_cohort": []
+        },
+        "ranking": null,
+        "ordering": "native AST line; receiver/computation canonical order; fixed primitive enum, no optimization priority"
+      },
+      "archive_access_example": {
+        "dependence_status": "ACCESS_METADATA_ONLY",
+        "proven_dependences": "UNKNOWN",
+        "expressions": [
+          {
+            "computation": "A_out",
+            "write": "{ A_out[i] -> b_A[i, i] }",
+            "reads": [
+              "A(i, i)"
+            ],
+            "reduction": false
+          },
+          {
+            "computation": "A_div",
+            "write": "{ A_div[i, j] -> b_A[i' = i, j' = j] }",
+            "reads": [
+              "A(i, j)",
+              "A(j, j)"
+            ],
+            "reduction": false
+          },
+          {
+            "computation": "A_sub",
+            "write": "{ A_sub[i, j, k] -> b_A[i, j] }",
+            "reads": [
+              "A(i, j)",
+              "A(i, k)",
+              "A(j, k)"
+            ],
+            "reduction": true
+          },
+          {
+            "computation": "A_diag",
+            "write": "{ A_diag[i, k] -> b_A[i, i] }",
+            "reads": [
+              "A(i, i)",
+              "A(i, k)",
+              "A(i, k)"
+            ],
+            "reduction": false
+          }
+        ],
+        "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+      },
+      "base_tokens": null,
+      "full_tokens": null,
+      "cse_increment_tokens": null,
+      "compact_tokens": null,
+      "growth": [
+        {
+          "simulated_rounds": 1,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 3,
+          "tokens": null
+        },
+        {
+          "simulated_rounds": 5,
+          "tokens": null
+        }
+      ],
+      "count_status": "MISSING",
+      "native_tested": 0,
+      "analysis_status": "PARTIAL"
+    }
+  ],
+  "model_requests": 0,
+  "native_calls": 0,
+  "gates": {
+    "C1": "LOCAL_TESTED",
+    "C2": "LOCAL_TESTED",
+    "C3": "LOCAL_TESTED",
+    "C4": "LOCAL_TESTED",
+    "C5": "LOCAL_TESTED",
+    "C6": "LOCAL_TESTED",
+    "C10": "LOCAL_TESTED",
+    "C7": "MISSING_TOKENIZER"
+  },
+  "verification": {
+    "pytest_passed": 1031,
+    "pytest_skipped": 5,
+    "subtests_passed": 190,
+    "new_test_cases": 24,
+    "isolation": "PASS",
+    "r3_0a": "PASS: 1928/1928 unchanged; 5 cohorts; 29 complete + 2 partial duplicates",
+    "r3_1a": "PASS: Covariance 8/8; FDTD/Jacobi boundaries unchanged",
+    "r3_1b": "PASS --check in clean e217780 checkout"
+  },
+  "cloud_status": "NOT_EXECUTED_REQUIRES_REVIEW",
+  "smoke": {
+    "schema": "r3.1c-smoke-v1",
+    "model": {
+      "model": "p0-qwen",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "max_model_len": 8192,
+      "max_output_tokens": 512,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "seed_rule": "search_seed + HTTP post_index"
+    },
+    "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "size": "MEDIUM",
+    "seed": 101,
+    "cse_enabled": true,
+    "max_http_requests": 6,
+    "max_candidate_attempts": 12,
+    "online_probe_policy": "NOT_PROBED; no archive injection; no native census",
+    "stages": {
+      "sentinel": [
+        "gemm",
+        "covariance"
+      ],
+      "remaining": [
+        "3mm",
+        "atax",
+        "jacobi-2d",
+        "fdtd-2d",
+        "seidel-2d",
+        "cholesky"
+      ]
+    },
+    "total_http_limit": 48,
+    "total_candidate_limit": 96,
+    "automatic_next_stage": false
+  }
+}

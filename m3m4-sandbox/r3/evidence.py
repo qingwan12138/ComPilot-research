@@ -121,7 +121,7 @@ class RuntimeContract:
     def dimensions(self):
         d=self.json(self.manifest,self.manifest_sha256)
         fields=dict(program=('workload','source'),input=('shape','io_contract'),
-            validation=('verification_contract','verifier','reference'),measurement=('protocol','paired_baseline'),
+            validation=('verification_contract','verifier','reference','seed','input_mode'),measurement=('protocol','paired_baseline','execution'),
             hardware=('cpu_model','architecture','abi','boot_id'),libraries=('loaded',),
             target=('compiler','llvm','halide','tiralib','flags','profile'),affinity=('cpus','execution_profile'),threads=('count',))
         require(set(d)==set(fields),'missing/extra runtime dimensions')
@@ -132,6 +132,14 @@ class RuntimeContract:
                     require(isinstance(d[name][key],list),'explicit compiler flags required')
                 else:require(d[name][key] not in (None,'',[],{}),'empty runtime field '+name+'.'+key)
         require(type(d['threads']['count']) is int and d['threads']['count']>0,'thread count')
+        require(type(d['validation']['seed']) is int and d['validation']['input_mode'] in ('generated','cached'),'verifier input identity')
+        execution=d['measurement']['execution']
+        require(isinstance(execution,dict) and set(execution)=={'baseline','serial','parallel'},'per-arm execution identities')
+        for name,e in execution.items():
+            require(isinstance(e,dict) and set(e)=={'cpus','threads'} and type(e['threads']) is int and e['threads']>0
+                and isinstance(e['cpus'],list) and e['cpus'] and all(type(c) is int and c>=0 for c in e['cpus']),'execution identity '+name)
+        require(execution['baseline']['threads']==execution['serial']['threads']==1,'baseline/serial must be 1T')
+        require(execution['parallel']==dict(cpus=sorted(d['affinity']['cpus']),threads=d['threads']['count']),'parallel vs typed envelope')
         cpus=d['affinity']['cpus'];require(isinstance(cpus,list) and all(type(x) is int and x>=0 for x in cpus) and len(set(cpus))==len(cpus),'affinity')
         require(isinstance(d['libraries']['loaded'],list),'loaded libraries')
         for ref in [d['validation']['verifier'],d['validation']['reference'],*d['libraries']['loaded']]:
@@ -147,13 +155,14 @@ class RuntimeContract:
         d=self.dimensions()
         expected={'program':dict(workload=key.workload,source=key.source),
             'input':dict(shape=list(key.shape),io_contract=key.io_contract),
-            'measurement':dict(protocol=key.measurement_protocol,paired_baseline=key.paired_baseline),
+            'measurement':dict(protocol=key.measurement_protocol,paired_baseline=key.paired_baseline,execution=d['measurement']['execution']),
             'target':dict(compiler=key.compiler,llvm=key.llvm,halide=key.halide,tiralib=key.tiralib,flags=list(key.compile_options),profile=key.target_profile),
             'affinity':dict(cpus=list(key.cpu_affinity),execution_profile=key.execution_profile),'threads':dict(count=key.threads)}
         require(all(d[k]==v for k,v in expected.items()),'runtime vs compiler key mismatch')
         require(d['validation']['verification_contract']==key.verification_contract,'validation contract mismatch')
         require(d['hardware']['architecture']==key.kernel.architecture and d['hardware']['abi']==key.kernel.abi,'architecture mismatch')
-        d['artifact']=dict(elf_sha256=digest)
+        require(type(artifact.get('parallel')) is bool,'compiler parallel flag required')
+        d['artifact']=dict(elf_sha256=digest,parallel=artifact['parallel'])
         return MeasurementIdentity(self,artifact['elf_path'],key,canonical(d))
 
 @dataclass(frozen=True)
@@ -164,7 +173,8 @@ class MeasurementIdentity:
     identity_json: str
 
     def checked_key(self):
-        other=self.runtime.bind(dict(elf_path=self.elf_path,elf_sha256=self.native_key.artifact.so_sha256,key=self.native_key))
+        other=self.runtime.bind(dict(elf_path=self.elf_path,elf_sha256=self.native_key.artifact.so_sha256,key=self.native_key,
+            parallel=json.loads(self.identity_json)['artifact']['parallel']))
         require(other.identity_json==self.identity_json,'runtime contract changed')
         return self.native_key.artifact.so_sha256,self.identity_json,self.native_key.digest
 
@@ -180,6 +190,8 @@ class MeasurementIdentity:
         rt.paths(vr)
         require(vr.get('status')=='VALID' and vr.get('library_sha256')==digest,'raw validation disagrees')
         validate_numerical_receipt(vr)
+        dims=json.loads(self.identity_json)
+        require(all(vr.get(k)==dims['validation'][k] for k in ('seed','input_mode')),'verifier seed/input mode mismatch')
         require(self.native_key.workload==vr['kernel']+'-'+vr['size'],'validation workload identity mismatch')
         require(m.get('validation_ref')==v.get('validation_ref') and m.get('validation_sha256')==v.get('validation_sha256'),'measurement validation link')
         mr=rt.json(m.get('measurement_record_ref'),m.get('measurement_record_sha256'))
@@ -195,8 +207,13 @@ class MeasurementIdentity:
         require(all(r.get('phase') in ('warmup','measured') for r in raw),'unknown timing phase')
         measured=[r for r in raw if r.get('phase')!='warmup']
         require(len(measured)==2*m['blocks'],'raw pair count mismatch')
-        require(all(r.get('affinity')==list(self.native_key.cpu_affinity) and
-                    r.get('configured_threads')==self.native_key.threads for r in measured),'timing affinity/thread mismatch')
+        execution=dims['measurement']['execution']
+        for r in raw:
+            name='baseline' if r.get('arm')=='baseline' else 'parallel' if dims['artifact']['parallel'] else 'serial'
+            expected=execution[name]
+            require(r.get('arm') in ('baseline','candidate') and r.get('affinity')==dims['affinity']['cpus']
+                and r.get('configured_threads')==dims['threads']['count']
+                and r.get('actual_cpus_after')==expected['cpus'] and r.get('actual_threads')==expected['threads'],'timing arm affinity/thread mismatch')
         ids={r.get('block') for r in measured}
         require(all(type(i) is int and i>=0 for i in ids) and len(ids)==m['blocks'],'raw block identity missing')
         actual=[]

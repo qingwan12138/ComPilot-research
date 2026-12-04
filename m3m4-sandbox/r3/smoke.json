@@ -1,0 +1,36 @@
+{
+  "schema": "r3.1c-smoke-v1",
+  "model": {
+    "model": "p0-qwen",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "max_model_len": 8192,
+    "max_output_tokens": 512,
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "seed_rule": "search_seed + HTTP post_index"
+  },
+  "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "size": "MEDIUM",
+  "seed": 101,
+  "cse_enabled": true,
+  "max_http_requests": 6,
+  "max_candidate_attempts": 12,
+  "online_probe_policy": "NOT_PROBED; no archive injection; no native census",
+  "stages": {
+    "sentinel": [
+      "gemm",
+      "covariance"
+    ],
+    "remaining": [
+      "3mm",
+      "atax",
+      "jacobi-2d",
+      "fdtd-2d",
+      "seidel-2d",
+      "cholesky"
+    ]
+  },
+  "total_http_limit": 48,
+  "total_candidate_limit": 96,
+  "automatic_next_stage": false
+}

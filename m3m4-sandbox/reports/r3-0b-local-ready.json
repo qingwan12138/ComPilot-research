@@ -1,0 +1,32 @@
+{
+  "status": "LOCAL_PREPARATION_PASS",
+  "native_status": "NOT_EXECUTED",
+  "branch": "research/r3-0b-pv2-replay",
+  "base_commit": "02456f49622d091c9305ea5e1f75b6320856c844",
+  "cohorts": 5,
+  "planned_slots": 40,
+  "unique_candidates": 32,
+  "shared_slots": 8,
+  "tests": {
+    "added": 14,
+    "passed": 862,
+    "skipped": 4,
+    "subtests_passed": 190,
+    "seconds": 131.36
+  },
+  "offline_cli": "PASS",
+  "r3_isolation": "PASS",
+  "frozen_r2_check": "PASS",
+  "r2_r3_core_diff": "UNCHANGED",
+  "parameters_git_blob": "75bb78d53bbd2ba4dce83e8a23d3a5e711e91628",
+  "archive": {
+    "tar_sha256": "b160edae71c77948aa0985cb95fa07d025eca31d02781f776016ec7edbaef18f",
+    "verified_files": 1928,
+    "inventory_sha256": "23919de54256b5b20dd5e6dd2546343848c07731fc44961524667d1f6ca515f0"
+  },
+  "entry_sha256": "b95ccfaaed742b28a8578818b96fbf7a3722e0e62dce691dd8cdaac976c23b86",
+  "cloud_connections": 0,
+  "llm_requests": 0,
+  "native_compile_or_measure_calls": 0,
+  "next_step": "Await user CPU details; no native execution in this delivery"
+}

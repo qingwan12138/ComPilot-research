@@ -1,0 +1,17 @@
+{
+  "version": "r3.2-unroll-origin-v2",
+  "base_commit": "f29cca0173705559be4aa45954ee2e5095a4c8be",
+  "files": {
+    "__init__.py": "b82dc8d073e76e14c5aac37ff9d8735f3b8b2746ff887e79b6a4f185cee55790",
+    "coordinates.py": "f3506d89cd70d4445a4a94d5b1693310b16203b9471792f3a5b5928ff7cfb1aa",
+    "binding.py": "304c1222282f8bed5fa51dd3f401fd45be1679645ce62a4a34f7d8419f386cb8",
+    "split_proof.py": "cf127d1c84b7220781f6732e711322019dcfa6a9f0d3985a65671f202bfa1ec9"
+  },
+  "frozen_sources": {
+    "coordinates.py": "9fd9f1270bcd84e1194dbde9a18b41c6cd89b0657cddaf16e82a5c39ab2e3003",
+    "binding.py": "2bf3a1edfe43ade171c34ca90b94630b908a19902c593dff5f0f2e1bc48d6fbc",
+    "split_proof.py": "ba80312f3c348494113044f885f6dd35899a0d16a7f66c3eed5be45e631eb226"
+  },
+  "selection": "explicit clone_binding factory; identical for B and C; never activated by historical runners",
+  "native_validation": "NOT_EXECUTED"
+}

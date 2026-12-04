@@ -27,9 +27,10 @@ class Journal:
 
 
 class Session:
-    def __init__(self,root,backend,post,*,program_id,size='MEDIUM',cse_enabled=True,http_limit=6,candidate_limit=12,sink=None):
+    def __init__(self,root,backend,post,*,program_id,size='MEDIUM',cse_enabled=True,http_limit=6,candidate_limit=12,sink=None,root_access=None):
         if type(cse_enabled) is not bool:raise ValueError('explicit CSE boolean required')
         self.sink=sink or (lambda r:None)
+        self.root_access=root_access
         self.f=Foundations(root,http_limit=http_limit,candidate_limit=candidate_limit,event_sink=self.sink)
         self.backend,self.post=backend,post;self.program_id,self.size=program_id,size;self.cse_enabled=cse_enabled
 
@@ -45,8 +46,9 @@ class Session:
             active=dict(state_id=f'S{serial}',speedup=m.scores.get(s.state_id,'UNKNOWN')),
             incumbent=dict(state_id=f'S{f.serials[m.incumbent_state]}',speedup=m.scores[m.incumbent_state]),
             recent_cohort=deepcopy(base.get('cohort_feedback',[])))
-        # Online always starts NOT_PROBED, even if its native tree matches an archive.
-        c=build_cse(s,serial=serial,program_id=self.program_id,workload_size=self.size,feedback=feedback)
+        # ROOT access-only metadata is identity-bound; native feasibility stays NOT_PROBED.
+        c=build_cse(s,serial=serial,program_id=self.program_id,workload_size=self.size,feedback=feedback,
+            record=self.root_access.record_for(s) if self.root_access is not None else None)
         c['history']['recent_rejections']=sanitize([dict(parent_state_id=h['parent_state_id'],
             response=h.get('response'),status=h.get('status'),error=h.get('error'),
             reason=(h.get('transition') or {}).get('reason'),cohort_outcomes=h.get('cohort_outcomes',[]))

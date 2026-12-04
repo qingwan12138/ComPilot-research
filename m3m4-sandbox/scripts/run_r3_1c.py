@@ -71,7 +71,7 @@ def main(argv=None):
                         base_url=a.base_url,model=m['model'],seed=spec['seed'],max_model_len=8192,reserved_output_tokens=m['max_output_tokens'],
                         temperature=m['temperature'],top_p=m['top_p'],timeout=a.timeout)
                     session=Session(runtime.root_state,backend,post,program_id=spec['kernel'],cse_enabled=True,
-                        http_limit=spec['max_http_requests'],candidate_limit=spec['max_candidate_attempts'],sink=sink)
+                        http_limit=spec['max_http_requests'],candidate_limit=spec['max_candidate_attempts'],sink=sink,root_access=backend.root_access)
                     result=session.run();coverage=any(r.get('validation_status')=='VALID' and r.get('E',0)>0 for r in session.f.log)
                     results.append(dict(kernel=spec['kernel'],native_coverage=coverage,**result))
                     if not coverage:raise RuntimeError('native coverage UNKNOWN; stop without selective retry')

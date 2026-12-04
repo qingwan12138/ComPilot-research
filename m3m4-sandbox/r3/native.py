@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 from .evidence import RuntimeContract
+from .root_access import RootAccess
 from phase2_g.transition import native_submission,physical_cost_delta
 from r2.execution import ensure_safe_outcome
 
@@ -14,6 +15,8 @@ def digest(p):return sha256(Path(p).read_bytes()).hexdigest()
 class NativeBackend:
     def __init__(self,runtime,folder,sink):
         self.runtime=runtime;self.folder=Path(folder).resolve();self.sink=sink;self.builds={};self.trust=self.capture()
+        self.root_access=RootAccess.capture(runtime)
+        self.sink(dict(status='ROOT_ACCESS_BINDING',receipt=self.root_access.audit))
 
     def capture(self):
         """Pin actual runtime inputs before accepting any model proposal."""

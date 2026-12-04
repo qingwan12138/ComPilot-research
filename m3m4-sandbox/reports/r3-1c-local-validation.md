@@ -1,5 +1,6 @@
-# R3.1C.1 本地动态接线与回执闭环
+# R3.1C.1 最小 ROOT 访问元数据接线补丁
 
+基于 724a260 的方案 B：新增只读 RootAccess，复用 R3.0C structure；仅接线 ROOT，不改 P v2、状态阈值、基础 Prompt 或 Sentinel 配置。18 项新测试；全部 R3 回归 291 passed / 1 skipped，重点接线测试 85 passed；隔离检查与 R2.2 1928/1928 归档完整性 PASS。
 本轮仅本地离线。所有模拟轨迹是 Mock/file-backed doubles，不是原生性能证据；未连接云机、调用模型或执行原生编译/测速。
 
 ## 本地门控
@@ -21,17 +22,17 @@
 
 | 算子 | 基础请求 | CSE 增量 | 完整首轮 | Compact | 模拟1/3/5轮增长 | 预留512后最小余量 | 状态 |
 |---|---:|---:|---:|---:|---|---:|---|
-| gemm | 2088 | 1081 | 3169 | 1072 | 3228/3368/3508 | 4172 | PASS |
-| 3mm | 2849 | 1576 | 4425 | 1567 | 4484/4624/4764 | 2916 | PASS |
-| atax | 2196 | 1096 | 3292 | 1087 | 3351/3491/3631 | 4049 | PASS |
-| covariance | 2842 | 1596 | 4438 | 1587 | 4497/4637/4777 | 2903 | PASS |
-| jacobi-2d | 2274 | 1150 | 3424 | 1141 | 3483/3623/3763 | 3917 | PASS |
-| fdtd-2d | 2651 | 1430 | 4081 | 1421 | 4140/4280/4420 | 3260 | PASS |
-| seidel-2d | 2076 | 966 | 3042 | 957 | 3101/3241/3381 | 4299 | PASS |
-| cholesky | 2318 | 1226 | 3544 | 1217 | 3603/3743/3883 | 3797 | PASS |
+| gemm | 2088 | 1170 | 3258 | 1161 | 3317/3457/3597 | 4083 | PASS |
+| 3mm | 2849 | 1834 | 4683 | 1825 | 4742/4882/5022 | 2658 | PASS |
+| atax | 2196 | 1238 | 3434 | 1229 | 3493/3633/3773 | 3907 | PASS |
+| covariance | 2842 | 1896 | 4738 | 1887 | 4797/4937/5077 | 2603 | PASS |
+| jacobi-2d | 2274 | 1309 | 3583 | 1300 | 3642/3782/3922 | 3758 | PASS |
+| fdtd-2d | 2651 | 1677 | 4328 | 1668 | 4387/4527/4667 | 3013 | PASS |
+| seidel-2d | 2076 | 1110 | 3186 | 1101 | 3245/3385/3525 | 4155 | PASS |
+| cholesky | 2318 | 1406 | 3724 | 1397 | 3783/3923/4063 | 3617 | PASS |
 
 800–1500 仍为 Compact 软目标，不截断。表中 CSE 增量是开启/关闭完整请求之差，Compact 列是独立规范 JSON 的 tokenizer 编码长度，两者口径不同。余量按首轮及模拟1/3/5轮最大输入再预留512计算；只保证表列场景，不保证任意真实后续轨迹。模拟仍使用 ROOT 树，只增长反馈与保留状态，未伪称真实变换后请求。线上每次实际发送前继续执行8192窗口硬检查。
-真实 tokenizer 实现与包版本：`Qwen2TokenizerFast`，`{"jinja2": "3.1.6", "tokenizers": "0.22.2", "transformers": "4.57.6"}`。本次只下载 tokenizer.json、tokenizer_config.json、vocab.json、merges.txt，均位于仓库外；逐文件下载源、大小与实算 SHA-256 见 JSON files_verified。无权重下载、无模型运行时。
+真实 tokenizer 实现与包版本：`Qwen2TokenizerFast`，`{"jinja2": "3.1.6", "tokenizers": "0.22.2", "transformers": "4.57.6"}`。本次复用此前已核验的 tokenizer.json、tokenizer_config.json、vocab.json、merges.txt 缓存，均位于仓库外；逐文件下载源、大小与实算 SHA-256 见 JSON files_verified。无权重下载、无模型运行时。
 
 ## 动态多步接线示例（Mock）
 
@@ -41,8 +42,8 @@
 
 ## 在线访问元数据接线核查
 
-核查结论：当前在线 ROOT 及变换后状态的 Compact 访问表达式均为 UNKNOWN（expressions 为空）。Session.request() 调用 build_cse 时未传 record，program.json 也未被转入 CSE。只有显式传入且匹配完整 program/state/certificate 的 record.semantics.dependence_information.data 才会生成访问表达式。
-报告 archive_access_example 是封存证据示例，不代表在线 Compact 已接入访问语义。原始带注释程序文本仍经 runtime.program_description 进入基础请求，但不是当前变换后访问元数据。本轮仅记录接线事实，未为避免 UNKNOWN 而绕过身份校验或修改核心逻辑。
+补丁结论：在线 NativeBackend 从当前 run 的 program.json、ROOT 证书与原生来源回执捕获只读快照，校验实际源文件 SHA-256、完整执行程序身份、ROOT 证书及 live annotations/ids/renamed_loops/nest/tree。直接复用 R3.0C structure 提取访问字段，不调用任何原生探测。身份不一致则记录 UNKNOWN 诊断并拒绝注入。
+Session 在完全匹配的 ROOT 注入 access-only record；Compact 与 Detailed 均来自同一 CSE。非 ROOT（含同树 Parallelize）保持 UNKNOWN，不误称新循环坐标映射。依赖仍 UNKNOWN、原生可行性仍 NOT_PROBED/tested=0；CSE 关闭不触发此记录注入。下表为补丁后重新生成，原始 program.json 注释文本仍保留于基础请求。
 
 ## 分批执行方案（本轮未执行）
 
@@ -66,4 +67,252 @@ taskset -c 1,3,5,7 python -B m3m4-sandbox/scripts/run_r3_1c.py --stage sentinel 
 
 此前 R3.1C.1 全量本地 pytest：1031 passed / 5 skipped / 190 subtests；本次 tokenizer 收尾仅复跑受影响测试，67 passed（含新增6项窗口边界测试），未声称重跑全量。隔离检查、R3.0A 1928/1928文件回归、R3.1A 8开发算子回归及历史 e217780 的 R3.1B --check 均 PASS。
 冻结 R2、P v2、状态阈值与基础 Prompt 对 e217780 零差异。原 R3.1B 报告保持不动，其逐字节回归在 e217780 独立 checkout 执行；本阶段使用本脚本 --check。
-归档 SHA-256 `a347cd08063575cc4ef1d665617ab693b68ff591c3608856626e55977a761aaf` 读前/读后匹配。仅解析开发集24个指定成员；路径与逐成员摘要见 JSON。全量历史 pytest 仍按既有授权运行。
+归档 SHA-256 `a347cd08063575cc4ef1d665617ab693b68ff591c3608856626e55977a761aaf` 读前/读后匹配。仅解析开发集48个指定成员；路径与逐成员摘要见 JSON。全量历史 pytest 仍按既有授权运行。
+
+## ROOT Compact 访问片段（补丁后，同源 Detailed 可查）
+
+### gemm
+```json
+{
+  "access": {
+    "dependence_status": "ACCESS_METADATA_ONLY",
+    "proven_dependences": "UNKNOWN",
+    "expressions": [
+      {
+        "computation": "C_init",
+        "write": "{ C_init[i, j] -> b_C[i' = i, j' = j] }",
+        "reads": [
+          "C(i, j)"
+        ],
+        "reduction": false
+      },
+      {
+        "computation": "C_out",
+        "write": "{ C_out[i, k, j] -> b_C[i, j] }",
+        "reads": [
+          "C(i, j)",
+          "A(i, k)",
+          "B(k, j)"
+        ],
+        "reduction": true
+      }
+    ],
+    "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+  },
+  "receivers": {
+    "columns": [
+      "receiver_id",
+      "computation_id",
+      "read_buffers",
+      "write_buffer",
+      "reduction",
+      "pieces",
+      "uncertainty"
+    ],
+    "rows": [
+      [
+        "comp00",
+        "C_init",
+        [
+          2
+        ],
+        2,
+        false,
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      [
+        "comp01",
+        "C_out",
+        [
+          2,
+          0,
+          1
+        ],
+        2,
+        true,
+        "UNKNOWN",
+        "UNKNOWN"
+      ]
+    ]
+  }
+}
+```
+
+### covariance
+```json
+{
+  "access": {
+    "dependence_status": "ACCESS_METADATA_ONLY",
+    "proven_dependences": "UNKNOWN",
+    "expressions": [
+      {
+        "computation": "mean_div",
+        "write": "{ mean_div[j] -> b_mean[j] }",
+        "reads": [
+          "mean(j)"
+        ],
+        "reduction": false
+      },
+      {
+        "computation": "mean_init",
+        "write": "{ mean_init[j] -> b_mean[j' = j] }",
+        "reads": [],
+        "reduction": false
+      },
+      {
+        "computation": "mean_sum",
+        "write": "{ mean_sum[j, l] -> b_mean[j] }",
+        "reads": [
+          "mean(j)",
+          "data(l, j)"
+        ],
+        "reduction": true
+      },
+      {
+        "computation": "data_sub",
+        "write": "{ data_sub[l, j] -> b_data[l' = l, j' = j] }",
+        "reads": [
+          "data(l, j)",
+          "mean(j)"
+        ],
+        "reduction": false
+      },
+      {
+        "computation": "cov_div",
+        "write": "{ cov_div[i, j] -> b_cov[i, j] }",
+        "reads": [
+          "cov(i, j)"
+        ],
+        "reduction": false
+      },
+      {
+        "computation": "cov_init",
+        "write": "{ cov_init[i, j] -> b_cov[i' = i, j' = j] }",
+        "reads": [],
+        "reduction": false
+      },
+      {
+        "computation": "cov_sym",
+        "write": "{ cov_sym[i, j] -> b_cov[j, i] }",
+        "reads": [
+          "cov(i, j)"
+        ],
+        "reduction": false
+      },
+      {
+        "computation": "cov_prod",
+        "write": "{ cov_prod[i, j, k] -> b_cov[i, j] }",
+        "reads": [
+          "cov(i, j)",
+          "data(k, i)",
+          "data(k, j)"
+        ],
+        "reduction": true
+      }
+    ],
+    "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
+  },
+  "receivers": {
+    "columns": [
+      "receiver_id",
+      "computation_id",
+      "read_buffers",
+      "write_buffer",
+      "reduction",
+      "pieces",
+      "uncertainty"
+    ],
+    "rows": [
+      [
+        "comp00",
+        "mean_div",
+        [
+          1
+        ],
+        1,
+        false,
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      [
+        "comp00",
+        "mean_init",
+        [],
+        1,
+        false,
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      [
+        "comp01",
+        "mean_sum",
+        [
+          1,
+          0
+        ],
+        1,
+        true,
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      [
+        "comp02",
+        "data_sub",
+        [
+          0,
+          1
+        ],
+        0,
+        false,
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      [
+        "comp03",
+        "cov_div",
+        [
+          2
+        ],
+        2,
+        false,
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      [
+        "comp03",
+        "cov_init",
+        [],
+        2,
+        false,
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      [
+        "comp03",
+        "cov_sym",
+        [
+          2
+        ],
+        2,
+        false,
+        "UNKNOWN",
+        "UNKNOWN"
+      ],
+      [
+        "comp04",
+        "cov_prod",
+        [
+          2,
+          0,
+          0
+        ],
+        2,
+        true,
+        "UNKNOWN",
+        "UNKNOWN"
+      ]
+    ]
+  }
+}
+```

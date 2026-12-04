@@ -159,10 +159,11 @@ class Foundations:
                 if reuse:row.update(reuse)
                 else:
                     evaluation=self._callback(row,'evaluate',evaluate,child,artifact);ensure_safe_outcome(row)
-                    if (evaluation.get('validation_status')!='VALID' or evaluation.get('measurement_status')!='CONFIRMED'
-                            or not self.elf.matches(artifact['elf_sha256'],bound_contract,evaluation)):
-                        raise RuntimeError('incomplete or mismatched evaluation receipt/contract')
-                    self.elf.store(artifact['elf_sha256'],bound_contract,child.state_id,row)
+                    bound_contract.validate(evaluation)
+                    if evaluation['measurement_status']=='CONFIRMED':
+                        self.elf.store(artifact['elf_sha256'],bound_contract,child.state_id,row)
+                    else:
+                        row['status']='UNCONFIRMED'
             except Exception as exc:
                 self.stopped=True;row.update(status='EXECUTION_ERROR',error=repr(exc));raise
             finally:
@@ -184,7 +185,8 @@ class Foundations:
                 evaluation_reused=winner.get('evaluation_reused',False))
             winner['state_decision']=decision
             winner['transition']=dict(winner.get('transition',{}),new_state_id=child.state_id,reason=decision['decision'])
-        else:self.manager.rejected_attempt()
+        elif not any(r.get('measurement_status')=='UNCONFIRMED' for r in rows):
+            self.manager.rejected_attempt()
         if rows:
             last=max(valid,key=lambda r:r['speedup']) if valid else rows[-1]
             self.history.append(dict(parent_state_id=identity,response=deepcopy(response),status=last.get('status'),

@@ -6,13 +6,16 @@ All files are run-local snapshots; library records refer to the actual loaded
 bytes copied by the runtime owner. This module checks evidence, not host claims.
 """
 from copy import deepcopy
+import ast
 from dataclasses import dataclass
 from hashlib import sha256
 import json
 import math
 from pathlib import Path
 import re
+from statistics import median
 from m3_search.keys import MeasurementCacheKey
+from m3_search.selector import DEFAULT_MIN_PAIRED_BLOCKS
 
 DIMENSIONS=('program','input','artifact','validation','measurement','hardware','libraries','target','affinity','threads')
 
@@ -24,6 +27,56 @@ def canonical(value):
 
 def positive(value):
     return type(value) in (int,float) and math.isfinite(value) and value>0
+
+def validate_numerical_receipt(vr):
+    """Validate the frozen verify.py/oracle.inspect receipt, never execute it.
+
+    Scope and tolerances come from frozen specs/LIVE/TOL, not from the receipt.
+    Only the eight approved development operators are admitted here.
+    """
+    folder=Path(__file__).resolve().parents[2]/'P0.5/verify'
+    kernel=vr.get('kernel');size=vr.get('size')
+    require(kernel in ('gemm','3mm','atax','covariance','jacobi-2d','fdtd-2d','seidel-2d','cholesky'),'unsupported verifier scope')
+    specs=json.loads((folder/'specs.json').read_text())
+    spec=next((s for s in specs.values() if s['kernel']==kernel and s['size']==size),None)
+    require(spec is not None,'unknown verifier size')
+    constants={}
+    for node in ast.parse((folder/'oracle.py').read_text()).body:
+        if isinstance(node,ast.Assign) and isinstance(node.targets[0],ast.Name) and node.targets[0].id in ('LIVE','TOL'):
+            constants[node.targets[0].id]=ast.literal_eval(node.value)
+    live=constants['LIVE'][kernel];names=spec['names'];tol=constants['TOL'][kernel]
+    require(vr.get('buffer_order')==names and vr.get('steps')==spec['steps'],'incomplete verification scope')
+    require(vr.get('reference_sha256')==spec['reference_sha256'],'reference source identity')
+    require((vr.get('atol'),vr.get('rtol'))==tol and vr.get('residual_relative_limit')==2e-12,'verifier tolerances')
+    hashes=lambda xs:isinstance(xs,list) and len(xs)==len(names) and all(isinstance(x,str) and re.fullmatch('[0-9a-f]{64}',x) for x in xs)
+    require(hashes(vr.get('input_sha256')) and hashes(vr.get('expected_sha256')),'missing buffer hashes')
+    outputs=vr.get('output_sha256')
+    require(isinstance(outputs,list) and len(outputs)==2 and all(hashes(x) for x in outputs)
+            and outputs[0]==outputs[1] and vr.get('deterministic') is True,'two deterministic trials required')
+    expected={'candidate_rc_zero'}
+    for name in names:expected.update((name+'_finite',name+('_all_values' if name in live else '_unchanged')))
+    if kernel in ('jacobi-2d','seidel-2d'):expected.update(n+'_all_boundaries' for n in names)
+    if kernel=='fdtd-2d':expected.update(('ex_first_column','ey_first_row_final_forcing','hz_last_row','hz_last_column'))
+    if kernel=='covariance':expected.add('symmetry')
+    if kernel=='cholesky':expected.update(('positive_diagonal','upper_unchanged','LLt_minus_A'))
+    last=vr.get('last_step_max_change')
+    require(isinstance(last,dict) and set(last)==(live if spec['steps'] else set()),'full iteration verification missing')
+    require(all(positive(x) for x in last.values()),'invalid last-step evidence')
+    expected.update(n+'_distinguish_one_short' for n in last)
+    trials=vr.get('trials');require(isinstance(trials,list) and len(trials)==2,'exactly two verification trials required')
+    for i,trial in enumerate(trials):
+        require(isinstance(trial,dict) and trial.get('trial')==i+1 and type(trial.get('returncode')) is int and trial['returncode']==0,'trial identity/returncode')
+        checks=trial.get('checks');require(isinstance(checks,dict) and set(checks)==expected and all(v is True for v in checks.values()),'incomplete/failed numerical checks')
+        buffers=trial.get('buffers');require(isinstance(buffers,dict) and set(buffers)==set(names),'missing buffer coverage')
+        for n,b in buffers.items():
+            require(isinstance(b,dict) and b.get('role')==('mutable' if n in live else 'immutable'),'buffer role mismatch')
+            if n in live:
+                error=b.get('max_abs_error');require(type(error) in (int,float) and math.isfinite(error) and error>=0,'missing error metric')
+            else:
+                idx=names.index(n)
+                require(b.get('byte_equal') is True and outputs[i][idx]==vr['input_sha256'][idx]==vr['expected_sha256'][idx],'immutable buffer mismatch')
+        residuals=trial.get('residuals');require(isinstance(residuals,dict) and set(residuals)==({'LLt_minus_A'} if kernel=='cholesky' else set()),'residual coverage')
+        require(all(type(v) in (int,float) and math.isfinite(v) and 0<=v<=2e-12 for v in residuals.values()),'invalid residual')
 
 @dataclass(frozen=True)
 class RuntimeContract:
@@ -113,11 +166,11 @@ class MeasurementIdentity:
     def checked_key(self):
         other=self.runtime.bind(dict(elf_path=self.elf_path,elf_sha256=self.native_key.artifact.so_sha256,key=self.native_key))
         require(other.identity_json==self.identity_json,'runtime contract changed')
-        return self.native_key.artifact.so_sha256,self.identity_json
+        return self.native_key.artifact.so_sha256,self.identity_json,self.native_key.digest
 
     def validate(self,row):
         self.checked_key(); rt=self.runtime;digest=self.native_key.artifact.so_sha256
-        require(row.get('validation_status')=='VALID' and row.get('measurement_status')=='CONFIRMED','VALID+CONFIRMED required')
+        require(row.get('validation_status')=='VALID' and row.get('measurement_status') in ('CONFIRMED','UNCONFIRMED'),'VALID measured evidence required')
         v=row.get('validation');m=row.get('measurement')
         require(isinstance(v,dict) and isinstance(m,dict),'raw receipt references required')
         rt.paths(v);rt.paths(m)
@@ -126,22 +179,20 @@ class MeasurementIdentity:
         vr=rt.json(v.get('validation_ref'),v.get('validation_sha256'))
         rt.paths(vr)
         require(vr.get('status')=='VALID' and vr.get('library_sha256')==digest,'raw validation disagrees')
-        # Frozen verifier emits trials/checks; a bare VALID label is insufficient.
-        checks=vr.get('checks') or [x.get('checks') for x in vr.get('trials',[])]
-        require(bool(checks),'missing numerical checks')
-        groups=[checks] if isinstance(checks,dict) else checks
-        require(all(isinstance(x,dict) and x and all(y is True for y in x.values()) for x in groups),'numerical check failed')
+        validate_numerical_receipt(vr)
+        require(self.native_key.workload==vr['kernel']+'-'+vr['size'],'validation workload identity mismatch')
         require(m.get('validation_ref')==v.get('validation_ref') and m.get('validation_sha256')==v.get('validation_sha256'),'measurement validation link')
         mr=rt.json(m.get('measurement_record_ref'),m.get('measurement_record_sha256'))
         rt.paths(mr)
-        for k in ('measurement_key','measurement_status','paired_speedup','measurement_ref','paired_raw_sha256','validation_ref','validation_sha256','blocks','paired_blocks'):
+        for k in ('measurement_key','measurement_status','paired_speedup','scaled_MAD','noise_flagged','measurement_ref','paired_raw_sha256','validation_ref','validation_sha256','blocks','paired_blocks'):
             require(k in m and mr.get(k)==m[k],'raw measurement disagrees: '+k)
-        require(m['measurement_status']=='CONFIRMED' and positive(row.get('speedup')) and row['speedup']==m['paired_speedup'],'unconfirmed/invalid speedup')
-        pairs=m['paired_blocks'];require(type(m['blocks']) is int and m['blocks']>0 and isinstance(pairs,list) and len(pairs)==m['blocks'],'paired blocks missing')
+        require(m['measurement_status']==row['measurement_status'] and positive(row.get('speedup')) and row['speedup']==m['paired_speedup'],'inconsistent/invalid speedup')
+        pairs=m['paired_blocks'];require(type(m['blocks']) is int and m['blocks']>=DEFAULT_MIN_PAIRED_BLOCKS and isinstance(pairs,list) and len(pairs)==m['blocks'],'at least three paired blocks required')
         require(all(isinstance(pair,list) and len(pair)==2 and all(positive(v) for v in pair) for pair in pairs),'invalid timing values')
         try:raw=[json.loads(line) for line in rt.file(m['measurement_ref'],m['paired_raw_sha256']).splitlines() if line.strip()]
         except (ValueError,UnicodeError) as exc:raise RuntimeError('UNKNOWN evidence: malformed timing records') from exc
         require(raw and all(isinstance(r,dict) and positive(r.get('ms')) for r in raw),'empty/invalid raw timing records')
+        require(all(r.get('phase') in ('warmup','measured') for r in raw),'unknown timing phase')
         measured=[r for r in raw if r.get('phase')!='warmup']
         require(len(measured)==2*m['blocks'],'raw pair count mismatch')
         require(all(r.get('affinity')==list(self.native_key.cpu_affinity) and
@@ -157,4 +208,12 @@ class MeasurementIdentity:
             require(arms['baseline'].get('sha256')==self.native_key.paired_baseline,'raw baseline mismatch')
             actual.append([arms['baseline']['ms'],arms['candidate']['ms']])
         require(actual==pairs,'raw samples disagree with paired blocks')
+        # Exact frozen P0.5/evaluator/measure.summarize and native_runner._timed
+        # arithmetic; no rounded summaries or receipt-supplied statistics trusted.
+        ratios=[b/c for b,c in actual];speedup=median(ratios)
+        mad=1.4826*median(abs(r-speedup) for r in ratios)
+        noisy=abs(speedup-1)<=max(.01,2*mad)
+        require(positive(m['paired_speedup']) and type(m['scaled_MAD']) in (int,float) and math.isfinite(m['scaled_MAD']),'non-numeric summary statistics')
+        require(m['paired_speedup']==speedup and m['scaled_MAD']==mad,'raw statistics recomputation mismatch')
+        require(m['noise_flagged'] is noisy and m['measurement_status']==('UNCONFIRMED' if noisy else 'CONFIRMED'),'raw noise recomputation mismatch')
         return deepcopy(row)

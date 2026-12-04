@@ -1,0 +1,50 @@
+{
+  "stage": "R3.1A.1",
+  "base_commit": "70c2e2c5eb5d16a9d5fb84a2e72e3b7a6bb0ce6b",
+  "branch": "research/r3-1-cse",
+  "status": "LOCAL_PASS_AWAITING_REVIEW",
+  "full_pytest": {
+    "passed": 970,
+    "skipped": 5,
+    "subtests_passed": 190,
+    "seconds": 167.39
+  },
+  "new_tests": 23,
+  "final_targeted_pytest": {
+    "passed": 103,
+    "skipped": 1
+  },
+  "red_phase": {
+    "failed_as_expected": 11
+  },
+  "isolation": "PASS",
+  "r2_freeze": "PASS",
+  "r3_1a_offline_check": "PASS",
+  "r3_0a_offline_check": "PASS",
+  "covariance_required_cases": "8/8 PASS",
+  "fdtd_preserved_rejections": 18,
+  "jacobi_preserved_rejections": 12,
+  "r22_inventory_files": 1928,
+  "r22_sha256": "b160edae71c77948aa0985cb95fa07d025eca31d02781f776016ec7edbaef18f",
+  "r30bc_sha256": "a347cd08063575cc4ef1d665617ab693b68ff591c3608856626e55977a761aaf",
+  "pv2_blob": "75bb78d53bbd2ba4dce83e8a23d3a5e711e91628",
+  "llm_requests": 0,
+  "native_calls": 0,
+  "cloud_connections": 0,
+  "unchanged": [
+    "r2",
+    "r3/parameters.py",
+    "r3/state.py",
+    "r3/prompt.py",
+    "historical archives",
+    "manifests"
+  ],
+  "protocol_sources": [
+    "P0.5/evaluator/measure.py:summarize",
+    "m3m4-sandbox/phase2_g/native_runner.py:_timed",
+    "m3m4-sandbox/m3_search/selector.py:DEFAULT_MIN_PAIRED_BLOCKS",
+    "P0.5/verify/verify.py:child",
+    "P0.5/verify/oracle.py:inspect",
+    "P0.5/verify/specs.json"
+  ]
+}

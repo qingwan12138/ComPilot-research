@@ -147,7 +147,7 @@ class ElfCache:
         except (RuntimeError,ValueError,TypeError):return None
 
     def matches(self,digest,contract,row):
-        if self.key(digest,contract) is None:return False
+        if self.key(digest,contract) is None or row.get('measurement_status')!='CONFIRMED':return False
         try:contract.validate(row);return True
         except (RuntimeError,ValueError,TypeError):return False
 
@@ -160,7 +160,7 @@ class ElfCache:
         cached=self.rows.get(self.key(digest,contract))
         if cached is None:return None
         source,old_contract,row=cached
-        if not self.matches(digest,old_contract,row):return None
+        if not self.matches(digest,old_contract,row) or not self.matches(digest,contract,row):return None
         return dict(state_id=state_id,reused_from_state=source,elf_sha256=digest,
                     validation_status='VALID',measurement_status='CONFIRMED',speedup=row['speedup'],
                     measurement=deepcopy(row['measurement']),validation=deepcopy(row['validation']),

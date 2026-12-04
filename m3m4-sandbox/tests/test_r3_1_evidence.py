@@ -21,7 +21,7 @@ def evidence(tmp_path):
     lib=tmp_path/'lib.so';lib.write_bytes(b'loaded library')
     def file(p):return dict(path=str(p),sha256=digest(p))
     key=MeasurementCacheKey(ArtifactCacheKey(digest(elf)),KernelCodeKey('kernel','b'*64,'c'*64,'d'*64,'EM_X86_64','sysv'),
-        'kernel-MEDIUM','source',(2,),'io','cc','llvm','halide','tiralib',('-O3',),'target','execution',1,(0,),'paired','baseline','verify')
+        'gemm-MEDIUM','source',(2,),'io','cc','llvm','halide','tiralib',('-O3',),'target','execution',1,(0,),'paired','baseline','verify')
     dims=dict(program=dict(workload=key.workload,source=key.source),input=dict(shape=[2],io_contract='io'),
         validation=dict(verification_contract='verify',verifier=file(verifier),reference=file(ref)),
         measurement=dict(protocol='paired',paired_baseline='baseline'),
@@ -31,15 +31,16 @@ def evidence(tmp_path):
     manifest=tmp_path/'runtime.json';write(manifest,dims)
     runtime=RuntimeContract(tmp_path,manifest,digest(manifest))
     artifact=dict(B=1,elf_path=str(elf),elf_sha256=digest(elf),key=key)
-    validation=dict(status='VALID',library_sha256=digest(elf),checks={'correct':True})
+    validation=json.loads((Path(__file__).resolve().parents[2]/'P0.5/verify/raw/function_gemm_MEDIUM.json').read_text())
+    validation['library_sha256']=digest(elf)
     vp=tmp_path/'validation.json';write(vp,validation)
     validation.update(validation_status='VALID',validation_ref=str(vp),validation_sha256=digest(vp),so_sha256=digest(elf),measurement_key=key.digest)
-    raw=tmp_path/'times.jsonl';raw.write_text('\n'.join(json.dumps(dict(phase='measured',block=0,arm=arm,ms=ms,
+    raw=tmp_path/'times.jsonl';raw.write_text('\n'.join(json.dumps(dict(phase='measured',block=block,arm=arm,ms=ms,
         sha256=digest(elf) if arm=='candidate' else 'baseline',affinity=[0],configured_threads=1))
-        for arm,ms in [('baseline',2),('candidate',1)])+'\n')
-    measurement=dict(measurement_status='CONFIRMED',measurement_key=key.digest,paired_speedup=2.,
+        for block in range(3) for arm,ms in [('baseline',2),('candidate',1)])+'\n')
+    measurement=dict(measurement_status='CONFIRMED',measurement_key=key.digest,paired_speedup=2.,scaled_MAD=0.,noise_flagged=False,
         measurement_ref=str(raw),paired_raw_sha256=digest(raw),validation_ref=str(vp),validation_sha256=digest(vp),
-        blocks=1,paired_blocks=[[2.,1.]])
+        blocks=3,paired_blocks=[[2.,1.]]*3)
     mp=tmp_path/'measurement.json';write(mp,measurement)
     measurement.update(measurement_record_ref=str(mp),measurement_record_sha256=digest(mp))
     row=dict(status='CONFIRMED',validation_status='VALID',measurement_status='CONFIRMED',speedup=2.,V=1,E=1,

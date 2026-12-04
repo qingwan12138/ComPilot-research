@@ -21,9 +21,27 @@ DEV=('gemm','3mm','atax','covariance','jacobi-2d','fdtd-2d','seidel-2d','cholesk
 SHA='a347cd08063575cc4ef1d665617ab693b68ff591c3608856626e55977a761aaf'
 PREFIX='r3-evidence-77528c8-retry1-20261204/r3-0c/'
 
+def context_window(full,growth):
+    counts=[full,*[r['tokens'] for r in growth]]
+    peak=None if any(x is None for x in counts) else max(counts)
+    remaining=None if peak is None else 8192-512-peak
+    return dict(context_limit=8192,output_reserve=512,max_input_tokens=peak,
+        headroom_after_output=remaining,status='UNKNOWN' if remaining is None else 'PASS' if remaining>=0 else 'FAIL',
+        scope='recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories')
+
 def analyze(archive,tokenizer=None):
     assert sha256(archive.read_bytes()).hexdigest()==SHA
     tok,provenance=load(tokenizer);operators=[];sources=[]
+    if tok is not None:
+        from importlib.metadata import version
+        provenance.update(implementation=type(tok).__name__,runtime_versions={n:version(n) for n in ('transformers','tokenizers','jinja2')},
+            method='apply_chat_template(tokenize=True,add_generation_prompt=True,enable_thinking=False,return_dict=False); no truncation',
+            compact_method='encode(canonical Compact JSON,add_special_tokens=False)',fingerprints_verified=True,
+            files_verified={name:dict(sha256=sha256((Path(tok.name_or_path)/name).read_bytes()).hexdigest(),
+                bytes=(Path(tok.name_or_path)/name).stat().st_size,
+                source='https://huggingface.co/'+provenance['model']+'/resolve/'+provenance['revision']+'/'+name)
+                for name in provenance['files']})
+
     allowed={PREFIX+k+'-MEDIUM/'+f for k in DEV for f in ('root-state.json','result.json','native/run/program.json')}
     with tarfile.open(archive) as tar:
         def read(member):
@@ -51,16 +69,23 @@ def analyze(archive,tokenizer=None):
             operators.append(dict(operator=name,online_compact=c,archive_access_example=compact(archive_cse)['access'],
                 base_tokens=bt,full_tokens=ct,cse_increment_tokens=None if tok is None else ct-bt,
                 compact_tokens=None if tok is None else len(tok.encode(wire(c),add_special_tokens=False)),growth=growth,
-                count_status=provenance['status'],native_tested=0,analysis_status=c['identity']['analysis_status']))
+                context_window=context_window(ct,growth),count_status=provenance['status'],native_tested=0,analysis_status=c['identity']['analysis_status']))
     assert len(sources)==24 and sha256(archive.read_bytes()).hexdigest()==SHA
     protected=['m3m4-sandbox/r2','m3m4-sandbox/r3/parameters.py','m3m4-sandbox/r3/state.py','m3m4-sandbox/r3/prompt.py','m3m4-sandbox/phase2_g/B-double-prime.txt']
     subprocess.run(['git','diff','--exit-code','e217780','--',*protected],cwd=ROOT,check=True,capture_output=True)
     return dict(stage='R3.1C.1',scope='LOCAL_OFFLINE_ONLY',archive_sha256=SHA,archive_unchanged=True,sources=sources,
         tokenizer=provenance,operators=operators,model_requests=0,native_calls=0,
-        gates={**{f'C{i}':'LOCAL_TESTED' for i in (1,2,3,4,5,6,10)},'C7':'MISSING_TOKENIZER' if tok is None else 'PASS'},
+        gates={**{f'C{i}':'LOCAL_TESTED' for i in (1,2,3,4,5,6,10)},'C7':'MISSING_TOKENIZER' if tok is None else 'PASS' if all(o['context_window']['status']=='PASS' for o in operators) else 'CONTEXT_OVERFLOW'},
         verification=dict(pytest_passed=1031,pytest_skipped=5,subtests_passed=190,new_test_cases=24,
+            token_followup=dict(affected_tests_passed=67,added_window_tests=6,core_logic='UNCHANGED from 2757e06'),
             isolation='PASS',r3_0a='PASS: 1928/1928 unchanged; 5 cohorts; 29 complete + 2 partial duplicates',
             r3_1a='PASS: Covariance 8/8; FDTD/Jacobi boundaries unchanged',r3_1b='PASS --check in clean e217780 checkout'),
+        access_metadata_audit=dict(online_root='UNKNOWN',online_transformed='UNKNOWN',
+            reason='Session.request calls build_cse without record; program.json is not forwarded to CSE',
+            archive_only='Expressions visible only from record.semantics.dependence_information.data bound to exact program/state/certificate',
+            base_prompt='runtime.program_description still supplies the original annotated nest, computation IDs and renamed loops',
+            consequence='archived access examples in this report are not online Compact coverage; any future wiring needs separate review',
+            code_anchors=['r3/session.py:Session.request','r3/cse.py:build_cse','r3/cse.py:compact','scripts/run_r3_1c.py:WindowedPost']),
         cloud_status='NOT_EXECUTED_REQUIRES_REVIEW',smoke=json.loads((ROOT/'m3m4-sandbox/r3/smoke.json').read_bytes()))
 
 def markdown(r):
@@ -73,19 +98,23 @@ def markdown(r):
         '| C4 | baseline 实际 1T/primary 与 candidate 实际 1T或4T 分离；configured_threads 与允许亲和集合另按冻结契约核验。 |',
         '| C5 | verifier seed/input_mode 锁定；完整 cohort_outcomes 保留中间 UNCONFIRMED；正常噪声不终止或推进。 |',
         '| C6 | POST/candidate/编译预登记，V/E 在原生调用前登记；JSONL flush+fsync；异常保留既有成本。 |',
-        '| C7 | '+r['tokenizer']['status']+'：本地缺少冻结 Qwen tokenizer 时全部真实 token 数为 null，不作正则近似。 |',
+        '| C7 | '+r['gates']['C7']+'；真实 tokenizer 计数，逐项核验输入 + 512 ≤ 8192。 |',
         '| C10 | 默认只打印计划；执行须 Linux、干净提交、新目录/模型回执与预检；Sentinel 后人工验收，禁止自动续跑。 |',
         '', '## 真实模型 tokenizer 统计','',
-        '模型 `'+r['tokenizer']['model']+'`；revision `'+r['tokenizer']['revision']+'`。本地模式严格 local_files_only，四文件指纹见 JSON。完整请求采用冻结 make_messages 与真实 program.json；不推理、不下载。',
-        '', '| 算子 | 基础请求 | CSE 增量 | 完整首轮 | Compact | 模拟1/3/5轮增长 | 状态 |','|---|---:|---:|---:|---:|---|---|']
+        '模型 `'+r['tokenizer']['model']+'`；revision `'+r['tokenizer']['revision']+'`。本地模式严格 local_files_only，四文件指纹见 JSON。完整请求采用冻结 make_messages 与真实 program.json；仅经授权预先下载四个 tokenizer 文件，计数阶段完全离线，不加载权重或执行推理。',
+        '', '| 算子 | 基础请求 | CSE 增量 | 完整首轮 | Compact | 模拟1/3/5轮增长 | 预留512后最小余量 | 状态 |','|---|---:|---:|---:|---:|---|---:|---|']
     for o in r['operators']:
         show=lambda v:'UNKNOWN' if v is None else str(v)
-        lines.append('| '+o['operator']+' | '+' | '.join(show(o[k]) for k in ('base_tokens','cse_increment_tokens','full_tokens','compact_tokens'))+' | '+ '/'.join(show(x['tokens']) for x in o['growth'])+' | '+o['count_status']+' |')
-    lines+=['','800–1500 为软目标；缺 tokenizer 不能声称满足上下文预算。提供已核验本地 tokenizer 后重新运行本脚本，不允许静默下载。多步增长是明确标注的模拟反馈长度实验；真实变换后 token 增长待在线证据，不作推断。',
+        lines.append('| '+o['operator']+' | '+' | '.join(show(o[k]) for k in ('base_tokens','cse_increment_tokens','full_tokens','compact_tokens'))+' | '+ '/'.join(show(x['tokens']) for x in o['growth'])+' | '+show(o['context_window']['headroom_after_output'])+' | '+o['context_window']['status']+' |')
+    lines+=['','800–1500 仍为 Compact 软目标，不截断。表中 CSE 增量是开启/关闭完整请求之差，Compact 列是独立规范 JSON 的 tokenizer 编码长度，两者口径不同。余量按首轮及模拟1/3/5轮最大输入再预留512计算；只保证表列场景，不保证任意真实后续轨迹。模拟仍使用 ROOT 树，只增长反馈与保留状态，未伪称真实变换后请求。线上每次实际发送前继续执行8192窗口硬检查。',
+        '真实 tokenizer 实现与包版本：`'+str(r['tokenizer'].get('implementation','UNKNOWN'))+'`，`'+json.dumps(r['tokenizer'].get('runtime_versions',{}),sort_keys=True)+'`。本次只下载 tokenizer.json、tokenizer_config.json、vocab.json、merges.txt，均位于仓库外；逐文件下载源、大小与实算 SHA-256 见 JSON files_verified。无权重下载、无模型运行时。',
         '', '## 动态多步接线示例（Mock）','',
         '`S0(depth0) → 同父 Tile2D 四候选 S1/S2/S3/S4 → S2(depth1)胜出 → Interchange S5(depth2) → Parallelize S6 后探索深度耗尽回退 S2 → 显式选择 S5 + Reverse → S7(depth3)`。',
         '每轮协议编号分别为 0、2、5、2、7；不把深度 1/2/3 写入 wire。测试核验同父隔离、退款为零、incumbent 门限与保留状态重选。所有模拟时间仅服务状态机测试，不是实验结果。',
         '动态 CSE 使用当前 State 的树/owner/alias/bound。静态结构通过不等于原生合法；未匹配完整证书的访问元数据保持 UNKNOWN。Compact 展示参数状态数量、访问表达式（只有存在绑定证据时）与 L0/L1 条件；完整目标保留 Detailed。',
+        '', '## 在线访问元数据接线核查','',
+        '核查结论：当前在线 ROOT 及变换后状态的 Compact 访问表达式均为 UNKNOWN（expressions 为空）。Session.request() 调用 build_cse 时未传 record，program.json 也未被转入 CSE。只有显式传入且匹配完整 program/state/certificate 的 record.semantics.dependence_information.data 才会生成访问表达式。',
+        '报告 archive_access_example 是封存证据示例，不代表在线 Compact 已接入访问语义。原始带注释程序文本仍经 runtime.program_description 进入基础请求，但不是当前变换后访问元数据。本轮仅记录接线事实，未为避免 UNKNOWN 而绕过身份校验或修改核心逻辑。',
         '', '## 分批执行方案（本轮未执行）','',
         '冻结新 seed=101，MEDIUM，单模型 p0-qwen；继承 R2 8192 上下文、512 输出预算、temperature=1、top_p=1。每算子 6 HTTP / 12 candidate，任一耗尽停止。',
         'Sentinel：gemm + covariance，24 candidates / 12 HTTP；人工确认后 remaining：其余6开发算子，72 / 36；总上限96 / 48。无留出集。',
@@ -99,7 +128,7 @@ def markdown(r):
         '', '## R3.2 公平性登记','',
         '当前在线一律 NOT_PROBED，不注入历史原生预探测；正式 B/C 消融前仍须冻结历史预探测成本归属，或保持零额外预探测口径。',
         '', '## 冻结与回归','',
-        '全量本地 pytest：1031 passed / 5 skipped / 190 subtests；新增24项专项用例。隔离检查、R3.0A 1928/1928文件回归、R3.1A 8开发算子回归及历史 e217780 的 R3.1B --check 均 PASS。',
+        '此前 R3.1C.1 全量本地 pytest：1031 passed / 5 skipped / 190 subtests；本次 tokenizer 收尾仅复跑受影响测试，67 passed（含新增6项窗口边界测试），未声称重跑全量。隔离检查、R3.0A 1928/1928文件回归、R3.1A 8开发算子回归及历史 e217780 的 R3.1B --check 均 PASS。',
         '冻结 R2、P v2、状态阈值与基础 Prompt 对 e217780 零差异。原 R3.1B 报告保持不动，其逐字节回归在 e217780 独立 checkout 执行；本阶段使用本脚本 --check。',
         '归档 SHA-256 `'+r['archive_sha256']+'` 读前/读后匹配。仅解析开发集24个指定成员；路径与逐成员摘要见 JSON。全量历史 pytest 仍按既有授权运行。']
     return '\n'.join(lines)+'\n'
@@ -111,5 +140,5 @@ def main():
         path=base.with_suffix(suffix);raw=data.encode()
         if a.check:assert path.read_bytes()==raw,str(path)+' differs'
         else:path.write_bytes(raw)
-    print('PASS offline reproducibility; tokenizer='+r['tokenizer']['status']+'; cloud NOT_EXECUTED')
+    print('PASS offline reproducibility; tokenizer='+r['tokenizer']['status']+'; C7='+r['gates']['C7']+'; cloud NOT_EXECUTED')
 if __name__=='__main__':main()

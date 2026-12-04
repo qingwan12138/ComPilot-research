@@ -104,14 +104,45 @@
   "tokenizer": {
     "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
     "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
-    "status": "MISSING",
+    "status": "AVAILABLE",
     "files": {
       "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
       "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
       "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
       "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
     },
-    "local_files_only": true
+    "local_files_only": true,
+    "implementation": "Qwen2TokenizerFast",
+    "runtime_versions": {
+      "transformers": "4.57.6",
+      "tokenizers": "0.22.2",
+      "jinja2": "3.1.6"
+    },
+    "method": "apply_chat_template(tokenize=True,add_generation_prompt=True,enable_thinking=False,return_dict=False); no truncation",
+    "compact_method": "encode(canonical Compact JSON,add_special_tokens=False)",
+    "fingerprints_verified": true,
+    "files_verified": {
+      "tokenizer.json": {
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "bytes": 7031645,
+        "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/resolve/c03e6d358207e414f1eca0bb1891e29f1db0e242/tokenizer.json"
+      },
+      "tokenizer_config.json": {
+        "sha256": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+        "bytes": 7305,
+        "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/resolve/c03e6d358207e414f1eca0bb1891e29f1db0e242/tokenizer_config.json"
+      },
+      "vocab.json": {
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+        "bytes": 2776833,
+        "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/resolve/c03e6d358207e414f1eca0bb1891e29f1db0e242/vocab.json"
+      },
+      "merges.txt": {
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+        "bytes": 1671839,
+        "source": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/resolve/c03e6d358207e414f1eca0bb1891e29f1db0e242/merges.txt"
+      }
+    }
   },
   "operators": [
     {
@@ -511,25 +542,33 @@
         ],
         "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
       },
-      "base_tokens": null,
-      "full_tokens": null,
-      "cse_increment_tokens": null,
-      "compact_tokens": null,
+      "base_tokens": 2088,
+      "full_tokens": 3169,
+      "cse_increment_tokens": 1081,
+      "compact_tokens": 1072,
       "growth": [
         {
           "simulated_rounds": 1,
-          "tokens": null
+          "tokens": 3228
         },
         {
           "simulated_rounds": 3,
-          "tokens": null
+          "tokens": 3368
         },
         {
           "simulated_rounds": 5,
-          "tokens": null
+          "tokens": 3508
         }
       ],
-      "count_status": "MISSING",
+      "context_window": {
+        "context_limit": 8192,
+        "output_reserve": 512,
+        "max_input_tokens": 3508,
+        "headroom_after_output": 4172,
+        "status": "PASS",
+        "scope": "recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories"
+      },
+      "count_status": "AVAILABLE",
       "native_tested": 0,
       "analysis_status": "PARTIAL"
     },
@@ -1176,25 +1215,33 @@
         ],
         "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
       },
-      "base_tokens": null,
-      "full_tokens": null,
-      "cse_increment_tokens": null,
-      "compact_tokens": null,
+      "base_tokens": 2849,
+      "full_tokens": 4425,
+      "cse_increment_tokens": 1576,
+      "compact_tokens": 1567,
       "growth": [
         {
           "simulated_rounds": 1,
-          "tokens": null
+          "tokens": 4484
         },
         {
           "simulated_rounds": 3,
-          "tokens": null
+          "tokens": 4624
         },
         {
           "simulated_rounds": 5,
-          "tokens": null
+          "tokens": 4764
         }
       ],
-      "count_status": "MISSING",
+      "context_window": {
+        "context_limit": 8192,
+        "output_reserve": 512,
+        "max_input_tokens": 4764,
+        "headroom_after_output": 2916,
+        "status": "PASS",
+        "scope": "recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories"
+      },
+      "count_status": "AVAILABLE",
       "native_tested": 0,
       "analysis_status": "PARTIAL"
     },
@@ -1622,25 +1669,33 @@
         ],
         "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
       },
-      "base_tokens": null,
-      "full_tokens": null,
-      "cse_increment_tokens": null,
-      "compact_tokens": null,
+      "base_tokens": 2196,
+      "full_tokens": 3292,
+      "cse_increment_tokens": 1096,
+      "compact_tokens": 1087,
       "growth": [
         {
           "simulated_rounds": 1,
-          "tokens": null
+          "tokens": 3351
         },
         {
           "simulated_rounds": 3,
-          "tokens": null
+          "tokens": 3491
         },
         {
           "simulated_rounds": 5,
-          "tokens": null
+          "tokens": 3631
         }
       ],
-      "count_status": "MISSING",
+      "context_window": {
+        "context_limit": 8192,
+        "output_reserve": 512,
+        "max_input_tokens": 3631,
+        "headroom_after_output": 4049,
+        "status": "PASS",
+        "scope": "recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories"
+      },
+      "count_status": "AVAILABLE",
       "native_tested": 0,
       "analysis_status": "PARTIAL"
     },
@@ -2291,25 +2346,33 @@
         ],
         "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
       },
-      "base_tokens": null,
-      "full_tokens": null,
-      "cse_increment_tokens": null,
-      "compact_tokens": null,
+      "base_tokens": 2842,
+      "full_tokens": 4438,
+      "cse_increment_tokens": 1596,
+      "compact_tokens": 1587,
       "growth": [
         {
           "simulated_rounds": 1,
-          "tokens": null
+          "tokens": 4497
         },
         {
           "simulated_rounds": 3,
-          "tokens": null
+          "tokens": 4637
         },
         {
           "simulated_rounds": 5,
-          "tokens": null
+          "tokens": 4777
         }
       ],
-      "count_status": "MISSING",
+      "context_window": {
+        "context_limit": 8192,
+        "output_reserve": 512,
+        "max_input_tokens": 4777,
+        "headroom_after_output": 2903,
+        "status": "PASS",
+        "scope": "recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories"
+      },
+      "count_status": "AVAILABLE",
       "native_tested": 0,
       "analysis_status": "PARTIAL"
     },
@@ -2745,25 +2808,33 @@
         ],
         "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
       },
-      "base_tokens": null,
-      "full_tokens": null,
-      "cse_increment_tokens": null,
-      "compact_tokens": null,
+      "base_tokens": 2274,
+      "full_tokens": 3424,
+      "cse_increment_tokens": 1150,
+      "compact_tokens": 1141,
       "growth": [
         {
           "simulated_rounds": 1,
-          "tokens": null
+          "tokens": 3483
         },
         {
           "simulated_rounds": 3,
-          "tokens": null
+          "tokens": 3623
         },
         {
           "simulated_rounds": 5,
-          "tokens": null
+          "tokens": 3763
         }
       ],
-      "count_status": "MISSING",
+      "context_window": {
+        "context_limit": 8192,
+        "output_reserve": 512,
+        "max_input_tokens": 3763,
+        "headroom_after_output": 3917,
+        "status": "PASS",
+        "scope": "recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories"
+      },
+      "count_status": "AVAILABLE",
       "native_tested": 0,
       "analysis_status": "PARTIAL"
     },
@@ -3334,25 +3405,33 @@
         ],
         "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
       },
-      "base_tokens": null,
-      "full_tokens": null,
-      "cse_increment_tokens": null,
-      "compact_tokens": null,
+      "base_tokens": 2651,
+      "full_tokens": 4081,
+      "cse_increment_tokens": 1430,
+      "compact_tokens": 1421,
       "growth": [
         {
           "simulated_rounds": 1,
-          "tokens": null
+          "tokens": 4140
         },
         {
           "simulated_rounds": 3,
-          "tokens": null
+          "tokens": 4280
         },
         {
           "simulated_rounds": 5,
-          "tokens": null
+          "tokens": 4420
         }
       ],
-      "count_status": "MISSING",
+      "context_window": {
+        "context_limit": 8192,
+        "output_reserve": 512,
+        "max_input_tokens": 4420,
+        "headroom_after_output": 3260,
+        "status": "PASS",
+        "scope": "recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories"
+      },
+      "count_status": "AVAILABLE",
       "native_tested": 0,
       "analysis_status": "PARTIAL"
     },
@@ -3700,25 +3779,33 @@
         ],
         "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
       },
-      "base_tokens": null,
-      "full_tokens": null,
-      "cse_increment_tokens": null,
-      "compact_tokens": null,
+      "base_tokens": 2076,
+      "full_tokens": 3042,
+      "cse_increment_tokens": 966,
+      "compact_tokens": 957,
       "growth": [
         {
           "simulated_rounds": 1,
-          "tokens": null
+          "tokens": 3101
         },
         {
           "simulated_rounds": 3,
-          "tokens": null
+          "tokens": 3241
         },
         {
           "simulated_rounds": 5,
-          "tokens": null
+          "tokens": 3381
         }
       ],
-      "count_status": "MISSING",
+      "context_window": {
+        "context_limit": 8192,
+        "output_reserve": 512,
+        "max_input_tokens": 3381,
+        "headroom_after_output": 4299,
+        "status": "PASS",
+        "scope": "recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories"
+      },
+      "count_status": "AVAILABLE",
       "native_tested": 0,
       "analysis_status": "PARTIAL"
     },
@@ -4189,25 +4276,33 @@
         ],
         "detail_query": "access/<computation_id>; expressions are metadata, never a dependence proof"
       },
-      "base_tokens": null,
-      "full_tokens": null,
-      "cse_increment_tokens": null,
-      "compact_tokens": null,
+      "base_tokens": 2318,
+      "full_tokens": 3544,
+      "cse_increment_tokens": 1226,
+      "compact_tokens": 1217,
       "growth": [
         {
           "simulated_rounds": 1,
-          "tokens": null
+          "tokens": 3603
         },
         {
           "simulated_rounds": 3,
-          "tokens": null
+          "tokens": 3743
         },
         {
           "simulated_rounds": 5,
-          "tokens": null
+          "tokens": 3883
         }
       ],
-      "count_status": "MISSING",
+      "context_window": {
+        "context_limit": 8192,
+        "output_reserve": 512,
+        "max_input_tokens": 3883,
+        "headroom_after_output": 3797,
+        "status": "PASS",
+        "scope": "recorded first request and synthetic 1/3/5 feedback contexts only; no guarantee for arbitrary online trajectories"
+      },
+      "count_status": "AVAILABLE",
       "native_tested": 0,
       "analysis_status": "PARTIAL"
     }
@@ -4222,17 +4317,36 @@
     "C5": "LOCAL_TESTED",
     "C6": "LOCAL_TESTED",
     "C10": "LOCAL_TESTED",
-    "C7": "MISSING_TOKENIZER"
+    "C7": "PASS"
   },
   "verification": {
     "pytest_passed": 1031,
     "pytest_skipped": 5,
     "subtests_passed": 190,
     "new_test_cases": 24,
+    "token_followup": {
+      "affected_tests_passed": 67,
+      "added_window_tests": 6,
+      "core_logic": "UNCHANGED from 2757e06"
+    },
     "isolation": "PASS",
     "r3_0a": "PASS: 1928/1928 unchanged; 5 cohorts; 29 complete + 2 partial duplicates",
     "r3_1a": "PASS: Covariance 8/8; FDTD/Jacobi boundaries unchanged",
     "r3_1b": "PASS --check in clean e217780 checkout"
+  },
+  "access_metadata_audit": {
+    "online_root": "UNKNOWN",
+    "online_transformed": "UNKNOWN",
+    "reason": "Session.request calls build_cse without record; program.json is not forwarded to CSE",
+    "archive_only": "Expressions visible only from record.semantics.dependence_information.data bound to exact program/state/certificate",
+    "base_prompt": "runtime.program_description still supplies the original annotated nest, computation IDs and renamed loops",
+    "consequence": "archived access examples in this report are not online Compact coverage; any future wiring needs separate review",
+    "code_anchors": [
+      "r3/session.py:Session.request",
+      "r3/cse.py:build_cse",
+      "r3/cse.py:compact",
+      "scripts/run_r3_1c.py:WindowedPost"
+    ]
   },
   "cloud_status": "NOT_EXECUTED_REQUIRES_REVIEW",
   "smoke": {

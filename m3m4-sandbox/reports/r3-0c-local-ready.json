@@ -1,0 +1,39 @@
+{
+  "status": "LOCAL_PREPARATION_PASS",
+  "native_compatibility": "UNKNOWN_NOT_EXECUTED",
+  "branch": "research/r3-0c-census",
+  "base_commit": "ceba5820121d73514ec2004f230620a25974a21a",
+  "entry_sha256": "eba09f02b2f6b8793955d9edfcf566f45bc2a92bc8eda8c78cba541520a96ce9",
+  "tests": {
+    "added": 23,
+    "passed": 885,
+    "skipped": 4,
+    "subtests_passed": 190,
+    "seconds": 106.29
+  },
+  "checks": {
+    "offline_cli": "PASS",
+    "r3_isolation": "PASS",
+    "frozen_r2_checker": "PASS",
+    "r3b_and_parameters_unchanged": true
+  },
+  "resources": {
+    "cases": 24,
+    "repository_metadata": 24,
+    "repository_historical_annotations": 24,
+    "repository_generated_c_reference": 24,
+    "bundle_generators": 24,
+    "bundle_initializers": 24,
+    "bundle_verifier_binary_sets": 24,
+    "original_polybench_c_available": 0
+  },
+  "archive": {
+    "sha256": "b160edae71c77948aa0985cb95fa07d025eca31d02781f776016ec7edbaef18f",
+    "verified_files": 1928,
+    "unchanged": true
+  },
+  "cloud_connections": 0,
+  "llm_requests": 0,
+  "native_compile_or_measure_calls": 0,
+  "next_step": "Wait for user CPU details; sequential R3.0B then R3.0C during one boot"
+}

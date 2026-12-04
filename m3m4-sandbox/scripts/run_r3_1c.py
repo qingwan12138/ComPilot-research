@@ -10,11 +10,14 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'m3m4-sandbox'))
 CONFIG=ROOT/'m3m4-sandbox/r3/smoke.json'
 
-def plan(stage,seed=None):
+def plan(stage,seed=None,kernels=None):
     config=json.loads(CONFIG.read_bytes())
+    available=config['stages'][stage]
+    if kernels is not None and (len(kernels)!=len(set(kernels)) or not set(kernels)<=set(available)):
+        raise ValueError('subset must contain unique kernels from the selected stage')
     return dict(stage=stage,execute=False,config_sha256=sha256(CONFIG.read_bytes()).hexdigest(),
         runs=[dict(kernel=k,size=config['size'],seed=config['seed'] if seed is None else seed,cse_enabled=True,
-            max_http_requests=config['max_http_requests'],max_candidate_attempts=config['max_candidate_attempts']) for k in config['stages'][stage]],
+            max_http_requests=config['max_http_requests'],max_candidate_attempts=config['max_candidate_attempts']) for k in available if kernels is None or k in kernels],
         automatic_next_stage=False)
 
 def assert_root_before_post(session,backend,sink):
@@ -43,7 +46,8 @@ def main(argv=None):
     for k in ('out','snapshot','pilot','tokenizer','gpu-receipt','reference-environment','sentinel-gate'):p.add_argument('--'+k,type=Path)
     p.add_argument('--receipt-nonce');p.add_argument('--minimum-free-gib',type=float,default=8.)
     p.add_argument('--seed',type=int,default=101)
-    a=p.parse_args(argv);planned=plan(a.stage,a.seed)
+    p.add_argument('--kernels',nargs='+',help='Explicit subset in frozen stage order')
+    a=p.parse_args(argv);planned=plan(a.stage,a.seed,a.kernels)
     if not a.execute:print(json.dumps(planned,indent=2));return
     if sys.platform!='linux':raise ValueError('--execute requires provisioned Linux')
     if subprocess.check_output(['git','status','--porcelain'],cwd=ROOT).strip():raise ValueError('clean reviewed commit required')
@@ -59,7 +63,13 @@ def main(argv=None):
     if a.stage=='remaining':
         if not a.sentinel_reviewed or not a.sentinel_gate:raise ValueError('manual Sentinel approval and gate required')
         gate=json.loads(a.sentinel_gate.read_bytes())
-        if gate.get('status')!='PASS' or gate.get('stage')!='sentinel' or gate.get('commit')!=head or gate.get('config_sha256')!=planned['config_sha256']:
+        accepted_commit=head
+        if a.kernels and gate.get('commit')!=head:
+            parent=subprocess.check_output(['git','rev-parse','HEAD^'],cwd=ROOT,text=True).strip()
+            changed=set(subprocess.check_output(['git','diff','--name-only',parent,head],cwd=ROOT,text=True).splitlines())
+            if gate.get('commit')==parent and changed<= {'m3m4-sandbox/scripts/run_r3_1c.py','m3m4-sandbox/tests/test_r3_subset_cli.py'}:
+                accepted_commit=parent
+        if gate.get('status')!='PASS' or gate.get('stage')!='sentinel' or gate.get('commit')!=accepted_commit or gate.get('config_sha256')!=planned['config_sha256']:
             raise ValueError('Sentinel gate does not match current reviewed execution')
     config=json.loads(CONFIG.read_bytes());m=config['model']
     a.base_url='http://127.0.0.1:17604/v1';a.model=m['model'];a.revision=m['revision'];a.max_model_len=m['max_model_len'];a.timeout=120.

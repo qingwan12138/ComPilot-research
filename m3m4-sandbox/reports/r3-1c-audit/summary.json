@@ -1,0 +1,63 @@
+{
+  "audit": "R3.1C-Audit",
+  "date": "2026-12-05",
+  "scope": "local read-only observational audit; no R3.2 release",
+  "candidate_statuses": {
+    "CONFIRMED": 13,
+    "CERTIFICATION_REJECTED": 12,
+    "CERTIFIED_DUPLICATE": 8,
+    "STALE_ROLE": 2,
+    "BATCH_NOT_INDEPENDENT": 1
+  },
+  "candidate_total": 36,
+  "search_costs": {
+    "B": 13,
+    "V": 13,
+    "E": 13,
+    "g3_binder_calls": 33,
+    "native_legality_calls": 328,
+    "native_prefix_replay_steps": 46,
+    "state_cert_seconds": 10.51402546999907
+  },
+  "verified_referenced_files": 52,
+  "visible_native_call_entries": 79,
+  "full_native_call_trace": "UNKNOWN: counters consistent, 328 calls not independently enumerated",
+  "wire_requests_checked": 31,
+  "nonroot_wire_requests": 6,
+  "nonroot_access_expressions": "UNKNOWN/empty already at CSE_REBUILT",
+  "max_recorded_input_tokens": 6721,
+  "minimum_headroom_after_512": 959,
+  "findings": [
+    {
+      "task": 1,
+      "result": "Four Seidel Unroll candidates: native legality=true, then coordinate rebind_required; other detailed native rejections distinguished from batch independence",
+      "evidence": "native-rejection-audit.json"
+    },
+    {
+      "task": 2,
+      "result": "First degradation and prior outcomes present in subsequent wire; duplicate-result linkage and top-level confirmation summaries incomplete",
+      "evidence": "feedback-role-audit.json"
+    },
+    {
+      "task": 3,
+      "result": "Both GEMM references absent in current certified role tables; current role-table mapping agrees with tree",
+      "evidence": "feedback-role-audit.json"
+    },
+    {
+      "task": 4,
+      "result": "All four STOP contexts retain remaining budgets; no textual STOP reason; internal motivation unproven",
+      "evidence": "wire-audit.json"
+    },
+    {
+      "task": 5,
+      "result": "31/31 recorded payload projections consistent; six nonROOT access facts UNKNOWN upstream, not transmission truncation",
+      "evidence": "wire-audit.json"
+    },
+    {
+      "task": 6,
+      "result": "36 candidate entries and cumulative ledgers reconcile; full physical call enumeration unavailable",
+      "evidence": "candidate-ledger.json"
+    }
+  ],
+  "integrity": "integrity.json"
+}

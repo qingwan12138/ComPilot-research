@@ -1,0 +1,2541 @@
+[
+  {
+    "target": {
+      "op": "Parallelize",
+      "receiver": "comp00",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp00.Parallelize(L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp00.Parallelize(@S0.comp00.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp00.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Parallelize",
+      "receiver": "comp01",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Parallelize(L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Parallelize(@S0.comp01.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(@S0.comp01.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp01.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Parallelize",
+      "receiver": "comp02",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp02.Parallelize(L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Parallelize(@S0.comp02.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Parallelize(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Parallelize(@S0.comp02.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp02.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Parallelize",
+      "receiver": "comp03",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp03.Parallelize(L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Parallelize(@S0.comp03.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Parallelize(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Parallelize(@S0.comp03.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp03.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Parallelize",
+      "receiver": "comp00",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp00.Parallelize(L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp00.Parallelize(@S0.comp00.j_f)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(L1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Parallelize(@S0.comp00.j_f)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp00.j_f"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Parallelize",
+      "receiver": "comp01",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Parallelize(L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Parallelize(@S0.comp01.i)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(L1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Parallelize(@S0.comp01.i)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp01.i"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Parallelize",
+      "receiver": "comp02",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp02.Parallelize(L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Parallelize(@S0.comp02.i_f)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Parallelize(L1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Parallelize(@S0.comp02.i_f)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp02.i_f"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Parallelize",
+      "receiver": "comp03",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp03.Parallelize(L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Parallelize(@S0.comp03.i_m)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Parallelize(L1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Parallelize(@S0.comp03.i_m)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp03.i_m"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Tile2D",
+      "receiver": "comp00",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2
+      ],
+      "dsl": "comp00.Tile2D(L0,L1,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Tile2D: hz_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Tile2D",
+      "receiver": "comp01",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2
+      ],
+      "dsl": "comp01.Tile2D(L0,L1,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Tile2D: hz_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Tile2D",
+      "receiver": "comp02",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2
+      ],
+      "dsl": "comp02.Tile2D(L0,L1,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Tile2D: hz_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Tile2D",
+      "receiver": "comp03",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2
+      ],
+      "dsl": "comp03.Tile2D(L0,L1,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Tile2D: ex_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Tile2D",
+      "receiver": "comp01",
+      "levels": [
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2
+      ],
+      "dsl": "comp01.Tile2D(L1,L2,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Tile2D(@S0.comp01.i,@S0.comp01.j_f_0,2,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Tile2D(L1,L2,2,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Tile2D(@S0.comp01.i,@S0.comp01.j_f_0,2,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp01.i"
+          },
+          {
+            "action_index": 0,
+            "token": "L2",
+            "issued_role": "@S0.comp01.j_f_0"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Tile2D",
+      "receiver": "comp02",
+      "levels": [
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2
+      ],
+      "dsl": "comp02.Tile2D(L1,L2,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Tile2D(@S0.comp02.i_f,@S0.comp02.j,2,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Tile2D(L1,L2,2,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Tile2D(@S0.comp02.i_f,@S0.comp02.j,2,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp02.i_f"
+          },
+          {
+            "action_index": 0,
+            "token": "L2",
+            "issued_role": "@S0.comp02.j"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Tile2D",
+      "receiver": "comp03",
+      "levels": [
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2
+      ],
+      "dsl": "comp03.Tile2D(L1,L2,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Tile2D(@S0.comp03.i_m,@S0.comp03.j_m,2,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Tile2D(L1,L2,2,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Tile2D(@S0.comp03.i_m,@S0.comp03.j_m,2,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp03.i_m"
+          },
+          {
+            "action_index": 0,
+            "token": "L2",
+            "issued_role": "@S0.comp03.j_m"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Tile3D",
+      "receiver": "comp01",
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2,
+        2
+      ],
+      "dsl": "comp01.Tile3D(L0,L1,L2,2,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Tile3D: hz_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Tile3D",
+      "receiver": "comp02",
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2,
+        2
+      ],
+      "dsl": "comp02.Tile3D(L0,L1,L2,2,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Tile3D: hz_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Tile3D",
+      "receiver": "comp03",
+      "levels": [
+        0,
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [
+        2,
+        2,
+        2
+      ],
+      "dsl": "comp03.Tile3D(L0,L1,L2,2,2,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Tile3D: ex_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Unroll",
+      "receiver": "comp00",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [
+        2
+      ],
+      "dsl": "comp00.Unroll(L0,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp00.Unroll(@S0.comp00.t,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Unroll(L0,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Unroll(@S0.comp00.t,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp00.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Unroll",
+      "receiver": "comp01",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [
+        2
+      ],
+      "dsl": "comp01.Unroll(L0,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Unroll(@S0.comp01.t,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Unroll(L0,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Unroll(@S0.comp01.t,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp01.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Unroll",
+      "receiver": "comp02",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [
+        2
+      ],
+      "dsl": "comp02.Unroll(L0,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Unroll(@S0.comp02.t,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Unroll(L0,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Unroll(@S0.comp02.t,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp02.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Unroll",
+      "receiver": "comp03",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [
+        2
+      ],
+      "dsl": "comp03.Unroll(L0,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Unroll(@S0.comp03.t,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Unroll(L0,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Unroll(@S0.comp03.t,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp03.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Unroll",
+      "receiver": "comp00",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [
+        2
+      ],
+      "dsl": "comp00.Unroll(L1,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp00.Unroll(@S0.comp00.j_f,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Unroll(L1,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Unroll(@S0.comp00.j_f,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp00.j_f"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Unroll",
+      "receiver": "comp01",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [
+        2
+      ],
+      "dsl": "comp01.Unroll(L1,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Unroll(@S0.comp01.i,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Unroll(L1,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Unroll(@S0.comp01.i,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp01.i"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Unroll",
+      "receiver": "comp02",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [
+        2
+      ],
+      "dsl": "comp02.Unroll(L1,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Unroll(@S0.comp02.i_f,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Unroll(L1,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Unroll(@S0.comp02.i_f,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp02.i_f"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Unroll",
+      "receiver": "comp03",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [
+        2
+      ],
+      "dsl": "comp03.Unroll(L1,2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Unroll(@S0.comp03.i_m,2)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Unroll(L1,2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Unroll(@S0.comp03.i_m,2)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp03.i_m"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Interchange",
+      "receiver": "comp00",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp00.Interchange(L0,L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "action computation scope differs from native iterator ownership",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Interchange",
+      "receiver": "comp01",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Interchange(L0,L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "action computation scope differs from native iterator ownership",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Interchange",
+      "receiver": "comp02",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp02.Interchange(L0,L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "action computation scope differs from native iterator ownership",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Interchange",
+      "receiver": "comp03",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp03.Interchange(L0,L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "action computation scope differs from native iterator ownership",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Interchange",
+      "receiver": "comp01",
+      "levels": [
+        0,
+        2
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Interchange(L0,L2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "action computation scope differs from native iterator ownership",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Interchange",
+      "receiver": "comp02",
+      "levels": [
+        0,
+        2
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp02.Interchange(L0,L2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "action computation scope differs from native iterator ownership",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Interchange",
+      "receiver": "comp03",
+      "levels": [
+        0,
+        2
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp03.Interchange(L0,L2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "action computation scope differs from native iterator ownership",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Interchange",
+      "receiver": "comp01",
+      "levels": [
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Interchange(L1,L2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Interchange(@S0.comp01.i,@S0.comp01.j_f_0)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Interchange(L1,L2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Interchange(@S0.comp01.i,@S0.comp01.j_f_0)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp01.i"
+          },
+          {
+            "action_index": 0,
+            "token": "L2",
+            "issued_role": "@S0.comp01.j_f_0"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Reverse",
+      "receiver": "comp00",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp00.Reverse(L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp00.Reverse(@S0.comp00.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Reverse(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Reverse(@S0.comp00.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp00.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Reverse",
+      "receiver": "comp01",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Reverse(L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Reverse(@S0.comp01.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Reverse(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Reverse(@S0.comp01.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp01.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Reverse",
+      "receiver": "comp02",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp02.Reverse(L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Reverse(@S0.comp02.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Reverse(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Reverse(@S0.comp02.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp02.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Reverse",
+      "receiver": "comp03",
+      "levels": [
+        0
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp03.Reverse(L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Reverse(@S0.comp03.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Reverse(L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Reverse(@S0.comp03.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp03.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Reverse",
+      "receiver": "comp00",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp00.Reverse(L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp00.Reverse(@S0.comp00.j_f)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Reverse(L1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Reverse(@S0.comp00.j_f)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp00.j_f"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Reverse",
+      "receiver": "comp01",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Reverse(L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Reverse(@S0.comp01.i)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Reverse(L1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Reverse(@S0.comp01.i)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp01.i"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Reverse",
+      "receiver": "comp02",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp02.Reverse(L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Reverse(@S0.comp02.i_f)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Reverse(L1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Reverse(@S0.comp02.i_f)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp02.i_f"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Reverse",
+      "receiver": "comp03",
+      "levels": [
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp03.Reverse(L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Reverse(@S0.comp03.i_m)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Reverse(L1)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Reverse(@S0.comp03.i_m)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp03.i_m"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Skew",
+      "receiver": "comp00",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp00.Skew(L0,L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Skew: hz_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Skew",
+      "receiver": "comp01",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Skew(L0,L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Skew: hz_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Skew",
+      "receiver": "comp02",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp02.Skew(L0,L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Skew: hz_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Skew",
+      "receiver": "comp03",
+      "levels": [
+        0,
+        1
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp03.Skew(L0,L1)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "REJECTED",
+      "stage": "G11",
+      "error": "Skew: ex_out does not share the requested iterator on L1",
+      "code": "SCOPE_CONFLICT"
+    },
+    "native_status": "rebind_required"
+  },
+  {
+    "target": {
+      "op": "Skew",
+      "receiver": "comp01",
+      "levels": [
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp01.Skew(L1,L2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Skew(@S0.comp01.i,@S0.comp01.j_f_0)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Skew(L1,L2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Skew(@S0.comp01.i,@S0.comp01.j_f_0)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp01.i"
+          },
+          {
+            "action_index": 0,
+            "token": "L2",
+            "issued_role": "@S0.comp01.j_f_0"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Skew",
+      "receiver": "comp02",
+      "levels": [
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp02.Skew(L1,L2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Skew(@S0.comp02.i_f,@S0.comp02.j)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Skew(L1,L2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Skew(@S0.comp02.i_f,@S0.comp02.j)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp02.i_f"
+          },
+          {
+            "action_index": 0,
+            "token": "L2",
+            "issued_role": "@S0.comp02.j"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Skew",
+      "receiver": "comp03",
+      "levels": [
+        1,
+        2
+      ],
+      "other": null,
+      "factors": [],
+      "dsl": "comp03.Skew(L1,L2)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Skew(@S0.comp03.i_m,@S0.comp03.j_m)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Skew(L1,L2)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Skew(@S0.comp03.i_m,@S0.comp03.j_m)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L1",
+            "issued_role": "@S0.comp03.i_m"
+          },
+          {
+            "action_index": 0,
+            "token": "L2",
+            "issued_role": "@S0.comp03.j_m"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Fuse",
+      "receiver": "comp00",
+      "levels": [
+        0
+      ],
+      "other": "comp01",
+      "factors": [],
+      "dsl": "comp00.Fuse(comp01,L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp00.Fuse(comp01,@S0.comp00.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Fuse(comp01,L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Fuse(comp01,@S0.comp00.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp00.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Fuse",
+      "receiver": "comp01",
+      "levels": [
+        0
+      ],
+      "other": "comp00",
+      "factors": [],
+      "dsl": "comp01.Fuse(comp00,L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Fuse(comp00,@S0.comp01.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Fuse(comp00,L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Fuse(comp00,@S0.comp01.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp01.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Fuse",
+      "receiver": "comp02",
+      "levels": [
+        0
+      ],
+      "other": "comp00",
+      "factors": [],
+      "dsl": "comp02.Fuse(comp00,L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Fuse(comp00,@S0.comp02.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Fuse(comp00,L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Fuse(comp00,@S0.comp02.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp02.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Fuse",
+      "receiver": "comp03",
+      "levels": [
+        0
+      ],
+      "other": "comp00",
+      "factors": [],
+      "dsl": "comp03.Fuse(comp00,L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Fuse(comp00,@S0.comp03.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Fuse(comp00,L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Fuse(comp00,@S0.comp03.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp03.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Fuse",
+      "receiver": "comp00",
+      "levels": [
+        0
+      ],
+      "other": "comp02",
+      "factors": [],
+      "dsl": "comp00.Fuse(comp02,L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp00.Fuse(comp02,@S0.comp00.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Fuse(comp02,L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp00.Fuse(comp02,@S0.comp00.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp00.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  },
+  {
+    "target": {
+      "op": "Fuse",
+      "receiver": "comp01",
+      "levels": [
+        0
+      ],
+      "other": "comp02",
+      "factors": [],
+      "dsl": "comp01.Fuse(comp02,L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp01.Fuse(comp02,@S0.comp01.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Fuse(comp02,L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp01.Fuse(comp02,@S0.comp01.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp01.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Fuse",
+      "receiver": "comp02",
+      "levels": [
+        0
+      ],
+      "other": "comp01",
+      "factors": [],
+      "dsl": "comp02.Fuse(comp01,L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp02.Fuse(comp01,@S0.comp02.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Fuse(comp01,L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp02.Fuse(comp01,@S0.comp02.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp02.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "CERTIFIED"
+  },
+  {
+    "target": {
+      "op": "Fuse",
+      "receiver": "comp03",
+      "levels": [
+        0
+      ],
+      "other": "comp01",
+      "factors": [],
+      "dsl": "comp03.Fuse(comp01,L0)",
+      "base_state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105"
+    },
+    "interface": {
+      "status": "PASS",
+      "stage": "G2",
+      "normalized": {
+        "control": "APPLY_DELTA",
+        "base_state_id": "S0",
+        "state_version": 0,
+        "deltas": [
+          "comp03.Fuse(comp01,@S0.comp03.t)"
+        ]
+      },
+      "mapping": {
+        "original": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Fuse(comp01,L0)"
+          ]
+        },
+        "normalized": {
+          "control": "APPLY_DELTA",
+          "base_state_id": "S0",
+          "state_version": 0,
+          "deltas": [
+            "comp03.Fuse(comp01,@S0.comp03.t)"
+          ]
+        },
+        "changes": [
+          {
+            "action_index": 0,
+            "token": "L0",
+            "issued_role": "@S0.comp03.t"
+          }
+        ],
+        "expected_base_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+        "enabled": true
+      }
+    },
+    "native_status": "illegal"
+  }
+]

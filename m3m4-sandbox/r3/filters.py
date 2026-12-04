@@ -75,52 +75,93 @@ def parallel_noop(state,response,serial):
 
 
 class CertifiedFilter:
-    """Full tree + native canonical identity, not textual primitive matching."""
-    def __init__(self):self.seen={}
+    """Prove whole-result equivalence separately from per-member repetition."""
+    def __init__(self):
+        self.seen={}; self.states={}
 
     def observe(self,state):
-        receipt=state.receipt
-        steps=receipt.get('steps',[])
-        if len(steps)>1:
-            earlier=deepcopy(receipt);earlier['steps']=steps[:-1]
-            view=SimpleNamespace(tree=state.tree,receipt=earlier,state_id=state.state_id,prompt_contract=state.prompt_contract)
-            proof=parallel_noop(view,{'deltas':[steps[-1].get('action','')]},0)
-            if proof['status']=='IDEMPOTENT_SCOPE':
-                return dict(proof,status='CERTIFIED_DUPLICATE',layer='CERTIFIED_STATE',state_id=state.state_id)
-        canonical=state.receipt.get('canonical')
-        if canonical is None:
-            canonical=state.receipt.get('schedule')
-        if not isinstance(canonical,str):return None
-        key=json.dumps([state.program,state.tree,canonical],sort_keys=True,separators=(',',':'))
-        prior=self.seen.setdefault(key,state.state_id)
-        return dict(status='CERTIFIED_DUPLICATE',layer='CERTIFIED_STATE',prior_state_id=prior,
-                    state_id=state.state_id,canonical=canonical) if prior!=state.state_id else None
+        parent=self.states.get(state.base_state_id)
+        steps=state.receipt.get('steps',[]); members=[]; complete=True
+        if parent is not None:
+            offset=len(parent.prefix)
+            complete=(tuple(state.prefix[:offset])==tuple(parent.prefix) and
+                      steps[:offset]==parent.receipt.get('steps',[]) and len(steps)==len(state.prefix))
+            current=parent.tree
+            for index,step in enumerate(steps[offset:],offset):
+                row=dict(index=index,action=step.get('action'),repeated=False,scope=None)
+                before,after=step.get('before'),step.get('after')
+                complete=complete and before==current and isinstance(after,dict)
+                match=re.fullmatch(r'(comp\d+)\.Parallelize\(L(\d+)\)',step.get('action',''))
+                try:
+                    if match and before and after:
+                        row['scope']=scope(before,match[1],int(match[2]))
+                        owners=set(step.get('affected_computations',[]))
+                        actual=set(g.binding.level_of(before,match[1],f'L{match[2]}')[1]['members'])
+                        if before==after and owners==actual:
+                            for previous in reversed(steps[:index]):
+                                affected=set(previous.get('affected_computations',[]))
+                                if not affected: break
+                                if affected.isdisjoint(actual): continue
+                                old=re.fullmatch(r'(comp\d+)\.Parallelize\(L(\d+)\)',previous.get('action',''))
+                                if old and affected==actual and scope(previous['after'],old[1],int(old[2]))==row['scope']:
+                                    row['repeated']=True
+                                break
+                    else:
+                        row['scope']=dict(affected_computations=step.get('affected_computations'),
+                                          bindings=deepcopy(step.get('bindings')),
+                                          before=deepcopy(before),after=deepcopy(after))
+                except (KeyError,ValueError,TypeError):
+                    complete=False
+                members.append(row); current=after
+            complete=complete and current==state.tree
+            if not complete:
+                return dict(status='UNKNOWN',layer='CERTIFIED_STATE',members=members,
+                            reason='incomplete per-action state chain',state_id=state.state_id)
+            if members and all(m['repeated'] for m in members) and state.tree==parent.tree:
+                return dict(status='CERTIFIED_DUPLICATE',layer='CERTIFIED_STATE',members=members,
+                            prior_state_id=parent.state_id,state_id=state.state_id)
+        self.states[state.state_id]=state
+        canonical=state.receipt.get('canonical',state.receipt.get('schedule'))
+        if isinstance(canonical,str):
+            key=json.dumps([state.program,state.tree,canonical],sort_keys=True,separators=(',',':'))
+            prior=self.seen.setdefault(key,state.state_id)
+            if prior!=state.state_id:
+                return dict(status='CERTIFIED_DUPLICATE',layer='CERTIFIED_STATE',members=members,
+                            prior_state_id=prior,state_id=state.state_id,canonical=canonical)
+        if members:
+            return dict(status='CERTIFIED_PARTIAL_IDEMPOTENT' if any(m['repeated'] for m in members) else 'UNKNOWN',
+                        layer='CERTIFIED_STATE',members=members,state_id=state.state_id)
+        return None
 
 
 class ElfCache:
-    REQUIRED=('program','input','validation','measurement','hardware','libraries','target','affinity','threads')
+    from .evidence import DIMENSIONS as REQUIRED
     def __init__(self):self.rows={}
 
     def key(self,digest,contract):
-        if not isinstance(digest,str) or not re.fullmatch('[0-9a-f]{64}',digest) or not isinstance(contract,dict) or any(not contract.get(k) for k in self.REQUIRED):return None
-        try:return (digest,json.dumps(contract,sort_keys=True,separators=(',',':'),allow_nan=False))
-        except (ValueError,TypeError):return None
+        from .evidence import MeasurementIdentity
+        if type(contract) is not MeasurementIdentity:return None
+        try:
+            key=contract.checked_key()
+            return key if key[0]==digest else None
+        except (RuntimeError,ValueError,TypeError):return None
 
     def matches(self,digest,contract,row):
-        expected=self.key(digest,contract)
-        return expected is not None and self.key(digest,row.get('evaluation_contract'))==expected
+        if self.key(digest,contract) is None:return False
+        try:contract.validate(row);return True
+        except (RuntimeError,ValueError,TypeError):return False
 
     def store(self,digest,contract,state_id,row):
-        key=self.key(digest,contract);speed=row.get('speedup')
-        if self.matches(digest,contract,row) and row.get('validation_status')=='VALID' and row.get('measurement_status')=='CONFIRMED' and type(speed) in (int,float) and math.isfinite(speed) and speed>0:
-            self.rows.setdefault(key,(state_id,deepcopy(row)))
+        key=self.key(digest,contract)
+        if key is not None and self.matches(digest,contract,row):
+            self.rows.setdefault(key,(state_id,contract,deepcopy(row)))
 
     def lookup(self,digest,contract,state_id):
         cached=self.rows.get(self.key(digest,contract))
         if cached is None:return None
-        source,row=cached
-        # Do not carry the old state's tree/transition into the new candidate.
+        source,old_contract,row=cached
+        if not self.matches(digest,old_contract,row):return None
         return dict(state_id=state_id,reused_from_state=source,elf_sha256=digest,
                     validation_status='VALID',measurement_status='CONFIRMED',speedup=row['speedup'],
-                    measurement=deepcopy(row.get('measurement')),validation=deepcopy(row.get('validation')),
-                    evaluation_contract=deepcopy(row['evaluation_contract']),evaluation_reused=True,V=0,E=0)
+                    measurement=deepcopy(row['measurement']),validation=deepcopy(row['validation']),
+                    evaluation_contract=json.loads(contract.identity_json),evaluation_reused=True,V=0,E=0)

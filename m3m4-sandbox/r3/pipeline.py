@@ -2,7 +2,8 @@
 from copy import deepcopy
 from types import SimpleNamespace
 import inspect
-from r2.core import Budget, Exhausted, normalize
+from r2.core import Budget, Exhausted
+from .grounding import normalize
 from r2.billing import formed
 from r2.execution import ensure_safe_outcome
 from phase2_g import transition as g
@@ -141,21 +142,27 @@ class Foundations:
                 self.serials.setdefault(child.state_id,len(self.serials))
                 duplicate=self.certified.observe(child)
                 if duplicate:
-                    row.update(duplicate);continue
+                    row['certified_filter']=duplicate
+                    if duplicate['status']=='CERTIFIED_DUPLICATE':
+                        row.update(duplicate);continue
                 artifact=self._callback(row,'build',build,child);ensure_safe_outcome(row)
                 if artifact.get('status')=='COMPILE_REJECTED':continue
                 if not artifact.get('elf_sha256'):
                     row['status']='ARTIFACT_UNAVAILABLE';ensure_safe_outcome(row)
-                if self.elf.key(artifact['elf_sha256'],contract) is None:
+                from .evidence import RuntimeContract
+                if type(contract) is not RuntimeContract:
+                    raise RuntimeError('trusted runtime evidence contract required')
+                bound_contract=contract.bind(artifact)
+                if self.elf.key(artifact['elf_sha256'],bound_contract) is None:
                     raise RuntimeError('invalid ELF SHA-256 or incomplete measurement contract')
-                reuse=self.elf.lookup(artifact['elf_sha256'],contract,child.state_id)
+                reuse=self.elf.lookup(artifact['elf_sha256'],bound_contract,child.state_id)
                 if reuse:row.update(reuse)
                 else:
                     evaluation=self._callback(row,'evaluate',evaluate,child,artifact);ensure_safe_outcome(row)
-                    if (evaluation.get('validation_status')!='VALID' or evaluation.get('measurement_status') not in ('CONFIRMED','UNCONFIRMED')
-                            or not self.elf.matches(artifact['elf_sha256'],contract,evaluation)):
+                    if (evaluation.get('validation_status')!='VALID' or evaluation.get('measurement_status')!='CONFIRMED'
+                            or not self.elf.matches(artifact['elf_sha256'],bound_contract,evaluation)):
                         raise RuntimeError('incomplete or mismatched evaluation receipt/contract')
-                    self.elf.store(artifact['elf_sha256'],contract,child.state_id,row)
+                    self.elf.store(artifact['elf_sha256'],bound_contract,child.state_id,row)
             except Exception as exc:
                 self.stopped=True;row.update(status='EXECUTION_ERROR',error=repr(exc));raise
             finally:

@@ -51,15 +51,15 @@ def test_state_six_classes_and_branch_anchor():
     assert m.active_state=='fast'
     with pytest.raises(ValueError): m.select('unknown',remaining=1)
 
-def test_elf_contract_and_state_identity_separate():
-    c=ElfCache(); contract={k:'v' for k in ElfCache.REQUIRED}
-    row=dict(validation_status='VALID',measurement_status='CONFIRMED',speedup=2,measurement={'blocks':[1,2]},evaluation_contract=contract)
-    c.store('a'*64,contract,'state1',row)
-    reused=c.lookup('a'*64,contract,'state2')
+def test_elf_contract_and_state_identity_separate(tmp_path):
+    from test_r3_1_evidence import evidence
+    runtime,artifact,row,_=evidence(tmp_path);contract=runtime.bind(artifact);digest=artifact['elf_sha256']
+    c=ElfCache();c.store(digest,contract,'state1',row)
+    reused=c.lookup(digest,contract,'state2')
     assert reused['state_id']=='state2' and reused['reused_from_state']=='state1'
-    assert c.lookup('a'*64,dict(contract,input='different'),'state3') is None
-    assert c.lookup('a'*64,{},'state3') is None
+    assert c.lookup(digest,{},'state3') is None
     assert c.lookup('b'*64,contract,'state3') is None
+
 
 def test_payload_bytes_and_hashes_kept_internal():
     h1='a'*64;h2='b'*64
@@ -166,7 +166,9 @@ def test_certified_layer_parallel_scope_not_dsl_equality(root):
     hit=f.observe(child)
     assert hit and hit['layer']=='CERTIFIED_STATE' and hit['state_id']==child.state_id
 
-def test_pipeline_elf_reuse_keeps_distinct_compiler_states(root):
+def test_pipeline_elf_reuse_keeps_distinct_compiler_states(root,tmp_path):
+    from test_r3_1_evidence import evidence
+    runtime,artifact,receipt,_=evidence(tmp_path)
     from r3.pipeline import Foundations
     from phase2_g.state import State
     f=Foundations(root,candidate_limit=4);certifications=[];builds=[];evaluations=[]
@@ -176,11 +178,11 @@ def test_pipeline_elf_reuse_keeps_distinct_compiler_states(root):
         child=State.issued(root.program,1,root.tree,dict(operation='legality',legality=True,isl_ast='mock',schedule=canonical),prefix=p['deltas'],base_state_id=root.state_id)
         certifications.append(child.state_id)
         return dict(status='CERTIFIED',state=child)
-    def build(child):builds.append(child.state_id);return dict(elf_sha256='a'*64,B=1)
+    def build(child):builds.append(child.state_id);return artifact
     def evaluate(child,artifact):
         evaluations.append(child.state_id)
-        return dict(status='CONFIRMED',validation_status='VALID',measurement_status='CONFIRMED',speedup=2,V=1,E=1,evaluation_contract={k:'fixed' for k in ElfCache.REQUIRED})
-    rows=f.process(proposal('comp01.Tile2D(L1,L2,7,9)'),certify=certify,build=build,evaluate=evaluate,contract={k:'fixed' for k in ElfCache.REQUIRED})
+        return receipt
+    rows=f.process(proposal('comp01.Tile2D(L1,L2,7,9)'),certify=certify,build=build,evaluate=evaluate,contract=runtime)
     assert len(set(certifications))==4 and len(builds)==4 and len(evaluations)==1
     assert sum(r.get('evaluation_reused',False) for r in rows)==3
     assert len(f.manager.states)==5 and f.budget.candidates==4

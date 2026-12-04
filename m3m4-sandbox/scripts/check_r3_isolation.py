@@ -11,6 +11,7 @@ EXACT={
     'm3m4-sandbox/scripts/check_r3_isolation.py',
     'm3m4-sandbox/scripts/run_r3_0b_replay.py',
     'm3m4-sandbox/scripts/run_r3_0c_census.py',
+    'm3m4-sandbox/scripts/regress_r3_1a.py',
 }
 
 
@@ -20,8 +21,10 @@ def verify(repo,frozen):
     for row in git('diff','--name-status','--no-renames',BASE,'--').splitlines():
         kind,name=row.split('\t',1)
         allowed=(name in EXACT or name.startswith('m3m4-sandbox/r3/') or
-                 name.startswith(('m3m4-sandbox/reports/r3-0a-','m3m4-sandbox/reports/r3-0b-','m3m4-sandbox/reports/r3-0c-')) or name.startswith('m3m4-sandbox/tests/test_r3_'))
+                 name.startswith(('m3m4-sandbox/reports/r3-0a-','m3m4-sandbox/reports/r3-0b-','m3m4-sandbox/reports/r3-0c-','m3m4-sandbox/reports/r3-1a-')) or name.startswith('m3m4-sandbox/tests/test_r3_'))
         if kind!='A' or not allowed:raise ValueError('outside isolated additions: '+row)
+    if git('hash-object','m3m4-sandbox/r3/parameters.py')!='75bb78d53bbd2ba4dce83e8a23d3a5e711e91628':
+        raise ValueError('frozen P v2 modified')
     if git('rev-parse','HEAD',cwd=frozen)!=BASE or git('status','--porcelain',cwd=frozen):
         raise ValueError('R2 checkout must be clean frozen d77c013')
     checker='m3m4-sandbox/scripts/check_r2_freeze.py'

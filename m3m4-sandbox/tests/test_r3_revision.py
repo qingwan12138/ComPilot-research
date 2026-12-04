@@ -102,7 +102,9 @@ def test_contract_missing_or_mismatched_never_reused(field):
 
 
 @pytest.mark.parametrize('phase', ['build','validation','measurement'])
-def test_exception_preserves_partial_costs(root,phase):
+def test_exception_preserves_partial_costs(root,phase,tmp_path):
+    from test_r3_1_evidence import evidence
+    runtime,artifact,_,_=evidence(tmp_path)
     f=Foundations(root)
     physical=dict(g3_binder_calls=1,native_legality_calls=2,native_prefix_replay_steps=1,state_cert_seconds=.1)
     def fail():
@@ -111,11 +113,11 @@ def test_exception_preserves_partial_costs(root,phase):
         raise exc
     def build(*a):
         if phase=='build':fail()
-        return dict(B=1,elf_sha256='a'*64)
+        return artifact
     with pytest.raises(RuntimeError):
         f.process(proposal('comp00.Parallelize(L0)'),
             certify=lambda *a:dict(status='CERTIFIED',state=parallel_state(root),physical_cost=physical),
-            build=build,evaluate=lambda *a:fail(),contract=contract())
+            build=build,evaluate=lambda *a:fail(),contract=runtime)
     row=f.log[-1]
     assert row['physical_cost']==physical and row['B']==1
     assert row['V']==int(phase!='build') and row['E']==int(phase=='measurement')
@@ -124,7 +126,9 @@ def test_exception_preserves_partial_costs(root,phase):
     assert row['callback_receipts']['certify']['status']=='CERTIFIED'
 
 
-def test_evaluation_progress_survives_plain_exception(root):
+def test_evaluation_progress_survives_plain_exception(root,tmp_path):
+    from test_r3_1_evidence import evidence
+    runtime,artifact,_,_=evidence(tmp_path)
     f=Foundations(root)
     def evaluate(child,artifact,*,record_receipt):
         record_receipt(dict(V=1,E=0,validation_status='VALID',validation={'status':'VALID','input':'fixture'}))
@@ -132,18 +136,20 @@ def test_evaluation_progress_survives_plain_exception(root):
         raise RuntimeError('failure after timing started')
     with pytest.raises(RuntimeError):
         f.process(proposal('comp00.Parallelize(L0)'),certify=lambda *a:dict(status='CERTIFIED',state=parallel_state(root)),
-            build=lambda *a:dict(B=1,elf_sha256='a'*64),evaluate=evaluate,contract=contract())
+            build=lambda *a:artifact,evaluate=evaluate,contract=runtime)
     row=f.log[-1]
     assert (row['B'],row['V'],row['E'])==(1,1,1) and row['validation']['input']=='fixture'
     assert f.budget.costs['V']==f.budget.costs['E']==1
 
 
-def test_opaque_exception_is_explicitly_unknown_not_complete_cost(root):
+def test_opaque_exception_is_explicitly_unknown_not_complete_cost(root,tmp_path):
+    from test_r3_1_evidence import evidence
+    runtime,artifact,_,_=evidence(tmp_path)
     f=Foundations(root)
     def opaque(*a):raise RuntimeError('opaque')
     with pytest.raises(RuntimeError):
         f.process(proposal('comp00.Parallelize(L0)'),certify=lambda *a:dict(status='CERTIFIED',state=parallel_state(root)),
-            build=lambda *a:dict(B=1,elf_sha256='a'*64),evaluate=opaque,contract=contract())
+            build=lambda *a:artifact,evaluate=opaque,contract=runtime)
     assert f.log[-1]['unknown_cost_phases']==['evaluate'] and f.stopped
 
 

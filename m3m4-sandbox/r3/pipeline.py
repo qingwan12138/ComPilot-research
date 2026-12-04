@@ -20,6 +20,7 @@ class Foundations:
         self.manager=StateManager(root);self.budget=Budget(http_limit,candidate_limit)
         self.serials={root.state_id:0};self.log=[];self.history=[];self.stopped=False
         self.certified=CertifiedFilter();self.certified.observe(root);self.elf=ElfCache();self.evidence={}
+        self.measurements={};self.state_origins={}
         self.event_sink=event_sink or (lambda row:None)
 
     def reserve_candidate(self):
@@ -44,14 +45,24 @@ class Foundations:
             raw['idempotence_feedback']=deepcopy(self.history[-1]['idempotence'])
         if self.history and 'cohort_outcomes' in self.history[-1]:
             raw['cohort_feedback']=deepcopy(self.history[-1]['cohort_outcomes'])
+        from .feedback import feedback_view,history_view
+        raw['feedback']=feedback_view(self)
+        raw['history']=history_view(self.history)
+        parent=m.states[m.active_state].base_state_id
+        raw['history']['parent_state']=parent if parent in self.serials else 'NONE'
+        raw['historical_role_context']=dict(original_program_state='S0',current_roles='SCOPE_GROUPS',
+            historical_actions='Roles inside history belong to their recorded parent state, not necessarily the current state.')
         self.log.append(dict(status='REQUEST_INTERNAL',request=deepcopy(raw)))
         return sanitize(raw,self.serials)
 
     def bytes(self,payload):return payload_bytes(payload,self.serials)
 
-    def _rejected_feedback(self,response,row):
-        self.history.append(dict(parent_state_id=self.manager.active_state,response=deepcopy(response),
-            status=row['status'],error=row.get('reason'),transition=dict(rolled_back=True,reason=row['status'])))
+    def _rejected_feedback(self,response,row,parent=None):
+        from .feedback import outcome
+        parent=parent or self.manager.active_state
+        self.history.append(dict(parent_state_id=parent,response=deepcopy(response),
+            status=row['status'],error=row.get('reason'),transition=dict(rolled_back=True,reason=row['status']),
+            cohort_outcomes=[outcome(dict(row,proposal=response),parent)]))
         if 'members' in row:
             self.history[-1]['idempotence']={k:deepcopy(row[k]) for k in ('status','members','proven_indices','unproven_indices','policy')}
             self.history[-1]['idempotence']['members']=[{k:deepcopy(member[k]) for k in ('index','action','status')} for member in row['members']]
@@ -107,7 +118,7 @@ class Foundations:
             self.manager.branch=None;self.log.append(deepcopy(response));return []
         if not formed(response,'C'):
             self.log.append(dict(status='NO_PROPOSAL'));return []
-        rows=[]
+        rows=[];request_parent=self.manager.active_state
         try:
             wanted=response.get('base_state_id')
             inverse={f'S{v}':k for k,v in self.serials.items()}
@@ -130,7 +141,7 @@ class Foundations:
             self.reserve_candidate()
             self.manager.rejected_attempt()
             row=dict(status=getattr(exc,'status','INVALID_SUBMISSION'),reason=str(exc),candidate_ordinal=self.budget.candidates,B=0,V=0,E=0)
-            self._rejected_feedback(response,row)
+            self._rejected_feedback(response,row,identity if 'identity' in locals() else request_parent)
             self.log.append(row);return [row]
         frozen=parent.to_dict()
         for plan in plans:
@@ -152,7 +163,10 @@ class Foundations:
                 if duplicate:
                     row['certified_filter']=duplicate
                     if duplicate['status']=='CERTIFIED_DUPLICATE':
-                        row.update(duplicate);continue
+                        from .feedback import duplicate_reference
+                        row.update(duplicate)
+                        row['duplicate_of']=duplicate_reference(duplicate['prior_state_id'],self.state_origins)
+                        continue
                 artifact=self._callback(row,'build',build,child);ensure_safe_outcome(row)
                 if artifact.get('status')=='COMPILE_REJECTED':continue
                 if not artifact.get('elf_sha256'):
@@ -198,12 +212,15 @@ class Foundations:
         elif not any(r.get('measurement_status')=='UNCONFIRMED' for r in rows):
             self.manager.rejected_attempt()
         if rows:
+            from .feedback import outcome
+            outcomes=[outcome(r,identity,self.manager.classifications.get(r['state'].state_id,'UNKNOWN') if r.get('state') is not None else 'UNKNOWN') for r in rows]
+            for item in outcomes:
+                if item['state_id']!='UNKNOWN' and item['status']!='CERTIFIED_DUPLICATE':
+                    self.state_origins.setdefault(item['state_id'],deepcopy(item))
+                    if item['validation_status']=='VALID' and item['measurement_status'] in ('CONFIRMED','UNCONFIRMED'):
+                        self.measurements[item['state_id']]=deepcopy(item)
             last=max(valid,key=lambda r:r['speedup']) if valid else rows[-1]
             self.history.append(dict(parent_state_id=identity,response=deepcopy(response),status=last.get('status'),
                 transition=deepcopy(last.get('transition',{})),measurement=deepcopy(last.get('measurement')),
-                measurement_status=last.get('measurement_status'),cohort_outcomes=[dict(
-                    candidate_ordinal=r['candidate_ordinal'],parent_state_id=identity,status=r.get('status'),
-                    proposal=deepcopy(r.get('proposal')),measurement_status=r.get('measurement_status'),
-                    validation_status=r.get('validation_status'),speedup=r.get('speedup'),
-                    noise_flagged=r.get('measurement',{}).get('noise_flagged'),reason=r.get('reason')) for r in rows]))
+                measurement_status=last.get('measurement_status'),cohort_outcomes=outcomes))
         return rows

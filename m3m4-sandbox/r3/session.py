@@ -40,19 +40,11 @@ class Session:
         m=f.manager;s=m.states[m.active_state];serial=f.serials[s.state_id]
         if base['state_id']!=f'S{serial}' or base['state_version']!=serial:raise ValueError('wire registry identity mismatch')
         if not self.cse_enabled:return base
-        feedback=dict(m.feedback(f.serials),remaining_budget=base['remaining_budget'],
-            parent=dict(state_id=f'S{f.serials[s.base_state_id]}' if s.base_state_id in f.serials else 'NONE',
-                speedup=m.scores.get(s.base_state_id,'UNKNOWN')),
-            active=dict(state_id=f'S{serial}',speedup=m.scores.get(s.state_id,'UNKNOWN')),
-            incumbent=dict(state_id=f'S{f.serials[m.incumbent_state]}',speedup=m.scores[m.incumbent_state]),
-            recent_cohort=deepcopy(base.get('cohort_feedback',[])))
+        feedback=deepcopy(base['feedback'])
         # ROOT access-only metadata is identity-bound; native feasibility stays NOT_PROBED.
         c=build_cse(s,serial=serial,program_id=self.program_id,workload_size=self.size,feedback=feedback,
             record=self.root_access.record_for(s) if self.root_access is not None else None)
-        c['history']['recent_rejections']=sanitize([dict(parent_state_id=h['parent_state_id'],
-            response=h.get('response'),status=h.get('status'),error=h.get('error'),
-            reason=(h.get('transition') or {}).get('reason'),cohort_outcomes=h.get('cohort_outcomes',[]))
-            for h in f.history],f.serials)
+        c['history'].update(deepcopy(base['history']))
         self.sink(dict(status='CSE_REBUILT',state=s.to_dict(),registry=deepcopy(f.serials),cse=c))
         return augment_request(base,cse_enabled=self.cse_enabled,cse=c)
 
@@ -60,15 +52,21 @@ class Session:
         request=self.request()
         if request is None:return False
         f=self.f
-        prepared=self.post.prepare(request,post_index=f.budget.http)
+        from phase2_g.messages import WindowExceeded
+        try:prepared=self.post.prepare(request,post_index=f.budget.http)
+        except WindowExceeded as exc:prepared=exc.evidence
         prepared['payload']=sanitize(prepared['payload'],f.serials)
         # prepare() already counts the exact sanitized request; after sanitation
         # recompute if the transport exposes a tokenizer (real WindowedPost does).
         if hasattr(self.post,'tokenizer'):
-            tokens=self.post.tokenizer.apply_chat_template(prepared['payload']['messages'],tokenize=True,add_generation_prompt=True,enable_thinking=False,return_dict=False)
-            prepared['input_tokens']=len(tokens['input_ids'] if isinstance(tokens,dict) else tokens)
-            if prepared['input_tokens']+prepared['reserved_output_tokens']>prepared['max_model_len']:
-                raise ValueError('context window exceeded before POST reservation')
+            from .context import enforce_window
+            window=enforce_window(prepared,self.post.tokenizer)
+            self.sink(dict(status='CONTEXT_WINDOW',decision=window['status'],**{k:v for k,v in window.items() if k not in ('prepared','status')}))
+            prepared=window['prepared']
+            if window['status']=='CONTEXT_BUDGET_EXHAUSTED':
+                self.stop_reason='CONTEXT_BUDGET_EXHAUSTED';f.stopped=True
+                self.sink(dict(status=self.stop_reason,prepared=prepared))
+                return False
         f.budget.request();self.sink(dict(status='POST_STARTED',http_ordinal=f.budget.http,prepared=prepared))
         response=self.post.send_prepared(prepared)
         f.budget.usage(dict(prompt_tokens=response.get('input_tokens'),completion_tokens=response.get('output_tokens')))
@@ -89,7 +87,7 @@ class Session:
             m=self.f.manager
             final=self.backend.finalize(m.states[m.incumbent_state],m.scores[m.incumbent_state])
             if final.get('status')!='PASS':raise RuntimeError('Finalizer failed')
-            result.update(status='PASS',finalizer=final)
+            result.update(status='PASS',finalizer=final,stop_reason=getattr(self,'stop_reason','STOP_OR_BUDGET'))
         except BaseException as exc:
             self.f.stopped=True;result.update(error=repr(exc));raise
         finally:

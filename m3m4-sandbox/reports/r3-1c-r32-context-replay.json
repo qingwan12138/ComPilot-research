@@ -1,0 +1,595 @@
+{
+  "scope": "recorded wire history projection replay only; no regenerated native states or new measurements",
+  "tokenizer": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "status": "AVAILABLE",
+    "files": {
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    "local_files_only": true
+  },
+  "archive_sha256": {
+    "r31c-sentinel-s102-evidence.tar.gz": "703524de393e7d6cb57c65fa1a7e10861b4a117ffdd7cffa36344dd8d44ab0a6",
+    "r31c-remaining-s102-evidence.tar.gz": "9da0540dac250b8dfb0135320e242961cc8e89449de83c81ba6cbf763714044d",
+    "r31c-last2-retry1-s102-evidence.tar.gz": "6228aee853c26540ad7724370d29bb36bb1a56073085a3617e807acd6fd87ddb"
+  },
+  "requests": [
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/covariance/events.jsonl",
+      "line": 7,
+      "history_cohorts": 0,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3157,
+        "after_tokens": 3157
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 5482,
+        "after_tokens": 5482
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/covariance/events.jsonl",
+      "line": 25,
+      "history_cohorts": 1,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3912,
+        "after_tokens": 3912
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6867,
+        "after_tokens": 6867
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 7,
+      "history_cohorts": 0,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 2263,
+        "after_tokens": 2263
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3729,
+        "after_tokens": 3729
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 25,
+      "history_cohorts": 1,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3106,
+        "after_tokens": 3106
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 5292,
+        "after_tokens": 5292
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 34,
+      "history_cohorts": 2,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3792,
+        "after_tokens": 3792
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6549,
+        "after_tokens": 6549
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 94,
+      "history_cohorts": 3,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 5666,
+        "after_tokens": 5666
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "before_tokens": 10380,
+        "after_tokens": 6856
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 99,
+      "history_cohorts": 4,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 4981,
+        "after_tokens": 4981
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "before_tokens": 9050,
+        "after_tokens": 5830
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 159,
+      "history_cohorts": 5,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6445,
+        "after_tokens": 6445
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "before_tokens": 11945,
+        "after_tokens": 7646
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/3mm/events.jsonl",
+      "line": 7,
+      "history_cohorts": 0,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3165,
+        "after_tokens": 3165
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 5412,
+        "after_tokens": 5412
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/3mm/events.jsonl",
+      "line": 25,
+      "history_cohorts": 1,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 4012,
+        "after_tokens": 4012
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6788,
+        "after_tokens": 6788
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 7,
+      "history_cohorts": 0,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 2388,
+        "after_tokens": 2388
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3945,
+        "after_tokens": 3945
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 25,
+      "history_cohorts": 1,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3142,
+        "after_tokens": 3142
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 5329,
+        "after_tokens": 5329
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 34,
+      "history_cohorts": 2,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3514,
+        "after_tokens": 3514
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6145,
+        "after_tokens": 6145
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 43,
+      "history_cohorts": 3,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3679,
+        "after_tokens": 3679
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6475,
+        "after_tokens": 6475
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 52,
+      "history_cohorts": 4,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3844,
+        "after_tokens": 3844
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6805,
+        "after_tokens": 6805
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 61,
+      "history_cohorts": 5,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 4009,
+        "after_tokens": 4009
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 7135,
+        "after_tokens": 7135
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/fdtd-2d/events.jsonl",
+      "line": 7,
+      "history_cohorts": 0,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 2912,
+        "after_tokens": 2912
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 4969,
+        "after_tokens": 4969
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/fdtd-2d/events.jsonl",
+      "line": 16,
+      "history_cohorts": 1,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3988,
+        "after_tokens": 3988
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6889,
+        "after_tokens": 6889
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 7,
+      "history_cohorts": 0,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 2462,
+        "after_tokens": 2462
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 4089,
+        "after_tokens": 4089
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 16,
+      "history_cohorts": 1,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3410,
+        "after_tokens": 3410
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 5747,
+        "after_tokens": 5747
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 34,
+      "history_cohorts": 2,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3837,
+        "after_tokens": 3837
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6714,
+        "after_tokens": 6714
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 43,
+      "history_cohorts": 3,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3760,
+        "after_tokens": 3760
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6633,
+        "after_tokens": 6633
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 52,
+      "history_cohorts": 4,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3926,
+        "after_tokens": 3926
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6965,
+        "after_tokens": 6965
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 61,
+      "history_cohorts": 5,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 4091,
+        "after_tokens": 4091
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "before_tokens": 7295,
+        "after_tokens": 5074
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 7,
+      "history_cohorts": 0,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 2218,
+        "after_tokens": 2218
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3606,
+        "after_tokens": 3606
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 16,
+      "history_cohorts": 1,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3090,
+        "after_tokens": 3090
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 5112,
+        "after_tokens": 5112
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 25,
+      "history_cohorts": 2,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 3647,
+        "after_tokens": 3647
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6221,
+        "after_tokens": 6221
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 49,
+      "history_cohorts": 3,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6955,
+        "after_tokens": 6955
+      },
+      "C": {
+        "status": "CONTEXT_BUDGET_EXHAUSTED",
+        "compression_attempted": true,
+        "before_tokens": 12765,
+        "after_tokens": 7793
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 58,
+      "history_cohorts": 4,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 6686,
+        "after_tokens": 6686
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "before_tokens": 12310,
+        "after_tokens": 7288
+      },
+      "fixed_core_unchanged": true
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 63,
+      "history_cohorts": 5,
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "before_tokens": 4115,
+        "after_tokens": 4115
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "before_tokens": 7296,
+        "after_tokens": 4779
+      },
+      "fixed_core_unchanged": true
+    }
+  ],
+  "candidates": 36,
+  "HTTP": 0,
+  "native_calls": 0
+}

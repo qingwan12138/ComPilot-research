@@ -73,6 +73,7 @@ class Session:
         self.sink(dict(status='POST_FINISHED',http_ordinal=f.budget.http,receipt=response))
         ensure_safe_outcome(response)
         if f.budget.missing_usage:raise RuntimeError('missing model usage: stop and reconcile reserved POST')
+        if response.get('response')=={'control':'STOP'}:self.stop_reason='MODEL_STOP'
         rows=f.process(response.get('response'),certify=self.backend.certify,build=self.backend.build,
             evaluate=self.backend.evaluate,contract=self.backend.contract)
         self.sink(dict(status='ROUND_FINISHED',http=f.budget.http,candidates=f.budget.candidates,
@@ -85,9 +86,18 @@ class Session:
             while self.f.budget.http<self.f.budget.http_limit and self.f.budget.remaining and not self.f.stopped:
                 if not self.step():break
             m=self.f.manager
+            if not hasattr(self,'stop_reason'):
+                self.stop_reason='CANDIDATE_BUDGET_EXHAUSTED' if not self.f.budget.remaining else 'HTTP_BUDGET_EXHAUSTED'
+            # Observations, not additional early-stop or exploration policies.
+            candidates=[r for r in self.f.log if 'candidate_ordinal' in r]
+            certified=[r for r in candidates if r.get('state') is not None]
+            measured=[r for r in certified if r.get('validation_status')=='VALID' and r.get('measurement_status')=='CONFIRMED']
+            outcomes=[]
+            if candidates and not certified:outcomes.append('NO_LEGAL_CANDIDATE')
+            if measured and all(r['speedup']<m.scores[r['parent_state_id']] for r in measured):outcomes.append('ALL_CANDIDATES_DEGRADED')
             final=self.backend.finalize(m.states[m.incumbent_state],m.scores[m.incumbent_state])
             if final.get('status')!='PASS':raise RuntimeError('Finalizer failed')
-            result.update(status='PASS',finalizer=final,stop_reason=getattr(self,'stop_reason','STOP_OR_BUDGET'))
+            result.update(status='PASS',finalizer=final,stop_reason=self.stop_reason,search_outcomes=outcomes)
         except BaseException as exc:
             self.f.stopped=True;result.update(error=repr(exc));raise
         finally:

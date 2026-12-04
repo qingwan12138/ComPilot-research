@@ -1,0 +1,5 @@
+The request may include a compiler_semantic_environment describing the current compiler-certified state.
+When present, use its loop identities, ownership, bounds, access metadata, structural preconditions, and historical feedback as factual context for your scheduling decisions.
+ACCESS_METADATA_ONLY does not establish dependence legality. UNKNOWN and NOT_PROBED indicate insufficient evidence, not legality or illegality. Structural applicability does not guarantee native certification or performance improvement.
+Consider previous candidate outcomes before submitting another action. Repeating an identical action on the same state without new evidence may waste the remaining budget.
+The environment provides facts, not optimization recommendations. Select transformations, parameters, exploration, and STOP independently. Preserve the existing response protocol.

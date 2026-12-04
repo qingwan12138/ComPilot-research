@@ -1,0 +1,51 @@
+{
+  "archives": [
+    {
+      "path": "r31c-sentinel-7ff979f-results.tar.gz",
+      "sha256": "0635d2894a0c627a9ec7ca54030dece42ac0c6de5d4320f378098ca4b1319e9d",
+      "unchanged": true
+    },
+    {
+      "path": "r31c-sentinel-s102-evidence.tar.gz",
+      "sha256": "703524de393e7d6cb57c65fa1a7e10861b4a117ffdd7cffa36344dd8d44ab0a6",
+      "unchanged": true
+    },
+    {
+      "path": "r31c-remaining-s102-evidence.tar.gz",
+      "sha256": "9da0540dac250b8dfb0135320e242961cc8e89449de83c81ba6cbf763714044d",
+      "unchanged": true
+    },
+    {
+      "path": "r31c-last2-s102-evidence.tar.gz",
+      "sha256": "a486479992de1828a937465d061139e42c52d47b5d81591b1bdefced86d373b7",
+      "unchanged": true
+    },
+    {
+      "path": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "sha256": "6228aee853c26540ad7724370d29bb36bb1a56073085a3617e807acd6fd87ddb",
+      "unchanged": true
+    },
+    {
+      "path": "ComPilot-R3-Noise-77528c8-20261204/r3-retry1-complete-77528c8.tar.gz",
+      "sha256": "a347cd08063575cc4ef1d665617ab693b68ff591c3608856626e55977a761aaf",
+      "unchanged": true
+    }
+  ],
+  "protected_paths": [
+    "m3m4-sandbox/r3/parameters.py",
+    "m3m4-sandbox/r3/state.py",
+    "m3m4-sandbox/r3/prompt.py",
+    "m3m4-sandbox/r2",
+    "m3m4-sandbox/phase2_g",
+    "P0.6-final/vg"
+  ],
+  "protected_git_diff": "EMPTY",
+  "cloud_connections": 0,
+  "llm_calls": 0,
+  "native_compiles": 0,
+  "new_timings": 0,
+  "commit1": "31ecf58",
+  "unroll_version": "r3.2-unroll-origin-v2",
+  "scope": "Commit 3 recheck; no cloud/model/native activity",
+  "r32a_config_sha256": "77f9b18d22fe0a0bd66ec8692b01e4b285fae6feb04cb6903ca6fd68aca4fb82"
+}

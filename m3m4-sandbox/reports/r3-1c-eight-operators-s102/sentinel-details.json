@@ -1,0 +1,888 @@
+{
+  "gate": {
+    "status": "PASS",
+    "error": null,
+    "commit": "32b5902fcd042ddbcb86c29cce2e6fe18b16c57d",
+    "config_sha256": "56f76b7ba486689e427c85c2d71ea2c29529c0bdb515d09c70f04910bcce1ef3",
+    "stage": "sentinel",
+    "runs": [
+      {
+        "kernel": "gemm",
+        "native_coverage": true,
+        "status": "PASS",
+        "finalizer": {
+          "version": 1,
+          "selected_schedule": [
+            "comp00.Parallelize(L0)",
+            "comp01.Unroll(L2,110)"
+          ],
+          "selected_canonical": "P(L0,comps=['C_init', 'C_out'])|U(L2,110,comps=['C_out'])",
+          "selected_sha256": "320a9e1ef7f9a0bb3a2aee189121d598d3ffde4af1fb4187e43331e0faeb11e4",
+          "selected_path": "/root/r31c-sentinel-s102-20261204/gemm/native/run/native-artifacts/320a9e1ef7f9a0bb3a2aee189121d598d3ffde4af1fb4187e43331e0faeb11e4",
+          "selected_measurement_key": "6ba8679fa0120cbe941b70861a364dd2b87a19d0a388865644788c17ee08937f",
+          "baseline_sha256": "fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+          "baseline_path": "/root/r31c-sentinel-s102-20261204/gemm/native/run/native-artifacts/fb7cc6011f848cd894b6b67e1c209eb490a0cfc83919ab060f9c7ab9771cd5ed",
+          "baseline_measurement_key": "e0c7b086c7f66f6bc21ff64ff4e35b5eadb5986e6c99ebeec7a032f77484407c",
+          "search_seed": 102,
+          "independent_validation_seed": 47102,
+          "search_incumbent_speedup": 1.6987643157182721,
+          "baseline_latency_ms": 1.89805,
+          "status": "PASS",
+          "finalization_status": "CONFIRMED",
+          "final_confirmed_speedup": 1.6818862049828096,
+          "no_improvement": false,
+          "baseline_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              1.88899,
+              1.878977,
+              1.893997,
+              1.919985,
+              1.935959,
+              1.900911,
+              1.922131,
+              1.89805,
+              1.915932,
+              1.908064,
+              1.941919
+            ],
+            "baseline_raw_ms": [
+              1.940966,
+              1.899004,
+              1.887083,
+              1.894951,
+              1.887083,
+              1.941919,
+              1.900911,
+              1.914978,
+              1.960993,
+              1.909971,
+              1.909971
+            ],
+            "latency_ms": 1.908064,
+            "baseline_median_ms": 1.909971,
+            "normalized_latency": 0.999001555521,
+            "paired_speedup": 1.000999442366713,
+            "median_paired_speedup": 1.000999442366713,
+            "scaled_MAD": 0.020812866152051912,
+            "tier": "short",
+            "tier_reference_ms": 1.89805,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-sentinel-s102-20261204/gemm/finalizer/baseline/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-sentinel-s102-20261204/gemm/finalizer/baseline/validation.json",
+            "validation_sha256": "1c8bb4e893dd0887b54047d2524cfb99e44498d2118acfd933ffbefd3f2ead89",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-sentinel-s102-20261204/gemm/finalizer/baseline/times.jsonl",
+            "paired_raw_sha256": "9b775bc8750092b445b0d062239bd94009c57aca1dd3819b8eed47b35830d7e6",
+            "paired_blocks": [
+              [
+                1.940966,
+                1.88899
+              ],
+              [
+                1.899004,
+                1.878977
+              ],
+              [
+                1.887083,
+                1.893997
+              ],
+              [
+                1.894951,
+                1.919985
+              ],
+              [
+                1.887083,
+                1.935959
+              ],
+              [
+                1.941919,
+                1.900911
+              ],
+              [
+                1.900911,
+                1.922131
+              ],
+              [
+                1.914978,
+                1.89805
+              ],
+              [
+                1.960993,
+                1.915932
+              ],
+              [
+                1.909971,
+                1.908064
+              ],
+              [
+                1.909971,
+                1.941919
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-sentinel-s102-20261204/gemm/finalizer/baseline/measurement.json",
+            "measurement_record_sha256": "8ac44b120f6a34c0b38bc07095787e092c8f5d7e979976e9bf36af21fb0859bf"
+          },
+          "selected_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              1.208067,
+              1.07193,
+              1.199961,
+              1.168013,
+              1.127958,
+              1.124144,
+              1.101971,
+              1.157045,
+              1.019955,
+              1.20306,
+              1.128912
+            ],
+            "baseline_raw_ms": [
+              1.904964,
+              1.911879,
+              1.90711,
+              1.940012,
+              1.897097,
+              1.89209,
+              1.919985,
+              1.906157,
+              1.882792,
+              1.889944,
+              1.90711
+            ],
+            "latency_ms": 1.128912,
+            "baseline_median_ms": 1.906157,
+            "normalized_latency": 0.5945705464717935,
+            "paired_speedup": 1.6818862049828096,
+            "median_paired_speedup": 1.6818862049828096,
+            "scaled_MAD": 0.08959764743070159,
+            "tier": "short",
+            "tier_reference_ms": 1.89805,
+            "terminal_reason": "outside_prespecified_noise_band",
+            "raw_file": "/root/r31c-sentinel-s102-20261204/gemm/finalizer/selected/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-sentinel-s102-20261204/gemm/finalizer/selected/validation.json",
+            "validation_sha256": "160961190624a0573e98d39aa10702b61e3a3fa7ad2fb514ea1f5eed25333b86",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-sentinel-s102-20261204/gemm/finalizer/selected/times.jsonl",
+            "paired_raw_sha256": "5ef7f040f42326a587d709e5904d9596077ab96e8f628f7345f93904b14ea69d",
+            "paired_blocks": [
+              [
+                1.904964,
+                1.208067
+              ],
+              [
+                1.911879,
+                1.07193
+              ],
+              [
+                1.90711,
+                1.199961
+              ],
+              [
+                1.940012,
+                1.168013
+              ],
+              [
+                1.897097,
+                1.127958
+              ],
+              [
+                1.89209,
+                1.124144
+              ],
+              [
+                1.919985,
+                1.101971
+              ],
+              [
+                1.906157,
+                1.157045
+              ],
+              [
+                1.882792,
+                1.019955
+              ],
+              [
+                1.889944,
+                1.20306
+              ],
+              [
+                1.90711,
+                1.128912
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": false,
+            "observed_noise_flagged": false,
+            "measurement_record_ref": "/root/r31c-sentinel-s102-20261204/gemm/finalizer/selected/measurement.json",
+            "measurement_record_sha256": "490b2590ce70be12a7dbbd640d97624474de18c8a912763bc9ae55c09424fba9"
+          }
+        },
+        "http": 6,
+        "candidates": 12,
+        "input_tokens": 28970,
+        "output_tokens": 303,
+        "missing_usage": 0,
+        "costs": {
+          "B": 9,
+          "V": 9,
+          "E": 9,
+          "g3_binder_calls": 10,
+          "native_legality_calls": 129,
+          "native_prefix_replay_steps": 23,
+          "state_cert_seconds": 3.321848916000363
+        },
+        "wall_seconds": 37.31680730499966
+      },
+      {
+        "kernel": "covariance",
+        "native_coverage": true,
+        "status": "PASS",
+        "finalizer": {
+          "version": 1,
+          "selected_schedule": [],
+          "selected_canonical": "",
+          "selected_sha256": "3892d658acddd2005dcfd60f4a7b380d85a888ab12ef27f8ff284863719c1bab",
+          "selected_path": "/root/r31c-sentinel-s102-20261204/covariance/native/run/native-artifacts/3892d658acddd2005dcfd60f4a7b380d85a888ab12ef27f8ff284863719c1bab",
+          "selected_measurement_key": "3cffbb791d72c1343be39414c9b20696c993bd3ccacbc77f124af5a3a40ca4af",
+          "baseline_sha256": "3892d658acddd2005dcfd60f4a7b380d85a888ab12ef27f8ff284863719c1bab",
+          "baseline_path": "/root/r31c-sentinel-s102-20261204/covariance/native/run/native-artifacts/3892d658acddd2005dcfd60f4a7b380d85a888ab12ef27f8ff284863719c1bab",
+          "baseline_measurement_key": "3cffbb791d72c1343be39414c9b20696c993bd3ccacbc77f124af5a3a40ca4af",
+          "search_seed": 102,
+          "independent_validation_seed": 47102,
+          "search_incumbent_speedup": 1.0,
+          "baseline_latency_ms": 6.023884,
+          "status": "PASS",
+          "finalization_status": "CONFIRMED",
+          "final_confirmed_speedup": 1.0,
+          "no_improvement": true,
+          "baseline_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              6.014109,
+              5.99885,
+              6.01697,
+              6.018877,
+              6.005049,
+              6.006956,
+              6.019831,
+              6.014109,
+              6.001949,
+              6.006956,
+              6.098032
+            ],
+            "baseline_raw_ms": [
+              6.038904,
+              6.026983,
+              6.011009,
+              6.028175,
+              6.003141,
+              6.011963,
+              6.001949,
+              6.014109,
+              6.02603,
+              6.003141,
+              6.012917
+            ],
+            "latency_ms": 6.014109,
+            "baseline_median_ms": 6.012917,
+            "normalized_latency": 1.0,
+            "paired_speedup": 1.0,
+            "median_paired_speedup": 1.0,
+            "scaled_MAD": 0.002290330039972582,
+            "tier": "short",
+            "tier_reference_ms": 6.023884,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-sentinel-s102-20261204/covariance/finalizer/baseline/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-sentinel-s102-20261204/covariance/finalizer/baseline/validation.json",
+            "validation_sha256": "57c5b1cfa283777c1f4becaa5a7c91d16775d8fd25a3e2a559e2922f7b4271fe",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-sentinel-s102-20261204/covariance/finalizer/baseline/times.jsonl",
+            "paired_raw_sha256": "4f69c080443c63a64396e69e288879613d2ac7ca6a4f1a76017daf3c6326d943",
+            "paired_blocks": [
+              [
+                6.038904,
+                6.014109
+              ],
+              [
+                6.026983,
+                5.99885
+              ],
+              [
+                6.011009,
+                6.01697
+              ],
+              [
+                6.028175,
+                6.018877
+              ],
+              [
+                6.003141,
+                6.005049
+              ],
+              [
+                6.011963,
+                6.006956
+              ],
+              [
+                6.001949,
+                6.019831
+              ],
+              [
+                6.014109,
+                6.014109
+              ],
+              [
+                6.02603,
+                6.001949
+              ],
+              [
+                6.003141,
+                6.006956
+              ],
+              [
+                6.012917,
+                6.098032
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-sentinel-s102-20261204/covariance/finalizer/baseline/measurement.json",
+            "measurement_record_sha256": "e65cb9cf00eee973f9aec0737f6acce0566c82783a3094725034692c31895260"
+          },
+          "selected_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              6.011009,
+              6.005049,
+              6.018162,
+              6.01697,
+              6.01697,
+              6.018877,
+              6.014109,
+              6.021976,
+              6.008148,
+              6.00791,
+              5.997181
+            ],
+            "baseline_raw_ms": [
+              6.014824,
+              6.036043,
+              6.00791,
+              6.042957,
+              6.020784,
+              6.025076,
+              6.010056,
+              6.000042,
+              6.02603,
+              5.995035,
+              6.02603
+            ],
+            "latency_ms": 6.014109,
+            "baseline_median_ms": 6.020784,
+            "normalized_latency": 0.9993657337272046,
+            "paired_speedup": 1.0006346688218235,
+            "median_paired_speedup": 1.0006346688218235,
+            "scaled_MAD": 0.003471689826306968,
+            "tier": "short",
+            "tier_reference_ms": 6.023884,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-sentinel-s102-20261204/covariance/finalizer/selected/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-sentinel-s102-20261204/covariance/finalizer/selected/validation.json",
+            "validation_sha256": "29b6551879e2cdd11b8073f3b4e7e00b3b71d4aff5ca2dc0a4c9690d67b182a4",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-sentinel-s102-20261204/covariance/finalizer/selected/times.jsonl",
+            "paired_raw_sha256": "99ea3b69a5a0fa59429be03ec583ee137a846d1a9cbf4446c6337b1cc31e82f8",
+            "paired_blocks": [
+              [
+                6.014824,
+                6.011009
+              ],
+              [
+                6.036043,
+                6.005049
+              ],
+              [
+                6.00791,
+                6.018162
+              ],
+              [
+                6.042957,
+                6.01697
+              ],
+              [
+                6.020784,
+                6.01697
+              ],
+              [
+                6.025076,
+                6.018877
+              ],
+              [
+                6.010056,
+                6.014109
+              ],
+              [
+                6.000042,
+                6.021976
+              ],
+              [
+                6.02603,
+                6.008148
+              ],
+              [
+                5.995035,
+                6.00791
+              ],
+              [
+                6.02603,
+                5.997181
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-sentinel-s102-20261204/covariance/finalizer/selected/measurement.json",
+            "measurement_record_sha256": "8fbe62050298d151aac35908e11a44b7c1404739bbc5d5b9bb77906436cf278f"
+          }
+        },
+        "http": 2,
+        "candidates": 1,
+        "input_tokens": 10034,
+        "output_tokens": 58,
+        "missing_usage": 0,
+        "costs": {
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "g3_binder_calls": 1,
+          "native_legality_calls": 20,
+          "native_prefix_replay_steps": 1,
+          "state_cert_seconds": 0.4823757540002589
+        },
+        "wall_seconds": 6.577262950999739
+      }
+    ],
+    "automatic_next_stage": false
+  },
+  "noise": {
+    "gemm/1T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.011259530386340495,
+      "maximum_relative_deviation": 0.002069403936443999
+    },
+    "gemm/4T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.012522789126459377,
+      "maximum_relative_deviation": 0.009887385885204488
+    },
+    "3mm/1T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.003842990667641156,
+      "maximum_relative_deviation": 0.0024915024564785794
+    },
+    "3mm/4T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.008583960556689916,
+      "maximum_relative_deviation": 0.0035857593957227445
+    }
+  },
+  "runs": {
+    "gemm": {
+      "assertion": {
+        "event": "FIRST_POST_ROOT_ASSERTION",
+        "status": "PASS",
+        "ROOT_ACCESS_BINDING": "BOUND",
+        "expression_count": 2,
+        "proven_dependences": "UNKNOWN",
+        "native_tested": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "input_tokens": 3258,
+        "payload_sha256": "569f13d58bcac831cc6b44ba606688789c01e5cbfd421d4e0935f401eddd1635"
+      },
+      "rebuilt": [
+        "S0",
+        "S0",
+        "S1",
+        "S1",
+        "S3",
+        "S3",
+        "S9"
+      ],
+      "rounds": [
+        {
+          "event_line": 22,
+          "round": 1,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.i)\"]}\n```",
+          "candidate_total": 1,
+          "active": "S1",
+          "incumbent": "S1",
+          "candidates": [
+            {
+              "candidate_ordinal": 1,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.301091161428509,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.i)"
+              ],
+              "decision": "IMPROVED"
+            }
+          ]
+        },
+        {
+          "event_line": 31,
+          "round": 2,
+          "state": "S1",
+          "response": "```json\n{\n\"control\":\"APPLY_DELTA\",\n\"base_state_id\":\"S1\",\n\"state_version\":1,\n\"deltas\":[\"comp01.Parallelize(@S1.comp01.k)\"]\n}\n```",
+          "candidate_total": 2,
+          "active": "S1",
+          "incumbent": "S1",
+          "candidates": [
+            {
+              "candidate_ordinal": 2,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp01.Parallelize(@S1.comp01.k)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 91,
+          "round": 3,
+          "state": "S1",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S1\",\"state_version\":1,\"deltas\":[\"comp01.Unroll(@S1.comp01.j_0,2)\"]}\n```",
+          "candidate_total": 6,
+          "active": "S3",
+          "incumbent": "S3",
+          "candidates": [
+            {
+              "candidate_ordinal": 3,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 0.9296018487806845,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp01.Unroll(@S1.comp01.j_0,2)"
+              ],
+              "decision": null
+            },
+            {
+              "candidate_ordinal": 4,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.6987643157182721,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp01.Unroll(@S1.comp01.j_0,110)"
+              ],
+              "decision": "IMPROVED"
+            },
+            {
+              "candidate_ordinal": 5,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.272481548534564,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp01.Unroll(@S1.comp01.j_0,20)"
+              ],
+              "decision": null
+            },
+            {
+              "candidate_ordinal": 6,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.0222740279011966,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp01.Unroll(@S1.comp01.j_0,5)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 96,
+          "round": 4,
+          "state": "S3",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S3\",\"state_version\":3,\"deltas\":[\"comp01.Tile2D(@S3.comp01.k,@S3.comp01.j_0,1,2)\"]}\n```",
+          "candidate_total": 7,
+          "active": "S3",
+          "incumbent": "S3",
+          "candidates": [
+            {
+              "candidate_ordinal": 7,
+              "status": "STALE_ROLE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": null,
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 156,
+          "round": 5,
+          "state": "S3",
+          "response": "```json\n{\n  \"control\": \"APPLY_DELTA\",\n  \"base_state_id\": \"S3\",\n  \"state_version\": 3,\n  \"deltas\": [\"comp00.Unroll(@S3.comp00.j, 10)\"]\n}\n```",
+          "candidate_total": 11,
+          "active": "S9",
+          "incumbent": "S3",
+          "candidates": [
+            {
+              "candidate_ordinal": 8,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.6693970898000285,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp00.Unroll(@S3.comp00.j, 10)"
+              ],
+              "decision": null
+            },
+            {
+              "candidate_ordinal": 9,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.607105871852783,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp00.Unroll(@S3.comp00.j,110)"
+              ],
+              "decision": null
+            },
+            {
+              "candidate_ordinal": 10,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.6509768895065633,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp00.Unroll(@S3.comp00.j,2)"
+              ],
+              "decision": null
+            },
+            {
+              "candidate_ordinal": 11,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.7241449531850854,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp00.Unroll(@S3.comp00.j,44)"
+              ],
+              "decision": "EXPLORE_NOISE"
+            }
+          ]
+        },
+        {
+          "event_line": 161,
+          "round": 6,
+          "state": "S9",
+          "response": "{\n  \"control\": \"APPLY_DELTA\",\n  \"base_state_id\": \"S9\",\n  \"state_version\": 9,\n  \"deltas\": [\n    \"comp00.Unroll(@S9.comp00.j, 75)\"\n  ]\n}",
+          "candidate_total": 12,
+          "active": "S3",
+          "incumbent": "S3",
+          "candidates": [
+            {
+              "candidate_ordinal": 12,
+              "status": "STALE_ROLE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": null,
+              "decision": null
+            }
+          ]
+        }
+      ],
+      "physical_costs": {
+        "baseline": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          },
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "compile_s": 0.7776020369997241,
+          "solver_s": 0.031945720000294386
+        },
+        "finalizer": {
+          "timing_files": 2,
+          "timer_calls": {
+            "warmup": 4,
+            "measured": 44
+          }
+        },
+        "search": {
+          "timing_files": 9,
+          "timer_calls": {
+            "warmup": 18,
+            "measured": 54
+          }
+        }
+      }
+    },
+    "covariance": {
+      "assertion": {
+        "event": "FIRST_POST_ROOT_ASSERTION",
+        "status": "PASS",
+        "ROOT_ACCESS_BINDING": "BOUND",
+        "expression_count": 8,
+        "proven_dependences": "UNKNOWN",
+        "native_tested": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "input_tokens": 4738,
+        "payload_sha256": "32a5bd8b3ad23b2eba8b6ba93907c4b31839defe81301be832ff6a937a4301e8"
+      },
+      "rebuilt": [
+        "S0",
+        "S0",
+        "S0"
+      ],
+      "rounds": [
+        {
+          "event_line": 22,
+          "round": 1,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp03.Parallelize(@S0.comp03.j_3)\"]}\n```",
+          "candidate_total": 1,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 1,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 0.5781260496556458,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp03.Parallelize(@S0.comp03.j_3)"
+              ],
+              "decision": "SEVERE_RETAINED"
+            }
+          ]
+        },
+        {
+          "event_line": 26,
+          "round": 2,
+          "state": "S0",
+          "response": "```json\n{\n  \"control\": \"STOP\"\n}\n```",
+          "candidate_total": 1,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": []
+        }
+      ],
+      "physical_costs": {
+        "baseline": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          },
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "compile_s": 0.8736028670000451,
+          "solver_s": 0.09250134600006277
+        },
+        "finalizer": {
+          "timing_files": 2,
+          "timer_calls": {
+            "warmup": 4,
+            "measured": 44
+          }
+        },
+        "search": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          }
+        }
+      }
+    }
+  },
+  "evidence_root": "/root/r31c-sentinel-s102-20261204",
+  "boot_id": "2ad741fa-6822-476f-8f0e-c21b857d5feb"
+}

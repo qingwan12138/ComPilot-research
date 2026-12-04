@@ -1,0 +1,1577 @@
+{
+  "gate": {
+    "status": "FAIL",
+    "error": "RuntimeError('native coverage UNKNOWN; stop without selective retry')",
+    "commit": "32b5902fcd042ddbcb86c29cce2e6fe18b16c57d",
+    "config_sha256": "56f76b7ba486689e427c85c2d71ea2c29529c0bdb515d09c70f04910bcce1ef3",
+    "stage": "remaining",
+    "runs": [
+      {
+        "kernel": "3mm",
+        "native_coverage": true,
+        "status": "PASS",
+        "finalizer": {
+          "version": 1,
+          "selected_schedule": [
+            "comp00.Parallelize(L0)"
+          ],
+          "selected_canonical": "P(L0,comps=['AB_init', 'AB'])",
+          "selected_sha256": "ffb354b686a4adc1bc79d62fc22cd25e9f21c081ab04c16148737474e193c179",
+          "selected_path": "/root/r31c-remaining-s102-20261205/3mm/native/run/native-artifacts/ffb354b686a4adc1bc79d62fc22cd25e9f21c081ab04c16148737474e193c179",
+          "selected_measurement_key": "1f86fe20f9cb633290c688df7ba3f72a6599c4848bb6473aa2ca761e07e3808e",
+          "baseline_sha256": "c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+          "baseline_path": "/root/r31c-remaining-s102-20261205/3mm/native/run/native-artifacts/c6c9b8c4c17d2dea2ab203725f2c507783608fcd4fdaf08aac449522e92dad31",
+          "baseline_measurement_key": "1279f5e36a0eaa95e8548bd85825679624978f7a0e316ebd20c1cfbfed5572ac",
+          "search_seed": 102,
+          "independent_validation_seed": 47102,
+          "search_incumbent_speedup": 1.2654437175622983,
+          "baseline_latency_ms": 9.169102,
+          "status": "PASS",
+          "finalization_status": "CONFIRMED",
+          "final_confirmed_speedup": 1.2634056070287052,
+          "no_improvement": false,
+          "baseline_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              9.181023,
+              9.169102,
+              9.162903,
+              9.165049,
+              9.176016,
+              9.156942,
+              9.148836,
+              9.215117,
+              9.185076,
+              9.162188,
+              9.186029
+            ],
+            "baseline_raw_ms": [
+              9.202003,
+              9.187937,
+              8.869886,
+              9.176016,
+              9.16481,
+              9.156942,
+              9.161949,
+              8.871794,
+              9.175062,
+              9.165049,
+              9.16481
+            ],
+            "latency_ms": 9.169102,
+            "baseline_median_ms": 9.16481,
+            "normalized_latency": 1.0,
+            "paired_speedup": 1.0,
+            "median_paired_speedup": 1.0,
+            "scaled_MAD": 0.0021250062630918205,
+            "tier": "short",
+            "tier_reference_ms": 9.169102,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-remaining-s102-20261205/3mm/finalizer/baseline/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-remaining-s102-20261205/3mm/finalizer/baseline/validation.json",
+            "validation_sha256": "47c3fd00e7bd6ffa78d1cd4c49f87304f134528ed3b29a8b242ede92224f7bf1",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-remaining-s102-20261205/3mm/finalizer/baseline/times.jsonl",
+            "paired_raw_sha256": "6574db0af78a6b821fae20714f605316a1062fb12d8cb6e3250da14ffb0ad707",
+            "paired_blocks": [
+              [
+                9.202003,
+                9.181023
+              ],
+              [
+                9.187937,
+                9.169102
+              ],
+              [
+                8.869886,
+                9.162903
+              ],
+              [
+                9.176016,
+                9.165049
+              ],
+              [
+                9.16481,
+                9.176016
+              ],
+              [
+                9.156942,
+                9.156942
+              ],
+              [
+                9.161949,
+                9.148836
+              ],
+              [
+                8.871794,
+                9.215117
+              ],
+              [
+                9.175062,
+                9.185076
+              ],
+              [
+                9.165049,
+                9.162188
+              ],
+              [
+                9.16481,
+                9.186029
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-remaining-s102-20261205/3mm/finalizer/baseline/measurement.json",
+            "measurement_record_sha256": "4e75710202ff376ae2b9361d0c32e378db0eb0bebeafef0e465b398cb7139f72"
+          },
+          "selected_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              7.285833,
+              7.091999,
+              7.23505,
+              7.194996,
+              7.209063,
+              7.191896,
+              7.148027,
+              7.194042,
+              7.205963,
+              7.202148,
+              7.210016
+            ],
+            "baseline_raw_ms": [
+              9.176016,
+              9.200811,
+              9.174109,
+              9.179115,
+              9.094,
+              9.040117,
+              9.094,
+              9.088993,
+              9.088993,
+              9.123087,
+              9.087086
+            ],
+            "latency_ms": 7.202148,
+            "baseline_median_ms": 9.094,
+            "normalized_latency": 0.7915114468676562,
+            "paired_speedup": 1.2634056070287052,
+            "median_paired_speedup": 1.2634056070287052,
+            "scaled_MAD": 0.005890298489857761,
+            "tier": "short",
+            "tier_reference_ms": 9.169102,
+            "terminal_reason": "outside_prespecified_noise_band",
+            "raw_file": "/root/r31c-remaining-s102-20261205/3mm/finalizer/selected/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-remaining-s102-20261205/3mm/finalizer/selected/validation.json",
+            "validation_sha256": "7f6adf3b645329206e108804c0de6e8ae975427ef6fd45533c9d587aeb1f8400",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-remaining-s102-20261205/3mm/finalizer/selected/times.jsonl",
+            "paired_raw_sha256": "74a1ccf0f5a2f0f738814c5cb4c7a158a60daef893a9fe7a2741eb2ffd9311b3",
+            "paired_blocks": [
+              [
+                9.176016,
+                7.285833
+              ],
+              [
+                9.200811,
+                7.091999
+              ],
+              [
+                9.174109,
+                7.23505
+              ],
+              [
+                9.179115,
+                7.194996
+              ],
+              [
+                9.094,
+                7.209063
+              ],
+              [
+                9.040117,
+                7.191896
+              ],
+              [
+                9.094,
+                7.148027
+              ],
+              [
+                9.088993,
+                7.194042
+              ],
+              [
+                9.088993,
+                7.205963
+              ],
+              [
+                9.123087,
+                7.202148
+              ],
+              [
+                9.087086,
+                7.210016
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": false,
+            "observed_noise_flagged": false,
+            "measurement_record_ref": "/root/r31c-remaining-s102-20261205/3mm/finalizer/selected/measurement.json",
+            "measurement_record_sha256": "30bcd4e1629b75934798fd58e71d89282833ec1dde3c4197997442cbfbd0b051"
+          }
+        },
+        "http": 2,
+        "candidates": 1,
+        "input_tokens": 9921,
+        "output_tokens": 55,
+        "missing_usage": 0,
+        "costs": {
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "g3_binder_calls": 1,
+          "native_legality_calls": 16,
+          "native_prefix_replay_steps": 1,
+          "state_cert_seconds": 0.4092871120001291
+        },
+        "wall_seconds": 7.0760260179995385
+      },
+      {
+        "kernel": "atax",
+        "native_coverage": true,
+        "status": "PASS",
+        "finalizer": {
+          "version": 1,
+          "selected_schedule": [],
+          "selected_canonical": "",
+          "selected_sha256": "1b23136976d29ccdfb94d08eeec86a37e27b571f4a47c521bfea2ddcacaae775",
+          "selected_path": "/root/r31c-remaining-s102-20261205/atax/native/run/native-artifacts/1b23136976d29ccdfb94d08eeec86a37e27b571f4a47c521bfea2ddcacaae775",
+          "selected_measurement_key": "34ac235e2c78167d5d23b79ec70aa4262caab2a81abb5343e0f8e7dab9efa5c2",
+          "baseline_sha256": "1b23136976d29ccdfb94d08eeec86a37e27b571f4a47c521bfea2ddcacaae775",
+          "baseline_path": "/root/r31c-remaining-s102-20261205/atax/native/run/native-artifacts/1b23136976d29ccdfb94d08eeec86a37e27b571f4a47c521bfea2ddcacaae775",
+          "baseline_measurement_key": "34ac235e2c78167d5d23b79ec70aa4262caab2a81abb5343e0f8e7dab9efa5c2",
+          "search_seed": 102,
+          "independent_validation_seed": 47102,
+          "search_incumbent_speedup": 1.0,
+          "baseline_latency_ms": 0.066042,
+          "status": "PASS",
+          "finalization_status": "CONFIRMED",
+          "final_confirmed_speedup": 1.0,
+          "no_improvement": true,
+          "baseline_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              0.068903,
+              0.066996,
+              0.076056,
+              0.074148,
+              0.06485,
+              0.066996,
+              0.067949,
+              0.075102,
+              0.070095,
+              0.066996,
+              0.066996
+            ],
+            "baseline_raw_ms": [
+              0.076056,
+              0.071049,
+              0.077963,
+              0.085115,
+              0.068188,
+              0.066042,
+              0.067949,
+              0.072002,
+              0.066042,
+              0.066996,
+              0.066996
+            ],
+            "latency_ms": 0.067949,
+            "baseline_median_ms": 0.068188,
+            "normalized_latency": 1.0,
+            "paired_speedup": 1.0,
+            "median_paired_speedup": 1.0,
+            "scaled_MAD": 0.061197571303028005,
+            "tier": "short",
+            "tier_reference_ms": 0.066042,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-remaining-s102-20261205/atax/finalizer/baseline/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-remaining-s102-20261205/atax/finalizer/baseline/validation.json",
+            "validation_sha256": "0d5bd21649c8441bc7d1d666e59676baf2742b32956c9eabcfa2a6bea2b8ac43",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-remaining-s102-20261205/atax/finalizer/baseline/times.jsonl",
+            "paired_raw_sha256": "170e48051bed30da73f25feae3a4e138f82b49f3d9de34f90c9892e25ca34a76",
+            "paired_blocks": [
+              [
+                0.076056,
+                0.068903
+              ],
+              [
+                0.071049,
+                0.066996
+              ],
+              [
+                0.077963,
+                0.076056
+              ],
+              [
+                0.085115,
+                0.074148
+              ],
+              [
+                0.068188,
+                0.06485
+              ],
+              [
+                0.066042,
+                0.066996
+              ],
+              [
+                0.067949,
+                0.067949
+              ],
+              [
+                0.072002,
+                0.075102
+              ],
+              [
+                0.066042,
+                0.070095
+              ],
+              [
+                0.066996,
+                0.066996
+              ],
+              [
+                0.066996,
+                0.066996
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-remaining-s102-20261205/atax/finalizer/baseline/measurement.json",
+            "measurement_record_sha256": "0605a2268f1f59914ef33a9c3d42cf2e3b4c7528e2547a2cd801684cd7f0001f"
+          },
+          "selected_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              0.06485,
+              0.069141,
+              0.070095,
+              0.067949,
+              0.063181,
+              0.066042,
+              0.07391,
+              0.066996,
+              0.066996,
+              0.066042,
+              0.07391
+            ],
+            "baseline_raw_ms": [
+              0.07391,
+              0.068188,
+              0.069141,
+              0.067949,
+              0.065088,
+              0.063896,
+              0.069141,
+              0.066042,
+              0.070095,
+              0.066996,
+              0.065088
+            ],
+            "latency_ms": 0.066996,
+            "baseline_median_ms": 0.067949,
+            "normalized_latency": 1.0137978912656747,
+            "paired_speedup": 0.9863898994222126,
+            "median_paired_speedup": 0.9863898994222126,
+            "scaled_MAD": 0.04159501541098581,
+            "tier": "short",
+            "tier_reference_ms": 0.066042,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-remaining-s102-20261205/atax/finalizer/selected/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-remaining-s102-20261205/atax/finalizer/selected/validation.json",
+            "validation_sha256": "7613dcdb3f9030954fe7f19ca6ce6afc5995924e401e4b48678067ccf8ff6e24",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-remaining-s102-20261205/atax/finalizer/selected/times.jsonl",
+            "paired_raw_sha256": "fab4072b555ae75e929b2bf3dd5ee18049354b629d96a24bc9232f2df33af0af",
+            "paired_blocks": [
+              [
+                0.07391,
+                0.06485
+              ],
+              [
+                0.068188,
+                0.069141
+              ],
+              [
+                0.069141,
+                0.070095
+              ],
+              [
+                0.067949,
+                0.067949
+              ],
+              [
+                0.065088,
+                0.063181
+              ],
+              [
+                0.063896,
+                0.066042
+              ],
+              [
+                0.069141,
+                0.07391
+              ],
+              [
+                0.066042,
+                0.066996
+              ],
+              [
+                0.070095,
+                0.066996
+              ],
+              [
+                0.066996,
+                0.066042
+              ],
+              [
+                0.065088,
+                0.07391
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-remaining-s102-20261205/atax/finalizer/selected/measurement.json",
+            "measurement_record_sha256": "c88b1f49565dfc32ae2b1911f9d4fdd826296e53a64453bcad0ac6fe60856d4e"
+          }
+        },
+        "http": 6,
+        "candidates": 6,
+        "input_tokens": 24545,
+        "output_tokens": 293,
+        "missing_usage": 0,
+        "costs": {
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "g3_binder_calls": 6,
+          "native_legality_calls": 72,
+          "native_prefix_replay_steps": 6,
+          "state_cert_seconds": 1.1232369789995573
+        },
+        "wall_seconds": 12.286942441000065
+      },
+      {
+        "kernel": "jacobi-2d",
+        "native_coverage": true,
+        "status": "PASS",
+        "finalizer": {
+          "version": 1,
+          "selected_schedule": [],
+          "selected_canonical": "",
+          "selected_sha256": "abae63cc184a60adffddc0b67cb4546410307dea6afa5e91ed26a5fb2839ea2d",
+          "selected_path": "/root/r31c-remaining-s102-20261205/jacobi-2d/native/run/native-artifacts/abae63cc184a60adffddc0b67cb4546410307dea6afa5e91ed26a5fb2839ea2d",
+          "selected_measurement_key": "34319ca161ce8fc1b8e44236f9faca68c47516968ad755e29216084317872bd1",
+          "baseline_sha256": "abae63cc184a60adffddc0b67cb4546410307dea6afa5e91ed26a5fb2839ea2d",
+          "baseline_path": "/root/r31c-remaining-s102-20261205/jacobi-2d/native/run/native-artifacts/abae63cc184a60adffddc0b67cb4546410307dea6afa5e91ed26a5fb2839ea2d",
+          "baseline_measurement_key": "34319ca161ce8fc1b8e44236f9faca68c47516968ad755e29216084317872bd1",
+          "search_seed": 102,
+          "independent_validation_seed": 47102,
+          "search_incumbent_speedup": 1.0,
+          "baseline_latency_ms": 6.439924,
+          "status": "PASS",
+          "finalization_status": "CONFIRMED",
+          "final_confirmed_speedup": 1.0,
+          "no_improvement": true,
+          "baseline_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              6.283998,
+              6.299019,
+              6.31094,
+              6.285906,
+              6.272078,
+              6.259918,
+              6.267071,
+              6.428003,
+              6.254196,
+              6.434917,
+              6.447792
+            ],
+            "baseline_raw_ms": [
+              6.249905,
+              6.273985,
+              6.244183,
+              6.283045,
+              6.547928,
+              6.402016,
+              6.268024,
+              6.289005,
+              6.322861,
+              6.525993,
+              6.270885
+            ],
+            "latency_ms": 6.285906,
+            "baseline_median_ms": 6.283045,
+            "normalized_latency": 1.000455352460471,
+            "paired_speedup": 0.9995448547910198,
+            "median_paired_speedup": 0.9995448547910198,
+            "scaled_MAD": 0.016952306858679107,
+            "tier": "short",
+            "tier_reference_ms": 6.439924,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-remaining-s102-20261205/jacobi-2d/finalizer/baseline/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-remaining-s102-20261205/jacobi-2d/finalizer/baseline/validation.json",
+            "validation_sha256": "ccc2adadc813b53398f46a9dfcb0b4cd770b06a73753656a93a6f924582139ef",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-remaining-s102-20261205/jacobi-2d/finalizer/baseline/times.jsonl",
+            "paired_raw_sha256": "537d452b87873c27078fe7ec4741578354e57478d14106181b6b2ad46b6095ae",
+            "paired_blocks": [
+              [
+                6.249905,
+                6.283998
+              ],
+              [
+                6.273985,
+                6.299019
+              ],
+              [
+                6.244183,
+                6.31094
+              ],
+              [
+                6.283045,
+                6.285906
+              ],
+              [
+                6.547928,
+                6.272078
+              ],
+              [
+                6.402016,
+                6.259918
+              ],
+              [
+                6.268024,
+                6.267071
+              ],
+              [
+                6.289005,
+                6.428003
+              ],
+              [
+                6.322861,
+                6.254196
+              ],
+              [
+                6.525993,
+                6.434917
+              ],
+              [
+                6.270885,
+                6.447792
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-remaining-s102-20261205/jacobi-2d/finalizer/baseline/measurement.json",
+            "measurement_record_sha256": "7b4707417a8c1eb6fa1beb50f91eeaa5a69cee486f67817f628f5db1803ffc16"
+          },
+          "selected_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              6.253958,
+              6.265879,
+              6.433964,
+              6.432056,
+              6.412983,
+              6.439209,
+              6.26111,
+              6.302118,
+              6.273031,
+              6.277084,
+              6.585121
+            ],
+            "baseline_raw_ms": [
+              6.417036,
+              6.263018,
+              6.260872,
+              6.299019,
+              6.283998,
+              6.42705,
+              6.270885,
+              6.25205,
+              6.444931,
+              6.430149,
+              6.464958
+            ],
+            "latency_ms": 6.302118,
+            "baseline_median_ms": 6.299019,
+            "normalized_latency": 1.0018918477372978,
+            "paired_speedup": 0.9981117245922597,
+            "median_paired_speedup": 0.9981117245922597,
+            "scaled_MAD": 0.027020132251249617,
+            "tier": "short",
+            "tier_reference_ms": 6.439924,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-remaining-s102-20261205/jacobi-2d/finalizer/selected/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-remaining-s102-20261205/jacobi-2d/finalizer/selected/validation.json",
+            "validation_sha256": "3d17ea50a9753e1ef9f24e47b318167b523390f4e5ecf58de7b3f079539b750b",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-remaining-s102-20261205/jacobi-2d/finalizer/selected/times.jsonl",
+            "paired_raw_sha256": "7f84eb96cc446b0db530e6a6bc01e5756df872befff27315f275226541758742",
+            "paired_blocks": [
+              [
+                6.417036,
+                6.253958
+              ],
+              [
+                6.263018,
+                6.265879
+              ],
+              [
+                6.260872,
+                6.433964
+              ],
+              [
+                6.299019,
+                6.432056
+              ],
+              [
+                6.283998,
+                6.412983
+              ],
+              [
+                6.42705,
+                6.439209
+              ],
+              [
+                6.270885,
+                6.26111
+              ],
+              [
+                6.25205,
+                6.302118
+              ],
+              [
+                6.444931,
+                6.273031
+              ],
+              [
+                6.430149,
+                6.277084
+              ],
+              [
+                6.464958,
+                6.585121
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-remaining-s102-20261205/jacobi-2d/finalizer/selected/measurement.json",
+            "measurement_record_sha256": "6bfa7c4776b152ef2f06165117399130608a650bbea1b58a1a146555744c3802"
+          }
+        },
+        "http": 6,
+        "candidates": 6,
+        "input_tokens": 26150,
+        "output_tokens": 314,
+        "missing_usage": 0,
+        "costs": {
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "g3_binder_calls": 6,
+          "native_legality_calls": 42,
+          "native_prefix_replay_steps": 6,
+          "state_cert_seconds": 1.6655810089996521
+        },
+        "wall_seconds": 13.922750035000718
+      },
+      {
+        "kernel": "fdtd-2d",
+        "native_coverage": false,
+        "status": "PASS",
+        "finalizer": {
+          "version": 1,
+          "selected_schedule": [],
+          "selected_canonical": "",
+          "selected_sha256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+          "selected_path": "/root/r31c-remaining-s102-20261205/fdtd-2d/native/run/native-artifacts/838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+          "selected_measurement_key": "6fca4b05a869d4aabecf9ecb13e332ae744f396423d9955e286335704f6258a4",
+          "baseline_sha256": "838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+          "baseline_path": "/root/r31c-remaining-s102-20261205/fdtd-2d/native/run/native-artifacts/838928e1ce2f779f1206a639ddaa15647d18d248c97835cb12b5bd548d12ccb0",
+          "baseline_measurement_key": "6fca4b05a869d4aabecf9ecb13e332ae744f396423d9955e286335704f6258a4",
+          "search_seed": 102,
+          "independent_validation_seed": 47102,
+          "search_incumbent_speedup": 1.0,
+          "baseline_latency_ms": 4.521847,
+          "status": "PASS",
+          "finalization_status": "CONFIRMED",
+          "final_confirmed_speedup": 1.0,
+          "no_improvement": true,
+          "baseline_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              4.519939,
+              4.597902,
+              4.949093,
+              4.472017,
+              4.570007,
+              4.518986,
+              4.481077,
+              4.477024,
+              4.769087,
+              4.480124,
+              4.523993
+            ],
+            "baseline_raw_ms": [
+              4.477024,
+              4.474878,
+              4.492998,
+              4.65703,
+              4.620075,
+              4.477024,
+              4.482031,
+              4.615068,
+              4.801989,
+              4.479885,
+              4.479885
+            ],
+            "latency_ms": 4.519939,
+            "baseline_median_ms": 4.482031,
+            "normalized_latency": 1.0000533495837505,
+            "paired_speedup": 0.9999466532622758,
+            "median_paired_speedup": 0.9999466532622758,
+            "scaled_MAD": 0.014375952774154935,
+            "tier": "short",
+            "tier_reference_ms": 4.521847,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-remaining-s102-20261205/fdtd-2d/finalizer/baseline/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-remaining-s102-20261205/fdtd-2d/finalizer/baseline/validation.json",
+            "validation_sha256": "622c8463696af612871fff3c142854a476e928852d40342f2660670f45d3414c",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-remaining-s102-20261205/fdtd-2d/finalizer/baseline/times.jsonl",
+            "paired_raw_sha256": "148eeeeaba86060f43b56cd3f0e83ab03a30a3f83d541b9a47ae452e13a60c37",
+            "paired_blocks": [
+              [
+                4.477024,
+                4.519939
+              ],
+              [
+                4.474878,
+                4.597902
+              ],
+              [
+                4.492998,
+                4.949093
+              ],
+              [
+                4.65703,
+                4.472017
+              ],
+              [
+                4.620075,
+                4.570007
+              ],
+              [
+                4.477024,
+                4.518986
+              ],
+              [
+                4.482031,
+                4.481077
+              ],
+              [
+                4.615068,
+                4.477024
+              ],
+              [
+                4.801989,
+                4.769087
+              ],
+              [
+                4.479885,
+                4.480124
+              ],
+              [
+                4.479885,
+                4.523993
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-remaining-s102-20261205/fdtd-2d/finalizer/baseline/measurement.json",
+            "measurement_record_sha256": "1629a3453de34405e3aa51ca68e4a4c2a246894333704c1c421e0c7a31d87e63"
+          },
+          "selected_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              4.490852,
+              4.511118,
+              4.498005,
+              4.618168,
+              4.490852,
+              4.645109,
+              4.541159,
+              4.514933,
+              4.528999,
+              4.481077,
+              4.613876
+            ],
+            "baseline_raw_ms": [
+              4.517078,
+              4.559994,
+              4.471064,
+              4.637957,
+              4.742861,
+              4.502058,
+              4.523993,
+              4.493952,
+              4.47607,
+              4.494905,
+              4.805088
+            ],
+            "latency_ms": 4.514933,
+            "baseline_median_ms": 4.517078,
+            "normalized_latency": 0.9969236279743398,
+            "paired_speedup": 1.0030858652953296,
+            "median_paired_speedup": 1.0030858652953296,
+            "scaled_MAD": 0.011488221789839149,
+            "tier": "short",
+            "tier_reference_ms": 4.521847,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-remaining-s102-20261205/fdtd-2d/finalizer/selected/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-remaining-s102-20261205/fdtd-2d/finalizer/selected/validation.json",
+            "validation_sha256": "89ba970aa175830fc2715795f129ff74b6424e2dcd5847d1eeb428d07c4f8629",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-remaining-s102-20261205/fdtd-2d/finalizer/selected/times.jsonl",
+            "paired_raw_sha256": "aafe4be91628924ff248df371e6f4be2ce6ee06224de4c64f7b457e74c0fed5f",
+            "paired_blocks": [
+              [
+                4.517078,
+                4.490852
+              ],
+              [
+                4.559994,
+                4.511118
+              ],
+              [
+                4.471064,
+                4.498005
+              ],
+              [
+                4.637957,
+                4.618168
+              ],
+              [
+                4.742861,
+                4.490852
+              ],
+              [
+                4.502058,
+                4.645109
+              ],
+              [
+                4.523993,
+                4.541159
+              ],
+              [
+                4.493952,
+                4.514933
+              ],
+              [
+                4.47607,
+                4.528999
+              ],
+              [
+                4.494905,
+                4.481077
+              ],
+              [
+                4.805088,
+                4.613876
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-remaining-s102-20261205/fdtd-2d/finalizer/selected/measurement.json",
+            "measurement_record_sha256": "11f34f2bfa607b4ed5d3dbddf8388a0ec81abcfbeb4e613753d2d589cbc79543"
+          }
+        },
+        "http": 2,
+        "candidates": 1,
+        "input_tokens": 9363,
+        "output_tokens": 55,
+        "missing_usage": 0,
+        "costs": {
+          "B": 0,
+          "V": 0,
+          "E": 0,
+          "g3_binder_calls": 1,
+          "native_legality_calls": 7,
+          "native_prefix_replay_steps": 1,
+          "state_cert_seconds": 0.2845612709998022
+        },
+        "wall_seconds": 3.7186633589999474
+      }
+    ],
+    "automatic_next_stage": false
+  },
+  "noise": {
+    "gemm/1T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.00782977073203797,
+      "maximum_relative_deviation": 0.0036977167795006045
+    },
+    "gemm/4T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.011662121818242208,
+      "maximum_relative_deviation": 0.007004612614528335
+    },
+    "3mm/1T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.004875529885605471,
+      "maximum_relative_deviation": 0.0038090146132047586
+    },
+    "3mm/4T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.009485588590231233,
+      "maximum_relative_deviation": 0.004309431948696081
+    }
+  },
+  "runs": {
+    "3mm": {
+      "assertion": {
+        "event": "FIRST_POST_ROOT_ASSERTION",
+        "status": "PASS",
+        "ROOT_ACCESS_BINDING": "BOUND",
+        "expression_count": 6,
+        "proven_dependences": "UNKNOWN",
+        "native_tested": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "input_tokens": 4683,
+        "payload_sha256": "b64163423e31ecb40e2ec1955651e5be26f89dcd76aae5f067386fa2c1f2155a"
+      },
+      "rebuilt": [
+        "S0",
+        "S0",
+        "S1"
+      ],
+      "rounds": [
+        {
+          "event_line": 22,
+          "round": 1,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.i)\"]}\n```",
+          "candidate_total": 1,
+          "active": "S1",
+          "incumbent": "S1",
+          "candidates": [
+            {
+              "candidate_ordinal": 1,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 1.2654437175622983,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.i)"
+              ],
+              "decision": "IMPROVED"
+            }
+          ]
+        },
+        {
+          "event_line": 26,
+          "round": 2,
+          "state": "S1",
+          "response": "```json\n{\n  \"control\":\"STOP\"\n}\n```",
+          "candidate_total": 1,
+          "active": "S1",
+          "incumbent": "S1",
+          "candidates": []
+        }
+      ],
+      "physical_costs": {
+        "baseline": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          },
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "compile_s": 0.8428369150005892,
+          "solver_s": 0.07971872300004179
+        },
+        "finalizer": {
+          "timing_files": 2,
+          "timer_calls": {
+            "warmup": 4,
+            "measured": 44
+          }
+        },
+        "search": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          }
+        }
+      }
+    },
+    "atax": {
+      "assertion": {
+        "event": "FIRST_POST_ROOT_ASSERTION",
+        "status": "PASS",
+        "ROOT_ACCESS_BINDING": "BOUND",
+        "expression_count": 4,
+        "proven_dependences": "UNKNOWN",
+        "native_tested": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "input_tokens": 3434,
+        "payload_sha256": "0477be0dbf4ba76b3cfc6f33d338cf32aa08535d9679724909e54988a1de2f82"
+      },
+      "rebuilt": [
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0"
+      ],
+      "rounds": [
+        {
+          "event_line": 22,
+          "round": 1,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.j_0)\"]}\n```",
+          "candidate_total": 1,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 1,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 0.3806800240695395,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.j_0)"
+              ],
+              "decision": "SEVERE_RETAINED"
+            }
+          ]
+        },
+        {
+          "event_line": 31,
+          "round": 2,
+          "state": "S0",
+          "response": "```json\n{\n\"control\":\"APPLY_DELTA\",\n\"base_state_id\":\"S0\",\n\"state_version\":0,\n\"deltas\":[\"comp00.Parallelize(@S0.comp00.j_0)\"]\n}\n```",
+          "candidate_total": 2,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 2,
+              "status": "CERTIFIED_DUPLICATE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.j_0)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 40,
+          "round": 3,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.j_0)\"]}\n```",
+          "candidate_total": 3,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 3,
+              "status": "CERTIFIED_DUPLICATE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.j_0)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 49,
+          "round": 4,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.j_0)\"]}\n```",
+          "candidate_total": 4,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 4,
+              "status": "CERTIFIED_DUPLICATE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.j_0)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 58,
+          "round": 5,
+          "state": "S0",
+          "response": "```json\n{\n  \"control\": \"APPLY_DELTA\",\n  \"base_state_id\": \"S0\",\n  \"state_version\": 0,\n  \"deltas\": [\"comp00.Parallelize(@S0.comp00.j_0)\"]\n}\n```",
+          "candidate_total": 5,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 5,
+              "status": "CERTIFIED_DUPLICATE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.j_0)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 67,
+          "round": 6,
+          "state": "S0",
+          "response": "{\n  \"control\": \"APPLY_DELTA\",\n  \"base_state_id\": \"S0\",\n  \"state_version\": 0,\n  \"deltas\": [\n    \"comp00.Parallelize(@S0.comp00.j_0)\"\n  ]\n}",
+          "candidate_total": 6,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 6,
+              "status": "CERTIFIED_DUPLICATE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.j_0)"
+              ],
+              "decision": null
+            }
+          ]
+        }
+      ],
+      "physical_costs": {
+        "baseline": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          },
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "compile_s": 0.7753537059998052,
+          "solver_s": 0.032906090000324184
+        },
+        "finalizer": {
+          "timing_files": 2,
+          "timer_calls": {
+            "warmup": 4,
+            "measured": 44
+          }
+        },
+        "search": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          }
+        }
+      }
+    },
+    "jacobi-2d": {
+      "assertion": {
+        "event": "FIRST_POST_ROOT_ASSERTION",
+        "status": "PASS",
+        "ROOT_ACCESS_BINDING": "BOUND",
+        "expression_count": 2,
+        "proven_dependences": "UNKNOWN",
+        "native_tested": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "input_tokens": 3583,
+        "payload_sha256": "97504e98299ef573d8adfddc74fb7ae9be4ecbb27df745d02090b8e2f8a01adf"
+      },
+      "rebuilt": [
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0"
+      ],
+      "rounds": [
+        {
+          "event_line": 13,
+          "round": 1,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.t)\"]}\n```",
+          "candidate_total": 1,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 1,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.t)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 31,
+          "round": 2,
+          "state": "S0",
+          "response": "```json\n{\n\"control\":\"APPLY_DELTA\",\n\"base_state_id\":\"S0\",\n\"state_version\":0,\n\"deltas\":[\"comp00.Interchange(@S0.comp00.i,@S0.comp00.j)\"]\n}\n```",
+          "candidate_total": 2,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 2,
+              "status": "CONFIRMED",
+              "validation_status": "VALID",
+              "measurement_status": "CONFIRMED",
+              "speedup": 0.6160661352314853,
+              "B": 1,
+              "V": 1,
+              "E": 1,
+              "deltas": [
+                "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)"
+              ],
+              "decision": "SEVERE_RETAINED"
+            }
+          ]
+        },
+        {
+          "event_line": 40,
+          "round": 3,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Interchange(@S0.comp00.i,@S0.comp00.j)\"]}\n```",
+          "candidate_total": 3,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 3,
+              "status": "CERTIFIED_DUPLICATE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 49,
+          "round": 4,
+          "state": "S0",
+          "response": "```json\n{\n  \"control\":\"APPLY_DELTA\",\n  \"base_state_id\":\"S0\",\n  \"state_version\":0,\n  \"deltas\":[\"comp00.Interchange(@S0.comp00.i,@S0.comp00.j)\"]\n}\n```",
+          "candidate_total": 4,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 4,
+              "status": "CERTIFIED_DUPLICATE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 58,
+          "round": 5,
+          "state": "S0",
+          "response": "```json\n{\n  \"control\": \"APPLY_DELTA\",\n  \"base_state_id\": \"S0\",\n  \"state_version\": 0,\n  \"deltas\": [\"comp00.Interchange(@S0.comp00.i,@S0.comp00.j)\"]\n}\n```",
+          "candidate_total": 5,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 5,
+              "status": "CERTIFIED_DUPLICATE",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 67,
+          "round": 6,
+          "state": "S0",
+          "response": "{\n  \"control\": \"APPLY_DELTA\",\n  \"base_state_id\": \"S0\",\n  \"state_version\": 0,\n  \"deltas\": [\n    \"comp00.Parallelize(@S0.comp00.t)\"\n  ]\n}",
+          "candidate_total": 6,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 6,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.t)"
+              ],
+              "decision": null
+            }
+          ]
+        }
+      ],
+      "physical_costs": {
+        "baseline": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          },
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "compile_s": 0.8133533260006516,
+          "solver_s": 0.068932529000449
+        },
+        "finalizer": {
+          "timing_files": 2,
+          "timer_calls": {
+            "warmup": 4,
+            "measured": 44
+          }
+        },
+        "search": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          }
+        }
+      }
+    },
+    "fdtd-2d": {
+      "assertion": {
+        "event": "FIRST_POST_ROOT_ASSERTION",
+        "status": "PASS",
+        "ROOT_ACCESS_BINDING": "BOUND",
+        "expression_count": 4,
+        "proven_dependences": "UNKNOWN",
+        "native_tested": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "input_tokens": 4328,
+        "payload_sha256": "684264753ab60a77d64f3c8a6a2bcdd53063ef2ba03309625dd386d61dcd7d71"
+      },
+      "rebuilt": [
+        "S0",
+        "S0",
+        "S0"
+      ],
+      "rounds": [
+        {
+          "event_line": 13,
+          "round": 1,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.t)\"]}\n```",
+          "candidate_total": 1,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 1,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.t)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 17,
+          "round": 2,
+          "state": "S0",
+          "response": "```json\n{\n  \"control\":\"STOP\"\n}\n```",
+          "candidate_total": 1,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": []
+        }
+      ],
+      "physical_costs": {
+        "baseline": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          },
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "compile_s": 0.868192062000162,
+          "solver_s": 0.08898577600029967
+        },
+        "finalizer": {
+          "timing_files": 2,
+          "timer_calls": {
+            "warmup": 4,
+            "measured": 44
+          }
+        },
+        "search": {
+          "timing_files": 0,
+          "timer_calls": {}
+        }
+      }
+    },
+    "seidel-2d": {
+      "status": "NOT_EXECUTED"
+    },
+    "cholesky": {
+      "status": "NOT_EXECUTED"
+    }
+  },
+  "evidence_root": "/root/r31c-remaining-s102-20261205",
+  "boot_id": "2ad741fa-6822-476f-8f0e-c21b857d5feb"
+}

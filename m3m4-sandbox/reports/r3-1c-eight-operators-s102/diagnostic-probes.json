@@ -1,0 +1,170 @@
+[
+  {
+    "group": "A",
+    "seed": 101,
+    "temp": 0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.i)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2087,
+      "total_tokens": 2129,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 0.8425565920770168
+  },
+  {
+    "group": "A",
+    "seed": 201,
+    "temp": 1.0,
+    "text": "```json\n{\n  \"control\":\"APPLY_DELTA\",\n  \"base_state_id\":\"S0\",\n  \"state_version\":0,\n  \"deltas\":[\"comp01.Parallelize(@S0.comp01.k)\"]\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2087,
+      "total_tokens": 2138,
+      "completion_tokens": 51,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 1.0344401933252811
+  },
+  {
+    "group": "A",
+    "seed": 202,
+    "temp": 1.0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.i)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2087,
+      "total_tokens": 2129,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 0.8209068290889263
+  },
+  {
+    "group": "A",
+    "seed": 203,
+    "temp": 1.0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Unroll(@S0.comp00.j,2)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2087,
+      "total_tokens": 2130,
+      "completion_tokens": 43,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 0.8292905725538731
+  },
+  {
+    "group": "A",
+    "seed": 204,
+    "temp": 1.0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.i)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 2087,
+      "total_tokens": 2129,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 0.849193749949336
+  },
+  {
+    "group": "B",
+    "seed": 101,
+    "temp": 0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.i)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 3258,
+      "total_tokens": 3300,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 0.8678336143493652
+  },
+  {
+    "group": "B",
+    "seed": 201,
+    "temp": 1.0,
+    "text": "```json\n{\n  \"control\":\"APPLY_DELTA\",\n  \"base_state_id\":\"S0\",\n  \"state_version\":0,\n  \"deltas\":[\"comp01.Parallelize(@S0.comp01.k)\"]\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 3258,
+      "total_tokens": 3309,
+      "completion_tokens": 51,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 1.023063199594617
+  },
+  {
+    "group": "B",
+    "seed": 202,
+    "temp": 1.0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.i)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 3258,
+      "total_tokens": 3300,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 0.8391262628138065
+  },
+  {
+    "group": "B",
+    "seed": 203,
+    "temp": 1.0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Unroll(@S0.comp00.j,2)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 3258,
+      "total_tokens": 3301,
+      "completion_tokens": 43,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 0.8689267672598362
+  },
+  {
+    "group": "B",
+    "seed": 204,
+    "temp": 1.0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.i)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 3258,
+      "total_tokens": 3300,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 0.8328680340200663
+  },
+  {
+    "group": "C",
+    "seed": 201,
+    "temp": 0,
+    "text": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp03.Parallelize(@S0.comp03.i)\"]}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 4738,
+      "total_tokens": 4780,
+      "completion_tokens": 42,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 1.1814721822738647
+  },
+  {
+    "group": "C",
+    "seed": 201,
+    "temp": 1.0,
+    "text": "```json\n{\n  \"control\":\"APPLY_DELTA\",\n  \"base_state_id\":\"S0\",\n  \"state_version\":0,\n  \"deltas\":[\"comp03.Parallelize(@S0.comp03.i)\"]\n}\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 4738,
+      "total_tokens": 4789,
+      "completion_tokens": 51,
+      "prompt_tokens_details": null
+    },
+    "wall_seconds": 1.3423974253237247
+  }
+]

@@ -1,0 +1,521 @@
+{
+  "gate": {
+    "status": "FAIL",
+    "error": "RuntimeError('native coverage UNKNOWN; stop without selective retry')",
+    "commit": "f29cca0173705559be4aa45954ee2e5095a4c8be",
+    "config_sha256": "56f76b7ba486689e427c85c2d71ea2c29529c0bdb515d09c70f04910bcce1ef3",
+    "stage": "remaining",
+    "runs": [
+      {
+        "kernel": "seidel-2d",
+        "native_coverage": false,
+        "status": "PASS",
+        "finalizer": {
+          "version": 1,
+          "selected_schedule": [],
+          "selected_canonical": "",
+          "selected_sha256": "3a79c0c8b44b98cec31f4d014d9e744708cf2000dbac06e5c151be66f5c2f651",
+          "selected_path": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/native/run/native-artifacts/3a79c0c8b44b98cec31f4d014d9e744708cf2000dbac06e5c151be66f5c2f651",
+          "selected_measurement_key": "49e47d48fdedf56e6faacfa2fde70ff3e670c87b4d43b48d605fa26a41322192",
+          "baseline_sha256": "3a79c0c8b44b98cec31f4d014d9e744708cf2000dbac06e5c151be66f5c2f651",
+          "baseline_path": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/native/run/native-artifacts/3a79c0c8b44b98cec31f4d014d9e744708cf2000dbac06e5c151be66f5c2f651",
+          "baseline_measurement_key": "49e47d48fdedf56e6faacfa2fde70ff3e670c87b4d43b48d605fa26a41322192",
+          "search_seed": 102,
+          "independent_validation_seed": 47102,
+          "search_incumbent_speedup": 1.0,
+          "baseline_latency_ms": 32.060862,
+          "status": "PASS",
+          "finalization_status": "CONFIRMED",
+          "final_confirmed_speedup": 1.0,
+          "no_improvement": true,
+          "baseline_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              32.073021,
+              32.080889,
+              32.082081,
+              32.112837,
+              32.100916,
+              32.104969,
+              32.138824,
+              32.096148,
+              32.03702,
+              32.051086,
+              32.088995
+            ],
+            "baseline_raw_ms": [
+              32.104969,
+              32.075167,
+              32.071114,
+              32.083988,
+              32.100916,
+              32.077074,
+              32.081127,
+              32.0611,
+              32.080173,
+              32.057047,
+              32.028198
+            ],
+            "latency_ms": 32.088995,
+            "baseline_median_ms": 32.077074,
+            "normalized_latency": 1.0003419588106606,
+            "paired_speedup": 0.999658158085194,
+            "median_paired_speedup": 0.999658158085194,
+            "scaled_MAD": 0.0008250988725570051,
+            "tier": "short",
+            "tier_reference_ms": 32.060862,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/finalizer/baseline/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/finalizer/baseline/validation.json",
+            "validation_sha256": "ef78a441a41542ad8b7c7ae6865eaf7cb3f7381161c5ad0014493d0682aed5cf",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/finalizer/baseline/times.jsonl",
+            "paired_raw_sha256": "32c0e3256ba370b57d6eb75f4338794cc66219587be2249f45a9744691afcada",
+            "paired_blocks": [
+              [
+                32.104969,
+                32.073021
+              ],
+              [
+                32.075167,
+                32.080889
+              ],
+              [
+                32.071114,
+                32.082081
+              ],
+              [
+                32.083988,
+                32.112837
+              ],
+              [
+                32.100916,
+                32.100916
+              ],
+              [
+                32.077074,
+                32.104969
+              ],
+              [
+                32.081127,
+                32.138824
+              ],
+              [
+                32.0611,
+                32.096148
+              ],
+              [
+                32.080173,
+                32.03702
+              ],
+              [
+                32.057047,
+                32.051086
+              ],
+              [
+                32.028198,
+                32.088995
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/finalizer/baseline/measurement.json",
+            "measurement_record_sha256": "d0d0f5b39feffebbddfdf92479a96a5e6cdff64502d3ba0247a58ec3c1068f2a"
+          },
+          "selected_confirmation": {
+            "blocks": 11,
+            "raw_ms": [
+              32.060146,
+              32.064915,
+              32.063007,
+              32.059908,
+              32.05514,
+              32.056093,
+              32.068968,
+              32.087088,
+              32.073021,
+              32.072067,
+              32.078028
+            ],
+            "baseline_raw_ms": [
+              32.124996,
+              32.058001,
+              32.054186,
+              32.052994,
+              32.090902,
+              32.053947,
+              32.04298,
+              32.094002,
+              32.083988,
+              32.088995,
+              32.092094
+            ],
+            "latency_ms": 32.064915,
+            "baseline_median_ms": 32.083988,
+            "normalized_latency": 0.9997845703380961,
+            "paired_speedup": 1.0002154760818434,
+            "median_paired_speedup": 1.0002154760818434,
+            "scaled_MAD": 0.0006391505889267059,
+            "tier": "short",
+            "tier_reference_ms": 32.060862,
+            "terminal_reason": "same_binary_after_minimum_blocks",
+            "raw_file": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/finalizer/selected/times.jsonl",
+            "warmups_per_arm": 1,
+            "validation_status": "VALID",
+            "validation_ref": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/finalizer/selected/validation.json",
+            "validation_sha256": "154c3ced3f6fe0b4abc377c06c1337c9d094db59174657f93ef718fbbf077dbb",
+            "measurement_status": "CONFIRMED",
+            "measurement_ref": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/finalizer/selected/times.jsonl",
+            "paired_raw_sha256": "6abc94b8e7d3d1722268a2007e24d8a1a6e1709d15fb0ec326b7535b6608a602",
+            "paired_blocks": [
+              [
+                32.124996,
+                32.060146
+              ],
+              [
+                32.058001,
+                32.064915
+              ],
+              [
+                32.054186,
+                32.063007
+              ],
+              [
+                32.052994,
+                32.059908
+              ],
+              [
+                32.090902,
+                32.05514
+              ],
+              [
+                32.053947,
+                32.056093
+              ],
+              [
+                32.04298,
+                32.068968
+              ],
+              [
+                32.094002,
+                32.087088
+              ],
+              [
+                32.083988,
+                32.073021
+              ],
+              [
+                32.088995,
+                32.072067
+              ],
+              [
+                32.092094,
+                32.078028
+              ]
+            ],
+            "noise_flagged": false,
+            "same_binary": true,
+            "observed_noise_flagged": true,
+            "measurement_record_ref": "/root/r31c-last2-retry1-s102-20261205/seidel-2d/finalizer/selected/measurement.json",
+            "measurement_record_sha256": "a10ae1bd43852242492a9041e162377f91f6994686392f2e84b4f0c4054a810d"
+          }
+        },
+        "http": 6,
+        "candidates": 9,
+        "input_tokens": 25834,
+        "output_tokens": 314,
+        "missing_usage": 0,
+        "costs": {
+          "B": 0,
+          "V": 0,
+          "E": 0,
+          "g3_binder_calls": 8,
+          "native_legality_calls": 42,
+          "native_prefix_replay_steps": 8,
+          "state_cert_seconds": 3.2271344289993067
+        },
+        "wall_seconds": 14.344329138999456
+      }
+    ],
+    "automatic_next_stage": false
+  },
+  "noise": {
+    "gemm/1T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.010334632779785148,
+      "maximum_relative_deviation": 0.0019996461499145147
+    },
+    "gemm/4T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.010339594267161129,
+      "maximum_relative_deviation": 0.006670887566892776
+    },
+    "3mm/1T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.003757181119197476,
+      "maximum_relative_deviation": 0.0018355472820512616
+    },
+    "3mm/4T": {
+      "raw_count": 50,
+      "raw_iqr_ratio": 0.007471313682675521,
+      "maximum_relative_deviation": 0.004340743303065399
+    }
+  },
+  "runs": {
+    "seidel-2d": {
+      "assertion": {
+        "event": "FIRST_POST_ROOT_ASSERTION",
+        "status": "PASS",
+        "ROOT_ACCESS_BINDING": "BOUND",
+        "expression_count": 1,
+        "proven_dependences": "UNKNOWN",
+        "native_tested": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "input_tokens": 3186,
+        "payload_sha256": "e724c0383ccb445ac708f30c1076bc711be3973dd8df4e6e1a23582849a03cfd"
+      },
+      "rebuilt": [
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0",
+        "S0"
+      ],
+      "rounds": [
+        {
+          "event_line": 13,
+          "round": 1,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.t)\"]}\n```",
+          "candidate_total": 1,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 1,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.t)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 22,
+          "round": 2,
+          "state": "S0",
+          "response": "```json\n{\n\"control\":\"APPLY_DELTA\",\n\"base_state_id\":\"S0\",\n\"state_version\":0,\n\"deltas\":[\"comp00.Interchange(@S0.comp00.i,@S0.comp00.j)\"]\n}\n```",
+          "candidate_total": 2,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 2,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 46,
+          "round": 3,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Unroll(@S0.comp00.i,2)\"]}\n```",
+          "candidate_total": 6,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 3,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Unroll(@S0.comp00.i,2)"
+              ],
+              "decision": null
+            },
+            {
+              "candidate_ordinal": 4,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Unroll(@S0.comp00.i,199)"
+              ],
+              "decision": null
+            },
+            {
+              "candidate_ordinal": 5,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Unroll(@S0.comp00.i,16)"
+              ],
+              "decision": null
+            },
+            {
+              "candidate_ordinal": 6,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Unroll(@S0.comp00.i,64)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 55,
+          "round": 4,
+          "state": "S0",
+          "response": "```json\n{\n  \"control\":\"APPLY_DELTA\",\n  \"base_state_id\":\"S0\",\n  \"state_version\":0,\n  \"deltas\":[\"comp00.Reverse(@S0.comp00.j)\"]\n}\n```",
+          "candidate_total": 7,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 7,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Reverse(@S0.comp00.j)"
+              ],
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 60,
+          "round": 5,
+          "state": "S0",
+          "response": "```json\n{\n  \"control\": \"APPLY_DELTA\",\n  \"base_state_id\": \"S0\",\n  \"state_version\": 0,\n  \"deltas\": [\"comp00.Unroll(@S0.comp00.i,64)\", \"comp00.Tile2D(@S0.comp00.i,@S0.comp00.j,64,64)\"]\n}\n```",
+          "candidate_total": 8,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 8,
+              "status": "BATCH_NOT_INDEPENDENT",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": null,
+              "decision": null
+            }
+          ]
+        },
+        {
+          "event_line": 69,
+          "round": 6,
+          "state": "S0",
+          "response": "```json\n{\"control\":\"APPLY_DELTA\",\"base_state_id\":\"S0\",\"state_version\":0,\"deltas\":[\"comp00.Parallelize(@S0.comp00.t)\"]}\n```",
+          "candidate_total": 9,
+          "active": "S0",
+          "incumbent": "S0",
+          "candidates": [
+            {
+              "candidate_ordinal": 9,
+              "status": "CERTIFICATION_REJECTED",
+              "validation_status": null,
+              "measurement_status": null,
+              "speedup": null,
+              "B": 0,
+              "V": 0,
+              "E": 0,
+              "deltas": [
+                "comp00.Parallelize(@S0.comp00.t)"
+              ],
+              "decision": null
+            }
+          ]
+        }
+      ],
+      "physical_costs": {
+        "baseline": {
+          "timing_files": 1,
+          "timer_calls": {
+            "warmup": 2,
+            "measured": 6
+          },
+          "B": 1,
+          "V": 1,
+          "E": 1,
+          "compile_s": 0.8233194519998506,
+          "solver_s": 0.09521042799951829
+        },
+        "finalizer": {
+          "timing_files": 2,
+          "timer_calls": {
+            "warmup": 4,
+            "measured": 44
+          }
+        },
+        "search": {
+          "timing_files": 0,
+          "timer_calls": {}
+        }
+      }
+    },
+    "cholesky": {
+      "status": "NOT_EXECUTED"
+    }
+  },
+  "evidence_root": "/root/r31c-last2-retry1-s102-20261205",
+  "boot_id": "2ad741fa-6822-476f-8f0e-c21b857d5feb"
+}

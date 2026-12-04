@@ -1,10 +1,12 @@
 """Dependency-injected local adapter. This module supplies no native/HTTP backend."""
 from copy import deepcopy
 from types import SimpleNamespace
+import inspect
 from r2.core import Budget, Exhausted, normalize
 from r2.billing import formed
 from r2.execution import ensure_safe_outcome
 from phase2_g import transition as g
+from phase2_g.state import State
 from .parameters import instantiate
 from .filters import parallel_noop, CertifiedFilter, ElfCache
 from .state import StateManager
@@ -31,6 +33,9 @@ class Foundations:
             _parent=lambda:SimpleNamespace(node_id=m.active_state),_state_numbers=lambda:dict(self.serials),_state_summary=summary)
         raw=GroundedController.request(view)
         raw['remaining_budget']=dict(http=self.budget.http_limit-self.budget.http,candidates=self.budget.remaining)
+        raw['state_management']=m.feedback(self.serials)
+        if self.history and 'idempotence' in self.history[-1]:
+            raw['idempotence_feedback']=deepcopy(self.history[-1]['idempotence'])
         self.log.append(dict(status='REQUEST_INTERNAL',request=deepcopy(raw)))
         return sanitize(raw,self.serials)
 
@@ -39,6 +44,44 @@ class Foundations:
     def _rejected_feedback(self,response,row):
         self.history.append(dict(parent_state_id=self.manager.active_state,response=deepcopy(response),
             status=row['status'],error=row.get('reason'),transition=dict(rolled_back=True,reason=row['status'])))
+        if 'members' in row:
+            self.history[-1]['idempotence']={k:deepcopy(row[k]) for k in ('status','members','proven_indices','unproven_indices','policy')}
+            self.history[-1]['idempotence']['members']=[{k:deepcopy(member[k]) for k in ('index','action','status')} for member in row['members']]
+
+    @staticmethod
+    def _callback(row,phase,callback,*args):
+        """Keep phase-local receipts and costs even when a callback raises.
+
+        Callbacks may checkpoint via keyword-only record_receipt (phase-cumulative
+        counters), or attach partial results via r3_receipt (or r2_receipt).
+        Missing partial costs are explicitly UNKNOWN, never claimed as zero.
+        """
+        receipts=row.setdefault('callback_receipts',{})
+        receipts[phase]={'B':1} if phase=='build' else {}
+        progress=False
+        def merge(receipt):
+            nonlocal progress
+            if not isinstance(receipt,dict):raise RuntimeError('callback receipt must be a dictionary')
+            progress=True
+            receipts[phase].update(deepcopy(receipt))
+            row.update({k:v for k,v in receipt.items() if k not in ('B','V','E','physical_cost','state','callback_receipts')})
+            if phase=='certify' and 'state' in receipt:row['state']=receipt['state']
+        try:
+            try:supports_progress='record_receipt' in inspect.signature(callback).parameters
+            except (ValueError,TypeError):supports_progress=False
+            result=callback(*args,record_receipt=merge) if supports_progress else callback(*args)
+            merge(result);return result
+        except Exception as exc:
+            partial=getattr(exc,'r3_receipt',getattr(exc,'r2_receipt',None))
+            if isinstance(partial,dict):merge(partial)
+            elif not progress:
+                row.setdefault('unknown_cost_phases',[]).append(phase)
+            raise
+        finally:
+            for field in ('B','V','E'):
+                row[field]=sum(r.get(field,0) for r in receipts.values())
+            keys={k for r in receipts.values() for k in r.get('physical_cost',{})}
+            row['physical_cost']={k:sum(r.get('physical_cost',{}).get(k,0) for r in receipts.values()) for k in keys}
 
     def process(self,response,*,certify,build,evaluate,contract):
         """A decoded reply, with transport reservation performed separately.
@@ -66,7 +109,7 @@ class Foundations:
             if identity!=self.manager.active_state:
                 self.manager.select(identity,remaining=self.budget.remaining)
             proof=parallel_noop(parent,response,serial)
-            if proof:
+            if proof['status']!='UNKNOWN':
                 self.budget.candidate();row=dict(proof,candidate_ordinal=self.budget.candidates,B=0,V=0,E=0)
                 self._rejected_feedback(response,row)
                 self.manager.rejected_attempt()
@@ -85,22 +128,33 @@ class Foundations:
             self.budget.candidate()
             row=dict(candidate_ordinal=self.budget.candidates,parent_state_id=identity,proposal=deepcopy(plan),B=0,V=0,E=0)
             try:
-                row.update(certify(parent,deepcopy(plan)));ensure_safe_outcome(row)
+                certification=self._callback(row,'certify',certify,parent,deepcopy(plan));ensure_safe_outcome(row)
                 child=row.get('state')
-                if child is None:continue
+                if child is None:
+                    if certification.get('status')=='CERTIFIED':raise RuntimeError('CERTIFIED receipt missing State')
+                    continue
+                if certification.get('status')!='CERTIFIED' or not isinstance(child,State):
+                    raise RuntimeError('State without CERTIFIED receipt')
+                if child.base_state_id!=identity:raise RuntimeError('certified state parent mismatch')
+                State.from_dict(child.to_dict())
                 self.manager.states[child.state_id]=child
                 self.serials.setdefault(child.state_id,len(self.serials))
                 duplicate=self.certified.observe(child)
                 if duplicate:
                     row.update(duplicate);continue
-                artifact=build(child);row.update(artifact);ensure_safe_outcome(row)
+                artifact=self._callback(row,'build',build,child);ensure_safe_outcome(row)
                 if artifact.get('status')=='COMPILE_REJECTED':continue
                 if not artifact.get('elf_sha256'):
                     row['status']='ARTIFACT_UNAVAILABLE';ensure_safe_outcome(row)
+                if self.elf.key(artifact['elf_sha256'],contract) is None:
+                    raise RuntimeError('invalid ELF SHA-256 or incomplete measurement contract')
                 reuse=self.elf.lookup(artifact['elf_sha256'],contract,child.state_id)
                 if reuse:row.update(reuse)
                 else:
-                    row.update(evaluate(child,artifact));ensure_safe_outcome(row)
+                    evaluation=self._callback(row,'evaluate',evaluate,child,artifact);ensure_safe_outcome(row)
+                    if (evaluation.get('validation_status')!='VALID' or evaluation.get('measurement_status') not in ('CONFIRMED','UNCONFIRMED')
+                            or not self.elf.matches(artifact['elf_sha256'],contract,evaluation)):
+                        raise RuntimeError('incomplete or mismatched evaluation receipt/contract')
                     self.elf.store(artifact['elf_sha256'],contract,child.state_id,row)
             except Exception as exc:
                 self.stopped=True;row.update(status='EXECUTION_ERROR',error=repr(exc));raise
@@ -113,13 +167,14 @@ class Foundations:
             import math
             valid=[r for r in valid if type(r.get('speedup')) in (int,float) and math.isfinite(r['speedup']) and r['speedup']>0]
         for r in valid:
-            self.manager.scores[r['state'].state_id]=r['speedup']
+            self.manager.retain(identity,r['state'],r['speedup'])
             self.evidence[r['state'].state_id]=deepcopy(r.get('measurement',{}))
         if valid:
             winner=max(valid,key=lambda r:r['speedup'])
             child=winner['state']
             structural=(child.tree!=parent.tree or child.receipt.get('canonical',child.receipt.get('schedule'))!=parent.receipt.get('canonical',parent.receipt.get('schedule')))
-            decision=self.manager.observe(identity,child,winner['speedup'],changed=structural)
+            decision=self.manager.observe(identity,child,winner['speedup'],changed=structural,
+                evaluation_reused=winner.get('evaluation_reused',False))
             winner['state_decision']=decision
             winner['transition']=dict(winner.get('transition',{}),new_state_id=child.state_id,reason=decision['decision'])
         else:self.manager.rejected_attempt()

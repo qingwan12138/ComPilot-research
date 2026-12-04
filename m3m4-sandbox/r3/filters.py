@@ -22,11 +22,11 @@ def scope(tree,receiver,level):
     return json.dumps(sorted(paths),sort_keys=True,separators=(',',':'))
 
 
-def parallel_noop(state,response,serial):
+def _parallel_member(state,response,serial):
     """Inspect compiler-issued roles without running G2/G3 or a native binder.
 
     A structural step intersecting the owners invalidates historical proof.
-    Batches are rejected atomically if any member is provably redundant.
+    This helper proves one member only; the caller classifies the whole batch.
     """
     roles={r['id']:r for group in state.prompt_contract(serial)['SCOPE_GROUPS'] for r in group['roles']}
     for dsl in response.get('deltas',[]):
@@ -59,6 +59,21 @@ def parallel_noop(state,response,serial):
     return None
 
 
+def parallel_noop(state,response,serial):
+    members=[]
+    for index,dsl in enumerate(response.get('deltas',[])):
+        proof=_parallel_member(state,{'deltas':[dsl]},serial) if isinstance(dsl,str) else None
+        members.append(dict(index=index,action=dsl,status='IDEMPOTENT_SCOPE' if proof else 'UNKNOWN',proof=proof))
+    proven=[m['index'] for m in members if m['proof'] is not None]
+    unproven=[m['index'] for m in members if m['proof'] is None]
+    status='UNKNOWN' if not proven else ('PARTIAL_IDEMPOTENT' if unproven else 'IDEMPOTENT_SCOPE')
+    result=dict(status=status,layer='PRE_G2',members=members,proven_indices=proven,unproven_indices=unproven,
+                base_state_id=state.state_id,policy='reject_whole_proposal_no_member_rewrite' if proven else 'continue_certification')
+    if len(members)==1 and proven:
+        result.update({k:v for k,v in members[0]['proof'].items() if k not in result})
+    return result
+
+
 class CertifiedFilter:
     """Full tree + native canonical identity, not textual primitive matching."""
     def __init__(self):self.seen={}
@@ -70,7 +85,7 @@ class CertifiedFilter:
             earlier=deepcopy(receipt);earlier['steps']=steps[:-1]
             view=SimpleNamespace(tree=state.tree,receipt=earlier,state_id=state.state_id,prompt_contract=state.prompt_contract)
             proof=parallel_noop(view,{'deltas':[steps[-1].get('action','')]},0)
-            if proof:
+            if proof['status']=='IDEMPOTENT_SCOPE':
                 return dict(proof,status='CERTIFIED_DUPLICATE',layer='CERTIFIED_STATE',state_id=state.state_id)
         canonical=state.receipt.get('canonical')
         if canonical is None:
@@ -87,12 +102,17 @@ class ElfCache:
     def __init__(self):self.rows={}
 
     def key(self,digest,contract):
-        if not re.fullmatch('[0-9a-f]{64}',digest or '') or any(not contract.get(k) for k in self.REQUIRED):return None
-        return (digest,json.dumps(contract,sort_keys=True,separators=(',',':'),allow_nan=False))
+        if not isinstance(digest,str) or not re.fullmatch('[0-9a-f]{64}',digest) or not isinstance(contract,dict) or any(not contract.get(k) for k in self.REQUIRED):return None
+        try:return (digest,json.dumps(contract,sort_keys=True,separators=(',',':'),allow_nan=False))
+        except (ValueError,TypeError):return None
+
+    def matches(self,digest,contract,row):
+        expected=self.key(digest,contract)
+        return expected is not None and self.key(digest,row.get('evaluation_contract'))==expected
 
     def store(self,digest,contract,state_id,row):
         key=self.key(digest,contract);speed=row.get('speedup')
-        if key is not None and row.get('validation_status')=='VALID' and row.get('measurement_status')=='CONFIRMED' and type(speed) in (int,float) and math.isfinite(speed) and speed>0:
+        if self.matches(digest,contract,row) and row.get('validation_status')=='VALID' and row.get('measurement_status')=='CONFIRMED' and type(speed) in (int,float) and math.isfinite(speed) and speed>0:
             self.rows.setdefault(key,(state_id,deepcopy(row)))
 
     def lookup(self,digest,contract,state_id):
@@ -103,4 +123,4 @@ class ElfCache:
         return dict(state_id=state_id,reused_from_state=source,elf_sha256=digest,
                     validation_status='VALID',measurement_status='CONFIRMED',speedup=row['speedup'],
                     measurement=deepcopy(row.get('measurement')),validation=deepcopy(row.get('validation')),
-                    evaluation_reused=True,V=0,E=0)
+                    evaluation_contract=deepcopy(row['evaluation_contract']),evaluation_reused=True,V=0,E=0)

@@ -53,7 +53,7 @@ def test_state_six_classes_and_branch_anchor():
 
 def test_elf_contract_and_state_identity_separate():
     c=ElfCache(); contract={k:'v' for k in ElfCache.REQUIRED}
-    row=dict(validation_status='VALID',measurement_status='CONFIRMED',speedup=2,measurement={'blocks':[1,2]})
+    row=dict(validation_status='VALID',measurement_status='CONFIRMED',speedup=2,measurement={'blocks':[1,2]},evaluation_contract=contract)
     c.store('a'*64,contract,'state1',row)
     reused=c.lookup('a'*64,contract,'state2')
     assert reused['state_id']=='state2' and reused['reused_from_state']=='state1'
@@ -89,15 +89,15 @@ def test_shared_parallel_proof(root,receiver,token):
     s=parallel_state(root);token=token.format(receiver=receiver)
     hit=parallel_noop(s,proposal(f'{receiver}.Parallelize({token})',1),1)
     assert hit and hit['owners']==['C_init','C_out']
-    assert parallel_noop(root,proposal('comp00.Parallelize(L0)'),0) is None
-    assert parallel_noop(s,proposal('comp01.Parallelize(@S0.comp01.i)',1),1) is None
-    assert parallel_noop(s,proposal('comp00.Parallelize(L1)',1),1) is None
+    assert parallel_noop(root,proposal('comp00.Parallelize(L0)'),0)['status']=='UNKNOWN'
+    assert parallel_noop(s,proposal('comp01.Parallelize(@S0.comp01.i)',1),1)['status']=='UNKNOWN'
+    assert parallel_noop(s,proposal('comp00.Parallelize(L1)',1),1)['status']=='UNKNOWN'
 
 def test_structure_interruption_does_not_guess(root):
     s=parallel_state(root)
     r=s.receipt;r['steps'].append(dict(action='comp01.Reverse(L0)',affected_computations=['C_init','C_out']))
     proxy=SimpleNamespace(tree=s.tree,receipt=r,prompt_contract=s.prompt_contract,state_id=s.state_id)
-    assert parallel_noop(proxy,proposal('comp00.Parallelize(L0)',1),1) is None
+    assert parallel_noop(proxy,proposal('comp00.Parallelize(L0)',1),1)['status']=='UNKNOWN'
 
 @pytest.mark.parametrize('remaining',[0,1,2,3,4,5])
 def test_instantiate_cap_original_and_unknown_fallback(root,remaining):
@@ -179,7 +179,7 @@ def test_pipeline_elf_reuse_keeps_distinct_compiler_states(root):
     def build(child):builds.append(child.state_id);return dict(elf_sha256='a'*64,B=1)
     def evaluate(child,artifact):
         evaluations.append(child.state_id)
-        return dict(status='CONFIRMED',validation_status='VALID',measurement_status='CONFIRMED',speedup=2,V=1,E=1)
+        return dict(status='CONFIRMED',validation_status='VALID',measurement_status='CONFIRMED',speedup=2,V=1,E=1,evaluation_contract={k:'fixed' for k in ElfCache.REQUIRED})
     rows=f.process(proposal('comp01.Tile2D(L1,L2,7,9)'),certify=certify,build=build,evaluate=evaluate,contract={k:'fixed' for k in ElfCache.REQUIRED})
     assert len(set(certifications))==4 and len(builds)==4 and len(evaluations)==1
     assert sum(r.get('evaluation_reused',False) for r in rows)==3

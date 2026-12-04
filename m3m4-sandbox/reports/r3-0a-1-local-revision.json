@@ -1,0 +1,55 @@
+{
+  "augmented_root_equal_pairs": 6,
+  "branch": "research/r3-0a-foundations",
+  "filtered_candidates_charged": 31,
+  "filters": {
+    "B": {
+      "IDEMPOTENT_SCOPE": 14,
+      "UNKNOWN": 27
+    },
+    "C": {
+      "IDEMPOTENT_SCOPE": 15,
+      "PARTIAL_IDEMPOTENT": 2,
+      "UNKNOWN": 35
+    }
+  },
+  "freeze": {
+    "archive_files": 1928,
+    "archive_sha256": "b160edae71c77948aa0985cb95fa07d025eca31d02781f776016ec7edbaef18f",
+    "five_cohorts_identical_to_fed5140": true,
+    "parameter_git_blob": "75bb78d53bbd2ba4dce83e8a23d3a5e711e91628",
+    "parameter_sha256": "5fed7f57e06dc4caaaccb443db6cc4fc81243ab45399cbc95fe386ebc2af08dc",
+    "r2_checker": "PASS in clean d77c013 checkout",
+    "r3_isolation": "PASS"
+  },
+  "full_noop": 29,
+  "incumbent_policy": "VALID + CONFIRMED + effective structure + fresh evaluation + speedup > 1.02 * incumbent",
+  "llm_requests": 0,
+  "mode": "LOCAL_OFFLINE",
+  "native_compilations": 0,
+  "native_measurements": 0,
+  "partial_batches": 2,
+  "pending_native_questions": [
+    "Large interior Unroll factors (110,90): code growth/certification risks UNKNOWN",
+    "Mixed boundaries such as (240,10) can remain unsampled under lower priority and four slots"
+  ],
+  "review_base": "fed5140763e30454c53f6ee293c285df4d1ec56b",
+  "stage": "R3.0A.1",
+  "tests": {
+    "frozen_code_changed_for_failure": false,
+    "full_passed": 848,
+    "initial_full_suite": {
+      "error": "WinError 5 at os.replace(run-summary.tmp, run-summary.md)",
+      "failed": 1,
+      "passed": 847,
+      "test": "test_stage1d_runner.py::test_five_posts_with_resume_and_physical_receipts[A+]"
+    },
+    "isolated_stage1d_retest": {
+      "passed": 13
+    },
+    "new_revision_tests": 41,
+    "r3_passed": 84,
+    "skipped": 4,
+    "subtests_passed": 190
+  }
+}

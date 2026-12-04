@@ -17,12 +17,14 @@
   "new_native_performance": "UNKNOWN",
   "regression": {
     "B_noops": 14,
-    "C_noops": 17,
+    "C_noops": 15,
+    "C_partial_batches": 2,
     "filtered_candidates_charged": 31,
     "first_payload_equal_pairs": 6,
     "generated_forbidden_corners": 0,
     "p_cohorts": 5
   },
+  "review_correction": "R3.0A.1: historical test counts retained; 31 hits split into 29 full and 2 partial proposals",
   "stage": "R3.0A",
   "state_policy": {
     "max_exploration_depth": 2,

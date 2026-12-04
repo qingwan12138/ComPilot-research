@@ -1,4 +1,4 @@
-# R3.0A offline evidence regression
+# R3.0A.1 offline evidence regression
 
 Generation and proof replay only. All new native legality/performance results are UNKNOWN.
 Original LLM parameters are preserved; automatic full-extent Unroll and all-full Tile corners are excluded.
@@ -11,10 +11,19 @@ Original LLM parameters are preserved; automatic full-extent Unroll and all-full
 | 08-gemm-MEDIUM-s89-C / c13 | comp01.Unroll(@S1.comp01.j_0.outer,10); comp01.Unroll(@S1.comp01.j_0.outer,2); comp01.Unroll(@S1.comp01.j_0.outer,22); comp01.Unroll(@S1.comp01.j_0.outer,4) | comp01.Unroll(@S1.comp01.j_0.outer,10); comp01.Unroll(@S1.comp01.j_0.outer,2); comp01.Unroll(@S1.comp01.j_0.outer,11); comp01.Unroll(@S1.comp01.j_0.outer,4) | runs/08-gemm-MEDIUM-s89-C/events.jsonl:52 |
 | 24-3mm-MEDIUM-s17-C / c6 | comp01.Unroll(@S2.comp01.i,4); comp01.Unroll(@S2.comp01.i,180); comp01.Unroll(@S2.comp01.i,36); comp01.Unroll(@S2.comp01.i,9) | comp01.Unroll(@S2.comp01.i,4); comp01.Unroll(@S2.comp01.i,90); comp01.Unroll(@S2.comp01.i,18); comp01.Unroll(@S2.comp01.i,2) | runs/24-3mm-MEDIUM-s17-C/events.jsonl:34 |
 
-| Arm | Historical executed attempts examined | Provable parallel no-ops | Candidates still charged |
-|---|---:|---:|---:|
-| B | 41 | 14 | 14 |
-| C | 52 | 17 | 17 |
+| Arm | Executed attempts examined | Fully redundant (pure no-op) | Partially redundant batch | UNKNOWN (certify normally) | Filtered candidates charged |
+|---|---:|---:|---:|---:|---:|
+| B | 41 | 14 | 0 | 27 | 14 |
+| C | 52 | 15 | 2 | 35 | 17 |
+
+29 pure no-op proposals + 2 partial batches = 31 billed rejections. Partial batches are rejected whole without rewriting; UNKNOWN members are unproven, not proven novel.
+
+| Partial batch | Proven indices (zero based) | Unproven indices | Evidence |
+|---|---|---|---|
+| 09-3mm-MEDIUM-s89-C candidate 4 | [2] | [0, 1] | runs/09-3mm-MEDIUM-s89-C/events.jsonl:26 |
+| 09-3mm-MEDIUM-s89-C candidate 5 | [0] | [1] | runs/09-3mm-MEDIUM-s89-C/events.jsonl:32 |
+
+ROOT state-management block added to the actual frozen request serialization: 6/6 paired B/C payloads remain byte-identical after sanitation. Original and augmented hashes are in JSON.
 
 Archive SHA-256: `b160edae71c77948aa0985cb95fa07d025eca31d02781f776016ec7edbaef18f`; 1,928 files verified before and after.
 

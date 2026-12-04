@@ -1,0 +1,269 @@
+{
+  "schema": "r3-0c-reference-supplement-v1",
+  "upstream_repository": "https://github.com/MatthiasJReisinger/PolyBenchC-4.2.1",
+  "upstream_commit": "3e872547cef7e5c9909422ef1e6af03cf4e56072",
+  "upstream_zip_sha256": "e24d2dac960255ea5e69f8fbf2620dbd36d582f662943e75cc09427919db77ef",
+  "archive": "r3-0c-polybench-c-reference.tar.gz",
+  "archive_sha256": "978f67b52f1e4954f78285ee0bf494c0c1f9865d4475459cb6199ef78649e8a9",
+  "file_count": 42,
+  "kernel_count": 12,
+  "kernels": [
+    {
+      "kernel": "gemm",
+      "source": "linear-algebra/blas/gemm/gemm.c",
+      "header": "linear-algebra/blas/gemm/gemm.h",
+      "sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+      "frozen_match": true
+    },
+    {
+      "kernel": "2mm",
+      "source": "linear-algebra/kernels/2mm/2mm.c",
+      "header": "linear-algebra/kernels/2mm/2mm.h",
+      "sha256": "9e4d952429dfebe2130ce86de6c894f35f43fac899e8e65e94b413e79462e481",
+      "frozen_match": true
+    },
+    {
+      "kernel": "3mm",
+      "source": "linear-algebra/kernels/3mm/3mm.c",
+      "header": "linear-algebra/kernels/3mm/3mm.h",
+      "sha256": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+      "frozen_match": true
+    },
+    {
+      "kernel": "atax",
+      "source": "linear-algebra/kernels/atax/atax.c",
+      "header": "linear-algebra/kernels/atax/atax.h",
+      "sha256": "b3925adb41b5efb545ee1c9278ee2776e4970fdec64e72398494a336d59facbb",
+      "frozen_match": true
+    },
+    {
+      "kernel": "mvt",
+      "source": "linear-algebra/kernels/mvt/mvt.c",
+      "header": "linear-algebra/kernels/mvt/mvt.h",
+      "sha256": "201dfe26e1119f3901b11f4c802e970dc48c7f6a0e64dca71854292d0c689465",
+      "frozen_match": true
+    },
+    {
+      "kernel": "covariance",
+      "source": "datamining/covariance/covariance.c",
+      "header": "datamining/covariance/covariance.h",
+      "sha256": "a386edb7635c8d991413f38417b6c7cde8a2db75d95c3cf93f28440165cf710d",
+      "frozen_match": true
+    },
+    {
+      "kernel": "jacobi-2d",
+      "source": "stencils/jacobi-2d/jacobi-2d.c",
+      "header": "stencils/jacobi-2d/jacobi-2d.h",
+      "sha256": "5bd884a7ef7ccc3e009bb5988c919ca4aa09a0c4fb14d229d52109423a215255",
+      "frozen_match": true
+    },
+    {
+      "kernel": "fdtd-2d",
+      "source": "stencils/fdtd-2d/fdtd-2d.c",
+      "header": "stencils/fdtd-2d/fdtd-2d.h",
+      "sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+      "frozen_match": true
+    },
+    {
+      "kernel": "seidel-2d",
+      "source": "stencils/seidel-2d/seidel-2d.c",
+      "header": "stencils/seidel-2d/seidel-2d.h",
+      "sha256": "6cd69ddf170e873b817bc07c6ae60afe462bb233f6d98547501482fdeafcf754",
+      "frozen_match": true
+    },
+    {
+      "kernel": "cholesky",
+      "source": "linear-algebra/solvers/cholesky/cholesky.c",
+      "header": "linear-algebra/solvers/cholesky/cholesky.h",
+      "sha256": "94b3838ec1e63da2dde8e2eff4c08e15f075796c8546bf1a4864667de840d429",
+      "frozen_match": true
+    },
+    {
+      "kernel": "durbin",
+      "source": "linear-algebra/solvers/durbin/durbin.c",
+      "header": "linear-algebra/solvers/durbin/durbin.h",
+      "sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc",
+      "frozen_match": true
+    },
+    {
+      "kernel": "ludcmp",
+      "source": "linear-algebra/solvers/ludcmp/ludcmp.c",
+      "header": "linear-algebra/solvers/ludcmp/ludcmp.h",
+      "sha256": "cc5c1fe0e3def03cf1bb4bc8ad86a26630073277fdd61d434c8032257fa56a9f",
+      "frozen_match": true
+    }
+  ],
+  "files": {
+    "AUTHORS": {
+      "sha256": "0051d4dbc7c6ff83431808fe1312d7c7d5eeebe3addb24e512aa5f517a3b5608",
+      "bytes": 542
+    },
+    "CHANGELOG": {
+      "sha256": "d4dd4667d436b0b58de097b420311ddc0fea421339908cb6aaaab54b07917ce9",
+      "bytes": 7087
+    },
+    "LICENSE.txt": {
+      "sha256": "051cd26bce2f040209767780e375fb048efb14eb97001b24259f532f54917a4f",
+      "bytes": 2747
+    },
+    "README": {
+      "sha256": "73f8389b3582df0f055d1784d48ab8d3a06da76d8bd8410898976daef3aabeb3",
+      "bytes": 12808
+    },
+    "THANKS": {
+      "sha256": "247667add753d3b1c307b8716b64dc0d2a0a0d8d52ee9323ba7aa9375e0b3fef",
+      "bytes": 671
+    },
+    "datamining/covariance/covariance.c": {
+      "sha256": "a386edb7635c8d991413f38417b6c7cde8a2db75d95c3cf93f28440165cf710d",
+      "bytes": 3129
+    },
+    "datamining/covariance/covariance.h": {
+      "sha256": "dd330a7bfc8d88c85d56de14cad9854f9e59b28e1f1e8bcc16e173ab0f201b5f",
+      "bytes": 1696
+    },
+    "linear-algebra/blas/gemm/gemm.c": {
+      "sha256": "1568eec3636bbca13d576643eb9d44b280fb37409679a747ae89123e5f310acc",
+      "bytes": 3355
+    },
+    "linear-algebra/blas/gemm/gemm.h": {
+      "sha256": "69147d88e4d87e4e5e0be1fdfa0e766863072bc23aa73739a9d3fc378304ba52",
+      "bytes": 1850
+    },
+    "linear-algebra/kernels/2mm/2mm.c": {
+      "sha256": "9e4d952429dfebe2130ce86de6c894f35f43fac899e8e65e94b413e79462e481",
+      "bytes": 3915
+    },
+    "linear-algebra/kernels/2mm/2mm.h": {
+      "sha256": "1265ba7c461e5d4be896c34fdefab8e91b2b643136ee6426fda6597b2060c037",
+      "bytes": 1998
+    },
+    "linear-algebra/kernels/3mm/3mm.c": {
+      "sha256": "ca1eb00d358891b2e2f5d075942758b111e3d5e62e11507cb8378c8f1c420012",
+      "bytes": 4300
+    },
+    "linear-algebra/kernels/3mm/3mm.h": {
+      "sha256": "93158ef7ccd8f9558029303299d000548f888eb77bf52b8b42d618c12d669804",
+      "bytes": 2151
+    },
+    "linear-algebra/kernels/atax/atax.c": {
+      "sha256": "b3925adb41b5efb545ee1c9278ee2776e4970fdec64e72398494a336d59facbb",
+      "bytes": 2885
+    },
+    "linear-algebra/kernels/atax/atax.h": {
+      "sha256": "b896f0a5fab49f4d52b1fb2ea7bcd7c4afabecb20bfee0deea271ec05b033761",
+      "bytes": 1679
+    },
+    "linear-algebra/kernels/mvt/mvt.c": {
+      "sha256": "201dfe26e1119f3901b11f4c802e970dc48c7f6a0e64dca71854292d0c689465",
+      "bytes": 3511
+    },
+    "linear-algebra/kernels/mvt/mvt.h": {
+      "sha256": "d4fc8f75f08150eeab3b5f94083912f2b61cb6404660ffbb3116107355ad18cd",
+      "bytes": 1532
+    },
+    "linear-algebra/solvers/cholesky/cholesky.c": {
+      "sha256": "94b3838ec1e63da2dde8e2eff4c08e15f075796c8546bf1a4864667de840d429",
+      "bytes": 2974
+    },
+    "linear-algebra/solvers/cholesky/cholesky.h": {
+      "sha256": "ec01164617696ab24b97db51286ce56332b025396584ffd36e2cfc5cf68728c0",
+      "bytes": 1547
+    },
+    "linear-algebra/solvers/durbin/durbin.c": {
+      "sha256": "d9fc23c870a83e8dc1baf02cd22d1172df460636893a64604e5f229e774bfabc",
+      "bytes": 2558
+    },
+    "linear-algebra/solvers/durbin/durbin.h": {
+      "sha256": "fa4fb13ad8dbf44edf1136ecdc9356bcb4ee62c1486432ef40b7dc1397a7f99c",
+      "bytes": 1541
+    },
+    "linear-algebra/solvers/ludcmp/ludcmp.c": {
+      "sha256": "cc5c1fe0e3def03cf1bb4bc8ad86a26630073277fdd61d434c8032257fa56a9f",
+      "bytes": 4016
+    },
+    "linear-algebra/solvers/ludcmp/ludcmp.h": {
+      "sha256": "42794ff65a92c637f74323c0dd745d8daa57e684ec2c35ab361c252479a5d0e8",
+      "bytes": 1541
+    },
+    "stencils/fdtd-2d/fdtd-2d.c": {
+      "sha256": "197f90ee7b0cb8a01955df72d636dd179b133060594103a77725887e88562e92",
+      "bytes": 4314
+    },
+    "stencils/fdtd-2d/fdtd-2d.h": {
+      "sha256": "3b388b26adaab0b8fd1f1b3f70f69e05adbf36309cf931c25a7a5e74f881bf30",
+      "bytes": 1878
+    },
+    "stencils/jacobi-2d/jacobi-2d.c": {
+      "sha256": "5bd884a7ef7ccc3e009bb5988c919ca4aa09a0c4fb14d229d52109423a215255",
+      "bytes": 2779
+    },
+    "stencils/jacobi-2d/jacobi-2d.h": {
+      "sha256": "6ccf8928f16646cbf2f90a509c8d01a231063a08a76a670b7802b3b979f61770",
+      "bytes": 1741
+    },
+    "stencils/seidel-2d/seidel-2d.c": {
+      "sha256": "6cd69ddf170e873b817bc07c6ae60afe462bb233f6d98547501482fdeafcf754",
+      "bytes": 2427
+    },
+    "stencils/seidel-2d/seidel-2d.h": {
+      "sha256": "762333078b1c5041925203fbe9b06d423385b612ae5a0e0953cd0a55490a04a9",
+      "bytes": 1742
+    },
+    "utilities/benchmark_list": {
+      "sha256": "197c70fba5d78317e49e0620ae86db212c1ccc9818f3a0f2b97732567d90b854",
+      "bytes": 1077
+    },
+    "utilities/clean.pl": {
+      "sha256": "2f79ef5dcc53480402ff70d68b5cff5d752b74521765985c797b0fd73fe150f3",
+      "bytes": 1031
+    },
+    "utilities/create_cpped_version.pl": {
+      "sha256": "2c21f01b7ce6316503a6681aa27fecc2bbfe8f1d97ff7fab691c2baf500d480e",
+      "bytes": 1574
+    },
+    "utilities/header-gen.pl": {
+      "sha256": "d3475d8691d65051e4a50c5bb80169d58db3688d8f6f53a452584ea3ffabfadd",
+      "bytes": 3228
+    },
+    "utilities/makefile-gen.pl": {
+      "sha256": "f0f108bbf7e0c6353adf98bc061601f1248e2d1f107d272d335cacfded6d0254",
+      "bytes": 1817
+    },
+    "utilities/papi_counters.list": {
+      "sha256": "5c2590fea0c4dec75141447f289af5e0d751746f1d80efcd28b1ba5d28786887",
+      "bytes": 177
+    },
+    "utilities/polybench.R": {
+      "sha256": "643717c0cb974a13d435d463de9b028ca3218507800a65804e060907e82cad5b",
+      "bytes": 6832
+    },
+    "utilities/polybench.c": {
+      "sha256": "5de1de319495831bdb589a1ae8c2bfaf336f55c5549ab428c83d9d5905177f58",
+      "bytes": 14825
+    },
+    "utilities/polybench.h": {
+      "sha256": "a709a71b20ae86e46215c2645c604ea0296771bc3e8efbce63bcd9676f58b521",
+      "bytes": 12351
+    },
+    "utilities/polybench.spec": {
+      "sha256": "bd21a6f27a8cb48c699f050e2a42c5b89124a1369ba2f99768add316f4104a4f",
+      "bytes": 2321
+    },
+    "utilities/run-all.pl": {
+      "sha256": "b769abab4ac7c58049951c4a9440de2963b817b169328d8c25a1d58173f8f3e2",
+      "bytes": 1192
+    },
+    "utilities/template-for-new-benchmark.c": {
+      "sha256": "298f28c248d4dce4ca86a2a67b392a868844050849561e443a9f5628ff83382c",
+      "bytes": 2035
+    },
+    "utilities/time_benchmark.sh": {
+      "sha256": "ad23e0430f96f827712147d112979b1e3001b208b722bc4f8bccfc6f703362b7",
+      "bytes": 2827
+    }
+  },
+  "scope": "12 reference C kernels and headers plus original license/documentation/utilities; no new experiment operators",
+  "deployment": "Independent package only; frozen dependency and archive directories not modified",
+  "native_executed": false
+}

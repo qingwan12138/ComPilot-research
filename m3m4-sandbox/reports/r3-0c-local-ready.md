@@ -39,7 +39,7 @@ LARGE 默认只登记资源；`--large-root` 只启用原生 ROOT/静态树，�
 `03502a2bb1cd02a1307ca93144f9c5866868c30049a81ad61c9f8acaa34c5871`。
 
 环境包不包含部分历史 annotations 与生成 C 验对源码，但仓库中存在；部署时应组合
-仓库和环境包。原始 PolyBench C 源码仍明确缺失，未下载、替换或伪造。
+仓库和环境包。上述初始清单记录原始 PolyBench C 源码缺失；后续补齐情况见下文。
 冻结运行时可使用已封存 ref.so；这不意味着本轮已证明原生兼容性，也不等于源码齐全。
 LARGE Cholesky/LUDCMP 外部重输入缓存仅登记历史路径，当前没有宣称其完整。
 
@@ -59,3 +59,10 @@ LARGE Cholesky/LUDCMP 外部重输入缓存仅登记历史路径，当前没有�
 
 此处停止，等待 CPU 信息。未来同一次开机先执行 R3.0B，再执行 R3.0C；命令与可选
 LARGE 开关见资源报告。当前不进行任何云端动作。
+
+## 参考源码补充（2026-12-04）
+
+原始 PolyBench C 参考源码已按用户授权补入独立包
+`r3-0c-polybench-c-reference.tar.gz`，12/12 个 `.c` 与冻结指纹完全一致，
+12 份头文件及公共工具/许可证齐全。未展开覆盖规范 dependencies 或原始归档。
+详见 `r3-0c-reference-supplement.md/json`；初始检查结果与当时测试记录保留。

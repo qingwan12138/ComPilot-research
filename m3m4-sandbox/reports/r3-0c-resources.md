@@ -1,5 +1,10 @@
 # R3.0C 资源清单（仅离线）
 
+**补充更新（2026-12-04）：** 原始 PolyBench C 源码已保存为独立的
+`r3-0c-polybench-c-reference.tar.gz`，12/12 个算子源码匹配冻结 SHA-256。
+下表 MISSING 指规范工作目录尚未展开；可用包信息已加入同名 JSON 的
+`reference_supplement` / `supplemental_package` 字段，详见 `r3-0c-reference-supplement.md`。
+
 原生结果均为 UNKNOWN；本清单不代表原生兼容性已通过。
 开发集与留出集使用同一普查规则，未按性能筛除任何算子。
 

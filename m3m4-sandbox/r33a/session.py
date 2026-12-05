@@ -47,16 +47,26 @@ class OfflineMenuArm:
             return None, None
         active = self.f.manager.states[self.f.manager.active_state]
         record = self.access_record(active) if self.access_record is not None else None
-        state, self._cse = current_cse(self.f, request, program_id=self.program_id,
-                                      size=self.size, record=record)
-        menu = self.protocol.issue(state, self._cse)
+        state, cse = current_cse(self.f, request, program_id=self.program_id,
+                                 size=self.size, record=record)
+        menu = self.offer(state, cse)
+        if menu is None:
+            return None, None
+        return menu_request(augment_request(request, cse_enabled=True, cse=cse), menu), menu["menu_id"]
+
+    def offer(self, state, cse):
+        """Issue a ticket for the canonical CSE already built by the caller."""
+        if self._reserved is not None or self.protocol.current is not None:
+            raise RuntimeError("resolve the current menu before issuing another")
+        self._cse = cse
+        menu = self.protocol.issue(state, cse)
         self.sink(dict(status="ACTION_MENU", menu=deepcopy(menu)))
         if not menu["actions"]:
             self.protocol.current = None
             self.f.stopped = True
             self.sink(dict(status="MENU_EMPTY", menu_id=menu["menu_id"]))
-            return None, None
-        return menu_request(augment_request(request, cse_enabled=True, cse=self._cse), menu), menu["menu_id"]
+            return None
+        return menu
 
     def prepare_messages(self, system, program):
         """Prepare the compact Menu arm model input without opening a client."""

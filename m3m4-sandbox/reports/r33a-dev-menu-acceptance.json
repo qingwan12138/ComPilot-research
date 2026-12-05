@@ -1,0 +1,5879 @@
+{
+  "status": "PASS",
+  "scope": "R3.0C frozen development split; no runtime or historical probe evidence used by menus",
+  "root_menus": [
+    {
+      "operator": "gemm",
+      "source": {
+        "path": "tests/test_r3_1b_data/gemm.json",
+        "canonical_subset_sha256": "ac8309cff72260828870fc3b1b4a923a632dfb768e69160a672cd65cfa14eda5"
+      },
+      "menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "14f8a2d7b0d0cd87041fc35bb37d7bf43078a41edd1c0b2597cb93ba2ecfce8b",
+        "binding": {
+          "program_id": "gemm",
+          "state_serial": 0,
+          "state_id": "state-6546b183bb17791fb0478a239465960e56af068e27ced175807b60a7ed3175ab",
+          "state_hash": "bdb1e0b9d928c99d3f52948fcc3733a49d0e1aa7fc423d665392ad5472a2af14",
+          "cse_digest": "04de267dceb4960c9a9ff8ec4e69de12e354685ab11ccf87e6e48c2fd549a6fb",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 0
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,16,2)",
+            "canonical_action": "comp01.Tile2D(L1,L2,16,2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S0.comp01.k,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S0.comp01.i)",
+            "canonical_action": "comp01.Parallelize(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j,11)",
+            "canonical_action": "comp00.Unroll(L1,11)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.i)",
+            "canonical_action": "comp00.Parallelize(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j,32)",
+            "canonical_action": "comp00.Unroll(L1,32)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Fuse",
+            "action": "comp00.Fuse(comp01,@S0.comp00.j)",
+            "canonical_action": "comp00.Fuse(comp01,L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "C_init",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  1
+                ],
+                [
+                  "C_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Fuse",
+            "action": "comp00.Fuse(comp01,@S0.comp00.i)",
+            "canonical_action": "comp00.Fuse(comp01,L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ],
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.i)",
+            "canonical_action": "comp01.Reverse(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S0.comp00.j)",
+            "canonical_action": "comp00.Reverse(L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Skew",
+            "action": "comp01.Skew(@S0.comp01.k,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,15,2)",
+            "canonical_action": "comp01.Tile2D(L1,L2,15,2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 136,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 2,
+            "Interchange": 0,
+            "Parallelize": 2,
+            "Reverse": 3,
+            "Skew": 0,
+            "Tile": 35,
+            "Unroll": 82
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 45487050765167875409693306566982377166564780485836195103531499736709908044650,
+          "menu_digest": "271aaa1941a7f460216ba41a4c6902bf96b17828db6eab1cf3c0dbf6e9785566",
+          "structural_rejections": 0,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "3mm",
+      "source": {
+        "path": "tests/test_r3_1b_data/3mm.json",
+        "canonical_subset_sha256": "4dc01e90cff53d4b9b17476bacec298b2db4ed3c2e2bf95f58a67288e2f23176"
+      },
+      "menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "bfbd138c070c3961ec299cfc059d1ed28de60ac390acaed597c953ba59dc5be4",
+        "binding": {
+          "program_id": "3mm",
+          "state_serial": 0,
+          "state_id": "state-0a5830178f7808f2c5ad92a9efe0df58f2a00e176d465372eec676fd39be0b6d",
+          "state_hash": "42f1e5413b89e5f175970d1ad1fb4da8c2356fe61a800c206ff1fe128ea4da51",
+          "cse_digest": "c18f61fe91b7d741bc43e611092171e6de189b07b6da3a993aabc780e7b0a0e4",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 0
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Unroll",
+            "action": "comp03.Unroll(@S0.comp03.j,44)",
+            "canonical_action": "comp03.Unroll(L2,44)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "CD",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "CD",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S0.comp01.i,@S0.comp01.l)",
+            "canonical_action": "comp01.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "AB_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "AB_init",
+                  0
+                ],
+                [
+                  "AB_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp05,@S0.comp01.k)",
+            "canonical_action": "comp01.Fuse(comp05,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp05",
+              "native_node_id": [
+                "AB",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "AB",
+                  2
+                ],
+                [
+                  "E",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Interchange",
+            "action": "comp02.Interchange(@S0.comp02.l_1,@S0.comp02.m)",
+            "canonical_action": "comp02.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "CD_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "CD_init",
+                  0
+                ],
+                [
+                  "CD_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Fuse",
+            "action": "comp02.Fuse(comp03,@S0.comp02.m)",
+            "canonical_action": "comp02.Fuse(comp03,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": "comp03",
+              "native_node_id": [
+                "CD_init",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "CD_init",
+                  1
+                ],
+                [
+                  "CD_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Skew",
+            "action": "comp04.Skew(@S0.comp04.i_1,@S0.comp04.m_1)",
+            "canonical_action": "comp04.Skew(L0,L1)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "E_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "E_init",
+                  0
+                ],
+                [
+                  "E_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.k)",
+            "canonical_action": "comp01.Reverse(L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "AB",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "AB",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Tile",
+            "action": "comp04.Tile2D(@S0.comp04.i_1,@S0.comp04.m_1,2,30)",
+            "canonical_action": "comp04.Tile2D(L0,L1,2,30)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "E_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "E_init",
+                  0
+                ],
+                [
+                  "E_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Parallelize",
+            "action": "comp02.Parallelize(@S0.comp02.l_1)",
+            "canonical_action": "comp02.Parallelize(L0)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "CD_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "CD_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Tile",
+            "action": "comp03.Tile2D(@S0.comp03.l_1,@S0.comp03.m,32,2)",
+            "canonical_action": "comp03.Tile2D(L0,L1,32,2)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "CD_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "CD_init",
+                  0
+                ],
+                [
+                  "CD_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S0.comp01.i)",
+            "canonical_action": "comp01.Parallelize(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "AB_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "AB_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.l)",
+            "canonical_action": "comp01.Reverse(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "AB_init",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "AB_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 543,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 16,
+            "Interchange": 4,
+            "Parallelize": 10,
+            "Reverse": 13,
+            "Skew": 5,
+            "Tile": 216,
+            "Unroll": 267
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 35462754608484109386506657327284250149151486781283893778501112205576433398279,
+          "menu_digest": "ca03234d5200ec944c3302858be828eaf7056b2afc19fbf528043f71f877dfc1",
+          "structural_rejections": 54,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "atax",
+      "source": {
+        "path": "tests/test_r3_1b_data/atax.json",
+        "canonical_subset_sha256": "dee958fadbdeaa0197453466f9d13c9ff63e26921a754d1cac06221f8d81b8e9"
+      },
+      "menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "8331eee7f2660af0a6db9d48cfb20f98908c047334c29abf15039e0345c7fcd6",
+        "binding": {
+          "program_id": "atax",
+          "state_serial": 0,
+          "state_id": "state-978a1739c37695542d2286594130b04ca64d499ae81be9f923259386df4cb4dd",
+          "state_hash": "7c4752e6b4d1fc57e79e855882c1288de8f79c31491936a39d474544bbe0d1d5",
+          "cse_digest": "2874c13de37a10287de2a1605936213f20c65ce0e1fa34cd7e991d24fd8267f4",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 0
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j_0,5)",
+            "canonical_action": "comp00.Unroll(L0,5)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "y_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "y_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Fuse",
+            "action": "comp02.Fuse(comp03,@S0.comp02.j)",
+            "canonical_action": "comp02.Fuse(comp03,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": "comp03",
+              "native_node_id": [
+                "Ax",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "Ax",
+                  1
+                ],
+                [
+                  "y",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Fuse",
+            "action": "comp03.Fuse(comp02,@S0.comp03.j_1)",
+            "canonical_action": "comp03.Fuse(comp02,L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": "comp02",
+              "native_node_id": [
+                "y",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "y",
+                  1
+                ],
+                [
+                  "Ax",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.j_0)",
+            "canonical_action": "comp00.Parallelize(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "y_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "y_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S0.comp01.i)",
+            "canonical_action": "comp01.Parallelize(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "Ax_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "Ax_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Unroll",
+            "action": "comp03.Unroll(@S0.comp03.j_1,4)",
+            "canonical_action": "comp03.Unroll(L1,4)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "y",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "y",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Parallelize",
+            "action": "comp03.Parallelize(@S0.comp03.i)",
+            "canonical_action": "comp03.Parallelize(L0)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "Ax_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "Ax_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Unroll",
+            "action": "comp02.Unroll(@S0.comp02.j,10)",
+            "canonical_action": "comp02.Unroll(L1,10)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "Ax",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "Ax",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Reverse",
+            "action": "comp02.Reverse(@S0.comp02.i)",
+            "canonical_action": "comp02.Reverse(L0)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "Ax_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "Ax_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S0.comp00.j_0)",
+            "canonical_action": "comp00.Reverse(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "y_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "y_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Reverse",
+            "action": "comp02.Reverse(@S0.comp02.j)",
+            "canonical_action": "comp02.Reverse(L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "Ax",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "Ax",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Unroll",
+            "action": "comp02.Unroll(@S0.comp02.i,10)",
+            "canonical_action": "comp02.Unroll(L0,10)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "Ax_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "Ax_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 122,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 0,
+            "Parallelize": 3,
+            "Reverse": 3,
+            "Unroll": 104
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 45270952689144406446262485438016908592176028626560973158660823310812912697507,
+          "menu_digest": "0aa03fc804d5506d2f67498153c83c1bef94014d955456c8ec9a018eb28dc793",
+          "structural_rejections": 12,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "covariance",
+      "source": {
+        "path": "tests/test_r3_1b_data/covariance.json",
+        "canonical_subset_sha256": "9b21107609ca8f9c9d8cae59a4f74f58fc46bbd334c9202ae86ce1421a8f170d"
+      },
+      "menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "4313d5095bed7b02074032f68f4f6bb54dfd709f2c058647233356ff6bcd35db",
+        "binding": {
+          "program_id": "covariance",
+          "state_serial": 0,
+          "state_id": "state-a48dad7d3bc812721a10210be10a348a5d5b337cf80ed93dfecb9ee11d462f94",
+          "state_hash": "4448facdebb0d75cc308586ed01d361b7c77cf552417ea2b2a3ed6819fc89d09",
+          "cse_digest": "f0e09ce96a3ef5b86279b21cf1ff2ed23e9882a38bb2b7ca3c64dcd85318abc0",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 0
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Fuse",
+            "action": "comp02.Fuse(comp01,@S0.comp02.j_2)",
+            "canonical_action": "comp02.Fuse(comp01,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "data_sub",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  1
+                ],
+                [
+                  "mean_sum",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp02,@S0.comp01.l)",
+            "canonical_action": "comp01.Fuse(comp02,L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp02",
+              "native_node_id": [
+                "mean_sum",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "mean_sum",
+                  1
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Interchange",
+            "action": "comp03.Interchange(@S0.comp03.i,@S0.comp03.j_3)",
+            "canonical_action": "comp03.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Skew",
+            "action": "comp03.Skew(@S0.comp03.i,@S0.comp03.j_3)",
+            "canonical_action": "comp03.Skew(L0,L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Tile",
+            "action": "comp02.Tile2D(@S0.comp02.l_0,@S0.comp02.j_2,2,80)",
+            "canonical_action": "comp02.Tile2D(L0,L1,2,80)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Interchange",
+            "action": "comp04.Interchange(@S0.comp04.i,@S0.comp04.j_3)",
+            "canonical_action": "comp04.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.j,64)",
+            "canonical_action": "comp01.Unroll(L0,64)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "mean_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Reverse",
+            "action": "comp04.Reverse(@S0.comp04.k)",
+            "canonical_action": "comp04.Reverse(L2)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_prod",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "cov_prod",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.j,80)",
+            "canonical_action": "comp01.Unroll(L0,80)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "mean_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Tile",
+            "action": "comp02.Tile2D(@S0.comp02.l_0,@S0.comp02.j_2,65,2)",
+            "canonical_action": "comp02.Tile2D(L0,L1,65,2)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Parallelize",
+            "action": "comp02.Parallelize(@S0.comp02.l_0)",
+            "canonical_action": "comp02.Parallelize(L0)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S0.comp00.j)",
+            "canonical_action": "comp00.Reverse(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "mean_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 226,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 0,
+            "Interchange": 1,
+            "Parallelize": 8,
+            "Reverse": 8,
+            "Skew": 2,
+            "Tile": 36,
+            "Unroll": 159
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 50189379271793095649468113886055031115479671962230217229234448439025250063196,
+          "menu_digest": "23ac63617f52c0427c03b2797639d0dc6d39599661b1b4b29170095e897b1168",
+          "structural_rejections": 17,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "jacobi-2d",
+      "source": {
+        "path": "tests/test_r3_1b_data/jacobi-2d.json",
+        "canonical_subset_sha256": "7b39976240dfb4ed3285ae9fdd72420be774116e592be0e6b325ba9b8e5e1908"
+      },
+      "menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "efd90e4972d3279975f34e7d2344de6953348eabb88b827c3a0454c6eb6336a7",
+        "binding": {
+          "program_id": "jacobi-2d",
+          "state_serial": 0,
+          "state_id": "state-bb3b6abbe9a90d7fc8dd55a60da1fd07f09b9fb09d3ced188b0c4b77c4884c72",
+          "state_hash": "391229020400cf2373ed41cc8f4b5d573254275b5043dbea7b034b9305690114",
+          "cse_digest": "b4d5450e6a1a31dd13f9699114150655a6d837d36fa4daa6dde557198e032dab",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 0
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.t)",
+            "canonical_action": "comp01.Reverse(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.j_0,124)",
+            "canonical_action": "comp01.Unroll(L2,124)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S0.comp01.i_0)",
+            "canonical_action": "comp01.Parallelize(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.j_0)",
+            "canonical_action": "comp01.Reverse(L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Interchange",
+            "action": "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)",
+            "canonical_action": "comp00.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Skew",
+            "action": "comp00.Skew(@S0.comp00.i,@S0.comp00.j)",
+            "canonical_action": "comp00.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S0.comp01.i_0,@S0.comp01.j_0,4,2)",
+            "canonical_action": "comp01.Tile2D(L1,L2,4,2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S0.comp00.i,@S0.comp00.j,31,2)",
+            "canonical_action": "comp00.Tile2D(L1,L2,31,2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Skew",
+            "action": "comp01.Skew(@S0.comp01.i_0,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.t)",
+            "canonical_action": "comp00.Parallelize(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j,32)",
+            "canonical_action": "comp00.Unroll(L2,32)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Fuse",
+            "action": "comp00.Fuse(comp01,@S0.comp00.t)",
+            "canonical_action": "comp00.Fuse(comp01,L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ],
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 130,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 5,
+            "Interchange": 1,
+            "Parallelize": 2,
+            "Reverse": 4,
+            "Skew": 0,
+            "Tile": 40,
+            "Unroll": 66
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 111043263457403248975555143190581405012815960460790892810578836376796489474859,
+          "menu_digest": "93de0b22cb74ba865d9700f21b79efe6ac0905f838bb1e6ff60e1f11606a75b7",
+          "structural_rejections": 0,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "fdtd-2d",
+      "source": {
+        "path": "tests/test_r3_1b_data/fdtd-2d.json",
+        "canonical_subset_sha256": "6fedf17e4b0877f32da867186134715e9f346acc62998fd6a411beeac7eed234"
+      },
+      "menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "ec457d81bb98d92d992351870ccae7b82cded5adb4dad15f2c308f4d66109cdf",
+        "binding": {
+          "program_id": "fdtd-2d",
+          "state_serial": 0,
+          "state_id": "state-c8eb80313e3a836e155c83a024c6a60e4592dbe936263c4c3eb56a9c364cb105",
+          "state_hash": "eac4c2eabf9af3d5e93ce85de620f29268e00406ef204bd7f5d2511cedb92c48",
+          "cse_digest": "d273e50f7d24320b11607249c33acd8b0261bcf143ecb4eaebb863fca3b0d81a",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 0
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.j_f)",
+            "canonical_action": "comp00.Parallelize(L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "ey_slice",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "ey_slice",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Skew",
+            "action": "comp03.Skew(@S0.comp03.i_m,@S0.comp03.j_m)",
+            "canonical_action": "comp03.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "hz_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "hz_out",
+                  1
+                ],
+                [
+                  "hz_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Tile",
+            "action": "comp02.Tile2D(@S0.comp02.i_f,@S0.comp02.j,2,32)",
+            "canonical_action": "comp02.Tile2D(L1,L2,2,32)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "ex_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "ex_out",
+                  1
+                ],
+                [
+                  "ex_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Fuse",
+            "action": "comp02.Fuse(comp03,@S0.comp02.j)",
+            "canonical_action": "comp02.Fuse(comp03,L2)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": "comp03",
+              "native_node_id": [
+                "ex_out",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "ex_out",
+                  2
+                ],
+                [
+                  "hz_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.j_f_0,20)",
+            "canonical_action": "comp01.Unroll(L2,20)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "ey_out",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "ey_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j_f,10)",
+            "canonical_action": "comp00.Unroll(L1,10)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "ey_slice",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "ey_slice",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S0.comp01.i,@S0.comp01.j_f_0)",
+            "canonical_action": "comp01.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "ey_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "ey_out",
+                  1
+                ],
+                [
+                  "ey_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.t)",
+            "canonical_action": "comp01.Reverse(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "ey_slice",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "ey_slice",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Reverse",
+            "action": "comp03.Reverse(@S0.comp03.t)",
+            "canonical_action": "comp03.Reverse(L0)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "ey_slice",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "ey_slice",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Tile",
+            "action": "comp02.Tile2D(@S0.comp02.i_f,@S0.comp02.j,50,2)",
+            "canonical_action": "comp02.Tile2D(L1,L2,50,2)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "ex_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "ex_out",
+                  1
+                ],
+                [
+                  "ex_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp03,@S0.comp01.i)",
+            "canonical_action": "comp01.Fuse(comp03,L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp03",
+              "native_node_id": [
+                "ey_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "ey_out",
+                  1
+                ],
+                [
+                  "hz_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Skew",
+            "action": "comp01.Skew(@S0.comp01.i,@S0.comp01.j_f_0)",
+            "canonical_action": "comp01.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "ey_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "ey_out",
+                  1
+                ],
+                [
+                  "ey_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 248,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 16,
+            "Interchange": 2,
+            "Parallelize": 7,
+            "Reverse": 9,
+            "Skew": 1,
+            "Tile": 64,
+            "Unroll": 137
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 26271608388485035347414362168963728503238087408293319182482172719071043151644,
+          "menu_digest": "977e2e75438d1b6f8b75d2cede751bf9fece0b38f78cfee3ab2e4d3a61703f9b",
+          "structural_rejections": 12,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "seidel-2d",
+      "source": {
+        "path": "tests/test_r3_1b_data/seidel-2d.json",
+        "canonical_subset_sha256": "5b03470d5cdacbb4e4656662057464b8621c5cb1d07a60cd47f208174862815d"
+      },
+      "menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "c02d10fdf549731bb978958f4993b0b1fbbe8e590cae1dee70cbb9a52f819ec3",
+        "binding": {
+          "program_id": "seidel-2d",
+          "state_serial": 0,
+          "state_id": "state-1a85409c71953fd3e7f1b46178eed29ff6bbe81709b1c798dcb688069d661701",
+          "state_hash": "35d90478f10f74d9b0b9fbdfb838a4407d9feb6bfd21c7fe781dc03b2c36fa12",
+          "cse_digest": "4df0e58321de1d9330c95339c0df5a9866553f7f4c987ecbeda5849184912eca",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 0
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Skew",
+            "action": "comp00.Skew(@S0.comp00.t,@S0.comp00.i)",
+            "canonical_action": "comp00.Skew(L0,L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  0
+                ],
+                [
+                  "comp_A_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S0.comp00.t,@S0.comp00.i,2,4)",
+            "canonical_action": "comp00.Tile2D(L0,L1,2,4)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  0
+                ],
+                [
+                  "comp_A_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.i)",
+            "canonical_action": "comp00.Parallelize(L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Skew",
+            "action": "comp00.Skew(@S0.comp00.i,@S0.comp00.j)",
+            "canonical_action": "comp00.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  1
+                ],
+                [
+                  "comp_A_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S0.comp00.t)",
+            "canonical_action": "comp00.Reverse(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S0.comp00.i,@S0.comp00.j,2,256)",
+            "canonical_action": "comp00.Tile2D(L1,L2,2,256)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  1
+                ],
+                [
+                  "comp_A_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j,16)",
+            "canonical_action": "comp00.Unroll(L2,16)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S0.comp00.j)",
+            "canonical_action": "comp00.Reverse(L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.t)",
+            "canonical_action": "comp00.Parallelize(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j,32)",
+            "canonical_action": "comp00.Unroll(L2,32)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Interchange",
+            "action": "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)",
+            "canonical_action": "comp00.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  1
+                ],
+                [
+                  "comp_A_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Interchange",
+            "action": "comp00.Interchange(@S0.comp00.t,@S0.comp00.i)",
+            "canonical_action": "comp00.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "comp_A_out",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "comp_A_out",
+                  0
+                ],
+                [
+                  "comp_A_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 111,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Interchange": 0,
+            "Parallelize": 0,
+            "Reverse": 1,
+            "Skew": 0,
+            "Tile": 68,
+            "Unroll": 30
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 23207286735686017211607419582854675055871553744887060257849139332665020645319,
+          "menu_digest": "e8acbfbc5974acf1e00c708455beeb51913508eca3def6263f13ca02f35af1d2",
+          "structural_rejections": 1,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "cholesky",
+      "source": {
+        "path": "tests/test_r3_1b_data/cholesky.json",
+        "canonical_subset_sha256": "c42535b7ffe9d17f95d770d762edc104538055f725aff3e43ea73112b529d095"
+      },
+      "menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "75e7a01dfe77ffedd6383b2bcf5e41716a6c892e5cf48715ae43436b5d7d33b7",
+        "binding": {
+          "program_id": "cholesky",
+          "state_serial": 0,
+          "state_id": "state-59d03e585a53ce30e85387256de68a2534adec62863bacfd052b7426acaf83a7",
+          "state_hash": "6d4d2f3949541400b8dac89149388c82321d161abe02925f71bbe1e6e067148d",
+          "cse_digest": "9831df7bffc716ae4a24fe9510fccf8017d739fa2f88389777485c4847c05072",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 0
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Unroll",
+            "action": "comp02.Unroll(@S0.comp02.i,100)",
+            "canonical_action": "comp02.Unroll(L0,100)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "A_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S0.comp01.j)",
+            "canonical_action": "comp01.Parallelize(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_sub",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.i,100)",
+            "canonical_action": "comp00.Unroll(L0,100)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "A_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Reverse",
+            "action": "comp03.Reverse(@S0.comp03.k_0)",
+            "canonical_action": "comp03.Reverse(L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "A_diag",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_diag",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Parallelize",
+            "action": "comp03.Parallelize(@S0.comp03.k_0)",
+            "canonical_action": "comp03.Parallelize(L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "A_diag",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_diag",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Unroll",
+            "action": "comp03.Unroll(@S0.comp03.i,16)",
+            "canonical_action": "comp03.Unroll(L0,16)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "A_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Parallelize",
+            "action": "comp02.Parallelize(@S0.comp02.i)",
+            "canonical_action": "comp02.Parallelize(L0)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "A_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Reverse",
+            "action": "comp02.Reverse(@S0.comp02.k)",
+            "canonical_action": "comp02.Reverse(L2)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "A_sub",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Fuse",
+            "action": "comp02.Fuse(comp01,@S0.comp02.j)",
+            "canonical_action": "comp02.Fuse(comp01,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "A_sub",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  1
+                ],
+                [
+                  "A_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.i)",
+            "canonical_action": "comp01.Reverse(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp02,@S0.comp01.j)",
+            "canonical_action": "comp01.Fuse(comp02,L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp02",
+              "native_node_id": [
+                "A_sub",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  1
+                ],
+                [
+                  "A_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Parallelize",
+            "action": "comp02.Parallelize(@S0.comp02.j)",
+            "canonical_action": "comp02.Parallelize(L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "A_sub",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 89,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 0,
+            "Parallelize": 3,
+            "Reverse": 5,
+            "Unroll": 69
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 8464363981757571830556987030407279764826573092952597528408507315413089980706,
+          "menu_digest": "9f41cf8119804d8209c8a66d50241f2b90827fcf6521f1a5017711f108e11d5f",
+          "structural_rejections": 21,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    }
+  ],
+  "certified_transitions": [
+    {
+      "operator": "jacobi-2d",
+      "transform": "comp00.Tile2D(L1,L2,2,124)",
+      "source": {
+        "path": "14-jacobi-2d-MEDIUM-s401-C/events.jsonl",
+        "line": 128,
+        "sha256": "8bd8dc1e83a8afaa100facf7dfbb69a67f57b77517ede71cfa15a5ab20d18a72",
+        "parent_path": "14-jacobi-2d-MEDIUM-s401-C/native/run/root-state.json",
+        "parent_sha256": "3334712b20afa7b129df921c314029b53651c96d484f3c9523069406a18c156d",
+        "archived_event": "CSE_REBUILT"
+      },
+      "parent_menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "199281b5dfabfdb7c576960da6db56d12293f27b96f4b5089cda9b168ecec092",
+        "binding": {
+          "program_id": "jacobi-2d",
+          "state_serial": 0,
+          "state_id": "state-b683402ba5d3ed0eb5a168d3eaeba1b2b0cc9da5c5dc192997e5006239303866",
+          "state_hash": "afa906cd1694d1ad3ed6098403d4f1adcef8badf6c252b7d30d8579c46f66555",
+          "cse_digest": "9899bf3439a2b40598aca5c6b14b52ac975b373e50fe9e8b2f50c84785d90fac",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 1
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S0.comp00.i)",
+            "canonical_action": "comp00.Reverse(L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j,128)",
+            "canonical_action": "comp00.Unroll(L2,128)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S0.comp01.i_0)",
+            "canonical_action": "comp01.Parallelize(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S0.comp00.i,@S0.comp00.j,2,31)",
+            "canonical_action": "comp00.Tile2D(L1,L2,2,31)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S0.comp01.i_0,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Fuse",
+            "action": "comp00.Fuse(comp01,@S0.comp00.t)",
+            "canonical_action": "comp00.Fuse(comp01,L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ],
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp00,@S0.comp01.t)",
+            "canonical_action": "comp01.Fuse(comp00,L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp00",
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ],
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Interchange",
+            "action": "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)",
+            "canonical_action": "comp00.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S0.comp01.t)",
+            "canonical_action": "comp01.Parallelize(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.j_0,4)",
+            "canonical_action": "comp01.Unroll(L2,4)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S0.comp00.j)",
+            "canonical_action": "comp00.Reverse(L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Skew",
+            "action": "comp01.Skew(@S0.comp01.i_0,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 130,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 4,
+            "Interchange": 0,
+            "Parallelize": 2,
+            "Reverse": 4,
+            "Skew": 1,
+            "Tile": 41,
+            "Unroll": 66
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 89756175393915196224722043984882676928095113706427899642330759830602076759096,
+          "menu_digest": "c215ecc2582ce4067f3d791caa8cea64f52296feb2cd78c3e447933a016b2ffe",
+          "structural_rejections": 0,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      },
+      "child_menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "190448cbde0e588a829bcf44cc17291e59de5883c223d7f68021961ae5ecdf38",
+        "binding": {
+          "program_id": "jacobi-2d",
+          "state_serial": 4,
+          "state_id": "state-fd3530e124d975a9e56907eb01cbcc3808c104460db6eb804ef0ee0a18150b6d",
+          "state_hash": "eda3169989543d50787f29bd4f4cc420fd27ca7a7eb65c2f0c216a311536655a",
+          "cse_digest": "9a86b8b05e5e89826900ed492f0d5be0d142f27ccf74a37e31e4efd330797e12",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 1
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S4.comp01.i_0,@S4.comp01.j_0)",
+            "canonical_action": "comp01.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Fuse",
+            "action": "comp00.Fuse(comp01,@S4.comp00.t)",
+            "canonical_action": "comp00.Fuse(comp01,L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ],
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S4.comp01.t)",
+            "canonical_action": "comp01.Reverse(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S4.comp01.j_0,248)",
+            "canonical_action": "comp01.Unroll(L2,248)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Interchange",
+            "action": "comp00.Interchange(@S4.comp00.i.inner,@S4.comp00.j.inner)",
+            "canonical_action": "comp00.Interchange(L3,L4)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                3
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  3
+                ],
+                [
+                  "B_comp",
+                  4
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S4.comp01.i_0)",
+            "canonical_action": "comp01.Reverse(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Skew",
+            "action": "comp00.Skew(@S4.comp00.i.inner,@S4.comp00.j.inner)",
+            "canonical_action": "comp00.Skew(L3,L4)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                3
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  3
+                ],
+                [
+                  "B_comp",
+                  4
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S4.comp00.i.outer,@S4.comp00.j.outer,16,2)",
+            "canonical_action": "comp00.Tile2D(L1,L2,16,2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S4.comp01.i_0)",
+            "canonical_action": "comp01.Parallelize(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Skew",
+            "action": "comp00.Skew(@S4.comp00.i.outer,@S4.comp00.j.outer)",
+            "canonical_action": "comp00.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp00,@S4.comp01.t)",
+            "canonical_action": "comp01.Fuse(comp00,L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp00",
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ],
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S4.comp00.i.outer,@S4.comp00.j.outer,5,2)",
+            "canonical_action": "comp00.Tile2D(L1,L2,5,2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 114,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 4,
+            "Interchange": 2,
+            "Parallelize": 3,
+            "Reverse": 6,
+            "Skew": 2,
+            "Tile": 29,
+            "Unroll": 56
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 52340251299079649812858905531130012448825346100437976738948444771001851287956,
+          "menu_digest": "a7d6bde863cb813d0ff3d1b0a77452214f3f9e02bf9d305f8df724747d5de2ad",
+          "structural_rejections": 9,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "jacobi-2d",
+      "transform": "comp00.Interchange(L2,L1)",
+      "source": {
+        "path": "06-jacobi-2d-MEDIUM-s301-C/events.jsonl",
+        "line": 41,
+        "sha256": "90e2c666cc70f6fb2922e3b70fd78cdddd1413b50e848126e21074b36b356734",
+        "parent_path": "06-jacobi-2d-MEDIUM-s301-C/native/run/root-state.json",
+        "parent_sha256": "d6b7ac7c7717d88cc2028cdf1cd227c53983f2d550aa24153fcfdd8f4536c4c2",
+        "archived_event": "ROUND_FINISHED"
+      },
+      "parent_menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "c23d9c76cba80e20cb743c937e35704bda9adb34f2f66bb62cc41fe263f2d404",
+        "binding": {
+          "program_id": "jacobi-2d",
+          "state_serial": 0,
+          "state_id": "state-203dcbc92d497d5e46ec7b15664c19426fe271e8d78afe6a4870a27088416564",
+          "state_hash": "870ebc77facfb085c6285899292a007781fa5a690c658ae5831165bd0a88d716",
+          "cse_digest": "9899bf3439a2b40598aca5c6b14b52ac975b373e50fe9e8b2f50c84785d90fac",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 1
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j,62)",
+            "canonical_action": "comp00.Unroll(L2,62)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp00,@S0.comp01.i_0)",
+            "canonical_action": "comp01.Fuse(comp00,L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp00",
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Skew",
+            "action": "comp01.Skew(@S0.comp01.i_0,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S0.comp01.i_0,@S0.comp01.j_0,2,62)",
+            "canonical_action": "comp01.Tile2D(L1,L2,2,62)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.t)",
+            "canonical_action": "comp00.Parallelize(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.t)",
+            "canonical_action": "comp01.Reverse(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp00,@S0.comp01.t)",
+            "canonical_action": "comp01.Fuse(comp00,L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp00",
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ],
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Skew",
+            "action": "comp00.Skew(@S0.comp00.i,@S0.comp00.j)",
+            "canonical_action": "comp00.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S0.comp00.j,8)",
+            "canonical_action": "comp00.Unroll(L2,8)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S0.comp01.i_0,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S0.comp00.i,@S0.comp00.j,4,2)",
+            "canonical_action": "comp00.Tile2D(L1,L2,4,2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Interchange",
+            "action": "comp00.Interchange(@S0.comp00.i,@S0.comp00.j)",
+            "canonical_action": "comp00.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 130,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 4,
+            "Interchange": 0,
+            "Parallelize": 3,
+            "Reverse": 5,
+            "Skew": 0,
+            "Tile": 40,
+            "Unroll": 66
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 63125734389729562179725821431435409538146069970447572634571749611277330554576,
+          "menu_digest": "4df97f3c1c7f3e8ec76848cb2bbc3dbe1295b02ee67af31d7660fc7f006c840b",
+          "structural_rejections": 0,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      },
+      "child_menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "74c8ee2f71789c747f3c85139c80dd7980fdbb287a7629af6804582520f064a6",
+        "binding": {
+          "program_id": "jacobi-2d",
+          "state_serial": 1,
+          "state_id": "state-d94a75af4af8326a32ec687bf94872cc06ded4119074b7e63ed0fc2eea8add66",
+          "state_hash": "69d6005108e7dfdd2d2e06118d8722b30ff8c5a7fa0f95d402aa9047f2753d31",
+          "cse_digest": "41d1a1bcc3b648522671c5538218d19ef21a8ea3871c87a8b1c57b2c67b6c34a",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 1
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Interchange",
+            "action": "comp00.Interchange(@S1.comp00.j,@S1.comp00.i)",
+            "canonical_action": "comp00.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S1.comp00.t)",
+            "canonical_action": "comp00.Parallelize(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S1.comp01.i_0)",
+            "canonical_action": "comp01.Parallelize(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Skew",
+            "action": "comp01.Skew(@S1.comp01.i_0,@S1.comp01.j_0)",
+            "canonical_action": "comp01.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Skew",
+            "action": "comp00.Skew(@S1.comp00.j,@S1.comp00.i)",
+            "canonical_action": "comp00.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S1.comp01.i_0,@S1.comp01.j_0)",
+            "canonical_action": "comp01.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "A_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  1
+                ],
+                [
+                  "A_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp00,@S1.comp01.j_0)",
+            "canonical_action": "comp01.Fuse(comp00,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp00",
+              "native_node_id": [
+                "A_comp",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "A_comp",
+                  2
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Fuse",
+            "action": "comp00.Fuse(comp01,@S1.comp00.t)",
+            "canonical_action": "comp00.Fuse(comp01,L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ],
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S1.comp00.j,@S1.comp00.i,2,62)",
+            "canonical_action": "comp00.Tile2D(L1,L2,2,62)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S1.comp01.t)",
+            "canonical_action": "comp01.Reverse(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Tile",
+            "action": "comp00.Tile2D(@S1.comp00.j,@S1.comp00.i,2,2)",
+            "canonical_action": "comp00.Tile2D(L1,L2,2,2)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ],
+                [
+                  "B_comp",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Unroll",
+            "action": "comp00.Unroll(@S1.comp00.j,31)",
+            "canonical_action": "comp00.Unroll(L1,31)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "B_comp",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "B_comp",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 130,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 4,
+            "Interchange": 0,
+            "Parallelize": 2,
+            "Reverse": 5,
+            "Skew": 0,
+            "Tile": 40,
+            "Unroll": 67
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 80541557421157280842756974275217901771968796304169709626629271026943049075559,
+          "menu_digest": "18168d09ad67cd9483d5300e66a89be8a01e046c83189ef9328c848feb2610f3",
+          "structural_rejections": 0,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "gemm",
+      "transform": "comp00.Unroll(L1,4)",
+      "source": {
+        "path": "02-gemm-MEDIUM-s301-C/events.jsonl",
+        "line": 72,
+        "sha256": "7013701e33a4c471d4d5993feeeaca3d0b7b99487cb2498fe52f1bed33558905",
+        "parent_path": "02-gemm-MEDIUM-s301-C/native/run/root-state.json",
+        "parent_sha256": "55008837dab12a67642c8cdfe51efdd050ac31faf13433da989fc909ba4d5621",
+        "archived_event": "CSE_REBUILT"
+      },
+      "parent_menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "0cbe4c28bb3550df6065192353f53099dc39256f27b2ffaeea39c7d8cb02fb8b",
+        "binding": {
+          "program_id": "gemm",
+          "state_serial": 0,
+          "state_id": "state-f2fc09dfb5f808893b29c00f91c1e233c4822e5989f93aea663536f6dd29f416",
+          "state_hash": "63732e223bf5ed9245a825eff8d4b7af90e751ace29000e521015b894073d88c",
+          "cse_digest": "aa0fd829df1134598c93fc0275bda8cfbc2992385745dc19ecf9509e80ad0b16",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 1
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Fuse",
+            "action": "comp00.Fuse(comp01,@S0.comp00.i)",
+            "canonical_action": "comp00.Fuse(comp01,L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ],
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,24,2)",
+            "canonical_action": "comp01.Tile2D(L1,L2,24,2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.j)",
+            "canonical_action": "comp00.Parallelize(L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S0.comp00.j)",
+            "canonical_action": "comp00.Reverse(L1)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.k)",
+            "canonical_action": "comp01.Reverse(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Parallelize",
+            "action": "comp00.Parallelize(@S0.comp00.i)",
+            "canonical_action": "comp00.Parallelize(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S0.comp01.k,@S0.comp01.j_0,40,2)",
+            "canonical_action": "comp01.Tile2D(L1,L2,40,2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.i,64)",
+            "canonical_action": "comp01.Unroll(L0,64)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp00,@S0.comp01.i)",
+            "canonical_action": "comp01.Fuse(comp00,L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp00",
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ],
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.i,25)",
+            "canonical_action": "comp01.Unroll(L0,25)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "C_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Skew",
+            "action": "comp01.Skew(@S0.comp01.k,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S0.comp01.k,@S0.comp01.j_0)",
+            "canonical_action": "comp01.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 136,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 2,
+            "Interchange": 0,
+            "Parallelize": 2,
+            "Reverse": 3,
+            "Skew": 0,
+            "Tile": 35,
+            "Unroll": 82
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 90729515732938134719732319224156619546813130849888834307226646705049403768428,
+          "menu_digest": "18ee61bfdf10ceb4e699de3ea920ccda5c0307ba61bc854b48972ec40222d466",
+          "structural_rejections": 0,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      },
+      "child_menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "7633f65ad8884d7b3237b98b7249b6f7a3b1ebfd3ce62df35f7ac079a9bd0473",
+        "binding": {
+          "program_id": "gemm",
+          "state_serial": 1,
+          "state_id": "state-08c74648757b698da34686f8603a608b5e17da8190ed3fecfd8b09a3745d1bb5",
+          "state_hash": "989d7e62617727d771377b2ba2dace282aecf32b3fdbdf5fc8d45bfda485adcc",
+          "cse_digest": "94d7f38e61833c0652bd40d9631df89d2e77aded53b7bf5c67dadd264a891030",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 1
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S1.comp01.k,5)",
+            "canonical_action": "comp01.Unroll(L1,5)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S1.comp01.k,@S1.comp01.j_0,120,2)",
+            "canonical_action": "comp01.Tile2D(L1,L2,120,2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S1.comp01.k,@S1.comp01.j_0,12,2)",
+            "canonical_action": "comp01.Tile2D(L1,L2,12,2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S1.comp01.k,@S1.comp01.j_0,8,2)",
+            "canonical_action": "comp01.Tile2D(L1,L2,8,2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S1.comp01.j_0)",
+            "canonical_action": "comp01.Reverse(L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Interchange",
+            "action": "comp01.Interchange(@S1.comp01.k,@S1.comp01.j_0)",
+            "canonical_action": "comp01.Interchange(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S1.comp01.k)",
+            "canonical_action": "comp01.Parallelize(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S1.comp01.j_0,16)",
+            "canonical_action": "comp01.Unroll(L2,16)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S1.comp01.j_0,5)",
+            "canonical_action": "comp01.Unroll(L2,5)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Skew",
+            "action": "comp01.Skew(@S1.comp01.k,@S1.comp01.j_0)",
+            "canonical_action": "comp01.Skew(L1,L2)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S1.comp01.k)",
+            "canonical_action": "comp01.Reverse(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Tile",
+            "action": "comp01.Tile2D(@S1.comp01.k,@S1.comp01.j_0,2,11)",
+            "canonical_action": "comp01.Tile2D(L1,L2,2,11)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "C_out",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "C_out",
+                  1
+                ],
+                [
+                  "C_out",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 80,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Interchange": 0,
+            "Parallelize": 0,
+            "Reverse": 0,
+            "Skew": 0,
+            "Tile": 33,
+            "Unroll": 35
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 4653149788334975026796702637372866950007815539668529958434515204370060326562,
+          "menu_digest": "61a4e3069162ddf1c9eb54371290564d8727725c6c246bf37ce346716752bec4",
+          "structural_rejections": 0,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    },
+    {
+      "operator": "covariance",
+      "transform": "comp01.Parallelize(L0)",
+      "source": {
+        "path": "11-covariance-MEDIUM-s401-C/events.jsonl",
+        "line": 29,
+        "sha256": "3cea84bf8cf96b0f1ba7004f73dbe44887549a9d2b6ccb43094bd50e1639d119",
+        "parent_path": "11-covariance-MEDIUM-s401-C/native/run/root-state.json",
+        "parent_sha256": "ba2ceae4f3ae890a677dac7b619cf83643d277d726687f853b2936dc4967212c",
+        "archived_event": "CSE_REBUILT"
+      },
+      "parent_menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "712002f8ed5aac39778238ada5af7b3b7cfe116d737fd046a904d91dfd9c2900",
+        "binding": {
+          "program_id": "covariance",
+          "state_serial": 0,
+          "state_id": "state-e9f4c69fef4b4c5f9b20ab70c6378552738b0cd8dc5f1973e820958830a3fb66",
+          "state_hash": "266b30c315e11e090399774af9f69347be2d501b88d4067544a109d9dce69cd3",
+          "cse_digest": "79bcc5be1c30a5c6594856ac1a745fe548b55213d5dc343c140a62ea607d6e71",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 1
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.j,12)",
+            "canonical_action": "comp01.Unroll(L0,12)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "mean_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Tile",
+            "action": "comp02.Tile2D(@S0.comp02.l_0,@S0.comp02.j_2,8,2)",
+            "canonical_action": "comp02.Tile2D(L0,L1,8,2)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Unroll",
+            "action": "comp01.Unroll(@S0.comp01.l,65)",
+            "canonical_action": "comp01.Unroll(L1,65)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_sum",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "mean_sum",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Reverse",
+            "action": "comp04.Reverse(@S0.comp04.k)",
+            "canonical_action": "comp04.Reverse(L2)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_prod",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "cov_prod",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S0.comp01.j)",
+            "canonical_action": "comp01.Parallelize(L0)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "mean_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Interchange",
+            "action": "comp03.Interchange(@S0.comp03.i,@S0.comp03.j_3)",
+            "canonical_action": "comp03.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Fuse",
+            "action": "comp02.Fuse(comp01,@S0.comp02.j_2)",
+            "canonical_action": "comp02.Fuse(comp01,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "data_sub",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  1
+                ],
+                [
+                  "mean_sum",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Interchange",
+            "action": "comp04.Interchange(@S0.comp04.i,@S0.comp04.j_3)",
+            "canonical_action": "comp04.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Tile",
+            "action": "comp02.Tile2D(@S0.comp02.l_0,@S0.comp02.j_2,2,64)",
+            "canonical_action": "comp02.Tile2D(L0,L1,2,64)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Reverse",
+            "action": "comp01.Reverse(@S0.comp01.l)",
+            "canonical_action": "comp01.Reverse(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_sum",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "mean_sum",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Skew",
+            "action": "comp02.Skew(@S0.comp02.l_0,@S0.comp02.j_2)",
+            "canonical_action": "comp02.Skew(L0,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Skew",
+            "action": "comp03.Skew(@S0.comp03.i,@S0.comp03.j_3)",
+            "canonical_action": "comp03.Skew(L0,L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 226,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 1,
+            "Interchange": 1,
+            "Parallelize": 8,
+            "Reverse": 8,
+            "Skew": 1,
+            "Tile": 36,
+            "Unroll": 159
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 47710712074691767353400321825887637823353880612770272415665695266469342122448,
+          "menu_digest": "47f5b226735c749c116b42ac76016b3f62d3c99518e336417184ca81b2cccae5",
+          "structural_rejections": 17,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      },
+      "child_menu": {
+        "name": "Structurally Admissible Action Menu",
+        "menu_id": "5da7b6847da985a63d1c83525e4ad9e1baf45c50f734ab221491e325a6c23a70",
+        "binding": {
+          "program_id": "covariance",
+          "state_serial": 1,
+          "state_id": "state-7b41e5005eab7eb567b650e6493ef69a9b7cdf09fa49da10f27dd122ef460c69",
+          "state_hash": "a08e2646beb9f03acb75fbcad64bc983bb4ebd9160521e8897dc21db27fda4fc",
+          "cse_digest": "35b4f6ce91dd860d191f808d0e0c08cf007108ffbb69e500827d61ba2b98ddcd",
+          "policy_version": "r3.3a-structural-menu-v1",
+          "request_ordinal": 1
+        },
+        "actions": [
+          {
+            "action_id": "A1",
+            "family": "Interchange",
+            "action": "comp04.Interchange(@S1.comp04.i,@S1.comp04.j_3)",
+            "canonical_action": "comp04.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A2",
+            "family": "Interchange",
+            "action": "comp03.Interchange(@S1.comp03.i,@S1.comp03.j_3)",
+            "canonical_action": "comp03.Interchange(L0,L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A3",
+            "family": "Tile",
+            "action": "comp02.Tile2D(@S1.comp02.l_0,@S1.comp02.j_2,52,2)",
+            "canonical_action": "comp02.Tile2D(L0,L1,52,2)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A4",
+            "family": "Fuse",
+            "action": "comp01.Fuse(comp02,@S1.comp01.l)",
+            "canonical_action": "comp01.Fuse(comp02,L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": "comp02",
+              "native_node_id": [
+                "mean_sum",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "mean_sum",
+                  1
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A5",
+            "family": "Reverse",
+            "action": "comp00.Reverse(@S1.comp00.j)",
+            "canonical_action": "comp00.Reverse(L0)",
+            "target": {
+              "receiver": "comp00",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "mean_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A6",
+            "family": "Skew",
+            "action": "comp03.Skew(@S1.comp03.i,@S1.comp03.j_3)",
+            "canonical_action": "comp03.Skew(L0,L1)",
+            "target": {
+              "receiver": "comp03",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ],
+                [
+                  "cov_init",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A7",
+            "family": "Skew",
+            "action": "comp02.Skew(@S1.comp02.l_0,@S1.comp02.j_2)",
+            "canonical_action": "comp02.Skew(L0,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A8",
+            "family": "Unroll",
+            "action": "comp04.Unroll(@S1.comp04.k,130)",
+            "canonical_action": "comp04.Unroll(L2,130)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_prod",
+                2
+              ],
+              "native_node_ids": [
+                [
+                  "cov_prod",
+                  2
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A9",
+            "family": "Parallelize",
+            "action": "comp01.Parallelize(@S1.comp01.l)",
+            "canonical_action": "comp01.Parallelize(L1)",
+            "target": {
+              "receiver": "comp01",
+              "counterpart": null,
+              "native_node_id": [
+                "mean_sum",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "mean_sum",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A10",
+            "family": "Parallelize",
+            "action": "comp04.Parallelize(@S1.comp04.i)",
+            "canonical_action": "comp04.Parallelize(L0)",
+            "target": {
+              "receiver": "comp04",
+              "counterpart": null,
+              "native_node_id": [
+                "cov_init",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "cov_init",
+                  0
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A11",
+            "family": "Tile",
+            "action": "comp02.Tile2D(@S1.comp02.l_0,@S1.comp02.j_2,2,240)",
+            "canonical_action": "comp02.Tile2D(L0,L1,2,240)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": null,
+              "native_node_id": [
+                "data_sub",
+                0
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  0
+                ],
+                [
+                  "data_sub",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "frozen_static_divisors_and_powers",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          },
+          {
+            "action_id": "A12",
+            "family": "Fuse",
+            "action": "comp02.Fuse(comp01,@S1.comp02.j_2)",
+            "canonical_action": "comp02.Fuse(comp01,L1)",
+            "target": {
+              "receiver": "comp02",
+              "counterpart": "comp01",
+              "native_node_id": [
+                "data_sub",
+                1
+              ],
+              "native_node_ids": [
+                [
+                  "data_sub",
+                  1
+                ],
+                [
+                  "mean_sum",
+                  1
+                ]
+              ]
+            },
+            "parameter_source": "not_parameterized",
+            "structural_status": "PASS",
+            "native_feasibility": "NOT_PROBED"
+          }
+        ],
+        "audit": {
+          "candidate_pool_size": 226,
+          "menu_size": 12,
+          "omitted_by_family": {
+            "Fuse": 0,
+            "Interchange": 1,
+            "Parallelize": 7,
+            "Reverse": 9,
+            "Skew": 1,
+            "Tile": 36,
+            "Unroll": 160
+          },
+          "selection_policy": "per-family round-robin, least-used native nodes, seeded ties and independent display shuffle",
+          "selection_seed": 101857085751472773530738023710510515165201165245128536156006218383646961569225,
+          "menu_digest": "923d6984cc106700495f660c78f4717501fa4155681bca78d867a32ac745d486",
+          "structural_rejections": 17,
+          "duplicates": 0,
+          "history_filtered": 0
+        }
+      }
+    }
+  ],
+  "stress": [
+    {
+      "requested": 20,
+      "available": 20,
+      "status": "PASS",
+      "orders_checked_per_seed": 3,
+      "seed_count": 32,
+      "output_size_range": [
+        12,
+        12
+      ],
+      "distinct_output_orders": 32,
+      "distinct_candidates_selected": 20,
+      "input_family_counts": {
+        "Fuse": 3,
+        "Interchange": 3,
+        "Parallelize": 3,
+        "Reverse": 3,
+        "Skew": 3,
+        "Tile": 3,
+        "Unroll": 2
+      },
+      "display_slot_family_counts": [
+        {
+          "Fuse": 5,
+          "Interchange": 9,
+          "Parallelize": 1,
+          "Reverse": 4,
+          "Skew": 3,
+          "Tile": 6,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 6,
+          "Interchange": 6,
+          "Parallelize": 2,
+          "Reverse": 6,
+          "Skew": 4,
+          "Tile": 3,
+          "Unroll": 5
+        },
+        {
+          "Fuse": 5,
+          "Interchange": 4,
+          "Parallelize": 6,
+          "Skew": 7,
+          "Tile": 4,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 5,
+          "Interchange": 5,
+          "Parallelize": 6,
+          "Reverse": 5,
+          "Skew": 2,
+          "Tile": 3,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 4,
+          "Interchange": 3,
+          "Parallelize": 5,
+          "Reverse": 3,
+          "Skew": 6,
+          "Tile": 8,
+          "Unroll": 3
+        },
+        {
+          "Fuse": 2,
+          "Interchange": 5,
+          "Parallelize": 4,
+          "Reverse": 9,
+          "Skew": 1,
+          "Tile": 5,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 2,
+          "Interchange": 5,
+          "Parallelize": 5,
+          "Reverse": 7,
+          "Skew": 4,
+          "Tile": 6,
+          "Unroll": 3
+        },
+        {
+          "Fuse": 1,
+          "Interchange": 5,
+          "Parallelize": 6,
+          "Reverse": 2,
+          "Skew": 9,
+          "Tile": 3,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 3,
+          "Interchange": 8,
+          "Parallelize": 6,
+          "Reverse": 4,
+          "Skew": 2,
+          "Tile": 5,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 3,
+          "Interchange": 3,
+          "Parallelize": 4,
+          "Reverse": 8,
+          "Skew": 5,
+          "Tile": 5,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 9,
+          "Interchange": 1,
+          "Parallelize": 7,
+          "Reverse": 6,
+          "Skew": 4,
+          "Tile": 3,
+          "Unroll": 2
+        },
+        {
+          "Fuse": 8,
+          "Interchange": 2,
+          "Parallelize": 3,
+          "Reverse": 1,
+          "Skew": 5,
+          "Tile": 6,
+          "Unroll": 7
+        }
+      ],
+      "source": "3mm/ROOT",
+      "single_state": true
+    },
+    {
+      "requested": 50,
+      "available": 50,
+      "status": "PASS",
+      "orders_checked_per_seed": 3,
+      "seed_count": 32,
+      "output_size_range": [
+        12,
+        12
+      ],
+      "distinct_output_orders": 32,
+      "distinct_candidates_selected": 49,
+      "input_family_counts": {
+        "Fuse": 8,
+        "Interchange": 6,
+        "Parallelize": 8,
+        "Reverse": 8,
+        "Skew": 6,
+        "Tile": 7,
+        "Unroll": 7
+      },
+      "display_slot_family_counts": [
+        {
+          "Fuse": 5,
+          "Interchange": 9,
+          "Parallelize": 1,
+          "Reverse": 4,
+          "Skew": 3,
+          "Tile": 6,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 6,
+          "Interchange": 6,
+          "Parallelize": 2,
+          "Reverse": 6,
+          "Skew": 4,
+          "Tile": 3,
+          "Unroll": 5
+        },
+        {
+          "Fuse": 5,
+          "Interchange": 4,
+          "Parallelize": 6,
+          "Skew": 7,
+          "Tile": 4,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 5,
+          "Interchange": 5,
+          "Parallelize": 6,
+          "Reverse": 5,
+          "Skew": 2,
+          "Tile": 3,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 4,
+          "Interchange": 3,
+          "Parallelize": 5,
+          "Reverse": 3,
+          "Skew": 6,
+          "Tile": 8,
+          "Unroll": 3
+        },
+        {
+          "Fuse": 2,
+          "Interchange": 5,
+          "Parallelize": 4,
+          "Reverse": 9,
+          "Skew": 1,
+          "Tile": 5,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 2,
+          "Interchange": 5,
+          "Parallelize": 5,
+          "Reverse": 7,
+          "Skew": 4,
+          "Tile": 6,
+          "Unroll": 3
+        },
+        {
+          "Fuse": 1,
+          "Interchange": 5,
+          "Parallelize": 6,
+          "Reverse": 2,
+          "Skew": 9,
+          "Tile": 3,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 3,
+          "Interchange": 8,
+          "Parallelize": 6,
+          "Reverse": 4,
+          "Skew": 2,
+          "Tile": 5,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 3,
+          "Interchange": 3,
+          "Parallelize": 4,
+          "Reverse": 8,
+          "Skew": 5,
+          "Tile": 5,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 9,
+          "Interchange": 1,
+          "Parallelize": 7,
+          "Reverse": 6,
+          "Skew": 4,
+          "Tile": 3,
+          "Unroll": 2
+        },
+        {
+          "Fuse": 8,
+          "Interchange": 2,
+          "Parallelize": 3,
+          "Reverse": 1,
+          "Skew": 5,
+          "Tile": 6,
+          "Unroll": 7
+        }
+      ],
+      "source": "3mm/ROOT",
+      "single_state": true
+    },
+    {
+      "requested": 100,
+      "available": 100,
+      "status": "PASS",
+      "orders_checked_per_seed": 3,
+      "seed_count": 32,
+      "output_size_range": [
+        12,
+        12
+      ],
+      "distinct_output_orders": 32,
+      "distinct_candidates_selected": 90,
+      "input_family_counts": {
+        "Fuse": 18,
+        "Interchange": 6,
+        "Parallelize": 12,
+        "Reverse": 15,
+        "Skew": 6,
+        "Tile": 22,
+        "Unroll": 21
+      },
+      "display_slot_family_counts": [
+        {
+          "Fuse": 5,
+          "Interchange": 9,
+          "Parallelize": 1,
+          "Reverse": 4,
+          "Skew": 3,
+          "Tile": 6,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 6,
+          "Interchange": 6,
+          "Parallelize": 2,
+          "Reverse": 6,
+          "Skew": 4,
+          "Tile": 3,
+          "Unroll": 5
+        },
+        {
+          "Fuse": 5,
+          "Interchange": 4,
+          "Parallelize": 6,
+          "Skew": 7,
+          "Tile": 4,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 5,
+          "Interchange": 5,
+          "Parallelize": 6,
+          "Reverse": 5,
+          "Skew": 2,
+          "Tile": 3,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 4,
+          "Interchange": 3,
+          "Parallelize": 5,
+          "Reverse": 3,
+          "Skew": 6,
+          "Tile": 8,
+          "Unroll": 3
+        },
+        {
+          "Fuse": 2,
+          "Interchange": 5,
+          "Parallelize": 4,
+          "Reverse": 9,
+          "Skew": 1,
+          "Tile": 5,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 2,
+          "Interchange": 5,
+          "Parallelize": 5,
+          "Reverse": 7,
+          "Skew": 4,
+          "Tile": 6,
+          "Unroll": 3
+        },
+        {
+          "Fuse": 1,
+          "Interchange": 5,
+          "Parallelize": 6,
+          "Reverse": 2,
+          "Skew": 9,
+          "Tile": 3,
+          "Unroll": 6
+        },
+        {
+          "Fuse": 3,
+          "Interchange": 8,
+          "Parallelize": 6,
+          "Reverse": 4,
+          "Skew": 2,
+          "Tile": 5,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 3,
+          "Interchange": 3,
+          "Parallelize": 4,
+          "Reverse": 8,
+          "Skew": 5,
+          "Tile": 5,
+          "Unroll": 4
+        },
+        {
+          "Fuse": 9,
+          "Interchange": 1,
+          "Parallelize": 7,
+          "Reverse": 6,
+          "Skew": 4,
+          "Tile": 3,
+          "Unroll": 2
+        },
+        {
+          "Fuse": 8,
+          "Interchange": 2,
+          "Parallelize": 3,
+          "Reverse": 1,
+          "Skew": 5,
+          "Tile": 6,
+          "Unroll": 7
+        }
+      ],
+      "source": "3mm/ROOT",
+      "single_state": true
+    }
+  ],
+  "generated_pool_sizes": {
+    "gemm/ROOT": 136,
+    "3mm/ROOT": 543,
+    "atax/ROOT": 122,
+    "covariance/ROOT": 226,
+    "jacobi-2d/ROOT": 130,
+    "fdtd-2d/ROOT": 248,
+    "seidel-2d/ROOT": 111,
+    "cholesky/ROOT": 89,
+    "jacobi-2d/comp00.Tile2D(L1,L2,2,124)": 114,
+    "jacobi-2d/comp00.Interchange(L2,L1)": 130,
+    "gemm/comp00.Unroll(L1,4)": 80,
+    "covariance/comp01.Parallelize(L0)": 226
+  }
+}

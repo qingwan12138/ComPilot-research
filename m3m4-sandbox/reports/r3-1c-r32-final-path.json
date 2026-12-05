@@ -1,0 +1,749 @@
+{
+  "path": "Session.request -> NeutralPost.prepare -> enforce_window",
+  "tokenizer": {
+    "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+    "status": "AVAILABLE",
+    "files": {
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    "local_files_only": true
+  },
+  "budgets": {
+    "http": 15,
+    "candidates": 30
+  },
+  "scope": "sealed states/outcomes; reconstructed current feedback, no new outcome or performance",
+  "archive_sha256": {
+    "r31c-sentinel-s102-evidence.tar.gz": "703524de393e7d6cb57c65fa1a7e10861b4a117ffdd7cffa36344dd8d44ab0a6",
+    "r31c-remaining-s102-evidence.tar.gz": "9da0540dac250b8dfb0135320e242961cc8e89449de83c81ba6cbf763714044d",
+    "r31c-last2-retry1-s102-evidence.tar.gz": "6228aee853c26540ad7724370d29bb36bb1a56073085a3617e807acd6fd87ddb"
+  },
+  "requests": [
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/covariance/events.jsonl",
+      "line": 6,
+      "kernel": "covariance",
+      "http": 1,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 3252,
+        "after_tokens": 3186,
+        "payload_sha256": "60e3f91873bea943fed08a79775e535c7042800b3264a730995b80483706758e"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 5267,
+        "after_tokens": 5017,
+        "payload_sha256": "f882b9f72155277fb069ed01687a2c75b5422458b6f527924a510ba0b27ab583"
+      }
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/covariance/events.jsonl",
+      "line": 24,
+      "kernel": "covariance",
+      "http": 2,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4456,
+        "after_tokens": 3732,
+        "payload_sha256": "7608641ab87a1599458cee664f6ded0354e08a0d8cd38105d68cd13a2b3421b5"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7318,
+        "after_tokens": 5586,
+        "payload_sha256": "eed044508cfc687d97b0b90235889640892a6970fbb948a9a8eb25f781decb63"
+      }
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 6,
+      "kernel": "gemm",
+      "http": 1,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 2498,
+        "after_tokens": 2446,
+        "payload_sha256": "5e5506698f452dd53b9f3e64c3a76bd8bd72aa5f2cb1c6bdfc5b2c2c4008d324"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 3787,
+        "after_tokens": 3551,
+        "payload_sha256": "b4cae08394f0a81c3dd066b635d724b27323ba57c1c3d2e6b1babe998361b943"
+      }
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 24,
+      "kernel": "gemm",
+      "http": 2,
+      "state_id": "S1",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 3792,
+        "after_tokens": 3093,
+        "payload_sha256": "effc1374cd8b09bf47410b39f02c3fc85fd4944c1acb694235b7f95ce9b1c9a2"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 5993,
+        "after_tokens": 4278,
+        "payload_sha256": "edcb43bf9eb4cda0d4f8eeda14d8ef1f1675f4ce23f31c51b8e7920ad64cf5e0"
+      }
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 33,
+      "kernel": "gemm",
+      "http": 3,
+      "state_id": "S1",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4863,
+        "after_tokens": 3569,
+        "payload_sha256": "893f9886b1fd793419270a53d91aaeb7aa53593803e322cd052a9035d59ad351"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7867,
+        "after_tokens": 4762,
+        "payload_sha256": "ef8942f9f5b1d9491205ce34170ac08c8b0668b5270e636abed0801e6d75fe5c"
+      }
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 93,
+      "kernel": "gemm",
+      "http": 4,
+      "state_id": "S3",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 6854,
+        "after_tokens": 4839,
+        "payload_sha256": "0f10a483fe1c62102191ebcea6c451528eda7c1b784bd7496d1539a9c6faeab0"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 11391,
+        "after_tokens": 6066,
+        "payload_sha256": "a772b657e2ab0853a7a6e9d933c5dfa73b6363617b35d2cee0ca5e3200f826dc"
+      }
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 98,
+      "kernel": "gemm",
+      "http": 5,
+      "state_id": "S3",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 5500,
+        "after_tokens": 4819,
+        "payload_sha256": "10f494b942cea3a62780d81b77a8608b7de81963e1131c4085a6c893cddb1761"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 9320,
+        "after_tokens": 6046,
+        "payload_sha256": "3c452906ac1b12648fc259fbad0c0970b633cdbcda2c7b5841936e928d65c213"
+      }
+    },
+    {
+      "archive": "r31c-sentinel-s102-evidence.tar.gz",
+      "member": "r31c-sentinel-s102-20261204/gemm/events.jsonl",
+      "line": 158,
+      "kernel": "gemm",
+      "http": 6,
+      "state_id": "S9",
+      "B": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7714,
+        "after_tokens": 5599,
+        "payload_sha256": "a2740067013746ec04e5d6d35bb2e97bd84e61c3d878f300339e5eda630c8483"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 12977,
+        "after_tokens": 6894,
+        "payload_sha256": "75a20b2e1284d2990a2f6330ec36cceffb913366b70fcbacc8384a9f6a118880"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/3mm/events.jsonl",
+      "line": 6,
+      "kernel": "3mm",
+      "http": 1,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 3259,
+        "after_tokens": 3191,
+        "payload_sha256": "b469ce9604be557390432c0044946f985a4dddd62087293a8912fc118466fce3"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 5212,
+        "after_tokens": 4960,
+        "payload_sha256": "7c8b1775bf054315a27134e06c4ee76c522618f11d8ea923f8f4ff6f9347747a"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/3mm/events.jsonl",
+      "line": 24,
+      "kernel": "3mm",
+      "http": 2,
+      "state_id": "S1",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4562,
+        "after_tokens": 3842,
+        "payload_sha256": "fe855506493ab4892ffacf2682f8b31aac775fc5a3c588d0720131fa9c2b0fbd"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7263,
+        "after_tokens": 5520,
+        "payload_sha256": "fea70acc9cfd2ac3c0f4f4e37326442e363b9fee52cf0bdd429cbbcc66b578af"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 6,
+      "kernel": "atax",
+      "http": 1,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 2606,
+        "after_tokens": 2551,
+        "payload_sha256": "d6179b8792edf5fa55f42b0787cb373e2ca10d78f5c688f8c9ac7523d6567ba6"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 3963,
+        "after_tokens": 3724,
+        "payload_sha256": "922fea30d309f5546e4bdd225bbe097e82f50b66647c6c5e217d9987de2f229f"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 24,
+      "kernel": "atax",
+      "http": 2,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 3809,
+        "after_tokens": 3096,
+        "payload_sha256": "aa1e45634c1397a12cd4418959cdab0c2708f3401d9a07cd6794ac4a99ac98a4"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 6013,
+        "after_tokens": 4292,
+        "payload_sha256": "d2add8ed781feef1685c37ba8473af4f7b4b91419ee8c53b5291ae0b1cec092d"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 33,
+      "kernel": "atax",
+      "http": 3,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4194,
+        "after_tokens": 3376,
+        "payload_sha256": "a98f4cf4b9f782df93230af6a99c1cdb0b531146da927083e488e7e366c537eb"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 6844,
+        "after_tokens": 4572,
+        "payload_sha256": "67676761ed5f4d4ee802bfc734652b21ef2a420619d4d6f2c7d1a8d84f5a0a3d"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 42,
+      "kernel": "atax",
+      "http": 4,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4230,
+        "after_tokens": 3371,
+        "payload_sha256": "5b4f8ca5c72e19fc22163086a8f0a2e941c982d5d2233434271ce0f30a75ec40"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 6916,
+        "after_tokens": 4567,
+        "payload_sha256": "ffd025622bcff2e447fb4d143e4da47a049aeae2bb3ff4aa9234769eae361179"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 51,
+      "kernel": "atax",
+      "http": 5,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4266,
+        "after_tokens": 3407,
+        "payload_sha256": "50d3c8d1bce014250f3eef624af7dd812458b4c74c70da8ca1df7eb02daa2c79"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 6988,
+        "after_tokens": 4603,
+        "payload_sha256": "4a9957f1271bbfbf93f79382a55fbdbe857940fe1875bb509f4bd4ebc92882cd"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/atax/events.jsonl",
+      "line": 60,
+      "kernel": "atax",
+      "http": 6,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4302,
+        "after_tokens": 3443,
+        "payload_sha256": "3f2e2923d1b164b8b4ed66eb80b154e3c7e89bff36be0aa50726189f69a5ca5e"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 7060,
+        "after_tokens": 4639,
+        "payload_sha256": "35b535b6f2b3d8e412669aa4e37056a86b90dbe60ba7372ad83b75bcfc7886d5"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/fdtd-2d/events.jsonl",
+      "line": 6,
+      "kernel": "fdtd-2d",
+      "http": 1,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 3061,
+        "after_tokens": 2999,
+        "payload_sha256": "b8afd27a8bc87674cccda0815666f49f044ed4c1d491c5bf5716aa4af722b32f"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4857,
+        "after_tokens": 4611,
+        "payload_sha256": "05ca57ec6cfd77ae0360598e11136947b18f3127ccb2e96f4ac752741fe1a2a0"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/fdtd-2d/events.jsonl",
+      "line": 15,
+      "kernel": "fdtd-2d",
+      "http": 2,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 5452,
+        "after_tokens": 3685,
+        "payload_sha256": "967a789ad14735f84a00f5a899e8454b6870d7260ec1d09bada3c95c55741cc3"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 8916,
+        "after_tokens": 5321,
+        "payload_sha256": "3f5b6a690872e0778d355a9407a3545a864970b6311ceea7934a721cd9c62557"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 6,
+      "kernel": "jacobi-2d",
+      "http": 1,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 2684,
+        "after_tokens": 2631,
+        "payload_sha256": "35a3257d15356334084d68a0baecd57b49887b030a2d2617b69ef127f62b3de8"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4112,
+        "after_tokens": 3875,
+        "payload_sha256": "3c0a4289afba497989d424c5395f987610db2e4cd20fa4bd0e89d5c4704a8995"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 15,
+      "kernel": "jacobi-2d",
+      "http": 2,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4545,
+        "after_tokens": 3253,
+        "payload_sha256": "bf973672cf4d3a8e41c501ba9c86642e8552fb04b43238e60b469ecaf80ec7be"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7239,
+        "after_tokens": 4521,
+        "payload_sha256": "c9c13a8263fd4ed145fef72f9072eba452fa64d85e241152e1784a5c5433e204"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 33,
+      "kernel": "jacobi-2d",
+      "http": 3,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4433,
+        "after_tokens": 3615,
+        "payload_sha256": "c55a9d3f951232d1a66e119f001a245810f7734fb14503ae5ae13e641383d505"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7248,
+        "after_tokens": 4890,
+        "payload_sha256": "33af756548109ae41d5089de3eced01f6afeb5a1d6d618317d1bb68b83c5926a"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 42,
+      "kernel": "jacobi-2d",
+      "http": 4,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4422,
+        "after_tokens": 3587,
+        "payload_sha256": "12b3acc8ab947c4cc98f698083e8913de148134883445a740991a305478b432f"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7288,
+        "after_tokens": 4862,
+        "payload_sha256": "31b4f0a7e4f4222768caa514880c1f4c81105e184a61daa76bba0c3bdfd7c070"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 51,
+      "kernel": "jacobi-2d",
+      "http": 5,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4458,
+        "after_tokens": 3582,
+        "payload_sha256": "44be6a3aec7e5389ed4030fcfcd46417f0b32cf9d05ace4b602aeec2b1dc332c"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7360,
+        "after_tokens": 4857,
+        "payload_sha256": "fa76a7999277b20675ce27a26376aebc62f145617562dc12c4294b9d3747d8c8"
+      }
+    },
+    {
+      "archive": "r31c-remaining-s102-evidence.tar.gz",
+      "member": "r31c-remaining-s102-20261205/jacobi-2d/events.jsonl",
+      "line": 60,
+      "kernel": "jacobi-2d",
+      "http": 6,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4494,
+        "after_tokens": 3618,
+        "payload_sha256": "5db5dbb650a25e81a6f75843f583ce5d3509f5e41dacd6e65a50936841bea0ea"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7432,
+        "after_tokens": 4893,
+        "payload_sha256": "dd7db175dafe69e9899d12344430be1666604fd421e68952fd1f996ae8923a12"
+      }
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 6,
+      "kernel": "seidel-2d",
+      "http": 1,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 2486,
+        "after_tokens": 2440,
+        "payload_sha256": "c9b7edd99f7781f205da5f01b8fa2fde07a32a695aa1a7ba53612af1568fa5c7"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 3715,
+        "after_tokens": 3485,
+        "payload_sha256": "8947921880f7baacbb7971f566bdca024211275b7688e918173f8b057cdbcb8b"
+      }
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 15,
+      "kernel": "seidel-2d",
+      "http": 2,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4043,
+        "after_tokens": 3024,
+        "payload_sha256": "6e9a8d120b9355a8bd577b1cc32039c07dd49e749b52d63881cb6594bae8e1c1"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 6310,
+        "after_tokens": 4093,
+        "payload_sha256": "983093b20e519f8a9843cf8b6414e1dceb3fce43f3741dc226e8ab920567f575"
+      }
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 24,
+      "kernel": "seidel-2d",
+      "http": 3,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4535,
+        "after_tokens": 3409,
+        "payload_sha256": "28e1cd77f4b087f7fef14126619e23581e3c8497bd3a8c437f25ae0347681b02"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7280,
+        "after_tokens": 4478,
+        "payload_sha256": "95177911ea7b41cbe65d69e9abc2fb383fd305193f0efc808ac9707e6688373f"
+      }
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 48,
+      "kernel": "seidel-2d",
+      "http": 4,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 11844,
+        "after_tokens": 5238,
+        "payload_sha256": "e2cfeb336bca7ea456649f466f09a9ccc7535a67e3f91bf59d27f38219c19736"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 19686,
+        "after_tokens": 6307,
+        "payload_sha256": "91e4a3488b452a298219becb16969d41a3e6964ac9688ee2544fb0f01672690b"
+      }
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 57,
+      "kernel": "seidel-2d",
+      "http": 5,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7224,
+        "after_tokens": 5271,
+        "payload_sha256": "9e7d7455cb2621bc38be9929137ed34ba908a64381fdf0d8d1d84a18d59c28a5"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 12686,
+        "after_tokens": 6340,
+        "payload_sha256": "b86d84d016aa56cac3dd9684b2b5c07b7bc7718edc5ec770504c415169760558"
+      }
+    },
+    {
+      "archive": "r31c-last2-retry1-s102-evidence.tar.gz",
+      "member": "r31c-last2-retry1-s102-20261205/seidel-2d/events.jsonl",
+      "line": 62,
+      "kernel": "seidel-2d",
+      "http": 6,
+      "state_id": "S0",
+      "B": {
+        "status": "READY",
+        "compression_attempted": false,
+        "default_lossless_sharing": true,
+        "before_tokens": 4652,
+        "after_tokens": 3876,
+        "payload_sha256": "4d8cb58fdf4e0f6a2816e0177c4532bc2dac8d62d948defe185ee29738627220"
+      },
+      "C": {
+        "status": "READY",
+        "compression_attempted": true,
+        "default_lossless_sharing": true,
+        "before_tokens": 7772,
+        "after_tokens": 4945,
+        "payload_sha256": "0316d5dfcb103a820f2c0fbad16b768b7ab6339b82fdc44972319a030446c31b"
+      }
+    }
+  ],
+  "HTTP": 0,
+  "native_calls": 0
+}

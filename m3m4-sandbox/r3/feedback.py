@@ -63,9 +63,18 @@ def history_view(history):
             group=groups.setdefault(key,dict(parent_state_id=parent,actions=actions,attempts=0,repeat_count=0,outcomes=[]))
             group['attempts']+=1;group['repeat_count']=group['attempts']-1
             fact={k:deepcopy(row.get(k,'UNKNOWN')) for k in ('status','state_id','measurement_status','speedup','classification','duplicate_of','rejection_class')}
+            # Duplicate certificates can have distinct state identities. Preserve
+            # those separately while grouping by the exact original measurement.
+            duplicate=row.get('status')=='CERTIFIED_DUPLICATE' and isinstance(row.get('duplicate_of'),dict)
+            if duplicate:fact.pop('state_id')
             same=next((x for x in group['outcomes'] if x['result']==fact),None)
-            if same is None:group['outcomes'].append(dict(result=fact,candidate_ordinals=[row['candidate_ordinal']]))
-            else:same['candidate_ordinals'].append(row['candidate_ordinal'])
+            if same is None:
+                same=dict(result=fact,candidate_ordinals=[])
+                if duplicate:same.update(original_candidate_reference=deepcopy(row['duplicate_of']),repeat_count=0,candidate_states={})
+                group['outcomes'].append(same)
+            same['candidate_ordinals'].append(row['candidate_ordinal'])
+            if duplicate:
+                same['repeat_count']+=1;same['candidate_states'][str(row['candidate_ordinal'])]=row.get('state_id','UNKNOWN')
             target=rejected if row.get('rejection_class') else results
             target.append(dict(cohort=index,candidate_ordinal=row['candidate_ordinal'],status=row.get('status'),
                 ledger_group=list(groups).index(key),rejection_class=row.get('rejection_class')))

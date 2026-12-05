@@ -15,6 +15,7 @@ EXACT={
     'm3m4-sandbox/scripts/validate_r3_1b_cse.py',
     'm3m4-sandbox/scripts/validate_r3_1c.py',
     'm3m4-sandbox/scripts/run_r3_1c.py',
+    'm3m4-sandbox/scripts/run_r3_2a.py',
 }
 
 

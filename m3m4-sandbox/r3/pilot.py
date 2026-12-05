@@ -1,7 +1,6 @@
-"""R3.2A frozen preparation and injected batch control; CLI is offline only.
+"""R3.2A configuration and batch control; this module's CLI is offline only.
 
-No cloud access, model/native factory, or --execute option is provided here.
-Future reviewed provisioning must supply sessions via the explicit factory.
+Reviewed execution lives in scripts/run_r3_2a.py and uses runtime_v2's factory.
 """
 import argparse
 from copy import deepcopy
@@ -58,7 +57,9 @@ def effective_config(a):
     sandbox=ROOT/'m3m4-sandbox'
     # Include transitive search, binding, billing and fail-closed policy code;
     # a hand-picked entry-point list silently misses safety dependencies.
-    paths=['r3/r32-neutral-prompt.txt','phase2_g/B-double-prime.txt']
+    paths=['r3/r32-neutral-prompt.txt','phase2_g/B-double-prime.txt',
+        'scripts/run_r3_0c_census.py','scripts/run_r3_2a.py',
+        'scripts/stage2b1_native_recovery.py']
     paths+=sorted(str(p.relative_to(sandbox)).replace('\\','/')
         for package in ('r3','r2','phase2_g','phase2_stage1a','m3_search','m4_static')
         for p in (sandbox/package).rglob('*.py'))
@@ -115,7 +116,7 @@ class NeutralPost:
 
 
 def make_session(spec,config,root,backend,post,*,sink,root_access=None):
-    """Shared future B/C integration boundary; no runtime creation or probes."""
+    """Shared B/C boundary: require an already constructed versioned runtime."""
     from .session import Session
     require_frozen(config)
     if spec not in config['runs']:raise ValueError('unregistered run')
@@ -124,8 +125,11 @@ def make_session(spec,config,root,backend,post,*,sink,root_access=None):
         reserve=model['max_output_tokens'],temperature=model['temperature'],top_p=model['top_p'])
     if any(getattr(post,k,None)!=v for k,v in expected.items()):
         raise ValueError('transport differs from effective model/sampling configuration')
-    if getattr(backend,'certification_version',None)!=config['certification']['version']:
-        raise ValueError('backend must explicitly attest the common reviewed certification version')
+    from .runtime_v2 import validate_runtime
+    try:validate_runtime(backend.runtime)
+    except (AttributeError,KeyError,ValueError) as exc:
+        raise ValueError('backend requires actual versioned certification construction') from exc
+    if root is not backend.runtime.root_state:raise ValueError('session ROOT differs from versioned runtime')
     return Session(root,backend,NeutralPost(post),program_id=spec['operator'],size=spec['size'],
         cse_enabled=spec['cse_enabled'],http_limit=spec['max_http_requests'],candidate_limit=spec['max_candidate_attempts'],sink=sink,root_access=root_access)
 

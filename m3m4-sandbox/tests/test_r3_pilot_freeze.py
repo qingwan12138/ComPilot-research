@@ -97,15 +97,16 @@ def test_real_session_no_coverage_and_degradation_are_normal(root,tmp_path):
         assert result['finalizer']['state']==root.state_id
 
 
-def test_make_session_binds_budget_prompt_and_arm(root,tmp_path):
+def test_make_session_binds_budget_prompt_and_arm(root,tmp_path,monkeypatch):
     from r3.pilot import make_session,parse_config,NEUTRAL_TEXT
     from phase2_g.messages import WindowedPost,read_bdouble
     from r3.tokenizer import load
     tok,_=load();config=parse_config([])
     for spec in config['runs'][:2]:
-        b=FileBackend(tmp_path,[]);b.certification_version=config['certification']['version']
+        from test_r3_final_preparation import runtime_fixture
+        b=FileBackend(tmp_path,[]);b.runtime=runtime_fixture(root,tmp_path,monkeypatch)
         p=WindowedPost(arm='A+G',program='fixture',bdouble=read_bdouble(),tokenizer=tok,base_url='unused',model='p0-qwen',seed=spec['seed'],send=lambda _:None)
-        s=make_session(spec,config,root,b,p,sink=lambda _:None)
+        s=make_session(spec,config,b.runtime.root_state,b,p,sink=lambda _:None)
         assert s.f.budget.http_limit==15 and s.f.budget.candidate_limit==30
         assert s.cse_enabled==(spec['arm']=='C')
         assert s.post.prepare(s.request())['payload']['messages'][0]['content'].endswith(NEUTRAL_TEXT)

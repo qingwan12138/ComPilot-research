@@ -29,7 +29,8 @@ def test_normalized_unroll_exact_origin(lower,factor):
     change=c.coordinate_change(3,'Unroll',[1],[factor],unroll_lower=lower)
     expected=f'x1-({lower})' if lower else 'x1'
     assert f'floor(({expected})/{factor})' in change
-    assert f'({expected} mod {factor})' in change
+    operand=f'({expected})' if lower else expected
+    assert f'({operand} mod {factor})' in change
 
 
 def test_zero_origin_and_other_primitives_unchanged():

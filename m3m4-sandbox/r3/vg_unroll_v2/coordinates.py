@@ -95,7 +95,10 @@ def coordinate_change(rank, op, levels, factors, *, unroll_lower=None):
                 raise ValueError('invalid certified Unroll axis')
             if unroll_lower:axes=[f'{axis}-({unroll_lower})' for axis in axes]
         outer = [f"floor(({axis})/{size})" for axis,size in zip(axes,factors)]
-        inner = [f"({axis} mod {size})" for axis,size in zip(axes,factors)]
+        # mod binds to a term: bracket the entire translated Unroll operand.
+        # Leave zero-origin Unroll and every Tile expression byte-identical.
+        inner = [f"(({axis}) mod {size})" if op == 'Unroll' and unroll_lower
+                 else f"({axis} mod {size})" for axis,size in zip(axes,factors)]
         result[levels[0]:levels[-1]+1] = outer + (inner[:-1] if padded else inner)
     if op == "Skew":
         i,j=levels

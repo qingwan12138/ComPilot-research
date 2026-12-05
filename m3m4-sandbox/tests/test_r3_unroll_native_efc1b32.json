@@ -1,0 +1,351 @@
+{
+  "archive_sha256": "17514fed8eb87dacee88e1b51f0fd6ae4e8997987b2f90d98ad979193724e158",
+  "report_commit": "efc1b32",
+  "receipt_path": "seidel-2d/case-1/certification.json",
+  "receipt_sha256": "a0f10521236238ab6b8aac8c543124a6a1ee9d268b4bfef6270df028219f9a3f",
+  "factory": {
+    "version": "r3.2-unroll-origin-v2",
+    "root_state_id": "state-d0b7833fe8df039c5e63bcb9fbced4963a84e9c82307a28b4cddb5b754f314a1",
+    "manifest": {
+      "version": "r3.2-unroll-origin-v2",
+      "base_commit": "f29cca0173705559be4aa45954ee2e5095a4c8be",
+      "files": {
+        "__init__.py": "b82dc8d073e76e14c5aac37ff9d8735f3b8b2746ff887e79b6a4f185cee55790",
+        "coordinates.py": "f3506d89cd70d4445a4a94d5b1693310b16203b9471792f3a5b5928ff7cfb1aa",
+        "binding.py": "304c1222282f8bed5fa51dd3f401fd45be1679645ce62a4a34f7d8419f386cb8",
+        "split_proof.py": "cf127d1c84b7220781f6732e711322019dcfa6a9f0d3985a65671f202bfa1ec9"
+      },
+      "frozen_sources": {
+        "coordinates.py": "9fd9f1270bcd84e1194dbde9a18b41c6cd89b0657cddaf16e82a5c39ab2e3003",
+        "binding.py": "2bf3a1edfe43ade171c34ca90b94630b908a19902c593dff5f0f2e1bc48d6fbc",
+        "split_proof.py": "ba80312f3c348494113044f885f6dd35899a0d16a7f66c3eed5be45e631eb226"
+      },
+      "selection": "explicit clone_binding factory; identical for B and C; never activated by historical runners",
+      "native_validation": "NOT_EXECUTED"
+    },
+    "root_construction_calls": [
+      {
+        "actions": 0,
+        "canonical": ""
+      }
+    ],
+    "root_certificate_sha256": "8094c2832227ae88b9666533772bece6f826cc5c06f866114c28ec755f9950a0"
+  },
+  "compiler_receipt": {
+    "status": "rebind_required",
+    "reason": "rebind_required at action 1 comp00.Unroll(L1,2): ValueError: native schedule coordinates disagree with { [x0,x1,x2] -> [x0,floor((x1-(1))/2),(x1-(1) mod 2),x2] }:  ({ comp_A_out[t4, t5, t6] -> [t = t4, t22, t24, j = t6] : (1 + t5 + t24) mod 2 = 0 and 0 <= t4 <= 99 and 0 < t5 <= 398 and 0 < t6 <= 398 and -2 + t5 <= 2t22 < t5 and 0 <= t24 <= 1 })\nCurrent computation IDs and loop levels of last accepted prefix:\n{\"comp00\":{\"comp_A_out\":{\"levels\":{\"L0\":\"@t\",\"L1\":\"@i\",\"L2\":\"@j\"},\"uncertainty\":null}}}",
+    "state": {
+      "comp00": {
+        "comp_A_out": {
+          "levels": [
+            {
+              "level": 0,
+              "schedule_level": 0,
+              "role": "t",
+              "node_id": [
+                "comp_A_out",
+                0
+              ],
+              "name": "c1",
+              "lower": 0,
+              "upper": 100,
+              "ast_line": 1,
+              "ast_name": "c1",
+              "condition": "c1 <= 99",
+              "parent": null,
+              "children": [
+                [
+                  "comp_A_out",
+                  1
+                ]
+              ],
+              "direct": [],
+              "members": [
+                "comp_A_out"
+              ]
+            },
+            {
+              "level": 1,
+              "schedule_level": 1,
+              "role": "i",
+              "node_id": [
+                "comp_A_out",
+                1
+              ],
+              "name": "c3",
+              "lower": 1,
+              "upper": 399,
+              "ast_line": 2,
+              "ast_name": "c3",
+              "condition": "c3 <= 398",
+              "parent": [
+                "comp_A_out",
+                0
+              ],
+              "children": [
+                [
+                  "comp_A_out",
+                  2
+                ]
+              ],
+              "direct": [],
+              "members": [
+                "comp_A_out"
+              ]
+            },
+            {
+              "level": 2,
+              "schedule_level": 2,
+              "role": "j",
+              "node_id": [
+                "comp_A_out",
+                2
+              ],
+              "name": "c5",
+              "lower": 1,
+              "upper": 399,
+              "ast_line": 3,
+              "ast_name": "c5",
+              "condition": "c5 <= 398",
+              "parent": [
+                "comp_A_out",
+                1
+              ],
+              "children": [],
+              "direct": [
+                "comp_A_out"
+              ],
+              "members": [
+                "comp_A_out"
+              ]
+            }
+          ],
+          "uncertainty": null,
+          "schedule_roles": [
+            "t",
+            "i",
+            "j"
+          ],
+          "elided": [],
+          "schedule_members": [
+            [
+              "comp_A_out"
+            ],
+            [
+              "comp_A_out"
+            ],
+            [
+              "comp_A_out"
+            ]
+          ]
+        }
+      }
+    },
+    "steps": [
+      {
+        "step": 1,
+        "action": "comp00.Unroll(L1,2)",
+        "before": {
+          "comp00": {
+            "comp_A_out": {
+              "levels": [
+                {
+                  "level": 0,
+                  "schedule_level": 0,
+                  "role": "t",
+                  "node_id": [
+                    "comp_A_out",
+                    0
+                  ],
+                  "name": "c1",
+                  "lower": 0,
+                  "upper": 100,
+                  "ast_line": 1,
+                  "ast_name": "c1",
+                  "condition": "c1 <= 99",
+                  "parent": null,
+                  "children": [
+                    [
+                      "comp_A_out",
+                      1
+                    ]
+                  ],
+                  "direct": [],
+                  "members": [
+                    "comp_A_out"
+                  ]
+                },
+                {
+                  "level": 1,
+                  "schedule_level": 1,
+                  "role": "i",
+                  "node_id": [
+                    "comp_A_out",
+                    1
+                  ],
+                  "name": "c3",
+                  "lower": 1,
+                  "upper": 399,
+                  "ast_line": 2,
+                  "ast_name": "c3",
+                  "condition": "c3 <= 398",
+                  "parent": [
+                    "comp_A_out",
+                    0
+                  ],
+                  "children": [
+                    [
+                      "comp_A_out",
+                      2
+                    ]
+                  ],
+                  "direct": [],
+                  "members": [
+                    "comp_A_out"
+                  ]
+                },
+                {
+                  "level": 2,
+                  "schedule_level": 2,
+                  "role": "j",
+                  "node_id": [
+                    "comp_A_out",
+                    2
+                  ],
+                  "name": "c5",
+                  "lower": 1,
+                  "upper": 399,
+                  "ast_line": 3,
+                  "ast_name": "c5",
+                  "condition": "c5 <= 398",
+                  "parent": [
+                    "comp_A_out",
+                    1
+                  ],
+                  "children": [],
+                  "direct": [
+                    "comp_A_out"
+                  ],
+                  "members": [
+                    "comp_A_out"
+                  ]
+                }
+              ],
+              "uncertainty": null,
+              "schedule_roles": [
+                "t",
+                "i",
+                "j"
+              ],
+              "elided": [],
+              "schedule_members": [
+                [
+                  "comp_A_out"
+                ],
+                [
+                  "comp_A_out"
+                ],
+                [
+                  "comp_A_out"
+                ]
+              ]
+            }
+          }
+        },
+        "bindings": [
+          {
+            "comp": "comp_A_out",
+            "input": "L1",
+            "level": 1,
+            "schedule_level": 1,
+            "role": "i",
+            "node_id": [
+              "comp_A_out",
+              1
+            ],
+            "name": "c3",
+            "lower": 1,
+            "upper": 399,
+            "ast_line": 2,
+            "ast_name": "c3",
+            "condition": "c3 <= 398",
+            "parent": [
+              "comp_A_out",
+              0
+            ],
+            "children": [
+              [
+                "comp_A_out",
+                2
+              ]
+            ],
+            "direct": [],
+            "members": [
+              "comp_A_out"
+            ]
+          }
+        ],
+        "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1)\n  for (int c3 = 0; c3 <= 198; c3 += 1)\n    for (int c5 = 0; c5 <= 1; c5 += 1)\n      for (int c7 = 1; c7 <= 398; c7 += 1)\n        comp_A_out(0, c1, 0, c3, 0, c5, 0, c7, 0);\n",
+        "source_computations": {
+          "comp_A_out": "comp_A_out"
+        },
+        "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 1|1\n3|iterator|c7|1|c7 <= 398|1\n4|computation|comp_A_out\n",
+        "native_maps": {
+          "comp_A_out": "{ comp_A_out[t4, t5, t6] -> [t = t4, t22, t24, j = t6] : (1 + t5 + t24) mod 2 = 0 and 0 <= t4 <= 99 and 0 < t5 <= 398 and 0 < t6 <= 398 and -2 + t5 <= 2t22 < t5 and 0 <= t24 <= 1 }"
+        },
+        "coordinate_proofs": {
+          "comp_A_out": {
+            "previous": "{ comp_A_out[t4, t5, t6] -> [t = t4, i = t5, j = t6] : 0 <= t4 <= 99 and 0 < t5 <= 398 and 0 < t6 <= 398 }",
+            "expected_change": "{ [x0,x1,x2] -> [x0,floor((x1-(1))/2),(x1-(1) mod 2),x2] }",
+            "verified": false
+          }
+        },
+        "unroll_coordinate_origins": {
+          "comp_A_out": {
+            "previous": "{ comp_A_out[t4, t5, t6] -> [t = t4, i = t5, j = t6] : 0 <= t4 <= 99 and 0 < t5 <= 398 and 0 < t6 <= 398 }",
+            "level": 1,
+            "lower": 1,
+            "source": "certified_previous_schedule_map"
+          }
+        },
+        "error": "ValueError: native schedule coordinates disagree with { [x0,x1,x2] -> [x0,floor((x1-(1))/2),(x1-(1) mod 2),x2] }:  ({ comp_A_out[t4, t5, t6] -> [t = t4, t22, t24, j = t6] : (1 + t5 + t24) mod 2 = 0 and 0 <= t4 <= 99 and 0 < t5 <= 398 and 0 < t6 <= 398 and -2 + t5 <= 2t22 < t5 and 0 <= t24 <= 1 })"
+      }
+    ],
+    "calls": [
+      {
+        "operation": "legality",
+        "schedule": "",
+        "legality_dsl": "",
+        "legality": true,
+        "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 398|1\n2|iterator|c5|1|c5 <= 398|1\n3|computation|comp_A_out\n",
+        "additional_info": "",
+        "seconds": 0.10443162199999279,
+        "isl_c_ast": "for (int c1 = 0; c1 <= 99; c1 += 1)\n  for (int c3 = 1; c3 <= 398; c3 += 1)\n    for (int c5 = 1; c5 <= 398; c5 += 1)\n      comp_A_out(0, c1, 0, c3, 0, c5, 0);\n",
+        "source_computations": {
+          "comp_A_out": "comp_A_out"
+        },
+        "witness_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|1|c3 <= 398|1\n2|iterator|c5|1|c5 <= 398|1\n3|computation|comp_A_out\n",
+        "native_maps": {
+          "comp_A_out": "{ comp_A_out[t4, t5, t6] -> [t = t4, i = t5, j = t6] : 0 <= t4 <= 99 and 0 < t5 <= 398 and 0 < t6 <= 398 }"
+        },
+        "coordinate_proofs": {
+          "comp_A_out": {
+            "previous": "IDENTITY",
+            "expected_change": "{ [x0,x1,x2] -> [x0,x1,x2] }",
+            "verified": true
+          }
+        },
+        "source_bound_differences": []
+      },
+      {
+        "operation": "legality",
+        "schedule": "U(L1,2,comps=['comp_A_out'])",
+        "legality_dsl": "U(L1,2,comps=['comp_A_out'])",
+        "legality": true,
+        "isl_ast": "0|iterator|c1|0|c1 <= 99|1\n1|iterator|c3|0|c3 <= 198|1\n2|iterator|c5|0|c5 <= 1|1\n3|iterator|c7|1|c7 <= 398|1\n4|computation|comp_A_out\n",
+        "additional_info": "",
+        "seconds": 0.16043418899994322
+      }
+    ]
+  }
+}
